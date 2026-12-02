@@ -239,7 +239,20 @@ def test_fresh_import_has_no_io_or_application_side_effects() -> None:
         from unittest.mock import patch
         from dataflow_manager.main import app
 
-        routes_before = [(r.path, sorted(r.methods or [])) for r in app.routes]
+        def public_routes():
+            # Regenerate OpenAPI from the current router: the cached schema
+            # would otherwise hide a route added during the guarded import.
+            app.openapi_schema = None
+            paths = app.openapi()['paths']
+            return {(path, method) for path, operations in paths.items()
+                    for method in operations if method in {'get', 'post', 'patch', 'delete'}}
+
+        registered_before = tuple(app.routes)
+        routes_before = public_routes()
+        assert {('/health', 'get'), ('/api/v1/sources', 'get'),
+                ('/api/v1/sources', 'post'), ('/api/v1/sources/{source_id}', 'get'),
+                ('/api/v1/sources/{source_id}', 'patch'),
+                ('/api/v1/sources/{source_id}', 'delete')} <= routes_before
         original_open = builtins.open
         def guarded_open(file, *args, **kwargs):
             name = os.fsdecode(file) if isinstance(file, (str, bytes, os.PathLike)) else ''
@@ -260,9 +273,16 @@ def test_fresh_import_has_no_io_or_application_side_effects() -> None:
              patch.object(socket, 'getaddrinfo', forbidden), \\
              patch.object(builtins, 'open', guarded_open), \\
              patch.object(os, 'getenv', forbidden):
-            module = importlib.import_module('dataflow_manager.db.models')
+            # Importing main already imports the models through the router.
+            # Reload to execute their module body while all guards are active.
+            module = importlib.reload(importlib.import_module('dataflow_manager.db.models'))
             assert set(module.Base.metadata.tables) == {'public.data_sources'}
-        assert routes_before == [(r.path, sorted(r.methods or [])) for r in app.routes]
+        assert tuple(app.routes) == registered_before
+        assert routes_before == public_routes()
+        from fastapi.testclient import TestClient
+        client = TestClient(app)
+        assert client.get('/health').json() == {'status': 'ok'}
+        assert client.get('/api/v1/sources').status_code == 503
         print(json.dumps({'import': 'safe', 'routes': 'unchanged'}))
     """)
     result = subprocess.run(

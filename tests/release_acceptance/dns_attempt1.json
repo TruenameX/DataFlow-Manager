@@ -1,0 +1,440 @@
+{
+  "scope": "macOS process-scoped dyld + real loopback TCP/TLS; controlled Python resolver",
+  "timestamp": "2026-12-02T10:46:59.341214+00:00",
+  "cases": [
+    {
+      "mode": "allowed",
+      "host": "controlled-dns.test",
+      "port": 50506,
+      "expected_policy": "allow_pinned",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "controlled-dns.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61393,
+      "launcher_pid": 61392,
+      "anchor_pgid": 61391,
+      "result": {
+        "status": "failed",
+        "error_category": "unknown_error"
+      },
+      "peer": {
+        "accepted": true,
+        "startup_received": true,
+        "tls_handshake": true,
+        "remote": [
+          "127.0.0.1",
+          50507
+        ],
+        "destination": [
+          "127.0.0.1",
+          50506
+        ]
+      },
+      "trace": [
+        "probe_loaded 61393",
+        "probe_loaded 61393",
+        "controlled_resolve {\"pid\": 61393, \"host\": \"controlled-dns.test\", \"mode\": \"allowed\", \"call\": 1, \"answers\": [\"127.0.0.1\"]}",
+        "libpq_resolve 61393 127.0.0.1",
+        "connect 61393 127.0.0.1 50506 -1 36",
+        "probe_loaded 61401",
+        "probe_loaded 61401"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61393,
+          "host": "controlled-dns.test",
+          "mode": "allowed",
+          "call": 1,
+          "answers": [
+            "127.0.0.1"
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "pid": 61393,
+          "address": "127.0.0.1",
+          "port": 50506,
+          "returncode": -1,
+          "errno": 36
+        }
+      ]
+    },
+    {
+      "mode": "mixed",
+      "host": "controlled-dns.test",
+      "port": 50506,
+      "expected_policy": "deny_no_connect",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "controlled-dns.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61497,
+      "launcher_pid": 61496,
+      "anchor_pgid": 61495,
+      "result": {
+        "status": "failed",
+        "error_category": "network_policy_denied"
+      },
+      "peer": {
+        "accepted": false,
+        "startup_received": false,
+        "tls_handshake": false
+      },
+      "trace": [
+        "probe_loaded 61497",
+        "probe_loaded 61497",
+        "controlled_resolve {\"pid\": 61497, \"host\": \"controlled-dns.test\", \"mode\": \"mixed\", \"call\": 1, \"answers\": [\"127.0.0.1\", \"::1\"]}",
+        "probe_loaded 61498",
+        "probe_loaded 61498"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61497,
+          "host": "controlled-dns.test",
+          "mode": "mixed",
+          "call": 1,
+          "answers": [
+            "127.0.0.1",
+            "::1"
+          ]
+        }
+      ],
+      "connects": []
+    },
+    {
+      "mode": "rebinding",
+      "host": "controlled-dns.test",
+      "port": 50506,
+      "expected_policy": "allow_pinned",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "controlled-dns.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61519,
+      "launcher_pid": 61518,
+      "anchor_pgid": 61517,
+      "result": {
+        "status": "failed",
+        "error_category": "unknown_error"
+      },
+      "peer": {
+        "accepted": true,
+        "startup_received": true,
+        "tls_handshake": true,
+        "remote": [
+          "127.0.0.1",
+          50509
+        ],
+        "destination": [
+          "127.0.0.1",
+          50506
+        ]
+      },
+      "trace": [
+        "probe_loaded 61519",
+        "probe_loaded 61519",
+        "controlled_resolve {\"pid\": 61519, \"host\": \"controlled-dns.test\", \"mode\": \"rebinding\", \"call\": 1, \"answers\": [\"127.0.0.1\"]}",
+        "libpq_resolve 61519 127.0.0.1",
+        "connect 61519 127.0.0.1 50506 -1 36",
+        "probe_loaded 61520",
+        "probe_loaded 61520"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61519,
+          "host": "controlled-dns.test",
+          "mode": "rebinding",
+          "call": 1,
+          "answers": [
+            "127.0.0.1"
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "pid": 61519,
+          "address": "127.0.0.1",
+          "port": 50506,
+          "returncode": -1,
+          "errno": 36
+        }
+      ]
+    },
+    {
+      "mode": "rebinding",
+      "host": "wrong-name.test",
+      "port": 50506,
+      "expected_policy": "allow_pinned",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "wrong-name.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61538,
+      "launcher_pid": 61526,
+      "anchor_pgid": 61525,
+      "result": {
+        "status": "failed",
+        "error_category": "unknown_error"
+      },
+      "peer": {
+        "accepted": true,
+        "startup_received": false,
+        "tls_handshake": true,
+        "remote": [
+          "127.0.0.1",
+          50510
+        ],
+        "destination": [
+          "127.0.0.1",
+          50506
+        ],
+        "eof_before_startup": true
+      },
+      "trace": [
+        "probe_loaded 61538",
+        "probe_loaded 61538",
+        "controlled_resolve {\"pid\": 61538, \"host\": \"wrong-name.test\", \"mode\": \"rebinding\", \"call\": 1, \"answers\": [\"127.0.0.1\"]}",
+        "libpq_resolve 61538 127.0.0.1",
+        "connect 61538 127.0.0.1 50506 -1 36",
+        "probe_loaded 61539",
+        "probe_loaded 61539"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61538,
+          "host": "wrong-name.test",
+          "mode": "rebinding",
+          "call": 1,
+          "answers": [
+            "127.0.0.1"
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "pid": 61538,
+          "address": "127.0.0.1",
+          "port": 50506,
+          "returncode": -1,
+          "errno": 36
+        }
+      ]
+    },
+    {
+      "mode": "mapped",
+      "host": "controlled-dns.test",
+      "port": 50506,
+      "expected_policy": "allow_pinned",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "controlled-dns.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61545,
+      "launcher_pid": 61544,
+      "anchor_pgid": 61543,
+      "result": {
+        "status": "failed",
+        "error_category": "unknown_error"
+      },
+      "peer": {
+        "accepted": true,
+        "startup_received": true,
+        "tls_handshake": true,
+        "remote": [
+          "127.0.0.1",
+          50511
+        ],
+        "destination": [
+          "127.0.0.1",
+          50506
+        ]
+      },
+      "trace": [
+        "probe_loaded 61545",
+        "probe_loaded 61545",
+        "controlled_resolve {\"pid\": 61545, \"host\": \"controlled-dns.test\", \"mode\": \"mapped\", \"call\": 1, \"answers\": [\"::ffff:127.0.0.1\"]}",
+        "libpq_resolve 61545 127.0.0.1",
+        "connect 61545 127.0.0.1 50506 -1 36",
+        "probe_loaded 61563",
+        "probe_loaded 61563"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61545,
+          "host": "controlled-dns.test",
+          "mode": "mapped",
+          "call": 1,
+          "answers": [
+            "::ffff:127.0.0.1"
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "pid": 61545,
+          "address": "127.0.0.1",
+          "port": 50506,
+          "returncode": -1,
+          "errno": 36
+        }
+      ]
+    },
+    {
+      "mode": "mapped_denied",
+      "host": "controlled-dns.test",
+      "port": 50506,
+      "expected_policy": "deny_no_connect",
+      "cidrs": [
+        "127.0.0.2/32"
+      ],
+      "policy_host": "controlled-dns.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61566,
+      "launcher_pid": 61565,
+      "anchor_pgid": 61564,
+      "result": {
+        "status": "failed",
+        "error_category": "network_policy_denied"
+      },
+      "peer": {
+        "accepted": false,
+        "startup_received": false,
+        "tls_handshake": false
+      },
+      "trace": [
+        "probe_loaded 61566",
+        "probe_loaded 61566",
+        "controlled_resolve {\"pid\": 61566, \"host\": \"controlled-dns.test\", \"mode\": \"mapped_denied\", \"call\": 1, \"answers\": [\"::ffff:127.0.0.1\"]}",
+        "probe_loaded 61570",
+        "probe_loaded 61570"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61566,
+          "host": "controlled-dns.test",
+          "mode": "mapped_denied",
+          "call": 1,
+          "answers": [
+            "::ffff:127.0.0.1"
+          ]
+        }
+      ],
+      "connects": []
+    },
+    {
+      "mode": "mixed_mapped",
+      "host": "controlled-dns.test",
+      "port": 50506,
+      "expected_policy": "deny_no_connect",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "controlled-dns.test",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "PASS",
+      "worker_pid": 61585,
+      "launcher_pid": 61584,
+      "anchor_pgid": 61583,
+      "result": {
+        "status": "failed",
+        "error_category": "network_policy_denied"
+      },
+      "peer": {
+        "accepted": false,
+        "startup_received": false,
+        "tls_handshake": false
+      },
+      "trace": [
+        "probe_loaded 61585",
+        "probe_loaded 61585",
+        "controlled_resolve {\"pid\": 61585, \"host\": \"controlled-dns.test\", \"mode\": \"mixed_mapped\", \"call\": 1, \"answers\": [\"127.0.0.1\", \"::ffff:127.0.0.2\"]}",
+        "probe_loaded 61589",
+        "probe_loaded 61589"
+      ],
+      "owned_processes_and_group_absent": true,
+      "resolver_calls": [
+        {
+          "pid": 61585,
+          "host": "controlled-dns.test",
+          "mode": "mixed_mapped",
+          "call": 1,
+          "answers": [
+            "127.0.0.1",
+            "::ffff:127.0.0.2"
+          ]
+        }
+      ],
+      "connects": []
+    },
+    {
+      "mode": "literal_allowed",
+      "host": "127.0.0.1",
+      "port": 50506,
+      "expected_policy": "allow_pinned",
+      "cidrs": [
+        "127.0.0.1/32"
+      ],
+      "policy_host": "127.0.0.1",
+      "policy_port": 50506,
+      "applicable_policy": true,
+      "status": "NOT RUN",
+      "worker_pid": 61607,
+      "launcher_pid": 61606,
+      "anchor_pgid": 61605,
+      "result": {
+        "status": "failed",
+        "error_category": "unknown_error"
+      },
+      "peer": {
+        "accepted": true,
+        "startup_received": true,
+        "tls_handshake": true,
+        "remote": [
+          "127.0.0.1",
+          50513
+        ],
+        "destination": [
+          "127.0.0.1",
+          50506
+        ]
+      },
+      "trace": [
+        "probe_loaded 61607",
+        "probe_loaded 61607",
+        "libpq_resolve 61607 127.0.0.1",
+        "connect 61607 127.0.0.1 50506 -1 36",
+        "probe_loaded 61608",
+        "probe_loaded 61608"
+      ],
+      "owned_processes_and_group_absent": true
+    }
+  ],
+  "status": "FAIL",
+  "listeners_closed_and_port_reclaimed": true
+}

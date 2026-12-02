@@ -1,0 +1,14 @@
+{
+  "phase": "before new DNS execution",
+  "prior_execution": "Historical aborted request had no session ID/result. Current inspection resolves current state, not historical whether it ever started.",
+  "dns_partial_directories": [],
+  "process_scan": "ps -axo pid,ppid,uid,comm elevated: only inspecting Python itself; no other Python/PostgreSQL executable found at inspection time",
+  "tcp_listeners": "lsof observed protected Docker 127.0.0.1:5432 and unrelated system/application listeners only; no test stand host listeners",
+  "registered_pg18": {
+    "f0cbb101df16437798c14a3bcf42e50c": "exited",
+    "835b461aa1714781ba216176533f36c9": "exited",
+    "e401f3ef1f594977801e4ce6c0321c85": "exited"
+  },
+  "cleanup_performed": "none needed; no unrelated process was signalled",
+  "limitations": "Snapshot of current processes/listeners; no attribution of unrelated system resources."
+}

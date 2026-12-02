@@ -1,4 +1,5 @@
 import logging
+import inspect
 import socket
 import subprocess
 import sys
@@ -19,7 +20,11 @@ def isolate_pool_logger_from_pytest_capture():
     """Keep pytest's automatic capture on root and other loggers, not the pool."""
     from _pytest.logging import catching_logs
 
-    original_enter = catching_logs.__enter__
+    previous_enter = catching_logs.__enter__
+    # Integration collection may already have installed its capture guard.
+    # The positive control needs pytest's unguarded implementation, while
+    # teardown must restore whichever guard was active on entry.
+    original_enter = inspect.unwrap(previous_enter)
 
     def enter_without_pool_capture(capture):
         root = logging.getLogger()
@@ -41,7 +46,7 @@ def isolate_pool_logger_from_pytest_capture():
     try:
         yield original_enter
     finally:
-        catching_logs.__enter__ = original_enter
+        catching_logs.__enter__ = previous_enter
 
 
 def fake_pq(implementation="binary", version=160000, keywords=(b"require_auth",)):

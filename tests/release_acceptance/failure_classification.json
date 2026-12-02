@@ -1,0 +1,111 @@
+{
+  "sandbox_summary": "702 passed, 11 failed, 21 skipped, 2 warnings",
+  "note": "Elevated comparison completed. Same 11 test identities as checkpoint log; sandbox reproduction had five additional passing tests. Final frozen result is recorded in final_offline.xml/log.",
+  "failures": [
+    {
+      "test": "tests.test_sources_access_log::test_real_uvicorn_access_log_redacts_request_targets",
+      "evidence": [
+        "E   PermissionError: [Errno 1] Operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_production_dns_connect_observation::test_production_policy_connects_observed_by_dyld",
+      "evidence": [
+        "E   PermissionError: [Errno 1] Operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_cause": "concurrent_test_instrumentation_format_edit",
+      "fix": "Complete fixture/probe edits before re-running; no production defect evidenced.",
+      "targeted_retest": "PASS: 14 scenarios, 1 pytest test in 13.88s; dns_evidence.json"
+    },
+    {
+      "test": "tests.unit.test_ready_supervisor::test_stalled_target_deadline_closes_socket_and_reaps_worker",
+      "evidence": [
+        "E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_ready_supervisor::test_stalled_cancel_forces_real_group_cleanup_before_deadline",
+      "evidence": [
+        "E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_ready_supervisor_network_hangs::test_production_worker_authentication_hang_closes_tls_peer",
+      "evidence": [
+        "E   PermissionError: [Errno 1] Operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_cause": "test_infrastructure_expired_tls_certificate",
+      "fix": "Fresh owner-only ephemeral certificate from existing live helper; same authentication assertions retained.",
+      "targeted_retest": "PASS: 1 passed in 2.97s; auth_hang elapsed=2.005s, worker reaped, TLS peer EOF"
+    },
+    {
+      "test": "tests.unit.test_ready_supervisor_network_hangs::test_production_worker_tcp_backlog_hang_reaped",
+      "evidence": [
+        "E   PermissionError: [Errno 1] Operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_recovery_lifecycle_live::test_owned_recovery_and_external_restart[slow_cleanup]",
+      "evidence": [
+        "E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_recovery_lifecycle_live::test_owned_recovery_and_external_restart[recovery_budget_exhausted]",
+      "evidence": [
+        "E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_supervisor_process_security::test_supervisor_children_do_not_inherit_sensitive_environment_or_arguments",
+      "evidence": [
+        "E   PermissionError: [Errno 1] Operation not permitted: '/bin/ps'"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_supervisor_process_security::test_active_worker_crash_does_not_leak_payload",
+      "evidence": [
+        "E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    },
+    {
+      "test": "tests.unit.test_supervisor_process_security::test_active_payload_stays_out_of_child_arguments_and_environment",
+      "evidence": [
+        "E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted"
+      ],
+      "sandbox_cause": "sandbox_restriction",
+      "elevated_baseline_result": "PASS"
+    }
+  ],
+  "elevated_baseline": {
+    "summary": "711 passed, 2 failed, 21 skipped, 2 warnings",
+    "note": "Not final acceptance. The DNS Python assertions were loaded before concurrent C-probe format edit; instrumentation interface mismatch. Authentication-hang TLS certificate expired before test, preventing SCRAM stage."
+  },
+  "historical_limit": "Original 697/11/21 raw traceback is unavailable; reproduced identical 11 failing test identities against current files in sandbox (702/11/21). Causes above are directly observed in this run.",
+  "additional_test_assertion_fix": "Enhanced DNS first attempt: numeric libc getaddrinfo(hostaddr) was incorrectly forbidden. Restricted numeric conversion to pinned permitted address; all symbolic getaddrinfo forbidden. Failed evidence preserved in dns_attempt1.json.",
+  "live_fixture_defect": {
+    "classification": "test_infrastructure_readiness_race",
+    "evidence": "live_summary.json",
+    "fix": "Require owned postmaster PID and pg_isready exit 0 before fixture TLS probe; production check retry policy unchanged.",
+    "addressed_retest": "E2E and backup_restore PASS"
+  },
+  "final_frozen_regression": "717 passed, 21 skipped, 2 warnings in 64.73s; 0 failures/errors"
+}

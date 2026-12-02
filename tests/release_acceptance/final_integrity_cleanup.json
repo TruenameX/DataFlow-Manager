@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-12-02T10:55:29.305256+00:00",
+  "remaining_python_postgres_processes": [],
+  "listeners": [
+    {
+      "port": 50939,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    },
+    {
+      "port": 56641,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    },
+    {
+      "port": 50615,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    }
+  ],
+  "pg18_identity_state": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca exited",
+  "dns_partial_directories": [],
+  "tested_file_drift": [],
+  "production_unchanged": true,
+  "initial_ephemeral_entries_missing": [
+    "tests/dns_policy_observe_d3j92vzm/launcher.py",
+    "tests/dns_policy_observe_d3j92vzm/sitecustomize.py"
+  ],
+  "manifest_correction": "manifest_correction.json"
+}

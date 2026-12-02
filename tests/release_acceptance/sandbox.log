@@ -1,0 +1,236 @@
+sssssss.ssssssssssssss....................F............................. [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 68%]
+....................................................................F... [ 78%]
+.............FF......FFFF............................................... [ 88%]
+................................FFF..................................... [ 98%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+_____________ test_real_uvicorn_access_log_redacts_request_targets _____________
+tests/test_sources_access_log.py:23: in test_real_uvicorn_access_log_redacts_request_targets
+    sock.bind(("127.0.0.1", 0))
+E   PermissionError: [Errno 1] Operation not permitted
+_______________ test_production_policy_connects_observed_by_dyld _______________
+tests/unit/test_production_dns_connect_observation.py:144: in test_production_policy_connects_observed_by_dyld
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_production_dns_connect_observation.py:75: in exercise
+    allowed.bind(("127.0.0.1", 0))
+E   PermissionError: [Errno 1] Operation not permitted
+_________ test_stalled_target_deadline_closes_socket_and_reaps_worker __________
+tests/unit/test_ready_supervisor.py:527: in test_stalled_target_deadline_closes_socket_and_reaps_worker
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_ready_supervisor.py:497: in exercise
+    server = await asyncio.start_server(peer, "127.0.0.1", 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:1571: in create_server
+    raise OSError(err.errno, msg) from None
+E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
+________ test_stalled_cancel_forces_real_group_cleanup_before_deadline _________
+tests/unit/test_ready_supervisor.py:583: in test_stalled_cancel_forces_real_group_cleanup_before_deadline
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_ready_supervisor.py:545: in exercise
+    server = await asyncio.start_server(peer, "127.0.0.1", 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:1571: in create_server
+    raise OSError(err.errno, msg) from None
+E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
+__________ test_production_worker_authentication_hang_closes_tls_peer __________
+tests/unit/test_ready_supervisor_network_hangs.py:102: in test_production_worker_authentication_hang_closes_tls_peer
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_ready_supervisor_network_hangs.py:45: in exercise
+    listener.bind(("127.0.0.1", 0))
+E   PermissionError: [Errno 1] Operation not permitted
+________________ test_production_worker_tcp_backlog_hang_reaped ________________
+tests/unit/test_ready_supervisor_network_hangs.py:154: in test_production_worker_tcp_backlog_hang_reaped
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_ready_supervisor_network_hangs.py:108: in exercise
+    listener.bind(("127.0.0.1", 0))
+E   PermissionError: [Errno 1] Operation not permitted
+____________ test_owned_recovery_and_external_restart[slow_cleanup] ____________
+tests/unit/test_recovery_lifecycle_live.py:143: in test_owned_recovery_and_external_restart
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_recovery_lifecycle_live.py:47: in exercise
+    server = await asyncio.start_server(peer, "127.0.0.1", 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:1571: in create_server
+    raise OSError(err.errno, msg) from None
+E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
+_____ test_owned_recovery_and_external_restart[recovery_budget_exhausted] ______
+tests/unit/test_recovery_lifecycle_live.py:143: in test_owned_recovery_and_external_restart
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_recovery_lifecycle_live.py:47: in exercise
+    server = await asyncio.start_server(peer, "127.0.0.1", 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:1571: in create_server
+    raise OSError(err.errno, msg) from None
+E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
+__ test_supervisor_children_do_not_inherit_sensitive_environment_or_arguments __
+tests/unit/test_supervisor_process_security.py:63: in test_supervisor_children_do_not_inherit_sensitive_environment_or_arguments
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_supervisor_process_security.py:39: in exercise
+    assert marker.encode() in _ps(control.pid), 'process-environment detector positive control failed'
+                              ^^^^^^^^^^^^^^^^
+tests/unit/test_supervisor_process_security.py:24: in _ps
+    result = subprocess.run(['/bin/ps', 'eww', '-p', str(pid)], capture_output=True, timeout=5)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+________________ test_active_worker_crash_does_not_leak_payload ________________
+tests/unit/test_supervisor_process_security.py:117: in test_active_worker_crash_does_not_leak_payload
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_supervisor_process_security.py:80: in exercise
+    server = await asyncio.start_server(peer, '127.0.0.1', 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:1571: in create_server
+    raise OSError(err.errno, msg) from None
+E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
+_______ test_active_payload_stays_out_of_child_arguments_and_environment _______
+tests/unit/test_supervisor_process_security.py:175: in test_active_payload_stays_out_of_child_arguments_and_environment
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_supervisor_process_security.py:134: in exercise
+    server = await asyncio.start_server(peer, '127.0.0.1', 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:1571: in create_server
+    raise OSError(err.errno, msg) from None
+E   PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  ${REPO_ROOT}/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/unit/test_migration_offline.py::test_single_root_and_secret_free_config
+  ${REPO_ROOT}/.venv/lib/python3.12/site-packages/alembic/config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sources_access_log.py::test_real_uvicorn_access_log_redacts_request_targets
+FAILED tests/unit/test_production_dns_connect_observation.py::test_production_policy_connects_observed_by_dyld
+FAILED tests/unit/test_ready_supervisor.py::test_stalled_target_deadline_closes_socket_and_reaps_worker
+FAILED tests/unit/test_ready_supervisor.py::test_stalled_cancel_forces_real_group_cleanup_before_deadline
+FAILED tests/unit/test_ready_supervisor_network_hangs.py::test_production_worker_authentication_hang_closes_tls_peer
+FAILED tests/unit/test_ready_supervisor_network_hangs.py::test_production_worker_tcp_backlog_hang_reaped
+FAILED tests/unit/test_recovery_lifecycle_live.py::test_owned_recovery_and_external_restart[slow_cleanup]
+FAILED tests/unit/test_recovery_lifecycle_live.py::test_owned_recovery_and_external_restart[recovery_budget_exhausted]
+FAILED tests/unit/test_supervisor_process_security.py::test_supervisor_children_do_not_inherit_sensitive_environment_or_arguments
+FAILED tests/unit/test_supervisor_process_security.py::test_active_worker_crash_does_not_leak_payload
+FAILED tests/unit/test_supervisor_process_security.py::test_active_payload_stays_out_of_child_arguments_and_environment
+11 failed, 702 passed, 21 skipped, 2 warnings in 20.74s

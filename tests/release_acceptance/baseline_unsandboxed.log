@@ -1,0 +1,60 @@
+sssssss.ssssssssssssss.................................................. [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 68%]
+....................................................................F... [ 78%]
+.....................F.................................................. [ 88%]
+........................................................................ [ 98%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+_______________ test_production_policy_connects_observed_by_dyld _______________
+tests/unit/test_production_dns_connect_observation.py:144: in test_production_policy_connects_observed_by_dyld
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_production_dns_connect_observation.py:118: in exercise
+    assert connects == [f"connect 127.0.0.1 {port}"]
+E   AssertionError: assert ['connect 593... 50361 -1 36'] == ['connect 127.0.0.1 50361']
+E
+E     At index 0 diff: 'connect 59306 127.0.0.1 50361 -1 36' != 'connect 127.0.0.1 50361'
+E     Use -v to get more diff
+__________ test_production_worker_authentication_hang_closes_tls_peer __________
+tests/unit/test_ready_supervisor_network_hangs.py:102: in test_production_worker_authentication_hang_closes_tls_peer
+    asyncio.run(exercise())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_ready_supervisor_network_hangs.py:87: in exercise
+    assert await asyncio.to_thread(reached.wait, 3), "SCRAM initial response was not observed"
+E   AssertionError: SCRAM initial response was not observed
+E   assert False
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  ${REPO_ROOT}/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/unit/test_migration_offline.py::test_single_root_and_secret_free_config
+  ${REPO_ROOT}/.venv/lib/python3.12/site-packages/alembic/config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_production_dns_connect_observation.py::test_production_policy_connects_observed_by_dyld
+FAILED tests/unit/test_ready_supervisor_network_hangs.py::test_production_worker_authentication_hang_closes_tls_peer
+2 failed, 711 passed, 21 skipped, 2 warnings in 56.71s

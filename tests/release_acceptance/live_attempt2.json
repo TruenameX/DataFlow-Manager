@@ -1,0 +1,70 @@
+{
+  "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+  "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+  "host_port": 50618,
+  "initial_pg18": "exited",
+  "initial_pg14": "stopped",
+  "results": [
+    {
+      "scenario": "integration",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [
+        "22 passed",
+        "1 warning"
+      ],
+      "safe_output": [],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_integration_2f73c6a91a224948b14a440ed6838644.log"
+    },
+    {
+      "scenario": "e2e",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS real production HTTP + PG18 + PG14 TLS; success/wrong/PATCH/no-SQL; first_check_seconds=0.068"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_e2e_e7689a54a6e8448b99e3c5935dc84b34.log"
+    },
+    {
+      "scenario": "runbook",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS runbook: identity, preflight, owner-only secret source, loopback listener, health, CRUD, deny check, restart persistence/delete, missing DB configuration, refused DB connection and shutdown"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_runbook_f506f1b2715341f3b3172177cbd65fd6.log"
+    },
+    {
+      "scenario": "backup_restore",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS backup/restore: custom dump, migration revision, decrypt, restored HTTP CRUD/check, owned cleanup"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_backup_restore_e0aad039b26c4a2195a81968ac55b931.log"
+    }
+  ],
+  "previous_endpoint": {
+    "host_port": 50532,
+    "server_address": "172.20.0.2"
+  },
+  "server_address": "172.20.0.2",
+  "running_identity": "PASS",
+  "final_pg18": "exited",
+  "final_pg14": "stopped",
+  "post_stop_listeners": [
+    {
+      "port": 50618,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    },
+    {
+      "port": 56641,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    }
+  ]
+}

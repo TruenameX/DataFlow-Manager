@@ -10,7 +10,7 @@ from dataflow_manager.db.config import ConfigError, load_database_config
 
 
 def validate_profile(environment, *, approved, approved_database, approved_test_role, preparation_role,
-                     excluded_resources):
+                     excluded_resources, approved_port=5432):
     """Validate a supplied snapshot without reading the process environment or I/O."""
     if approved is not True:
         raise ValueError("TASK005_PROFILE_REJECTED")
@@ -18,7 +18,8 @@ def validate_profile(environment, *, approved, approved_database, approved_test_
         config = load_database_config(environment)
     except ConfigError:
         raise ValueError("TASK005_PROFILE_REJECTED") from None
-    if (type(approved_database) is not str or type(approved_test_role) is not str or type(preparation_role) is not str
+    if (type(approved_port) is not int or not 1 <= approved_port <= 65535
+            or type(approved_database) is not str or type(approved_test_role) is not str or type(preparation_role) is not str
             or type(excluded_resources) is not frozenset
             or any(type(name) is not str for name in excluded_resources)):
         raise ValueError("TASK005_PROFILE_REJECTED")
@@ -31,6 +32,6 @@ def validate_profile(environment, *, approved, approved_database, approved_test_
             or (config.host, config.port, config.pool_size, config.max_overflow,
                 config.pool_timeout, config.connect_timeout, config.pool_pre_ping,
                 config.pool_recycle, config.isolation_level)
-            != ("127.0.0.1", 5432, 2, 1, 5, 3, True, 1800, "READ COMMITTED")):
+            != ("127.0.0.1", approved_port, 2, 1, 5, 3, True, 1800, "READ COMMITTED")):
         raise ValueError("TASK005_PROFILE_REJECTED")
     return config

@@ -1,0 +1,342 @@
+{
+  "purpose": "Portable evidence snapshot only. Not a live gate input; local operational registries and secrets are excluded from release. Reprovision and attest a new stand before live tests in another checkout.",
+  "resources": [
+    {
+      "local_registry": "tests/integration/pg18_resources_835b461aa1714781ba216176533f36c9.json",
+      "resource_state": {
+        "run_id": "835b461aa1714781ba216176533f36c9",
+        "container": "dfm_pg18_835b461aa1714781ba216176533f36c9",
+        "network": "dfm_pg18_835b461aa1714781ba216176533f36c9_net",
+        "volume": "dfm_pg18_835b461aa1714781ba216176533f36c9_vol",
+        "database": "task005_835b461aa1714781ba216176533f36c9",
+        "admin_role": "admin_835b461aa1714781ba216176533f36c9",
+        "preparation_role": "task005_prep_835b461aa1714781ba216176533f36c9",
+        "test_role": "task005_test_835b461aa1714781ba216176533f36c9",
+        "private_dir": "${REPO_ROOT}/tests/integration/.pg18_835b461aa1714781ba216176533f36c9",
+        "image": "postgres:18.6-bookworm",
+        "digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+        "status": "tests_finished",
+        "image_id": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+        "container_id": "8d928aff15e38499d4efcd8d5f6ee9b041b2a559faa96d6e1bdc961aaa4884b4",
+        "host_port": 62037,
+        "server_address": "172.19.0.2",
+        "pytest_returncode": 0,
+        "pytest_summary": [
+          "21 passed"
+        ],
+        "credential_status": "rotated_and_audited",
+        "test_password_file": "${REPO_ROOT}/tests/integration/.pg18_835b461aa1714781ba216176533f36c9/test_password"
+      }
+    },
+    {
+      "local_registry": "tests/integration/pg18_resources_e401f3ef1f594977801e4ce6c0321c85.json",
+      "resource_state": {
+        "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+        "container": "dfm_pg18_e401f3ef1f594977801e4ce6c0321c85",
+        "network": "dfm_pg18_e401f3ef1f594977801e4ce6c0321c85_net",
+        "volume": "dfm_pg18_e401f3ef1f594977801e4ce6c0321c85_vol",
+        "database": "task005_e401f3ef1f594977801e4ce6c0321c85",
+        "admin_role": "admin_e401f3ef1f594977801e4ce6c0321c85",
+        "preparation_role": "task005_prep_e401f3ef1f594977801e4ce6c0321c85",
+        "test_role": "task005_test_e401f3ef1f594977801e4ce6c0321c85",
+        "private_dir": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85",
+        "image": "postgres:18.6-bookworm",
+        "digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+        "status": "tests_finished",
+        "image_id": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+        "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+        "host_port": 50939,
+        "server_address": "172.20.0.2",
+        "pytest_returncode": 0,
+        "pytest_summary": [
+          "21 passed"
+        ],
+        "test_password_file": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/test_password",
+        "credential_status": "original_synthetic_audited",
+        "log_error_verbosity": "terse",
+        "posttest_log_audit": {
+          "status": "passed",
+          "passwords": 3,
+          "verifiers": 3,
+          "test_markers": 6
+        },
+        "post_e2e_log_audit": {
+          "status": "passed_after_repeated_e2e",
+          "available_passwords": 4,
+          "verifiers": 3,
+          "test_markers": 6,
+          "unavailable": "E2E wrong-password, key and ciphertext were memory-only"
+        },
+        "release_endpoint_refresh": {
+          "previous": {
+            "host_port": 50618,
+            "server_address": "172.20.0.2"
+          },
+          "host_port": 50939,
+          "server_address": "172.20.0.2"
+        },
+        "release_live_validation": {
+          "status": "passed",
+          "evidence": "tests/release_acceptance/live_summary.json",
+          "integration_summary": "22 passed, 1 warning",
+          "final_container_state": "exited",
+          "last_observed_port": 50939,
+          "dynamic_port_recheck_required": true
+        }
+      }
+    },
+    {
+      "local_registry": "tests/integration/pg18_resources_f0cbb101df16437798c14a3bcf42e50c.json",
+      "resource_state": {
+        "run_id": "f0cbb101df16437798c14a3bcf42e50c",
+        "container": "dfm_pg18_f0cbb101df16437798c14a3bcf42e50c",
+        "network": "dfm_pg18_f0cbb101df16437798c14a3bcf42e50c_net",
+        "volume": "dfm_pg18_f0cbb101df16437798c14a3bcf42e50c_vol",
+        "database": "task005_f0cbb101df16437798c14a3bcf42e50c",
+        "admin_role": "admin_f0cbb101df16437798c14a3bcf42e50c",
+        "preparation_role": "task005_prep_f0cbb101df16437798c14a3bcf42e50c",
+        "test_role": "task005_test_f0cbb101df16437798c14a3bcf42e50c",
+        "private_dir": "${REPO_ROOT}/tests/integration/.pg18_f0cbb101df16437798c14a3bcf42e50c",
+        "image": "postgres:18.6-bookworm",
+        "digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+        "status": "running_no_published_port_setup_stopped_before_sql",
+        "image_id": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+        "container_id": "f382c22354ae12749c2cbca93b2ec75905b10714348389861401d4ea742134e6"
+      }
+    },
+    {
+      "local_registry": "tests/spike003_435d744efd084868bb5e056b8a5bd666/resources.json",
+      "resource_state": {
+        "status": "initialization failed before bind: sandbox PermissionError; no server, secrets, certificates or sockets created",
+        "directory": "tests/spike003_435d744efd084868bb5e056b8a5bd666"
+      }
+    },
+    {
+      "local_registry": "tests/spike003_86d346a49a7e493a8e200143e77f401d/resources.json",
+      "resource_state": {
+        "directory": "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d",
+        "server_version": "14.17",
+        "endpoint": "127.0.0.1:56641",
+        "database": "postgres",
+        "role": "spike003",
+        "status": "stopped; resources retained",
+        "secret_source": "synthetic password file in cluster directory",
+        "certificates": [
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/ca.pem",
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/server.pem",
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/expired.pem",
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/wrong_ca.pem",
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/server.key"
+        ],
+        "processes": [
+          {
+            "pid": 59849,
+            "state": "stopped after Unix socket path startup failure"
+          },
+          {
+            "pid": 60403,
+            "state": "stopped"
+          },
+          {
+            "pid": 60514,
+            "state": "stopped"
+          },
+          {
+            "pid": 60540,
+            "state": "stopped"
+          },
+          {
+            "pid": 60800,
+            "state": "stopped"
+          },
+          {
+            "pid": 60833,
+            "state": "stopped"
+          },
+          {
+            "pid": 61261,
+            "state": "stopped"
+          },
+          {
+            "pid": 61298,
+            "state": "stopped"
+          },
+          {
+            "pid": 64116,
+            "state": "stopped"
+          },
+          {
+            "pid": 64301,
+            "state": "stopped"
+          },
+          {
+            "pid": 64369,
+            "state": "stopped"
+          },
+          {
+            "pid": 64403,
+            "state": "stopped"
+          },
+          {
+            "pid": 64823,
+            "state": "stopped"
+          },
+          {
+            "pid": 64866,
+            "state": "stopped"
+          },
+          {
+            "pid": 64879,
+            "state": "stopped"
+          },
+          {
+            "pid": 64891,
+            "state": "stopped"
+          },
+          {
+            "pid": 65240,
+            "state": "stopped"
+          },
+          {
+            "pid": 65302,
+            "state": "stopped"
+          },
+          {
+            "pid": 65348,
+            "state": "stopped"
+          },
+          {
+            "pid": 65361,
+            "state": "stopped"
+          },
+          {
+            "pid": 65373,
+            "state": "stopped"
+          },
+          {
+            "pid": 65747,
+            "state": "stopped"
+          },
+          {
+            "pid": 65798,
+            "state": "stopped"
+          },
+          {
+            "pid": 65811,
+            "state": "stopped"
+          },
+          {
+            "pid": 65823,
+            "state": "stopped"
+          },
+          {
+            "pid": 68865,
+            "state": "stopped"
+          },
+          {
+            "pid": 68914,
+            "state": "stopped"
+          },
+          {
+            "pid": 68927,
+            "state": "stopped"
+          },
+          {
+            "pid": 68939,
+            "state": "stopped"
+          },
+          {
+            "pid": 69305,
+            "state": "stopped"
+          },
+          {
+            "pid": 69359,
+            "state": "stopped"
+          },
+          {
+            "pid": 69373,
+            "state": "stopped"
+          },
+          {
+            "pid": 69385,
+            "state": "stopped"
+          },
+          {
+            "pid": 74921,
+            "state": "stopped"
+          },
+          {
+            "pid": 74975,
+            "state": "stopped"
+          },
+          {
+            "pid": 74992,
+            "state": "stopped"
+          },
+          {
+            "pid": 75005,
+            "state": "stopped"
+          },
+          {
+            "pid": 25352,
+            "state": "stopped"
+          },
+          {
+            "pid": 25424,
+            "state": "stopped"
+          },
+          {
+            "pid": 25439,
+            "state": "stopped"
+          },
+          {
+            "pid": 25452,
+            "state": "stopped"
+          }
+        ],
+        "data_directory": "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/data",
+        "synthetic_secret_paths": [
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/synthetic_password",
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/server.key",
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/synthetic_pgpass"
+        ],
+        "synthetic_service_file": "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/synthetic_service.conf",
+        "logs": [
+          "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/postgres.log"
+        ],
+        "databases": [
+          "postgres",
+          "template0",
+          "template1"
+        ],
+        "other_attempt_directory": "tests/spike003_435d744efd084868bb5e056b8a5bd666 (empty initialization; registry only)",
+        "check_api_policy": "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/check_policy.toml",
+        "check_api_log": "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/check_api.log",
+        "check_api_live": {
+          "state": "passed",
+          "service_db": "fake",
+          "target_pid": 35075,
+          "api_pid": 35084,
+          "api_port": 59437,
+          "duration_seconds": 0.136,
+          "api_stopped": true,
+          "target_stop": "stopped"
+        },
+        "check_cancel_live": {
+          "state": "passed",
+          "service_db": "fake",
+          "target": "synthetic TCP stall",
+          "target_port": 61724,
+          "policy": "${REPO_ROOT}/tests/spike003_86d346a49a7e493a8e200143e77f401d/check_cancel_policy.toml",
+          "api_pid": 49349,
+          "api_port": 61725,
+          "api_stopped": true,
+          "saturation": 4,
+          "extra_connect": false,
+          "disconnect_peers_eof": true,
+          "shutdown_peer_eof": true
+        }
+      }
+    }
+  ]
+}

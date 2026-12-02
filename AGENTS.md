@@ -1,12 +1,15 @@
 # DataFlow Manager
 
 ## Project purpose
-Educational application for managing ETL pipelines.
+Educational application for managing ETL source configurations.
+
+Release v0.1.0 is RELEASED LOCALLY (technical acceptance: ACCEPTED) in the documented trusted local macOS profile. It provides PostgreSQL source CRUD and explicit connection checks; ETL execution and a web UI are outside v0.1.0.
+Acceptance evidence and current state: PROJECT_HANDOFF.md and tests/release_acceptance/REPORT.md.
 
 ## Technology stack
 - Python 3.12
 - FastAPI
-- PostgreSQL (later)
+- PostgreSQL 18.6 for the service database; target PostgreSQL 14.17 verified
 - pytest
 - uv
 
@@ -24,7 +27,7 @@ Educational application for managing ETL pipelines.
 ## Architecture
 - Keep business logic separate from API routes.
 - Prefer simple, maintainable solutions.
-- Do not add Docker or a database until requested.
+- Existing PostgreSQL and Docker test resources must not be changed without task-specific authorization. Do not add infrastructure or expand the release scope without a new request.
 
 ## Communication
 - Communicate in Russian.

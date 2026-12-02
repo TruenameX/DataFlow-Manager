@@ -1,15 +1,15 @@
-# DataFlow Manager v0.1 — Product Backlog
+# DataFlow Manager v0.1.0 — Product Backlog
 
 ## 1. Overview & Scope
 
-Статус документа: план реализации и реестр решений; не свидетельство готовности продукта. Обновлено 10.11.2026.
+Статус документа: реализация v0.1.0 завершена, ACCEPTED / READY FOR RELEASE; история планирования и решений сохранена. Актуальная приёмка — [отчёт](../tests/release_acceptance/REPORT.md). Обновлено 02.12.2026.
 B05/B06/B07 утверждены владельцем с CR-015–017. TASK-002 AGREED (2026-11-10);
 исследовательские результаты/DEFERRED — [§15](#15-approved-decisions-and-evidence). Production-задачи не объявлены выполненными.
 
 Источники: [AGENTS.md](../AGENTS.md), [PRD](PRD.md) (бизнес-требования, §6–13),
 [ARCHITECTURE.md](ARCHITECTURE.md) (компоненты, предложения, ADR и риски),
 [README.md](../README.md), текущие `pyproject.toml`, `src/` и `tests/`.
-В репозитории сейчас только FastAPI `GET /health`, демонстрационная CLI-функция и три health-теста;
+Историческое состояние на момент составления плана: только FastAPI `GET /health`, демонстрационная CLI-функция и три health-теста;
 конфигурация локальной PostgreSQL TASK-001 интегрирована коммитом 860aecfda49cb34fcd8f1050e771f3a7064c6f8b;
 продуктовой data_sources, CRUD, миграций и production-защитных механизмов нет. В зависимостях уже FastAPI/uvicorn,
 В зависимостях проекта — SQLAlchemy, Alembic, cryptography и psycopg; в dev — pytest/httpx.
@@ -90,7 +90,7 @@ JSON `{"status": "ok"}`, Content-Type `application/json`, без БД, ключ�
 | Epic | Результат | Задачи | Главные ограничения |
 |---|---|---|---|
 | Infrastructure & Persistence | Долговечная атомарная служебная модель | TASK-001–TASK-007; SPIKE-004 | Схема, Unicode/уникальность, Session, ресурсы ноутбука |
-| Security & Networking | Шифрование и контролируемая проверка | TASK-008–TASK-014; SPIKE-001–SPIKE-003, SPIKE-005 | Ключ, фактический IP, TLS, прекращение работы за 5 секунд |
+| Security & Networking | Шифрование и контролируемая проверка | TASK-008–TASK-014; SPIKE-001–SPIKE-003, SPIKE-005 | Ключ, фактический IP, TLS, проверка 5 секунд и управляемый recovery по B03/B09 |
 | Sources API | CRUD и check по согласованному контракту | TASK-015–TASK-020; SPIKE-006 | Форматы, безопасные ошибки, PATCH, только сохранённый ID |
 | Testing & Release | Совокупные доказательства и локальная приёмка | TASK-021–TASK-024, дети TASK-023 | Не заменяет тесты feature-задач; все блокеры закрыты |
 
@@ -130,26 +130,26 @@ JSON `{"status": "ok"}`, Content-Type `application/json`, без БД, ключ�
 | TASK-005e1 | PostgreSQL: транзакции и изоляция | Infrastructure & Persistence | P0 | ACCEPTED | TASK-005a2, TASK-005b2, TASK-005c, TASK-005d2 | разрешение / DoR | 2–3 часа |
 | TASK-005e2 | Auth, pool, ресурсы и приёмка | Infrastructure & Persistence | P0 | ACCEPTED | TASK-005e1 | разрешение / DoR | 2–3 часа |
 | TASK-008 | Fernet CryptoService | Security & Networking | P0 | ACCEPTED | SPIKE-005 | B04 | 2–3 часа |
-| TASK-009 | Загрузка и валидация allowlist | Security & Networking | P0 | Blocked | SPIKE-002 | B01 | 1–2 часа |
-| TASK-010 | NetworkPolicy и DNS/IP | Security & Networking | P0 | Blocked | TASK-009, SPIKE-001, SPIKE-002 | B01, B03 | 3 часа; при расширении матрицы разделить под родителем на нормализацию и resolver до старта |
-| TASK-011 | PostgreSQLConnector с TLS verify-full | Security & Networking | P0 | Blocked | TASK-010, SPIKE-003 | B01, B02, B10 | Условно 1–3 часа; при превышении до старта — дочерние проверяемые карточки под TASK-011 |
-| TASK-012 | Исполнитель проверки с общим дедлайном | Security & Networking | P0 | Blocked | SPIKE-001 | B03, B09 | Условно 1–3 часа; при превышении до старта — дочерние проверяемые карточки под TASK-012 |
-| TASK-013 | Безопасная классификация ошибок подключения | Security & Networking | P0 | Planned | SPIKE-006 | нет открытых Bxx | 1–2 часа |
-| TASK-014 | ConnectionCheckService | Security & Networking | P0 | Blocked | TASK-006, TASK-008, TASK-011, TASK-012, TASK-013 | B01, B02, B03, B04, B09, B10 | 2–3 часа |
+| TASK-009 | Загрузка и валидация allowlist | Security & Networking | P0 | ACCEPTED | SPIKE-002 | B01 | 1–2 часа |
+| TASK-010 | NetworkPolicy и DNS/IP | Security & Networking | P0 | ACCEPTED | TASK-009, SPIKE-001, SPIKE-002 | B01, B03 | 3 часа; при расширении матрицы разделить под родителем на нормализацию и resolver до старта |
+| TASK-011 | PostgreSQLConnector с TLS verify-full | Security & Networking | P0 | ACCEPTED | TASK-010, SPIKE-003 | B01, B02, B10 | Условно 1–3 часа; при превышении до старта — дочерние проверяемые карточки под TASK-011 |
+| TASK-012 | Исполнитель проверки с общим дедлайном | Security & Networking | P0 | ACCEPTED | SPIKE-001 | B03, B09 | Условно 1–3 часа; при превышении до старта — дочерние проверяемые карточки под TASK-012 |
+| TASK-013 | Безопасная классификация ошибок подключения | Security & Networking | P0 | ACCEPTED | SPIKE-006 | нет открытых Bxx | 1–2 часа |
+| TASK-014 | ConnectionCheckService | Security & Networking | P0 | ACCEPTED | TASK-006, TASK-008, TASK-011, TASK-012, TASK-013 | B01, B02, B03, B04, B09, B10 | 2–3 часа |
 | TASK-015 | DTO/Pydantic и безопасные ошибки API | Sources API | P0 | ACCEPTED | TASK-002, SPIKE-006 | нет открытых Bxx | 2–3 часа |
 | TASK-016 | POST /api/v1/sources | Sources API | P0 | ACCEPTED | TASK-006, TASK-008, TASK-015 | B04, B08 conditions | 2–3 часа |
 | TASK-017 | GET список и GET по ID | Sources API | P0 | ACCEPTED | TASK-006, TASK-015 | B08 conditions | 2 часа |
 | TASK-018 | PATCH источника | Sources API | P0 | ACCEPTED | TASK-007, TASK-008, TASK-015 | B04, B08 conditions | 2–3 часа |
 | TASK-019 | DELETE источника | Sources API | P0 | ACCEPTED | TASK-007, TASK-015 | B08 conditions | 1–2 часа |
-| TASK-020 | POST /api/v1/sources/{id}/check | Sources API | P0 | Blocked | TASK-014, TASK-015, TASK-018 | B01, B02, B03, B04, B09, B10 | 2–3 часа |
-| TASK-021 | Интеграционные CRUD-тесты | Testing & Release | P0 | Blocked | TASK-016, TASK-017, TASK-018, TASK-019 | B04, B08 conditions | Условно 1–3 часа; при превышении до старта — дочерние проверяемые карточки под TASK-021 |
-| TASK-022 | Проверки секретов и ошибок | Testing & Release | P0 | Blocked | TASK-020, TASK-021 | B04 | 2–3 часа на готовых feature-fixtures |
-| TASK-023 | Интеграционные DNS/TLS/deadline-тесты | Testing & Release | P0 | Blocked | TASK-023a, TASK-023b, TASK-023c, TASK-023d | B01, B02, B03, B09, B10 | Необходимое разделение выполнено: TASK-023a–TASK-023d по 2–3 часа; отдельная сверка родителя до 1 часа |
-| TASK-024 | Локальный запуск и релизная приёмка | Testing & Release | P1 | Blocked | TASK-021, TASK-022, TASK-023 | B01, B02, B03, B04, B08 conditions, B09, B10, B11 | 3 часа на готовых отчётах; иначе разделить runbook и приёмку под TASK-024 до старта |
-| TASK-023a | DNS/IP и rebinding | Testing & Release | P0 | Blocked | TASK-020 | B01 | 2–3 часа |
-| TASK-023b | TLS и изоляция параметров libpq | Testing & Release | P0 | Blocked | TASK-020 | B01, B02, B10 | 2–3 часа |
-| TASK-023c | Общий дедлайн и lifecycle | Testing & Release | P0 | Blocked | TASK-020 | B03, B09 | 2–3 часа при готовых инъекциях SPIKE-001/TASK-012; иначе разделить до запуска |
-| TASK-023d | Неизменность данных и конкурентный lifecycle | Testing & Release | P0 | Blocked | TASK-020, TASK-019 | B09, B10 | 2 часа |
+| TASK-020 | POST /api/v1/sources/{id}/check | Sources API | P0 | ACCEPTED | TASK-014, TASK-015, TASK-018 | B01, B02, B03, B04, B09, B10 | 2–3 часа |
+| TASK-021 | Интеграционные CRUD-тесты | Testing & Release | P0 | ACCEPTED | TASK-016, TASK-017, TASK-018, TASK-019 | B04, B08 conditions | Условно 1–3 часа; при превышении до старта — дочерние проверяемые карточки под TASK-021 |
+| TASK-022 | Проверки секретов и ошибок | Testing & Release | P0 | ACCEPTED | TASK-020, TASK-021 | B04 | 2–3 часа на готовых feature-fixtures |
+| TASK-023 | Интеграционные DNS/TLS/deadline-тесты | Testing & Release | P0 | ACCEPTED | TASK-023a, TASK-023b, TASK-023c, TASK-023d | B01, B02, B03, B09, B10 | Необходимое разделение выполнено: TASK-023a–TASK-023d по 2–3 часа; отдельная сверка родителя до 1 часа |
+| TASK-024 | Локальный запуск и релизная приёмка | Testing & Release | P1 | ACCEPTED | TASK-021, TASK-022, TASK-023 | B01, B02, B03, B04, B08 conditions, B09, B10, B11 | 3 часа на готовых отчётах; иначе разделить runbook и приёмку под TASK-024 до старта |
+| TASK-023a | DNS/IP и rebinding | Testing & Release | P0 | ACCEPTED | TASK-020 | B01 | 2–3 часа |
+| TASK-023b | TLS и изоляция параметров libpq | Testing & Release | P0 | ACCEPTED | TASK-020 | B01, B02, B10 | 2–3 часа |
+| TASK-023c | Общий дедлайн и lifecycle | Testing & Release | P0 | ACCEPTED | TASK-020 | B03, B09 | 2–3 часа при готовых инъекциях SPIKE-001/TASK-012; иначе разделить до запуска |
+| TASK-023d | Неизменность данных и конкурентный lifecycle | Testing & Release | P0 | ACCEPTED | TASK-020, TASK-019 | B09, B10 | 2 часа |
 
 ## 7. Detailed Task Cards
 
@@ -711,7 +711,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Security & Networking
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка:** независимый review рекомендует приёмку offline-контракта; адресный прогон 37 passed, 1 warning. SPIKE-002 принят как исследование проверенного macOS/dyld профиля. [Путь, права и lifecycle](CONNECTION-CHECK-DECISIONS.md#локальная-конфигурация-для-v01); production DNS и сетевые доказательства относятся к TASK-010 и TASK-023a.
 - **Цель:** Загрузить локальную разрешающую политику без разрешения по умолчанию.
 - **Scope:** Принятый формат/путь/права и обновление локального файла; проверка структуры, допустимых имён/IP/диапазонов/портов по решению; снимок для проверки.
 - **Out of Scope:** Автоматическое принятие TOML/CIDR/портов/hot reload; удалённая загрузка; allow-all.
@@ -730,7 +731,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Security & Networking
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка:** независимый review рекомендует приёмку на проверенном стеке: unit-матрица и production worker через локальный OS DNS, Uvicorn и PostgreSQL 14.17. [Границы SPIKE](SPIKE-CONNECTION-PARTIAL.md); полная adversarial-матрица и наблюдение сетевых попыток остаются TASK-023a.
 - **Цель:** Проверять фактическое назначение в общем бюджете.
 - **Scope:** Принятая нормализация hostname/IP, DNS A/AAAA, IPv4/IPv6/mapped, mixed-ответы, ограничения resolver; выдача проверенного назначения без повторного непроверенного DNS.
 - **Out of Scope:** Принятие pinning/одной попытки без согласования; peer-check как единственная защита; новый бюджет на каждый IP.
@@ -749,7 +751,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Security & Networking
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка:** независимый review рекомендует приёмку на macOS/psycopg 3.3.8/libpq 18.0.6 и выделенном PostgreSQL 14.17. Production connector проверен с TLS/SCRAM и отрицательными hostname/CA/срок/отсутствие TLS; SQL не наблюдался. Причины неоднозначных ошибок libpq отображаются безопасно как unknown_error. Иные сборки и полная adversarial-матрица остаются TASK-023b.
 - **Цель:** Открывать только защищённое соединение к проверенному адресу.
 - **Scope:** psycopg 3/libpq с обоснованием версии/сборки, принятые TLS/CA и IP-привязка, закрытие соединения; защита конечных параметров от conninfo, PG*, service/passfile, GSS и сторонней аутентификации.
 - **Out of Scope:** Downgrade TLS; пользовательские overrides; автоматическое принятие варианта без SQL; универсальный framework коннекторов.
@@ -766,17 +769,20 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 ### TASK-012 — Исполнитель проверки с общим дедлайном
 
+**Изменение B03/B09 25.11.2026:** историческая приёмка ниже относится к прежней модели и не подтверждает новую. Действуют проверка ≤5 с и отдельный supervised recovery ≤10 с, при неподтверждённом cleanup — NOT READY и внешнее восстановление. Обязательные доказательства новой модели — SPIKE-001/TASK-023c; статус старой приёмки сам по себе их не заменяет.
+
 - **Epic:** Security & Networking
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка:** независимый review рекомендует приёмку для проверенного стека: unit/fault-injection и process-level маршрут с ограничением четырьмя worker, 503 при насыщении, отменой и shutdown, подтверждёнными EOF/reap. Полная adversarial-проверка и ограничение OS-level spawn остаются TASK-023c; hard-real-time не заявляется.
 - **Цель:** Прекращать всю попытку и освобождать ресурсы за общий бюджет.
 - **Scope:** Принятый механизм исполнения и монотонный deadline, запуск/IPC/cleanup внутри бюджета, отмена клиента, отказ при лимите ресурсов без бесконечной очереди; безопасная передача секрета.
 - **Out of Scope:** Утверждение процесса/spawn/terminate как уже выбранных; thread timeout как доказательство остановки; только быстрый HTTP-ответ.
 - **Dependencies:** SPIKE-001.
 - **FR/AC:** FR-006 / AC-006.3–AC-006.4; FR-008 / AC-008.3. См. [PRD §7](PRD.md#7-functional-requirements) и §12 ниже.
 - **Acceptance Criteria задачи:**
-  1. Зависший исполнитель реально завершает работу и освобождает ресурсы в пределах 5 секунд от принятой границы; поздний success невозможен.
-  2. Обрыв IPC/отмена клиента/исчерпание лимита не оставляют фоновых попыток и секретов в аргументах, файлах или логах.
+  1. До success подтверждены закрытие и штатный cleanup в пределах 5 секунд; при неподтверждённом cleanup — безопасная ошибка, NOT READY и контролируемое восстановление по B03/B09. Поздний success невозможен.
+  2. Обрыв IPC/отмена клиента/исчерпание лимита не оставляют неконтролируемых попыток и секретов в аргументах или обычных логах; зарегистрированный recovery находится под контролем до подтверждения либо внешнего восстановления.
 - **Definition of Ready:** общий DoR + Полный scope с тестами оценён; при превышении 3 часов до старта оформлены дочерние проверяемые карточки согласно условию оценки ниже. Есть стендовые доказательства SPIKE-001 и приняты граница бюджета, cleanup, лимит/отмена.
 - **Definition of Done:** общий DoD + Unit и доступные реальные lifecycle-тесты выполнены; финальная совокупная проверка в TASK-023c.
 - **План проверки:** T-09/T-05: fake-clock для оркестрации плюс реальное зависание, crash и отмена; проверка процессов/сокетов.
@@ -787,7 +793,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Security & Networking
 - **Priority:** P0
-- **Status:** Planned — B05 принят; не Ready без контролируемых driver-fixtures
+- **Status:** ACCEPTED
+- **Приёмка:** независимый review рекомендует приёмку: табличные unit, реальный PG14 wrong-auth с безопасным unknown_error и synthetic TLS/SCRAM wire positive controls для driver exception/notice и отсутствия маркера в JSON/обычных логах supervised worker. Это не доказывает все конфигурации логирования; сквозной аудит остаётся TASK-022/023.
 - **Цель:** Преобразовать причины отказа в согласованный безопасный каталог.
 - **Scope:** Классификатор по надёжным признакам драйвера/стадии, общий безопасный fallback, разрешённые лог-метаданные; различение результата проверки и ошибки операции.
 - **Out of Scope:** Выдача сырого driver message/DSN; переутверждение B05; угадывание по тексту как единственная гарантия.
@@ -806,7 +813,9 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Security & Networking
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку для проверенного локального профиля; доказательства — [матрица SPIKE](../tests/SPIKE001_CURRENT_MATRIX.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md), [конкурентные проверки](../tests/CONCURRENT_SNAPSHOT_RESULTS.md), [T-01–T-05](../tests/RELEASE_EVIDENCE_T01_T05.md). Сетевые gates TASK-023a/d и общий релиз оцениваются отдельно.
+- **Текущее состояние:** production код проверен на реальном PG18/PG14, включая PATCH/DELETE во время проверки и внешнее восстановление; совокупные релизные сетевые gates остаются открытыми.
 - **Цель:** Оркестрировать явную проверку актуально сохранённого источника.
 - **Scope:** Загрузка снимка, закрытие служебной транзакции до сети, decrypt, policy/connector в исполнителе, классификация; принятая конкуренция PATCH/DELETE, без истории и изменения конфигурации.
 - **Out of Scope:** Проверка несохранённого тела; endpoint-код; история, автоматическая проверка CRUD.
@@ -925,7 +934,9 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Sources API
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку для проверенного локального профиля; доказательства — [матрица SPIKE](../tests/SPIKE001_CURRENT_MATRIX.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md), [конкурентные проверки](../tests/CONCURRENT_SNAPSHOT_RESULTS.md), [T-01–T-05](../tests/RELEASE_EVIDENCE_T01_T05.md). Сетевые gates TASK-023a/d и общий релиз оцениваются отдельно.
+- **Текущее состояние:** production код проверен на реальном PG18/PG14, включая PATCH/DELETE во время проверки и внешнее восстановление; совокупные релизные сетевые gates остаются открытыми.
 - **Цель:** Опубликовать проверку только сохранённого источника.
 - **Scope:** Маршрут вызывает ConnectionCheckService; согласованное отклонение произвольных параметров, safe success/failed, различение ошибки операции, отмена HTTP.
 - **Out of Scope:** Тело с несохранённым источником; история и изменение конфигурации.
@@ -944,7 +955,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку для проверенного локального профиля; доказательства — [матрица SPIKE](../tests/SPIKE001_CURRENT_MATRIX.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md), [конкурентные проверки](../tests/CONCURRENT_SNAPSHOT_RESULTS.md), [T-01–T-05](../tests/RELEASE_EVIDENCE_T01_T05.md). Сетевые gates TASK-023a/d и общий релиз оцениваются отдельно.
 - **Цель:** Проверить сквозную долговечность и конкурентную атомарность.
 - **Scope:** Дополнить feature-тесты общими PostgreSQL fixtures, end-to-end CRUD, рестарт API, параллельные create/rename и отказ служебной БД.
 - **Out of Scope:** Замена PostgreSQL на SQLite; перенос всех unit/API-тестов сюда; сетевой check-стенд.
@@ -963,7 +975,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку для проверенного локального профиля; доказательства — [матрица SPIKE](../tests/SPIKE001_CURRENT_MATRIX.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md), [конкурентные проверки](../tests/CONCURRENT_SNAPSHOT_RESULTS.md), [T-01–T-05](../tests/RELEASE_EVIDENCE_T01_T05.md). Сетевые gates TASK-023a/d и общий релиз оцениваются отдельно.
 - **Цель:** Проверить отсутствие утечек на совокупных путях приложения.
 - **Scope:** Матрица всех ответов/обычных логов, validation input/ctx, ORM bind/repr, driver errors/notices, IPC/crash, неверный/потерянный ключ; восстановление по принятой процедуре.
 - **Out of Scope:** Формальный аудит ОС/дампов памяти; реальные секреты; подмена feature-тестов финальным поиском.
@@ -982,7 +995,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 02.12.2026:** независимый review одобрил [production DNS/IP evidence](../tests/DNS_POLICY_PRODUCTION_RESULTS.md), 14 controlled scenarios; process-scoped macOS профиль. Для TASK-023 сохранены принятые доказательства 023b/c/d.
 - **Цель:** Собрать доказательства совместной сетевой безопасности.
 - **Scope:** Родитель: принять результаты четырёх дочерних карточек, проверить совместимость одной матрицы ОС/Python/psycopg/libpq и общий отчёт.
 - **Out of Scope:** Самостоятельная реализация вместо детей; вывод гарантий по одному HTTP-ответу.
@@ -1001,7 +1015,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P1
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 02.12.2026:** все 30 AC PASS в проверенном профиле; frozen pytest 717 passed/21 skipped, opt-in live 22 passed, real HTTP E2E, runbook и backup/restore PASS. Независимый review одобрил; [итог](../tests/release_acceptance/REPORT.md). Релиз принят, публикация/commit/push не выполнялись.
 - **Цель:** Подтвердить воспроизводимый локальный релиз с честными ограничениями.
 - **Scope:** Будущая инструкция uv/миграций/служебной БД/ключа/CA/allowlist, backup и восстановление, версии, остановка; приёмочный отчёт всех AC; loopback и health при отказе зависимостей.
 - **Out of Scope:** Публичный deploy, auth/роли; фактический publish, commit или push без разрешения; несогласованные RPS/SLA.
@@ -1020,7 +1035,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 02.12.2026:** независимый review одобрил [production DNS/IP evidence](../tests/DNS_POLICY_PRODUCTION_RESULTS.md), 14 controlled scenarios; process-scoped macOS профиль. Для TASK-023 сохранены принятые доказательства 023b/c/d.
 - **Цель:** Доказать отсутствие попыток к запрещённым IP.
 - **Scope:** Контролируемый DNS, захват исходящих попыток, mixed A/AAAA, rebinding между validate/connect, literal IPv4/IPv6/mapped, пустая/сломанная политика.
 - **Out of Scope:** Произвольные внешние хосты; только mocks без наблюдения сети.
@@ -1039,7 +1055,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку для проверенного локального профиля; доказательства — [матрица SPIKE](../tests/SPIKE001_CURRENT_MATRIX.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md), [конкурентные проверки](../tests/CONCURRENT_SNAPSHOT_RESULTS.md), [T-01–T-05](../tests/RELEASE_EVIDENCE_T01_T05.md). Сетевые gates TASK-023a/d и общий релиз оцениваются отдельно.
 - **Цель:** Доказать подлинность TLS и неизменность назначения.
 - **Scope:** Матрица CA/имени/срока/отсутствия TLS, host+проверенный IP или принятая альтернатива, literal IP identity; PG*, service/passfile, conninfo в database, GSS/автоаутентификация и cancel.
 - **Out of Scope:** Настоящие внешние credentials; ослабление TLS для успешного теста.
@@ -1058,15 +1075,16 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
-- **Цель:** Доказать прекращение работы внутри 5 секунд на реальном стеке.
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку для проверенного локального профиля; доказательства — [матрица SPIKE](../tests/SPIKE001_CURRENT_MATRIX.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md), [конкурентные проверки](../tests/CONCURRENT_SNAPSHOT_RESULTS.md), [T-01–T-05](../tests/RELEASE_EVIDENCE_T01_T05.md). Сетевые gates TASK-023a/d и общий релиз оцениваются отдельно.
+- **Цель:** Доказать 5-секундный срок проверки и отдельное ограниченное аварийное восстановление на реальном стеке по редакции B03/B09 25.11.2026.
 - **Scope:** Зависшие DNS, TCP SYN, TLS, auth, cleanup; задержка запуска, crash/обрыв IPC, отмена HTTP, лимит одновременных проверок.
 - **Out of Scope:** Добавление допуска к 5 секундам; только mocked clock; считать возвращённый timeout достаточным.
 - **Dependencies:** TASK-020.
 - **FR/AC:** FR-006 / AC-006.3–AC-006.4; FR-008 / AC-008.3. См. [PRD §7](PRD.md#7-functional-requirements) и §12 ниже.
 - **Acceptance Criteria задачи:**
-  1. Во всех обязательных зависаниях измерено время от принятой границы до прекращения попыток и освобождения ресурсов ≤5 секунд; позднего success нет.
-  2. После отмен/ошибок нет живой фоновой работы/утечек сокетов; при превышении лимита нет бесконечной очереди и неконтролируемого роста ресурсов.
+  1. Во всех обязательных зависаниях отдельно измерены время проверки и перехода в NOT READY, время recovery и подтверждённого освобождения; проверка ≤5 секунд, зарегистрированный recovery ≤10 секунд либо NOT READY с внешним восстановлением. Позднего success нет.
+  2. Успех возвращается только после подтверждённого штатного cleanup; timeout не считается очисткой. При неподтверждённом cleanup допуск запрещён, процессы и IPC остаются под контролем; число recovery ограничено, shutdown их учитывает, бесконечной очереди нет.
 - **Definition of Ready:** общий DoR + Приняты измерительная граница, методика погрешности, cleanup и лимит; есть инъекции зависаний.
 - **Definition of Done:** общий DoD + Отчёт T-09 со временем, версиями, ресурсами и отрицательными результатами сохранён; нарушение блокирует релиз.
 - **План проверки:** Монотонные измерения отдельно от HTTP latency; осмотр процессов/потоков/сокетов после каждого случая, нагрузка в пределах согласованного стенда.
@@ -1077,7 +1095,8 @@ B05/B06/B07 сняты как продуктовые блокеры; завис�
 
 - **Epic:** Testing & Release
 - **Priority:** P0
-- **Status:** Blocked
+- **Status:** ACCEPTED
+- **Приёмка 26.11.2026:** независимый review рекомендует приёмку в проверенном профиле: [F02/F03 и протокольные positive controls](../tests/CONCURRENT_SNAPSHOT_RESULTS.md); test-only proxy наблюдает конкретные соединения, не произвольные сборки.
 - **Цель:** Подтвердить, что check не меняет источник и данные.
 - **Scope:** Сравнение целевых данных/схемы и служебной записи до/после success/failed, закрытие соединений, история отсутствует; PATCH/DELETE во время проверки по согласованному снимку.
 - **Out of Scope:** Утверждение без-SQL варианта до B10; аудит всей PostgreSQL.
@@ -1104,14 +1123,15 @@ E6 и real driver/crypto/network/production logging DEFERRED по §15. Оста
 Пакет доказательств: условия эксперимента, команды, ОС/версии, входы, ожидаемое/фактическое,
 наблюдения, ограничения и рекомендация со статусом «предложено» до отдельного согласования.
 
-### SPIKE-001 — Общий дедлайн 5 секунд
+### SPIKE-001 — Дедлайн проверки и recovery
 
-- **Epic / Priority / Status:** Security & Networking / P0 / Planned.
-- **Исследовательский вопрос:** какой механизм на целевой ОС прекращает DNS, TCP, TLS,
-  auth и cleanup вместе с фоновой работой в общем бюджете 5 секунд?
+- **Epic / Priority / Status:** Security & Networking / P0 / COMPLETE для проверенного профиля.
+- **Актуальный gate:** редакция B03/B09 25.11.2026 — проверка ≤5 секунд, success только после штатного cleanup, при неподтверждённом cleanup NOT READY до ошибки и зарегистрированный recovery с отдельным бюджетом 10 секунд; при отсутствии подтверждения требуется внешнее восстановление. Готовые одноразовые workers, ограниченное replenishment и проверяемая граница владения обязательны. Предыдущее Experiment PASS и фиксация контракта не являются доказательством новых AC; матрица проверена: [актуальная матрица](../tests/SPIKE001_CURRENT_MATRIX.md), [recovery](../tests/RECOVERY_FAULT_RESULTS.md), [F01](../tests/EXTERNAL_RECOVERY_F01_RESULTS.md). Независимый review рекомендует завершение в пределах проверенного профиля.
+- **Фактическое доказательство:** независимый review рекомендовал завершить исследование для текущих macOS/Python 3.12.6/psycopg 3.3.8/libpq 18.0.6; [протокол](SPIKE-CONNECTION-PARTIAL.md). DNS и задержка старта моделировались; это не приёмка production supervisor и не гарантия hard real-time.
+- **Исследовательский вопрос:** как production supervisor соблюдает отдельные сроки проверки и recovery при зависаниях DNS, TCP, TLS, auth и cleanup, сохраняя владение ресурсами и NOT READY при неподтверждённом результате?
 - **Методы и гипотезы:** сравнить cooperative async cancellation и контролируемый процесс,
   исследовать ограничения connect_timeout/thread timeout; гипотеза процесса — остановка и
-  подтверждённое освобождение ресурсов успевают с резервом внутри бюджета. Подтвердить либо
+  подтверждённое штатное освобождение ресурсов успевает внутри бюджета проверки. Аварийное восстановление имеет отдельный ограниченный бюджет. Подтвердить либо
   опровергнуть инъекциями зависаний resolver, TCP, TLS, auth, cleanup, задержки запуска,
   обрыва IPC и отмены клиента. Измерять монотонное время и живые ресурсы, отдельно HTTP latency.
 - **Границы:** ограниченный прототип lifecycle и измерительная методика, не production runner;
@@ -1135,7 +1155,8 @@ E6 и real driver/crypto/network/production logging DEFERRED по §15. Оста
 
 ### SPIKE-002 — Allowlist, DNS rebinding, hostaddr и IP
 
-- **Epic / Priority / Status:** Security & Networking / P0 / Planned.
+- **Epic / Priority / Status:** Security & Networking / P0 / Experiment PASS для проверенного профиля.
+- **Фактическое доказательство:** независимый review рекомендовал завершить исследование для текущих macOS/dyld и libpq 18.0.6: controlled mixed/rebinding и наблюдение `getaddrinfo`/`connect` в одном сценарии; [протокол](SPIKE-CONNECTION-PARTIAL.md). Это не приёмка production NetworkPolicy, не kernel capture и не подтверждение других сборок/XPC.
 - **Исследовательский вопрос:** как исключить любую попытку к непроверенному адресу при
   DNS rebinding, mixed A/AAAA, IP-литералах и скрытых повторных разрешениях драйвера?
 - **Методы и гипотезы:** сравнить предложенные точное hostname+CIDR и допустимые альтернативы,
@@ -1162,7 +1183,8 @@ E6 и real driver/crypto/network/production logging DEFERRED по §15. Оста
 
 ### SPIKE-003 — TLS verify-full и psycopg/libpq
 
-- **Epic / Priority / Status:** Security & Networking / P0 / Planned.
+- **Epic / Priority / Status:** Security & Networking / P0 / Experiment PASS для проверенного профиля.
+- **Фактическое доказательство:** независимый review рекомендовал завершить исследование для macOS, Python 3.12.6, psycopg 3.3.8, libpq 18.0.6 и отдельного PostgreSQL 14.17; [протокол](../tests/SPIKE003_RESULTS.md). Для источников рекомендуется SCRAM-only; это ограничивает совместимость. Проверка не является приёмкой connector или подтверждением других версий; полная проверка изоляции окружения и безопасная классификация ошибок остаются условиями задач реализации.
 - **Исследовательский вопрос:** сохраняет ли выбранная сборка psycopg/libpq TLS-идентичность
   исходного имени при фиксации IP и исключает ли скрытые обходы/дополнительные обращения?
 - **Методы и гипотезы:** controlled CA и PostgreSQL/TLS fixture; гипотеза host=имя + hostaddr=IP
@@ -1395,22 +1417,22 @@ P1 TASK-024 обязателен для выхода версии. Порядо�
 
 ## 11. Blocked Tasks & Open Decisions
 
-B05/B06/B07 **APPROVED** прямым решением владельца 10.11.2026; B08 **APPROVED** прямым решением владельца в текущем согласовании; B04 также APPROVED; остальные Bxx открыты.
+B01–B10 **APPROVED** в зафиксированных решениях; утверждение решения отдельно от фактических проверок. B11 разрешён для границы v0.1 ниже; исторические открытые формулировки в карточках не заменяют текущую приёмочную матрицу.
 Утверждение не означает VERIFIED реализации; DEFERRED — §15. Косвенные gates — §9.
 
 | ID | Статус, утверждённая граница и остаток | Владелец / исследование | Затронутые задачи / gate |
 |---|---|---|---|
-| B01 | **DNS/IP:** локальный файл и запрет непроверенных адресов утверждены; TOML, hostname+CIDR/порты, сопоставление canonical host/IP B07 с политикой, mixed DNS, pinning hostaddr, число попыток и обновление политики предложены | Technical Lead + владелец требований; SPIKE-002, OQ-09 | TASK-009/010/011/014/020/023a/023b/023/024; принять политику и доказать отсутствие запрещённых попыток |
-| B02 | **TLS:** verify-full утверждён; CA/trust store/обновление, hostaddr+исходное имя/IP identity, сборка psycopg/libpq и auth ещё открыты | Technical Lead; SPIKE-003, остаток технических деталей OQ-08 | TASK-011/014/020/023b/023/024; согласовать настройки и подтвердить положительную/отрицательную TLS-матрицу без downgrade |
-| B03 | **Общий дедлайн:** ≤5 секунд утверждено; процесс/async, граница относительно служебной БД, резерв cleanup, остановка и измерение не утверждены | Technical Lead + владелец продукта; SPIKE-001, OQ-07 | TASK-010/012/014/020/023c/023/024; согласовать методику и предъявить реальное прекращение работы/cleanup в бюджете |
+| B01 | **APPROVED:** локальный TOML, host/IP + порты и CIDR, fail-closed, запрет mixed DNS и pinning; [решение](CONNECTION-CHECK-DECISIONS.md) | Владелец; SPIKE-002 | TASK-009/010/011/014/020/023a/023b/023/024; сохраняется экспериментальное доказательство |
+| B02 | **APPROVED:** verify-full, явный CA, host + hostaddr, отсутствие downgrade; [решение](CONNECTION-CHECK-DECISIONS.md) | Владелец; SPIKE-003 | TASK-011/014/020/023b/023/024; сборка, auth и TLS-матрица требуют доказательства |
+| B03 | **APPROVED, редакция 25.11.2026:** бюджет проверки ≤5 секунд, зарегистрированный recovery ≤10 секунд при NOT READY; [решение](CONNECTION-CHECK-DECISIONS.md) | Владелец; SPIKE-001 | TASK-010/012/014/020/023c/023/024; фактические сроки и подтверждённый cleanup требуют доказательства |
 | B04 | **APPROVED:** внешний secret source, доставка через DATAFLOW_FERNET_KEY; fail-closed, backup/restore и ручная rotation — [B04](B04-FERNET-KEY.md) | Владелец; SPIKE-005 | Реальные операционные backup/restore и ротация требуют проверки до эксплуатации; plaintext fallback запрещён |
 | B05 | **APPROVED:** HTTP/JSON, OperationError/CheckResult, каталоги и safe fallback; реальные признаки/production logging DEFERRED | Владелец продукта; SPIKE-006 R006 | [API](ARCHITECTURE.md#4-api-design); TASK-013/015–020/022/023/024 реализуют/проверяют, продуктовый блокер снят |
 | B06 | **APPROVED:** original + STORED key, NFC(casefold(NFC(name))), pg_unicode_fast/C, uq_data_sources_name_key, политика/пределы; E6 DEFERRED | Владелец продукта; SPIKE-004 R004, ADR-003 | [TASK-002](TASK-002.md); новые CHECK/boundaries и migration gates остаются, продуктовый блокер снят |
 | B07 | **APPROVED:** UUIDv4, PostgreSQL timestamps/CR-015, поля/пределы, null/empty/extra/PATCH; новые проверки NOT RUN | Владелец продукта; CR-015–017 | [TASK-002](TASK-002.md); TASK-003/004/015–019/021/024, продуктовый блокер снят |
 | B08 | **APPROVED:** sync Session/UoW, явный commit, lifespan, M1/M2; проверки TASK-005 выполнены в указанном scope | Владелец продукта; [B08](B08-SESSION-UOW.md) | TASK-005–007/016–019/021/024; capability gate, DoR и реальные PostgreSQL-проверки остаются обязательными |
-| B09 | Ресурсы/lifecycle: лимит проверок, поведение при насыщении, IPC/отмена клиента и семантика снимка при PATCH/DELETE открыты | Technical Lead + владелец продукта; SPIKE-001, TASK-014 | TASK-012/014/020/023c/023d/023/024; согласовать и проверить, DELETE-не-отменяет — лишь предложение |
-| B10 | Минимальный протокол check: PRD запрещает изменение данных/схемы; предложение архитектуры вообще не выполнять SQL требует решения | Technical Lead + владелец продукта; SPIKE-003 | TASK-011/014/020/023b/023d/023/024; принять протокол и нужные права, подтвердить отсутствие изменений; при принятии no-SQL наблюдать отсутствие любых SQL |
-| B11 | OQ-05 дополнительная защита локального API и OQ-07 показатели CRUD/нагрузки, поддерживаемая среда/граница выпуска; loopback уже обязателен | Владелец продукта + Technical Lead/оператор | TASK-024; зафиксировать согласованный исход вопросов/границу версии без самовольного добавления auth или SLA; метод измерений deadline отдельно B03 |
+| B09 | **APPROVED, редакция 25.11.2026:** launcher, готовые одноразовые workers, лимит, IPC/отмена, supervised recovery и семантика снимка; [решение](CONNECTION-CHECK-DECISIONS.md) | Владелец; SPIKE-001, TASK-014 | TASK-012/014/020/023c/023d/023/024; lifecycle и отмену подтвердить экспериментально |
+| B10 | **APPROVED:** TLS и startup/auth без SQL; [решение](CONNECTION-CHECK-DECISIONS.md) | Владелец; SPIKE-003 | TASK-011/014/020/023b/023d/023/024; подтвердить отсутствие SQL и изменений |
+| B11 | **RESOLVED FOR v0.1, 02.12.2026:** доверенная локальная среда/loopback без auth; дополнительная защита API вне v0.1. RPS/CRUD SLA не обещаются; deadline/recovery — B03/B09. Подтверждённый профиль macOS 15.7.3 x86_64/Python 3.12.6/PG18.6, target PG14.17/psycopg 3.3.8/libpq 18.0.6 | Основание: PRD §5/§10/§11, ADR-009 и текущий запрос владельца FINAL RELEASE ACCEPTANCE «Не расширяй scope v0.1» | TASK-024; эксплуатационные предпосылки сохраняются в runbook; это фиксация существующей границы, не новое требование и не универсальная поддержка ОС |
 
 TASK-001 имеет операционный gate: разрешённый способ стенда/лимиты/версия, но не навязывает
 инфраструктурное решение. Условия B08 и блокеры B09/B10/B11 не исчезают автоматически после шести spikes:
@@ -1440,7 +1462,7 @@ Feature-задачи владеют первоначальными тестам�
 | FR-005 | AC-005.2 | TASK-007/019 | TASK-019 + TASK-021/023d, T-10/T-13: unknown ID сообщает отсутствие; нет соединения с целью, её данные неизменны |
 | FR-006 | AC-006.1 | TASK-006/008/014/020 | TASK-014/020 + TASK-023d, T-06/T-13: сохранённые параметры, success, история и поля записи не меняются при обоих результатах |
 | FR-006 | AC-006.2 | SPIKE-006; TASK-013/014/015/020 | TASK-013/020 + TASK-022, T-05/T-13: failed с принятой категорией без password/DSN/raw driver text |
-| FR-006 | AC-006.3 | SPIKE-001; TASK-010/012/014/020 | TASK-012 + TASK-023c, T-09: реальные DNS/TCP/TLS/auth/cleanup зависания, полная остановка и освобождение ≤5 секунд, нет позднего success |
+| FR-006 | AC-006.3 | SPIKE-001; TASK-010/012/014/020 | TASK-012 + TASK-023c, T-09: реальные DNS/TCP/TLS/auth/cleanup зависания, срок проверки ≤5 секунд; отдельный recovery до 10 секунд, подтверждённый cleanup либо NOT READY и внешнее восстановление; нет позднего success |
 | FR-006 | AC-006.4 | SPIKE-003; TASK-011/012/014 | TASK-011/014 + TASK-023c/023d, T-09/T-10: данные/схема до=после, соединения закрыты; no-SQL если принят B10 |
 | FR-006 | AC-006.5 | TASK-014/015/020 | TASK-020 + TASK-023d, T-13: unknown/malformed ID, несохранённое тело/параметры и недоступная конфигурация не начинают сеть |
 | FR-007 | AC-007.1 | SPIKE-006; TASK-002/015/016/018 | TASK-015/016/018 + TASK-021/022, T-03/T-05: обязательность, пустые строки, нецелый порт/0/65536, safe поле ошибки; допустимые 1/65535 |

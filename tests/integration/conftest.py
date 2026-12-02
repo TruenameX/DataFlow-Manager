@@ -37,6 +37,7 @@ def pytest_configure(config):
     global _original_capture_enter
     if _original_capture_enter is None:
         _original_capture_enter = catching_logs.__enter__
+        _enter_without_pool_capture.__wrapped__ = _original_capture_enter
         catching_logs.__enter__ = _enter_without_pool_capture
 
 
@@ -83,12 +84,22 @@ def prepare_resources(environment, factory):
     if not excluded or any(not item for item in excluded.split(",")):
         raise RuntimeError("TASK005_INTEGRATION_NOT_AUTHORIZED")
     ledger_path(environment)
+    port_text = environment.get("DFM_TEST_APPROVED_CLIENT_PORT", "5432")
+    if (not isinstance(port_text, str) or len(port_text) > 5
+            or not port_text.isascii() or not port_text.isdecimal()
+            or str(int(port_text)) != port_text or not 1 <= int(port_text) <= 65535):
+        raise RuntimeError("TASK005_INTEGRATION_NOT_AUTHORIZED")
+    if port_text != "5432":
+        if not environment.get("DFM_TEST_STAND_REGISTRY"):
+            raise RuntimeError("TASK005_INTEGRATION_NOT_AUTHORIZED")
+        _verify_docker_stand(environment)
     config = profile.validate_profile(
         environment, approved=True,
         approved_database=environment.get("DFM_TEST_APPROVED_DATABASE"),
         approved_test_role=environment.get("DFM_TEST_APPROVED_TEST_ROLE"),
         preparation_role=environment.get("DFM_TEST_PREPARATION_ROLE"),
         excluded_resources=frozenset(excluded.split(",")),
+        approved_port=int(port_text),
     )
     try:
         run_id = UUID(environment.get("DFM_TEST_RUN_ID", ""))
@@ -142,7 +153,16 @@ def protect_driver_logging(engine):
     readiness = _load("task005_readiness")
     def check_before_connect(dialect, connection_record, cargs, cparams):
         readiness.require_safe_driver_logging()
+        if os.environ.get("DFM_TEST_STAND_REGISTRY"):
+            _verify_docker_stand(os.environ)
     event.listen(engine, "do_connect", check_before_connect)
+
+
+def _verify_docker_stand(environment):
+    spec = importlib.util.spec_from_file_location("_dfm_pg18_identity", Path(__file__).parent / "isolated_pg18_gate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.verify_stand(environment)
 
 
 def expected_server_address(environment):
@@ -169,6 +189,9 @@ def verify_identity(engine, config, environment):
             )).one()
             if tuple(row) != (config.name, config.user, 180006, address, 5432):
                 raise ValueError("identity mismatch")
+            if (environment.get("DFM_TEST_STAND_REGISTRY")
+                    and connection.execute(text("SELECT current_setting('log_error_verbosity')")).scalar_one() != "terse"):
+                raise ValueError("unsafe server diagnostics")
     except Exception:
         raise RuntimeError("TASK005_SERVER_IDENTITY_REJECTED") from None
 
@@ -184,6 +207,8 @@ def dispose_safely(engine):
 def task005_real_integration():
     if os.environ.get("DFM_TEST_INTEGRATION") != "YES":
         pytest.skip("TASK-005 integration requires explicit authorization")
+    if os.environ.get("DFM_TEST_STAND_REGISTRY"):
+        _verify_docker_stand(os.environ)
     from dataflow_manager.db.session import _create_intermediate_resources
     config, resources = prepare_resources(os.environ, _create_intermediate_resources)
     engine, maker = resources

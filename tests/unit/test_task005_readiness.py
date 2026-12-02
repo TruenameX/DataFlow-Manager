@@ -210,6 +210,7 @@ def test_fixture_preflight_calls_only_fake_factory():
     for change in ({"DFM_TEST_OWNER_APPROVED": "NO"}, {"PGHOSTADDR": ""},
                    {"DFM_TEST_APPROVED_TEST_ROLE": "postgres"},
                    {"DFM_TEST_APPROVED_DATABASE": "other"}, {"DFM_TEST_EXCLUDED_RESOURCES": ""},
+                   {"DFM_DB_PORT": "55432", "DFM_TEST_APPROVED_CLIENT_PORT": "55432"},
                    {"DFM_TEST_EXPECTED_SERVER_ADDRESS": "not-an-address"}):
         bad = dict(env, **change)
         calls.clear()
@@ -220,6 +221,7 @@ def test_fixture_preflight_calls_only_fake_factory():
     class Result:
         def __init__(self, row): self.row = row
         def one(self): return self.row
+        def scalar_one(self): return self.row
     class Connection:
         def __init__(self, row): self.row = row
         def __enter__(self): return self
@@ -230,6 +232,16 @@ def test_fixture_preflight_calls_only_fake_factory():
         def connect(self): return Connection(self.row)
     expected = (config.name, config.user, 180006, "172.17.0.2", 5432)
     module.verify_identity(Engine(expected), config, env)
+    with pytest.raises(RuntimeError, match="^TASK005_SERVER_IDENTITY_REJECTED$"):
+        module.verify_identity(Engine(expected), config, dict(env, DFM_TEST_STAND_REGISTRY="isolated"))
+    class TerseConnection(Connection):
+        def execute(self, statement):
+            if "log_error_verbosity" in str(statement):
+                return Result("terse")
+            return Result(self.row)
+    class TerseEngine(Engine):
+        def connect(self): return TerseConnection(self.row)
+    module.verify_identity(TerseEngine(expected), config, dict(env, DFM_TEST_STAND_REGISTRY="isolated"))
     with pytest.raises(RuntimeError, match="^TASK005_SERVER_IDENTITY_REJECTED$"):
         module.verify_identity(Engine(("other", *expected[1:])), config, env)
     with pytest.raises(RuntimeError, match="^TASK005_SERVER_IDENTITY_REJECTED$"):

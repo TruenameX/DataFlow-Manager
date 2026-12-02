@@ -72,3 +72,11 @@ def test_missing_configuration_is_rejected_safely(env):
     with pytest.raises(ValueError, match="^TASK005_PROFILE_REJECTED$") as caught:
         check(env)
     assert "synthetic-profile-secret" not in str(caught.value)
+
+
+def test_explicit_port_must_match_configuration(env):
+    env["DFM_DB_PORT"] = "55432"
+    assert check(env, approved_port=55432).port == 55432
+    for invalid in (5432, 0, 65536, True, "55432"):
+        with pytest.raises(ValueError, match="^TASK005_PROFILE_REJECTED$"):
+            check(env, approved_port=invalid)

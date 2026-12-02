@@ -34,7 +34,7 @@
       "owner": "Test_User"
     }
   ],
-  "status": "TASK-015\u2013019 accepted; cleanup requires separate authorization",
+  "status": "cleanup complete; evidence retained",
   "owner": "Test_User",
   "migrations": [
     "0001_data_sources",
@@ -109,5 +109,18 @@
   "final_live_protocol": "5 passed, 1 warning",
   "final_offline_protocol": "463 passed, 1 warning",
   "access_log_process_protocol": "1 passed",
-  "review": "independent acceptance recommended"
+  "review": "independent acceptance recommended",
+  "cleanup": {
+    "database": "deleted and verified",
+    "roles": {
+      "task005_prep_a50876d57f1f4c25afb4066ae2f06322": "deleted and verified",
+      "task005_test_a50876d57f1f4c25afb4066ae2f06322": "deleted and verified"
+    },
+    "keychain": {
+      "task005_prep_a50876d57f1f4c25afb4066ae2f06322": "deleted and verified",
+      "task005_test_a50876d57f1f4c25afb4066ae2f06322": "deleted and verified"
+    },
+    "status": "complete"
+  },
+  "remaining_rows": 0
 }

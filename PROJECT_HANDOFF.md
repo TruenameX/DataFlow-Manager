@@ -1,56 +1,40 @@
-# DataFlow Manager v0.1 — передача контекста
+# DataFlow Manager v0.1.0 — актуальный checkpoint
 
-Актуализировано 17.11.2026. Это навигационная сводка, а не замена первичным источникам: [AGENTS.md](AGENTS.md), [PRD](docs/PRD.md), [архитектура и ADR](docs/ARCHITECTURE.md), [backlog](docs/BACKLOG.md) и [принятая схема TASK-002](docs/TASK-002.md). Фактическое состояние Git и стенда всегда проверять заново.
+**DataFlow Manager v0.1.0 — RELEASED LOCALLY.** Локальный release commit и аннотированный tag `v0.1.0` фиксируют принятый снимок. Push и публикация не выполнялись.
+Обновлено 02.12.2026. **TASK-023a / TASK-023 / TASK-024 ACCEPTED. v0.1 готова к релизу в проверенном локальном профиле.** Техническая приёмка выполнена по запросу владельца FINAL RELEASE ACCEPTANCE. После отдельного разрешения владельца выполнена локальная Git-фиксация; push и публикация не выполнялись.
 
-## Продукт и архитектура
+## Итог и доказательства
 
-Учебный сервис управления конфигурациями PostgreSQL-источников для ETL. Целевая архитектура — модульный монолит FastAPI с отдельными слоями API, сервисов, repository и криптографии, служебной PostgreSQL и миграциями Alembic. Сетевые проверки цели ограничиваются allowlist, TLS verify-full и согласованным бюджетом; подробности и открытые решения — в PRD и архитектуре. Это целевая архитектура: сейчас production API содержит только `GET /health`, возвращающий `200`, JSON `{"status":"ok"}`; Session/UoW и lifespan приняты; CRUD, repository, CryptoService и connector ещё не реализованы.
+- [30/30 AC PASS](tests/RELEASE_AC_MATRIX.md), [итоговый отчёт](tests/release_acceptance/REPORT.md), [независимый review](tests/release_acceptance/REVIEW.md).
+- Frozen regression вне sandbox: **717 passed, 21 skipped, 2 warnings**, 64,73 с. Все 21 skip — opt-in integration; отдельно **22 passed, 1 warning**. [Offline log/XML](tests/release_acceptance/final_offline.log), [live summary](tests/release_acceptance/live_summary.json).
+- [DNS/IP](tests/DNS_POLICY_PRODUCTION_RESULTS.md): 14 сценариев mixed/rebinding/mapped/literals/нет политики/host/port; реальные libc connect и loopback TCP/TLS positive controls, observer PID каждого production worker, matching/wrong TLS name и cleanup. Все PASS; [JSON](tests/release_acceptance/dns_evidence.json). Область: controlled Python resolver и process-scoped dyld, не системный DNS/kernel-wide capture.
+- Real HTTP E2E PG18→PG14 TLS/SCRAM, success/wrong-password/PATCH/no-SQL — PASS, первая проверка 0,067 с. Runbook и synthetic backup/restore — PASS. [Live summary](tests/release_acceptance/live_summary.json).
+- Независимый reviewer не реализовывал изменения, проверил 30 AC, DNS14, offline XML/live evidence и production hashes; блокирующих замечаний в scope нет.
 
-Python проекта 3.12 (проверен 3.12.6), uv; PostgreSQL-целевой профиль 18.6, UTF8, builtin `pg_unicode_fast` version 1. Проверенные версии: SQLAlchemy 2.0.57, Alembic 1.20.1, psycopg 3.3.8, greenlet 3.5.6, FastAPI 0.143.0, Pydantic 2.14.1, Starlette 1.7.0, HTTPX 0.28.1, pytest 9.1.1. Точные зависимости и граф — [pyproject.toml](pyproject.toml) и [uv.lock](uv.lock); переустановка в новом чате не предполагается.
+## Изменения и прежние отказы
 
-## Репозиторий и статусы
+Production-код не менялся в цикле приёмки: все 23 SHA256 совпали. Усилены DNS fixture/C observer; тестовые TLS сертификаты теперь свежие временные; E2E/backup bootstrap ждёт собственный postmaster PID и pg_isready, не просто открытый TCP. Production retries не добавлялись, зависимости не менялись.
 
-- `docs/` — PRD, архитектура/ADR, backlog и декларативная спецификация TASK-002.
-- `src/dataflow_manager/main.py` — существующий health endpoint; `src/dataflow_manager/db/models.py` — SQLAlchemy metadata модели.
-- `migrations/` и `alembic.ini` — Alembic; `docker/` — локальный PostgreSQL-стенд; `tests/` — offline-модель, миграции и health.
-- TASK-001 — **Merged**; TASK-002 — **AGREED**; TASK-003 и TASK-004 — **ACCEPTED**. Приёмка TASK-004 владельцем — 11.11.2026. Статусы и зависимости сверять по [backlog](docs/BACKLOG.md#6-task-summary).
+Прежние 11 sandbox failed воспроизведены с PermissionError bind/ps (702 passed/11 failed/21 skipped). Вне sandbox выявлены дополнительно: пересечение изменения формата test observer с baseline запуском и истёкший TLS cert auth-hang fixture. Исправлены assertions numeric getaddrinfo и fixture TLS; выявленная гонка старта PG14 устранена в harness. Все промежуточные отрицательные результаты сохранены; [классификация](tests/release_acceptance/failure_classification.json). Окончательная регрессия успешна.
 
-TASK-005 и её дочерние задачи ACCEPTED; B08 v1.6 APPROVED. Следующий блок — TASK-006/007 repository; реальные PostgreSQL-тесты требуют отдельно разрешённого изолированного стенда. TASK-008 зависит от открытого SPIKE-005/B04, API от соответствующих зависимостей.
+## Ресурсы и восстановление
 
-## Принятые решения и схема
+Тестовые PG18 e401 и PG14 остановлены, процессы/группы/listeners освобождены; [финальная проверка](tests/release_acceptance/final_integrity_cleanup.json). e401 [реестр](tests/release_acceptance/resource_inventory.json), full container ID заканчивается `501aca`; последний endpoint 127.0.0.1:50939, IP 172.20.0.2. Docker назначает порт динамически: перед повтором обязательно заново attest full ID/labels/image/volume/network/loopback port, обновить реестр только собственных ресурсов и проверить SQL identity существующим gate. Состояние `exited` не означает работающую БД. Старые [835](tests/release_acceptance/resource_inventory.json) и [f0](tests/release_acceptance/resource_inventory.json) сохранены и не запускались.
 
-B05 — целевой [API и безопасные ошибки](docs/ARCHITECTURE.md#4-api-design): `/health`, CRUD `/api/v1/sources`, check только для сохранённого источника; ошибки и check-result отделены, секреты не выводятся. B05 — утверждённый контракт, а не реализованные routes.
+Старый синтетический PG14 server.pem истёк 26.11.2026; его и конфигурацию не меняли. Harness использует owner-only UUID TLS каталоги с postgres -c overrides. Синтетические backups/ключи/журналы сохранены в owner-only private test directory, значения не выводить. Временная restore UUID БД удалена. Защищённые PostgreSQL 127.0.0.1:5432, volume dataflow_pgdata, TASK-004, чужие данные и административные credentials не изменялись.
 
-B06 — original `name` сохраняется; PostgreSQL вычисляет STORED `name_key` как `NFC(casefold(NFC(name)))` с `pg_catalog.pg_unicode_fast`, готовый ключ сравнивается `COLLATE "C"`, UNIQUE — `uq_data_sources_name_key`. API не принимает/возвращает ключ. Диагностика конфликта требует SQLSTATE 23505 и точного имени ограничения с проверкой schema/table, когда доступны; неизвестные ошибки не маскируются. Ограниченная матрица не доказывает все Unicode-случаи.
+## Граница выпуска и следующий шаг
 
-B07 — UUIDv4 приложения, PostgreSQL timestamps и поля/валидация/PATCH по [TASK-002](docs/TASK-002.md). `public.data_sources` содержит десять NOT NULL колонок: `id`, `name`, `name_key`, `host`, `port`, `database_name`, `username`, `password_encrypted`, `created_at`, `updated_at`. Пароль в plaintext не хранится; read DTO и crypto ещё не реализованы. Server defaults времени — `transaction_timestamp()`; будущий repository обеспечивает row locking, no-op и обновление времени по CR-015.
+Проверен macOS 15.7.3 x86_64 / Python 3.12.6 / psycopg 3.3.8 / libpq 18.0.6, служебная PG18.6 и target PG14.17. B11 фиксирует существующий scope: доверенная локальная среда, loopback без auth, без CRUD RPS/SLA; B03/B09 задают бюджеты проверки/восстановления без hard-real-time гарантии. Другие сборки/ОС автоматически не приняты. Защищённые файлы/CA/ключи/collector/audit и раздельный backup ключа и БД — ответственность оператора; same-UID/privileged процессы вне модели. /health не readiness. ETL и UI вне v0.1.
 
-Host: canonical lowercase ASCII LDH hostname или canonical IPv4/IPv6; запреты URL/DSN, socket path, brackets/zone и правила длины — в [TASK-002 §5](docs/TASK-002.md#5-остальные-входные-поля). Четыре непустые полностью числовые метки через точки допустимы только как валидный canonical IPv4: невалидный кандидат не получает DNS fallback. Будущий API-validator обязан реализовать ту же политику.
+Запуск и настройка — [runbook](docs/RELEASE-RUNBOOK.md), [README](README.md). Приёмочные блокеры закрыты; дальнейшие действия только по новой задаче владельца. Сохранять локальные исключённые материалы. До release commit исходный HEAD был 93a3c48; принятый снимок теперь определяется аннотированным tag `v0.1.0`. Последующие commit/push и destructive Git operations не выполнять без отдельной задачи/разрешения.
 
-## Миграции и доказательства
+Исторические результаты принятой приёмки 023b/c/d, SPIKE-001 и resource constraints сохранены в [предыдущей контрольной точке](tests/release_acceptance/checkpoint_before_acceptance.md) и исходных evidence; повторять достаточные проверки без изменений не требуется. [Промпт до приёмки](tests/release_acceptance/prompt_before_acceptance.md) — история, не текущие инструкции.
 
-[`0001_data_sources`](migrations/versions/0001_data_sources.py) — initial revision; [`0002_host_policy`](migrations/versions/0002_host_policy.py) — корректирующий host CHECK с `down_revision` 0001. Уже применённую 0001 нельзя переписывать; изменения схемы оформляются новой reviewed revision. Миграции применены только в указанной ниже изолированной тестовой БД; production-развёртывание не выполнялось. Автоматический разрушительный downgrade запрещён; восстановление — только по отдельно утверждённой процедуре из проверенной резервной копии. Функции downgrade намеренно завершаются исключением.
+## Финализация v0.1.0
 
-Последний запуск offline после host-коррекции: 23 metadata/security, 6 migration и 3 health tests — **32 passed**. Были предупреждения Alembic `path_separator` и Starlette TestClient/HTTPX. Реальные PostgreSQL-проверки включали каталог, именованные constraints, host policy, часть Unicode, boundaries ключа 1024/1025 bytes, конкурентные INSERT/UPDATE, rollback и повторный upgrade. 11.11.2026 один restart подтвердил прежние revision, схему и четыре строки: ID, name, host, generated key, timestamps и контрольные суммы ciphertext совпали. Это ограниченное доказательство; отдельные прошлые сценарии и последующие gates остаются открытыми.
+Состояние: **RELEASED LOCALLY**; техническая приёмка ACCEPTED сохраняется. [Release notes](RELEASE_NOTES.md), [changelog](CHANGELOG.md), [точный состав commit](tests/release_acceptance/release_files.txt), [проверка релизного состава](tests/release_acceptance/release_finalization.json). Release commit и аннотированный tag `v0.1.0` созданы по явному разрешению владельца; push не выполнялся. Подготовительный audit JSON ниже отражает состояние до локальной фиксации. Production и зависимости сохранены; итоговая приёмка не повторялась.
 
-## DEFERRED и среда
+Ссылки на реестры выше ведут на переносимый resource inventory. Реальные absolute-path реестры оставлены локально и исключены из релиза; для повторного live запуска используйте локальный реестр после новой attestation. Исторические данные не разрешают запуск на старом порту вслепую. Публичные evidence санитизированы, исходные локальные копии сохранены в игнорируемом owner-only `tests/release_acceptance/.local-originals/`.
 
-- **D01:** остальная матрица host/control CHECK и согласование поведения будущего validator — TASK-004/соответствующие integration gates.
-- **D02:** repository locking, refresh, no-op PATCH, concurrency и rollback — TASK-006/007/021; defaults и отдельные rollback проверены в PostgreSQL.
-- **D03:** оставшиеся boundaries, включая application-only пароль, — TASK-004/015/021; key 1024/1025 проверен.
-- **D04:** E6, поиск коллизий и пересчёт stored values до смены PostgreSQL/Unicode/provider/алгоритма.
-- **D05:** реальные driver/crypto/network и production/access logging — до приёмки соответствующей функциональности.
-
-Последнее наблюдение 11.11.2026: Docker context `desktop-linux`, `dataflow-postgres` PostgreSQL 18.6, volume `dataflow_pgdata`, порт loopback 5432. Текущее состояние не гарантируется. В изолированной БД `task004_4ad4a493c281` revision `0002_host_policy` и четыре committed синтетические строки; не удалять их и БД автоматически.
-
-Физический backup кластера хранится вне репозитория в защищённом временном каталоге `/private/tmp/dataflow-task004-backup-5k9dax49`; его проверяли восстановлением в отдельном изолированном контейнере и проверкой checksum страниц. Внешние Docker-конфигурация/secret mounts и полное disaster recovery не проверены; владелец принял этот остаточный риск для конкретного restart. Временное расположение не равно долговременному backup. Не читать и не публиковать содержимое архива или секреты. Сохранность, перенос и удаление backup требуют отдельного согласования.
-
-## Git и продолжение
-
-Фактические branch, HEAD и незакоммиченные изменения проверять перед каждой работой; untracked-файлы не видны в обычном `git diff`. Не выполнять Git-операции изменения без разрешения.
-
-Продолжение: сверить TASK-006/007 и DoR, а также согласовать конкретный scope и реальные PostgreSQL-проверки. SQL, DDL, миграции, создание и очистка ресурсов требуют отдельного разрешения.
-
-## Обновление TASK-005
-
-Offline: 362 passed, 1 warning; отдельная live auth/pool регрессия: 5 passed. Изолированная БД и две роли запуска 51a5eb7a3d824992b7d35002df1fec0e и их Keychain-записи удалены; реестр и ledger сохранены. Test_User и её CONNECT к postgres сохранены; TASK-004 сохранена с утверждённым ACL без PUBLIC CONNECT. См. backlog и реестр.
+Локальная фиксация завершена на ветке `master`. Идентификатор принятого release commit: `git rev-parse v0.1.0^{commit}`. Повторный release commit/tag не требуется. Подготовка следующей версии возможна только по новой задаче; работа над v0.2 не начата.

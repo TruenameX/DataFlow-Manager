@@ -1,0 +1,9 @@
+{
+  "reason": "Exclude generated TemporaryDirectory DNS launcher/sitecustomize from durable source snapshot; original hashes retained here.",
+  "excluded_ephemeral_entries": {
+    "tests/dns_policy_observe_d3j92vzm/launcher.py": "5edb2dd2779585b9a0268360f751b2bc1a3ff7d79f0aa343374886b4814fffe7",
+    "tests/dns_policy_observe_d3j92vzm/sitecustomize.py": "63406992cf64fdd4f34aa1c8dc151b29692d5e5c415bc764b68351cc71bbb5a2"
+  },
+  "durable_files_verified": 102,
+  "durable_drift": []
+}

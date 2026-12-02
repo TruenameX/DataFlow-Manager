@@ -1,7 +1,7 @@
 [project]
 name = "dataflow-manager"
 version = "0.1.0"
-description = "Add your description here"
+description = "Trusted local API for PostgreSQL source configurations and connection checks"
 readme = "README.md"
 authors = [
     { name = "Constantine", email = "melihovks@icloud.com" }
@@ -28,3 +28,7 @@ dev = [
     "httpx>=0.28.1",
     "pytest>=9.1.1",
 ]
+
+[tool.pytest.ini_options]
+# Unit and integration suites contain modules with the same basename.
+addopts = "--import-mode=importlib"

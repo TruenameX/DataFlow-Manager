@@ -1,7 +1,7 @@
 """Explicit, offline Fernet encryption for saved source credentials.
 
-The caller supplies the configuration snapshot; this module never reads the
-environment, generates keys, accesses a database, or logs sensitive material.
+The caller supplies the configuration snapshot; an explicitly configured
+secret file may be read. No key is generated and no database is accessed.
 """
 
 from collections.abc import Mapping
@@ -9,6 +9,8 @@ import base64
 from enum import StrEnum
 
 from cryptography.fernet import Fernet
+
+from dataflow_manager.security.secret_file import read_secret_file
 
 
 class CryptoErrorCode(StrEnum):
@@ -26,6 +28,17 @@ class CryptoError(RuntimeError):
             raise ValueError("invalid crypto error")
         self.code = code
         super().__init__(code.value)
+
+
+def load_fernet_key(environment: Mapping[str, str]) -> str | None:
+    try:
+        if "DATAFLOW_FERNET_KEY" in environment and "DATAFLOW_FERNET_KEY_FILE" in environment:
+            raise ValueError
+        if "DATAFLOW_FERNET_KEY_FILE" in environment:
+            return read_secret_file(environment["DATAFLOW_FERNET_KEY_FILE"], max_bytes=44)
+        return environment.get("DATAFLOW_FERNET_KEY")
+    except Exception:
+        raise CryptoError(CryptoErrorCode.KEY_INVALID) from None
 
 
 class CryptoService:
@@ -49,7 +62,7 @@ class CryptoService:
     def from_environment(cls, environment: Mapping[str, str]) -> "CryptoService":
         """Initialize from a caller-provided snapshot; never read os.environ."""
         try:
-            key = environment.get("DATAFLOW_FERNET_KEY")
+            key = load_fernet_key(environment)
         except Exception:
             raise CryptoError(CryptoErrorCode.KEY_INVALID) from None
         return cls(key)

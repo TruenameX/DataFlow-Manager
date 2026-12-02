@@ -9,9 +9,11 @@ from starlette.concurrency import run_in_threadpool
 
 from dataflow_manager.db.config import ConfigError, load_database_config
 from dataflow_manager.db.session import ClientUnsupportedError, EngineInitError, _create_intermediate_resources
-from dataflow_manager.security.crypto import CryptoError, CryptoService
+from dataflow_manager.security.crypto import CryptoError, CryptoService, load_fernet_key
 from dataflow_manager.api.routes import ApiProblem, problem_response, router
 from dataflow_manager.api.access_log import acquire_access_filter, release_access_filter
+from dataflow_manager.security.ready_supervisor import ReadyCheckSupervisor
+from dataflow_manager.security.network_policy import load_network_policy, PolicyConfigurationError
 
 
 def _diagnose(code: str) -> None:
@@ -37,24 +39,68 @@ def _initialize_database():
     return None
 
 
+def _initialize_check_policy(path):
+    if not isinstance(path, str) or not os.path.isabs(path):
+        return None
+    try:
+        return load_network_policy(path)
+    except PolicyConfigurationError:
+        return None
+
+
 @asynccontextmanager
 async def lifespan(application: FastAPI):
     # None means unavailable, not a database readiness assertion.
     acquire_access_filter()
     application.state._dfm_db_resources = None
     application.state._dfm_crypto = None
+    application.state._dfm_check_key = None
+    application.state._dfm_check_policy = None
+    application.state._dfm_check_ca = None
+    application.state._dfm_check_supervisor = None
     resources = None
+    supervisor = None
     try:
+        crypto_environment = dict(os.environ)
         try:
-            application.state._dfm_crypto = CryptoService.from_environment(dict(os.environ))
+            key = load_fernet_key(crypto_environment)
+            application.state._dfm_crypto = CryptoService.from_environment({"DATAFLOW_FERNET_KEY": key})
+            application.state._dfm_check_key = key
         except CryptoError:
             pass
+        finally:
+            crypto_environment.clear()
+            del crypto_environment
         resources = await run_in_threadpool(_initialize_database)
         application.state._dfm_db_resources = resources
+        policy_path = os.environ.get("DATAFLOW_NETWORK_POLICY")
+        ca_file = os.environ.get("DATAFLOW_SOURCE_CA")
+        application.state._dfm_check_policy = await run_in_threadpool(_initialize_check_policy, policy_path)
+        if isinstance(ca_file, str) and os.path.isabs(ca_file):
+            application.state._dfm_check_ca = ca_file
+        if (application.state._dfm_check_key is not None
+                and application.state._dfm_check_policy is not None
+                and application.state._dfm_check_ca is not None):
+            supervisor = ReadyCheckSupervisor()
+            try:
+                await supervisor.start()
+            except Exception:
+                _diagnose("CHECK_STARTUP_FAILED")
+            else:
+                application.state._dfm_check_supervisor = supervisor
         yield
     finally:
+        try:
+            if supervisor is not None:
+                await supervisor.shutdown()
+        except Exception:
+            _diagnose("CHECK_SHUTDOWN_FAILED")
+        application.state._dfm_check_supervisor = None
+        application.state._dfm_check_policy = None
+        application.state._dfm_check_ca = None
         application.state._dfm_db_resources = None
         application.state._dfm_crypto = None
+        application.state._dfm_check_key = None
         try:
             if resources is not None:
                 await run_in_threadpool(resources[0].dispose)

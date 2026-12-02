@@ -1,0 +1,49 @@
+{
+  "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+  "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+  "host_port": 50939,
+  "initial_pg18": "exited",
+  "initial_pg14": "stopped",
+  "results": [
+    {
+      "scenario": "e2e",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS real production HTTP + PG18 + PG14 TLS; success/wrong/PATCH/no-SQL; first_check_seconds=0.067"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_e2e_004c3c13a9b44954bba09d17da349514.log"
+    },
+    {
+      "scenario": "backup_restore",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS backup/restore: custom dump, migration revision, decrypt, restored HTTP CRUD/check, owned cleanup"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_backup_restore_cb6ea777b85d48c59112617551e2b927.log"
+    }
+  ],
+  "previous_endpoint": {
+    "host_port": 50618,
+    "server_address": "172.20.0.2"
+  },
+  "server_address": "172.20.0.2",
+  "running_identity": "PASS",
+  "final_pg18": "exited",
+  "final_pg14": "stopped",
+  "post_stop_listeners": [
+    {
+      "port": 50939,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    },
+    {
+      "port": 56641,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    }
+  ]
+}

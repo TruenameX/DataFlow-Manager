@@ -46,6 +46,38 @@ def assert_health(client):
     assert response.headers["content-type"] == "application/json"
 
 
+@pytest.mark.parametrize("fails", [False, True])
+def test_check_supervisor_published_only_after_start(environment, monkeypatch, fails):
+    events = []
+
+    class Supervisor:
+        async def start(self):
+            events.append("start")
+            assert main.app.state._dfm_check_supervisor is None
+            if fails:
+                raise RuntimeError("synthetic private detail")
+
+        async def shutdown(self):
+            events.append("shutdown")
+
+    class Crypto:
+        @staticmethod
+        def from_environment(_environment):
+            return object()
+
+    monkeypatch.setattr(main, "CryptoService", Crypto)
+    monkeypatch.setattr(main, "ReadyCheckSupervisor", Supervisor)
+    monkeypatch.setattr(main, "_initialize_database", lambda: None)
+    monkeypatch.setattr(main, "_initialize_check_policy", lambda _: object())
+    monkeypatch.setenv("DATAFLOW_FERNET_KEY", "synthetic-key")
+    monkeypatch.setenv("DATAFLOW_SOURCE_CA", "/synthetic/ca")
+    with TestClient(main.app) as client:
+        assert_health(client)
+        assert (main.app.state._dfm_check_supervisor is None) == fails
+        assert events == ["start"]
+    assert events == ["start", "shutdown"]
+
+
 def test_success_and_two_sequential_lifecycles(environment, monkeypatch):
     engines = []
     factories = []

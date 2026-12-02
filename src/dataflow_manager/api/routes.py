@@ -1,16 +1,20 @@
 """CRUD HTTP boundary: fixed error projections and explicit envelope validation."""
 
+import asyncio
 import json
 from email.message import Message
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, Response
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from dataflow_manager.api.schemas import CreateSource, PatchSource, SourceRead
 from dataflow_manager.services.sources import SourceService, ServiceError
+from dataflow_manager.services.connection_check import ConnectionCheckService
+from dataflow_manager.security.check_errors import CheckCategory
 
 
 _MESSAGES = {
@@ -41,6 +45,17 @@ _ERROR_RESPONSES = {status: {"description": description, "content": {"applicatio
                                                 (409, "Имя занято"), (503, "Операция временно недоступна"),
                                                 (500, "Внутренняя ошибка"))}
 router = APIRouter(prefix="/api/v1/sources", tags=["sources"], responses=_ERROR_RESPONSES)
+
+
+class CheckSuccess(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: Literal["success"]
+
+
+class CheckFailed(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: Literal["failed"]
+    error_category: CheckCategory
 
 
 class ApiProblem(Exception):
@@ -168,3 +183,39 @@ async def delete_source(source_id: str, request: Request):
     identifier, _ = await _inputs(request, source_id=source_id)
     await _execute(request, "delete", identifier)
     return Response(status_code=204)
+
+
+@router.post("/{source_id}/check", response_model=CheckSuccess | CheckFailed)
+async def check_source(source_id: str, request: Request):
+    identifier, _ = await _inputs(request, source_id=source_id)
+    state = request.app.state
+    resources = getattr(state, "_dfm_db_resources", None)
+    if resources is None:
+        raise ApiProblem("operation_unavailable")
+    service = ConnectionCheckService(
+        resources[1], getattr(state, "_dfm_check_key", None),
+        getattr(state, "_dfm_check_policy", None), getattr(state, "_dfm_check_ca", None),
+        getattr(state, "_dfm_check_supervisor", None),
+    )
+    task = asyncio.create_task(service.check(identifier))
+    try:
+        while not task.done():
+            await asyncio.wait((task,), timeout=0.05)
+            if not task.done() and await request.is_disconnected():
+                task.cancel()
+                break
+        try:
+            return await task
+        except ServiceError as error:
+            raise ApiProblem(error.code if error.code in _MESSAGES else "internal_error", error.fields) from None
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            raise ApiProblem("internal_error") from None
+    finally:
+        if not task.done():
+            task.cancel()
+            try:
+                await task
+            except (asyncio.CancelledError, Exception):
+                pass

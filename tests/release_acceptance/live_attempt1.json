@@ -1,0 +1,38 @@
+{
+  "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+  "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+  "host_port": 50532,
+  "initial_pg18": "exited",
+  "initial_pg14": "stopped",
+  "results": [
+    {
+      "scenario": "integration",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [
+        "22 passed",
+        "1 warning"
+      ],
+      "safe_output": [],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_integration_321d5323baf74e4d933e0a4dd46cb038.log"
+    },
+    {
+      "scenario": "e2e",
+      "returncode": 1,
+      "status": "FAIL",
+      "summary": [],
+      "safe_output": [
+        "E2E FAILED: OperationalError"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_e2e_0037082c1bcd41e6a1bf79aed846bd10.log"
+    }
+  ],
+  "previous_endpoint": {
+    "host_port": 62564,
+    "server_address": "172.20.0.2"
+  },
+  "server_address": "172.20.0.2",
+  "running_identity": "PASS",
+  "final_pg18": "exited",
+  "final_pg14": "stopped"
+}

@@ -1,0 +1,19 @@
+{
+  "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-15.7.3-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "libpq": 180006,
+  "packages": {
+    "fastapi": "0.143.0",
+    "starlette": "1.7.0",
+    "psycopg": "3.3.8",
+    "cryptography": "50.0.2",
+    "sqlalchemy": "2.0.57",
+    "alembic": "1.20.1",
+    "pytest": "9.1.1",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1"
+  },
+  "git_head": "93a3c4859361aa018659daf65731b278d34db179",
+  "note": "Working tree contains pre-existing uncommitted changes; HEAD alone is not the tested source snapshot."
+}

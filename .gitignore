@@ -16,3 +16,33 @@ __pycache__/
 # IDE
 .idea/
 .vscode/
+
+# Local tooling, build output and disposable test environments
+.uv-cache/
+.mypy_cache/
+.release_install_verify/
+build/
+dist/
+*.egg-info/
+
+# Runtime secrets and database artifacts (never release these)
+*.key
+*.pem
+*.p12
+*.pfx
+*.dump
+*.backup
+*.log
+.secrets/
+tests/integration/.pg18_*/
+tests/integration/pg18_resources_*.json
+tests/spike003_435d744efd084868bb5e056b8a5bd666/
+
+# Keep sanitized acceptance evidence; exclude redundant local intermediates
+tests/release_acceptance/.local-originals/
+tests/release_acceptance/pre_readiness_offline.*
+tests/release_acceptance/auth_hang.log
+!tests/release_acceptance/final_offline.log
+!tests/release_acceptance/dns.log
+!tests/release_acceptance/sandbox.log
+!tests/release_acceptance/baseline_unsandboxed.log

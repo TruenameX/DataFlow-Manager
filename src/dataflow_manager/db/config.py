@@ -1,9 +1,11 @@
-"""Validate a snapshot of the service database environment without I/O."""
+"""Validate a service database environment snapshot and optional secret file."""
 
 from dataclasses import dataclass, field
 from enum import StrEnum
 import re
 from typing import Mapping
+
+from dataflow_manager.security.secret_file import SecretFileError, read_secret_file
 
 
 class ConfigErrorCode(StrEnum):
@@ -56,10 +58,17 @@ def _integer(value: str, minimum: int, maximum: int) -> int:
 
 
 def load_database_config(environment: Mapping[str, str]) -> DatabaseConfig:
-    """Validate one caller-provided environment snapshot; never read os.environ."""
+    """Validate the snapshot; an explicit password file is the only file I/O."""
     values = dict(environment)
     if any(isinstance(key, str) and key.startswith("PG") for key in values):
         raise ConfigError(ConfigErrorCode.DB_ENV_FORBIDDEN)
+    if "DFM_DB_PASSWORD" in values and "DFM_DB_PASSWORD_FILE" in values:
+        raise ConfigError(ConfigErrorCode.DB_CONFIG_INVALID)
+    if "DFM_DB_PASSWORD_FILE" in values:
+        try:
+            values["DFM_DB_PASSWORD"] = read_secret_file(values["DFM_DB_PASSWORD_FILE"])
+        except SecretFileError:
+            raise ConfigError(ConfigErrorCode.DB_CONFIG_INVALID) from None
     if any(f"DFM_DB_{name}" not in values for name in _FIELDS):
         raise ConfigError(ConfigErrorCode.DB_CONFIG_MISSING)
     config = {name: values[f"DFM_DB_{name}"] for name in _FIELDS}

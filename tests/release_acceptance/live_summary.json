@@ -1,0 +1,77 @@
+{
+  "recorded_at": "2026-12-02T10:52:39.964981+00:00",
+  "status": "PASS",
+  "results": [
+    {
+      "scenario": "integration",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [
+        "22 passed",
+        "1 warning"
+      ],
+      "safe_output": [],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_integration_2f73c6a91a224948b14a440ed6838644.log",
+      "evidence": "live_attempt2.json"
+    },
+    {
+      "scenario": "runbook",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS runbook: identity, preflight, owner-only secret source, loopback listener, health, CRUD, deny check, restart persistence/delete, missing DB configuration, refused DB connection and shutdown"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_runbook_f506f1b2715341f3b3172177cbd65fd6.log",
+      "evidence": "live_attempt2.json"
+    },
+    {
+      "scenario": "e2e",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS real production HTTP + PG18 + PG14 TLS; success/wrong/PATCH/no-SQL; first_check_seconds=0.067"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_e2e_004c3c13a9b44954bba09d17da349514.log",
+      "evidence": "live_results.json"
+    },
+    {
+      "scenario": "backup_restore",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS backup/restore: custom dump, migration revision, decrypt, restored HTTP CRUD/check, owned cleanup"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_backup_restore_cb6ea777b85d48c59112617551e2b927.log",
+      "evidence": "live_results.json"
+    }
+  ],
+  "initial_attempt": "live_attempt1.json",
+  "fixture_defect": {
+    "classification": "test_infrastructure_readiness_race",
+    "symptom": "E2E OperationalError before production check",
+    "evidence": "Owned PG14 log 2026-12-02 13:47:57.284 MSK: database system is starting up",
+    "fix": "Require owned PID and pg_isready exit 0 before TLS observer; no production retry added",
+    "historical_startup_reject_count_before_addressed_repeat": 3,
+    "historical_startup_reject_count_after_addressed_repeat": 3
+  },
+  "final_pg18": "exited",
+  "final_pg14": "stopped",
+  "post_stop_listeners": [
+    {
+      "port": 50939,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    },
+    {
+      "port": 56641,
+      "lsof_returncode": 1,
+      "listeners_absent": true
+    }
+  ],
+  "endpoint_note": "e401 uses dynamically allocated Docker loopback mapping; last observed 50939, re-attest before reuse",
+  "tls_note": "UUID owner-only fresh CA/cert/key, postgres -c per-run overrides; retained PG14 configuration and certificates untouched",
+  "cleanup_note": "Harnesses confirm owned process shutdown, source deletion, backup restore UUID database dropped; synthetic evidence/backups retained in owner-only stand directory"
+}
