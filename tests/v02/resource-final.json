@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-02T13:48:57.213032+00:00",
+  "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+  "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+  "last_loopback_service_port": 52969,
+  "endpoint_is_historical_not_configuration": true,
+  "PG18_final": "exited",
+  "PG14_final": "stopped",
+  "native_E2E_owned_children_reaped": true,
+  "runbook_owned_process_groups_terminated": true,
+  "protected_resources": "PG127.0.0.1:5432/dataflow_pgdata/TASK004 not used",
+  "retained_private_artifacts": "owner-only UUID TLS, raw logs/reports, audit ledger",
+  "browser_rows": "owned IDs recorded in private per-run ledger and removed; exact prior failed-run orphans removed"
+}

@@ -71,7 +71,7 @@ def test_check_supervisor_published_only_after_start(environment, monkeypatch, f
     monkeypatch.setattr(main, "_initialize_check_policy", lambda _: object())
     monkeypatch.setenv("DATAFLOW_FERNET_KEY", "synthetic-key")
     monkeypatch.setenv("DATAFLOW_SOURCE_CA", "/synthetic/ca")
-    with TestClient(main.app) as client:
+    with TestClient(main.app, base_url="http://127.0.0.1") as client:
         assert_health(client)
         assert (main.app.state._dfm_check_supervisor is None) == fails
         assert events == ["start"]
@@ -89,7 +89,7 @@ def test_success_and_two_sequential_lifecycles(environment, monkeypatch):
         return engine, maker
     monkeypatch.setattr(main, "_create_intermediate_resources", factory)
     for iteration in range(2):
-        with TestClient(main.app) as client:
+        with TestClient(main.app, base_url="http://127.0.0.1") as client:
             assert main.app.state._dfm_db_resources == (engines[iteration], factories[iteration])
             assert engines[iteration].calls == 0
             assert_health(client)
@@ -105,7 +105,7 @@ def test_invalid_config_fails_closed_without_factory(environment, monkeypatch, c
     def forbidden(config): raise AssertionError("factory must not run")
     monkeypatch.setattr(main, "_create_intermediate_resources", forbidden)
     with caplog.at_level(logging.ERROR):
-        with TestClient(main.app) as client:
+        with TestClient(main.app, base_url="http://127.0.0.1") as client:
             assert main.app.state._dfm_db_resources is None
             assert_health(client)
     assert ("DB_CONFIG_MISSING" if invalid == "missing" else "DB_CONFIG_INVALID") in caplog.text
@@ -120,7 +120,7 @@ def test_factory_failure_does_not_publish_or_dispose_unowned(environment, monkey
         raise RuntimeError(secret)
     monkeypatch.setattr(main, "_create_intermediate_resources", factory)
     with caplog.at_level(logging.ERROR):
-        with TestClient(main.app) as client:
+        with TestClient(main.app, base_url="http://127.0.0.1") as client:
             assert main.app.state._dfm_db_resources is None
             assert_health(client)
     assert partial.calls == 1 and "DB_ENGINE_INIT_FAILED" in caplog.text
@@ -136,7 +136,7 @@ def test_dispose_failure_is_safe_and_health_stays_available(environment, monkeyp
         logging.getLogger("positive.lifespan").error("leak %s", secret)
         assert secret in caplog.text
         caplog.clear()
-        with TestClient(main.app) as client:
+        with TestClient(main.app, base_url="http://127.0.0.1") as client:
             assert_health(client)
         assert "DB_DISPOSE_FAILED" in caplog.text and secret not in caplog.text
         for record in caplog.records:
@@ -153,7 +153,7 @@ def test_startup_uses_fake_factory_without_dbapi_or_sql(environment, monkeypatch
     monkeypatch.setattr(psycopg.Connection, "connect", classmethod(forbidden))
     monkeypatch.setattr(socket.socket, "connect", forbidden)
     monkeypatch.setattr(sqlalchemy, "create_engine", forbidden)
-    with TestClient(main.app) as client:
+    with TestClient(main.app, base_url="http://127.0.0.1") as client:
         assert_health(client)
     assert engine.calls == 1
 
@@ -187,7 +187,7 @@ def test_real_factory_creates_engine_without_physical_connect(environment, monke
     monkeypatch.setattr(psycopg, "connect", forbidden)
     monkeypatch.setattr(psycopg.Connection, "connect", classmethod(forbidden))
     monkeypatch.setattr(socket.socket, "connect", forbidden)
-    with TestClient(main.app) as client:
+    with TestClient(main.app, base_url="http://127.0.0.1") as client:
         resources = main.app.state._dfm_db_resources
         assert resources is not None
         assert resources[1].kw["autobegin"] is False

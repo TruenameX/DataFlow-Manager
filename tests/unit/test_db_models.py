@@ -280,7 +280,7 @@ def test_fresh_import_has_no_io_or_application_side_effects() -> None:
         assert tuple(app.routes) == registered_before
         assert routes_before == public_routes()
         from fastapi.testclient import TestClient
-        client = TestClient(app)
+        client = TestClient(app, base_url="http://127.0.0.1")
         assert client.get('/health').json() == {'status': 'ok'}
         assert client.get('/api/v1/sources').status_code == 503
         print(json.dumps({'import': 'safe', 'routes': 'unchanged'}))

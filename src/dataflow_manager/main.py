@@ -110,8 +110,11 @@ async def lifespan(application: FastAPI):
             release_access_filter()
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(title="DataFlow Manager", version="0.2.0", lifespan=lifespan)
 app.include_router(router)
+
+from dataflow_manager.api.browser_security import LocalBrowserSecurity
+app.add_middleware(LocalBrowserSecurity)
 
 
 @app.exception_handler(ApiProblem)
@@ -137,3 +140,8 @@ async def http_problem_handler(_request: Request, error: StarletteHTTPException)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# Registered last: API, health and OpenAPI keep their own routing semantics.
+from dataflow_manager.api.frontend import frontend
+app.add_api_route("/{path:path}", frontend, methods=["GET"], include_in_schema=False)

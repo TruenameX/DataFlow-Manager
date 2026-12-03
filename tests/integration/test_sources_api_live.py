@@ -97,7 +97,7 @@ def test_http_crud_crypto_and_independent_units_of_work(task005_real_integration
     caplog.clear()
     sessions = []
     sessions_lock = Lock()
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         resources = app.state._dfm_db_resources
         assert resources is not None
         def observed_factory():
@@ -176,7 +176,7 @@ def test_parallel_http_create_and_rename_keep_unique_names(task005_real_integrat
     from dataflow_manager.main import app
 
     monkeypatch.setenv("DATAFLOW_FERNET_KEY", Fernet.generate_key().decode("ascii"))
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         name = _new_name()
         # The first casefold form remains the ledger key for the second request.
         _record(config, "create_intended", name=name)
@@ -212,7 +212,7 @@ def test_http_conflicting_patch_rolls_back_password_change(task005_real_integrat
     from dataflow_manager.main import app
 
     monkeypatch.setenv("DATAFLOW_FERNET_KEY", Fernet.generate_key().decode("ascii"))
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         first_name, second_name = _new_name(), _new_name()
         first = _create(client, config, first_name)
         second = _create(client, config, second_name)
@@ -236,7 +236,7 @@ def test_patch_not_found_precedes_crypto_and_failed_crypto_releases_lock(task005
     from dataflow_manager.main import app
 
     monkeypatch.setenv("DATAFLOW_FERNET_KEY", Fernet.generate_key().decode("ascii"))
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         created = _create(client, config, _new_name())
         assert created.status_code == 201
         identifier = created.json()["id"]
@@ -291,7 +291,7 @@ def test_patch_holds_row_lock_until_commit_against_concurrent_delete(task005_rea
 
     key = Fernet.generate_key().decode("ascii")
     monkeypatch.setenv("DATAFLOW_FERNET_KEY", key)
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         created = _create(client, config, _new_name())
         assert created.status_code == 201
         identifier = created.json()["id"]

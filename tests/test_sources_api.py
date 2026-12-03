@@ -22,7 +22,7 @@ class FakeEngine:
 def client(monkeypatch):
     import dataflow_manager.main as main
     monkeypatch.setattr(main, "_initialize_database", lambda: (FakeEngine(), object()))
-    with TestClient(app) as test_client:
+    with TestClient(app, base_url="http://127.0.0.1") as test_client:
         yield test_client
 
 

@@ -1,0 +1,19 @@
+{
+  "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+  "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+  "host_port": 52654,
+  "running_identity": "PASS",
+  "final_pg18": "exited",
+  "final_pg14": "stopped",
+  "result": {
+    "scenario": "integration",
+    "returncode": 0,
+    "status": "PASS",
+    "summary": [
+      "22 passed",
+      "1 warning"
+    ],
+    "safe_output": [],
+    "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_integration_66269f446284455186f6742f47928021.log"
+  }
+}

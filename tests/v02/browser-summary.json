@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "startTime": "2026-12-02T13:52:48.963Z",
+    "duration": 13175.535,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "retries": 0,
+  "API": "real FastAPI",
+  "service_database": "PostgreSQL18.6",
+  "target_database": "PostgreSQL14.17 TLS/SCRAM",
+  "mocked_endpoints": false,
+  "screenshots": 56,
+  "coverage": [
+    "CRUD",
+    "wrong_password_failed_actual_category",
+    "policy_denied",
+    "preferences_reload",
+    "dirty_close_cancel",
+    "delete_cancel",
+    "search_filter_sort",
+    "keyboard",
+    "pointer_resize",
+    "output_max_filter_clear",
+    "Host_Origin",
+    "creation_Control_Alt_N"
+  ],
+  "artifact_protection": "owner-only private reports; no trace/video/failure screenshot",
+  "screenshot_readiness": "loaded catalog awaited"
+}

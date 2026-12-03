@@ -1,6 +1,6 @@
 [project]
 name = "dataflow-manager"
-version = "0.1.0"
+version = "0.2.0"
 description = "Trusted local API for PostgreSQL source configurations and connection checks"
 readme = "README.md"
 authors = [

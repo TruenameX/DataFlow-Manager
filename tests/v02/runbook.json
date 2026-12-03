@@ -1,0 +1,4 @@
+{
+  "production_command": "PASS: uvicorn loopback8000, packaged SPA, reserved routes, API503 without config",
+  "development_command": "PASS: npm run dev loopback5173, actual proxy health with Origin/Fetch Metadata"
+}

@@ -1,0 +1,397 @@
+{
+  "numTotalTestSuites": 6,
+  "numPassedTestSuites": 6,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 28,
+  "numPassedTests": 28,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796219482832,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "console behavior"
+          ],
+          "fullName": "console behavior renders actual catalog, search and filter without automatic check",
+          "status": "passed",
+          "title": "renders actual catalog, search and filter without automatic check",
+          "duration": 420.10609899999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "console behavior"
+          ],
+          "fullName": "console behavior persists preferences only, with no session events or credentials",
+          "status": "passed",
+          "title": "persists preferences only, with no session events or credentials",
+          "duration": 1.3026409999999942,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "console behavior"
+          ],
+          "fullName": "console behavior opens one tab per source and confirms dirty form closure",
+          "status": "passed",
+          "title": "opens one tab per source and confirms dirty form closure",
+          "duration": 345.8536100000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "console behavior"
+          ],
+          "fullName": "console behavior does not delete on cancel",
+          "status": "passed",
+          "title": "does not delete on cancel",
+          "duration": 247.71158600000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "console behavior"
+          ],
+          "fullName": "console behavior shows safe API failure without retrying mutations",
+          "status": "passed",
+          "title": "shows safe API failure without retrying mutations",
+          "duration": 35.62304900000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "credential lifecycle and PATCH"
+          ],
+          "fullName": "credential lifecycle and PATCH sends changed fields only and never reads a saved password",
+          "status": "passed",
+          "title": "sends changed fields only and never reads a saved password",
+          "duration": 59.14177000000018,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "credential lifecycle and PATCH"
+          ],
+          "fullName": "credential lifecycle and PATCH changes password explicitly and clears input after rejected request",
+          "status": "passed",
+          "title": "changes password explicitly and clears input after rejected request",
+          "duration": 89.56339499999967,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results deduplicates in-flight checks and marks changed configuration stale",
+          "status": "passed",
+          "title": "deduplicates in-flight checks and marks changed configuration stale",
+          "duration": 1.00381600000037,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results does not resurrect a deleted source on a late response",
+          "status": "passed",
+          "title": "does not resurrect a deleted source on a late response",
+          "duration": 0.6272530000001098,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category authentication_error without retries",
+          "status": "passed",
+          "title": "uses API category authentication_error without retries",
+          "duration": 0.8400090000000091,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category tls_error without retries",
+          "status": "passed",
+          "title": "uses API category tls_error without retries",
+          "duration": 0.5989429999999629,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category network_policy_denied without retries",
+          "status": "passed",
+          "title": "uses API category network_policy_denied without retries",
+          "duration": 0.4711640000000443,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category timeout without retries",
+          "status": "passed",
+          "title": "uses API category timeout without retries",
+          "duration": 0.360779999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category connection_error without retries",
+          "status": "passed",
+          "title": "uses API category connection_error without retries",
+          "duration": 0.34271399999988716,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category dns_error without retries",
+          "status": "passed",
+          "title": "uses API category dns_error without retries",
+          "duration": 0.3166529999998602,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "explicit checks and late results"
+          ],
+          "fullName": "explicit checks and late results uses API category unknown_error without retries",
+          "status": "passed",
+          "title": "uses API category unknown_error without retries",
+          "duration": 0.3361960000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "empty and creation states"
+          ],
+          "fullName": "empty and creation states shows an honest empty catalog and starts a blank form",
+          "status": "passed",
+          "title": "shows an honest empty catalog and starts a blank form",
+          "duration": 66.34152700000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "empty and creation states"
+          ],
+          "fullName": "empty and creation states keeps loading distinct from an empty collection",
+          "status": "passed",
+          "title": "keeps loading distinct from an empty collection",
+          "duration": 23.701906000000236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "empty and creation states"
+          ],
+          "fullName": "empty and creation states validates required fields before creating and opens saved source without checking",
+          "status": "passed",
+          "title": "validates required fields before creating and opens saved source without checking",
+          "duration": 373.64800200000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "empty and creation states"
+          ],
+          "fullName": "empty and creation states does not retry temporary Connection Check operation failures",
+          "status": "passed",
+          "title": "does not retry temporary Connection Check operation failures",
+          "duration": 0.5469269999998687,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "provides a creation shortcut when the browser reserves Ctrl/Cmd Shift N",
+          "status": "passed",
+          "title": "provides a creation shortcut when the browser reserves Ctrl/Cmd Shift N",
+          "duration": 60.593369000000166,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "handles native macOS Option N dead-key for creation without relying on event.key",
+          "status": "passed",
+          "title": "handles native macOS Option N dead-key for creation without relying on event.key",
+          "duration": 51.81935399999975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796219483828,
+      "endTime": 1796219485608.8193,
+      "status": "passed",
+      "message": "",
+      "name": "${REPO_ROOT}/frontend/tests/console.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "REVIEW R1 fixed: router POP confirms and can preserve a dirty form",
+          "status": "passed",
+          "title": "REVIEW R1 fixed: router POP confirms and can preserve a dirty form",
+          "duration": 502.2945189999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "REVIEW R2 fixed: refreshed source prop does not add untouched fields to PATCH",
+          "status": "passed",
+          "title": "REVIEW R2 fixed: refreshed source prop does not add untouched fields to PATCH",
+          "duration": 60.54812100000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "REVIEW R3 fixed: deleting B preserves the dirty form of A",
+          "status": "passed",
+          "title": "REVIEW R3 fixed: deleting B preserves the dirty form of A",
+          "duration": 355.4451570000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "REVIEW R4 fixed: late create response preserves the current workspace",
+          "status": "passed",
+          "title": "REVIEW R4 fixed: late create response preserves the current workspace",
+          "duration": 460.665254,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "REVIEW R4 follow-up fixed: a late create preserves the dirty flag of a newer form",
+          "status": "passed",
+          "title": "REVIEW R4 follow-up fixed: a late create preserves the dirty flag of a newer form",
+          "duration": 588.2067430000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "REVIEW AC6: filters differentiated check states and sorts name/port rows",
+          "status": "passed",
+          "title": "REVIEW AC6: filters differentiated check states and sorts name/port rows",
+          "duration": 320.07083299999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796219483805,
+      "endTime": 1796219486093.0708,
+      "status": "passed",
+      "message": "",
+      "name": "${REPO_ROOT}/frontend/tests/review-reproduction.test.tsx"
+    }
+  ]
+}

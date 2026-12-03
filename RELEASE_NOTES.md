@@ -1,3 +1,45 @@
+**Предрелизная поправка UI Scaling & Readability реализована и проверена; ожидается повторная визуальная проверка владельцем. До неё release commit/tag/push запрещены.** [Галерея до/после](tests/ui_scaling/index.html), [результаты](tests/ui_scaling/REPORT.md). Backend не менялся. Техническая приёмка ниже относится к состоянию до этой UI-поправки.
+
+# DataFlow Manager v0.2.0 — DataOps Console
+
+**ACCEPTED / READY FOR LOCAL RELEASE**, 02.12.2026, trusted local macOS profile. Все 15 обязательных критериев PASS; независимый review рекомендует приёмку. Версия подготовлена на `develop/v0.2`; локальный commit/tag v0.2, push и публикация не выполнялись. Принятый `v0.1.0` / `3da93cf9290b9f3a3ea47392a6689b689350d003` сохранён.
+
+## Что доступно
+Dashboard, Explorer и каталог PostgreSQL, карточка/CRUD/частичный PATCH, явная смена пароля, явный Connection Check, безопасные результаты текущей сессии, вкладки и dirty guards, resizable/collapsible/maximized panels, поиск/фильтрация/сортировка, темы light/dark/system, плотность и локальные preferences, клавиатура и desktop1024–1920.
+
+Frontend React19/TypeScript strict/Vite8, Query5 server state, Zustand только safe preferences/session UI, RHF forms, Lucide. Native dialogs/table и semantic CSS tokens заменяют необязательные UI dependencies. FastAPI раздаёт встроенный static и API с одного origin; отдельный frontend production server не нужен. Backend dependencies не обновлялись (uv.lock только project0.2 metadata).
+
+## Проверка выпуска
+- Backend: **736 passed,21 skipped,2 warnings**; opt-in отдельно **22 passed,1 warning**.
+- Frontend: **28 passed**; реальный browser E2E **PASS**, без API mocks/retries, PG18.6 и PG14.17 TLS/SCRAM, wrong password refusal и policy rejection.
+- Все 7 основных экранов ×2 темы ×4 viewport: **56 screenshots**, фактически просмотрены, +8 contact sheets и [галерея](tests/v02/screenshots/index.html).
+- Clean npm ci, audit0; два идентичных frontend asset manifests; wheel assets match, installed wheel HTTP smoke; sdist без caches/secrets; реальные production8000/dev5173 proxy smoke PASS.
+- Независимый [review APPROVE](tests/v02/REVIEW.md); [матрица15/15](tests/v02/ACCEPTANCE.md), [security](tests/v02/SECURITY.md), [итог](tests/v02/REPORT.md).
+
+## Установка и запуск
+Python 3.12/uv и Node 24 LTS/npm для сборки. Служебная БД, migrations, Fernet key, CA/allowlist и trusted-local permissions готовятся по прежнему [runbook](docs/RELEASE-RUNBOOK.md).
+
+```bash
+uv --cache-dir .uv-cache sync --locked
+npm ci --prefix frontend
+uv --cache-dir .uv-cache run python scripts/build_release.py
+uv --cache-dir .uv-cache build
+uv --cache-dir .uv-cache run uvicorn dataflow_manager.main:app --host 127.0.0.1 --port 8000
+```
+
+Открыть http://127.0.0.1:8000. Dev/test команды, shortcut semantics и воспроизводимость: [runbook v0.2](docs/v0.2/RUNBOOK.md). .npmrc фиксирует workaround npm10 peer resolver; Node 24 установлен только в frontend dev tools. Production wheel содержит frontend, Node в runtime не нужен.
+
+## Безопасность и ограничения
+Только доверенный локальный loopback/same-origin профиль без пользовательской аутентификации. Нет публичного deploy, multi-user, ETL, SQL Workspace, metadata, мониторинга или серверной истории проверок. Same-UID/privileged процесс вне threat model. Проверены macOS 15.7.3/Python 3.12.6/Chromium Playwright; другие платформы/браузеры не объявляются принятыми.
+
+/health — liveness, не readiness БД/ключа/workers. Connection Check относится к одной сохранённой конфигурации и текущей сессии. Серверный classifier не всегда получает SQLSTATE для неверного пароля: UI показывает фактический unknown_error, не придумывает authentication_error. Существующий PATCH без ETag сохраняет last-write semantics для выбранных полей; untouched поля не отправляются.
+
+Пароль не возвращается API, не persist/query-cache/session-output, очищается из формы после завершения/отмены; гарантированное стирание browser memory не обещается. Raw E2E artifacts owner-only; публичные screenshots без заполненного password. Protected PG5432/dataflow_pgdata/TASK004 не использовались. [Реестр ресурсов](docs/v0.2/RESOURCES.md); PG18 exited/PG14 stopped после финального прогона.
+
+---
+
+## Архив release notes v0.1.0
+
 # DataFlow Manager v0.1.0
 
 **RELEASED LOCALLY — 02.12.2026.** Техническая приёмка ACCEPTED. Локальный commit `Release DataFlow Manager v0.1.0` и аннотированный tag `v0.1.0` выполнены по явному разрешению владельца на ветке `master`. Push и публикация не выполнялись. Хеш commit определяется командой `git rev-parse v0.1.0^{commit}`; его нельзя встроить в собственное дерево без изменения этого хеша.

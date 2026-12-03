@@ -46,3 +46,15 @@ tests/release_acceptance/auth_hang.log
 !tests/release_acceptance/dns.log
 !tests/release_acceptance/sandbox.log
 !tests/release_acceptance/baseline_unsandboxed.log
+
+# v0.2 frontend
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+# Browser reports can contain form values on failures; screenshots are taken only without credentials.
+tests/v02/*.private.json
+frontend/.browsers/
+src/dataflow_manager/static/
+.npm-cache/

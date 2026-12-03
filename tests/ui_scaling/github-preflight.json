@@ -1,0 +1,15 @@
+{
+  "branch": "develop/v0.2",
+  "target": "origin/develop/v0.2",
+  "authorization": "owner request 2026-12-03",
+  "release_tag": false,
+  "release_publication": false,
+  "owner_visual_review": "still pending for release",
+  "git_diff_check": "PASS",
+  "high_confidence_secret_scan": "PASS",
+  "runtime_secret_values_checked": 26,
+  "runtime_secret_matches": 0,
+  "frontend_backend_hashes_match_previous_evidence": true,
+  "tests_rerun_in_git_delivery": false,
+  "prior_frontend_passed": 33
+}

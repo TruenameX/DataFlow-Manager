@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "two_frontend_builds_identical": true,
+  "assets_sha256": {
+    "index.html": "781a26b0c79fa59d47349eec1dc4c396984f6b56743d5cf37ba57ea3f9c1073d",
+    "assets/index-DHVAgmTI.js": "b311702bf6164c36d0c4194c7eef759b37e99ebb907c1309d7aa78d4475b442c",
+    "assets/index-BupR8G96.css": "5d16c3a8f076b6e04f00d6a24074a2aea7319ddbf4646ab899f7637167d49611"
+  },
+  "wheel_static_matches": true,
+  "wheel_http_smoke": "PASS",
+  "sdist_no_runtime_secrets_or_caches": true,
+  "backend_dependencies": "unchanged; project metadata version only"
+}

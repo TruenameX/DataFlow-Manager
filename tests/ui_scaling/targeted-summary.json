@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "screenshots": [
+    "extra-1536-125-output",
+    "extra-1536-125-context-menu"
+  ],
+  "metrics": [],
+  "realCRUD": true,
+  "realCheck": true,
+  "HiDPI": "DPR2 CSS heading35px at125%",
+  "pageErrors": []
+}

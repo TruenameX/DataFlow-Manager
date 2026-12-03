@@ -48,7 +48,7 @@ def test_crud_never_admits_check_or_connects_to_saved_target(task005_real_integr
         monkeypatch.setattr(ReadyCheckSupervisor, 'admit', observed_admit)
         identifier = None
         name = 'crud_' + uuid4().hex
-        with TestClient(app) as client:
+        with TestClient(app, base_url="http://127.0.0.1") as client:
             _ledger._record(config, 'create_intended', name=name)
             created = client.post('/api/v1/sources', json={'name': name, 'host': '127.0.0.1', 'port': port,
                 'database': 'synthetic', 'username': 'synthetic', 'password': 'synthetic-network-silence'})

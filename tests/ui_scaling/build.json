@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "frontend_build": "tsc -b && vite build",
+  "wheel_static_matches": true,
+  "backend_sources_and_locks_unchanged": true,
+  "verified_backend_files": 27,
+  "assets_sha256": {
+    "index.html": "7311a2f22eff75c61d4db0733b250640f04021aa6d4da3e6e179116e9618b937",
+    "assets/index-l9sVolZS.css": "124dc48bd9e7336578fdc5acf3c85c77bac69f752d8ffdb34d955871b98d8ced",
+    "assets/index-f2LD83xQ.js": "e88934cdfdd2efc9abc279c61994524f55693b2cea57a6763950ff29fa3bc7d8"
+  }
+}

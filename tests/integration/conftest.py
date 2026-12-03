@@ -120,6 +120,8 @@ def ledger_path(environment):
         raise RuntimeError("TASK005_LEDGER_REJECTED")
     path = Path(value)
     allowed = Path(__file__).parent.resolve()
+    if environment.get("DFM_TEST_LEDGER_PROFILE") == "v02":
+        allowed = (Path(__file__).parents[1] / "v02").resolve()
     if (path.parent.resolve() != allowed or not path.name.startswith("task005_ledger_")
             or not path.name.endswith(".jsonl")):
         raise RuntimeError("TASK005_LEDGER_REJECTED")

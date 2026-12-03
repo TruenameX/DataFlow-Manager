@@ -1,3 +1,67 @@
+# GitHub delivery — 03.12.2026
+
+Владелец прямо распорядился: «Добавь изменения в github». Разрешены обычный commit и push текущих изменений в develop/v0.2 на origin (TruenameX/DataFlow-Manager). Это доставка ветки разработки, не выпуск релиза: master и tag v0.1.0 сохраняются, release tag v0.2.0 и публикация релиза не выполняются. Повторная визуальная проверка владельцем остаётся release gate. Это разрешение заменяет прежний запрет commit/push только для указанной доставки. Фактический commit и remote state определяются Git history/status.
+
+Проверено перед фиксацией: текущие frontend/backend hashes совпали с сохранённым UI evidence; frontend33 passed и build/E2E PASS — ранее выполненные проверки, в этом Git-only цикле тесты не повторялись. git diff --check PASS; secret scan и cross-check26 локальных runtime credential values не нашли совпадений в отправляемых файлах. Игнорируемые credentials, private logs/reports, node_modules, браузеры и build artifacts в commit не входят. Screenshots и санитизированные evidence включены.
+
+# UI Scaling & Readability — готово к визуальной проверке владельцем
+
+**IMPLEMENTED / VERIFIED — OWNER VISUAL REVIEW PENDING.** Дизайн DataOps Console сохранён. До повторной визуальной проверки владельцем не выполнять release commit/tag/push; v0.3 не начинать.
+
+Результат: базовые text16/aux14/table15, headings28/20; icons22/nav24; button40/input42/tab40; table row token46 (actual47); header56/activity60/status36. Scale90/100/110/125/150 default100 + quick125; density compact/standard/comfortable независимо. Legacy preferences сохраняются, отсутствующий scale100. Rem/tokens без transform:scale и без device-specific rules, browser zoom не блокируется.
+
+Проверено: frontend33 passed, production strict TS/Vite build PASS, wheel static match. Реальный CRUD/check PG18/PG14 TLS при125% PASS; all5scales, reload/fresh context, density independence, pointer Explorer/Output, keyboard, tooltip PASS. Full matrix288 principal screenshots (8screens×2themes×3scales×6viewport) просмотрена через12contact sheets + оригиналы laptop125/narrow150/dialog/Output; DPR2 дополнительно. Targeted menu lower-edge test выявил перекрытие toggle — исправлено flip-up, повтор PASS. Всего291 дополнительных PNG,4before samples. Галерея tests/ui_scaling/index.html, отчёт REPORT.md, измерения visual-summary.json, frontend-results/build/integrity/live_results/full-matrix-live-results.json.
+
+Backend/API/dependencies не изменены:27 source/config/lock hashes совпадают с baseline. Полная backend acceptance не повторялась; прежние tests/v02 evidence сохранены. После последнего прогона PG18 exited/PG14 stopped, собственные API/workers/browser и source rows очищены. PG5432/dataflow_pgdata/TASK004 не использовались. Raw diagnostics owner-only в прежнем private stand directory.
+
+Запуск: uv --cache-dir .uv-cache run python scripts/build_release.py, затем uv --cache-dir .uv-cache run uvicorn dataflow_manager.main:app --host 127.0.0.1 --port 8000 (см. docs/v0.2/RUNBOOK.md). В UI: Настройки → Внешний вид → Установить125%. Если API уже работает, после сборки достаточно обновить страницу. Физический MacBook/display comfort оценивает владелец; автоматизация использовала CSS viewports и эмуляцию DPR2.
+
+Следующий шаг: визуальная проверка владельцем на его MacBook. Без неё никакой Git release. Точная спецификация UX/design — docs/v0.2/UI-SCALING.md и SPECIFICATION.md. Текущая ветка develop/v0.2; tagv0.1.0/3da93cf сохранён. Все старые checkpoints ниже — история до этой поправки.
+
+## История
+
+# UI Scaling & Readability — активная поправка v0.2
+
+Владелец принял концепцию Console и запросил увеличение читаемости перед release commit. Backend/API/палитра/навигация не меняются. Текущий статус: IMPLEMENTED / VISUAL VALIDATION. Release commit/tag/push запрещены до повторной визуальной проверки владельцем; v0.3 не начинать.
+
+Сделано: rem/design tokens; body16/aux14/table15/h1 28/h2 20; icons22/nav24; button40/input42/row46/tab40; header56/activity60/status36. Scale90/100/110/125/150 default100, quick125; density compact/standard/comfortable независимо от scale; legacy preferences merge с default100. Панели сохраняют logical baseline units, pointer delta делится на rem factor; responsive effective CSS viewport, native dialog scroll, table scroll/sticky actions. Custom portal tooltips масштабируются.
+
+Frontend regression33passed; production build PASS. Первый real UI E2E PASS сCRUD/check при125%,288screen matrix+HiDPI2, backend PG18 exited/PG14 stopped. После осмотра исправлены пропорции Header brand и ellipsis/full tooltip source names. Второй UI E2E выполняется сactual pixel metrics, fresh-context preferences,90/110 иpointer Output. Evidence только tests/ui_scaling (прежний tests/v02 не перезаписывается). Backend source hashes поtests/ui_scaling/backend-baseline.json совпадают; полная backend acceptance не повторялась.
+
+Следующий шаг: дождаться UI E2E, просмотреть contact sheets/оригиналы обеих тем100/125/150 на6viewport, зафиксировать measured sizes/report, обновить UX/design/CHANGELOG. Передать владельцу gallery «до/после», не выполнять Git release.
+
+## История до поправки UI
+
+# DataFlow Manager v0.2 — финальный checkpoint
+
+**ACCEPTED / READY FOR LOCAL RELEASE · 15/15 PASS · independent APPROVE.** B01–B06 завершены на develop/v0.2. Commit/tag v0.2, push и публикация не выполнялись; v0.1.0/3da93cf9290b9f3a3ea47392a6689b689350d003 и принятые evidence byte-for-byte сохранены.
+
+- Backend:736 passed,21 opt-in skipped,2 warnings; отдельно live integration 22 passed.
+- Frontend:28 passed, в том числе независимые review regressions6, creation shortcut и native macOS Dead-key/physical KeyN.
+- Real browser E2E PASS: FastAPI/PG18.6/PG14.17 TLS/SCRAM, CRUD, password/refusal, policy denied, settings reload, tabs/dirty/delete cancel, search/filter/sort, keyboard/pointer panels/output, Host/Origin. Финальный повтор после физического KeyN завершён PASS (live_results.json); PG18 exited/PG14 stopped.
+-56 основных PNG +8 contact sheets, обе темы и4 viewport; фактически просмотрены, blocking visual defects отсутствуют. Галерея tests/v02/screenshots/index.html. Loaded catalogue дождался данных.
+- Clean npm ci/audit0; uv sync --locked; double build идентичен; wheel static и installed HTTP smoke/sdist checks PASS; точные production8000/dev5173 proxy smoke PASS. dist содержит wheel и sdist0.2.0; Node 24 только build/dev tools, runtime один FastAPI.
+
+Итог: tests/v02/REPORT.md, ACCEPTANCE.md, REVIEW.md, SECURITY.md, build.json, runbook.json, frontend-results.json, backend.xml, integration-summary.json, live_results.json, integrity.json. Run commands: docs/v0.2/RUNBOOK.md и README.md. Решения: docs/v0.2/SPECIFICATION.md. Точный состав: tests/v02/changed-files.txt.
+
+Ресурсы: docs/v0.2/RESOURCES.md/resource-final.json. Только зарегистрированные disposable e401 PG18 и PG14 fixture, fresh UUID TLS overrides; после прогона PG18 exited/PG14 stopped. Protected PG5432/dataflow_pgdata/TASK004 не использовались. Raw diagnostics и full audit private owner-only; browser own UUID rows очищает per-run ledger/finally. Публичный v0.1 ledger сохранён, v0.2 probes отдельным explicit profile.
+
+Ограничения: trusted local macOS 15.7.3/Python 3.12.6/Chromium; без public deployment/auth/multi-user/ETL/SQL/metadata/monitoring/server check history/mobile editor. /health только liveness. API classifier может вернуть unknown_error для неверного пароля; PATCH selected fields last-write без ETag. Browser memory erasure не обещается. Open acceptance blockers отсутствуют.
+
+Следующий шаг: отдельное решение владельца о локальном Git release commit/tag v0.2. Автоматически не commit/push/publish и не начинать v0.3. Сохранять локальные private resources. Исторические checkpoints ниже не меняют текущий итог.
+
+## История контрольных точек
+
+# v0.2 — текущая контрольная точка
+
+Ветка develop/v0.2, baseline v0.1.0/3da93cf. B01–B05 реализованы; B06 завершает финальные проверки. Реальный browser E2E PASS с PG18/PG14 TLS, 56 screenshots просмотрены разработчиком и независимым reviewer; код APPROVE, R1–R5 исправлены. Clean npm ci PASS/audit0; frontend25 passed; double production assets build идентичен; wheel содержит static и прошёл installed HTTP smoke; production8000/dev5173 proxy smoke PASS. Evidence: tests/v02/build.json, runbook.json, live_results.json, REVIEW.md, ACCEPTANCE.md. Повторная финальная backend regression и integration/E2E выполняются после packaging/version metadata; не объявлять окончательную приёмку до их результата.
+
+v0.1 tag и tests/release_acceptance immutable. Дописанный runtime integration ledger сохранён целиком owner-only в private stand dir, delta отдельно tests/v02/task005_ledger_*.jsonl; публичные bytes v0.1 восстановлены. Последующие runs используют явный DFM_TEST_LEDGER_PROFILE=v02. Ресурсы и cleanup: docs/v0.2/RESOURCES.md. PG18/PG14 после последнего E2E остановлены. Commit/push/publish не выполнять.
+
+Следующий шаг: дождаться финальной regression, выполнить tests/v02/run_live.py integration e2e, проверить final build/evidence hash и получить независимый итоговый review; обновить acceptance/changelog/release notes.
+
+## Историческая контрольная точка v0.1.0
+
 # DataFlow Manager v0.1.0 — актуальный checkpoint
 
 **DataFlow Manager v0.1.0 — RELEASED LOCALLY.** Локальный release commit и аннотированный tag `v0.1.0` фиксируют принятый снимок. Push и публикация не выполнялись.
@@ -38,3 +102,18 @@ Production-код не менялся в цикле приёмки: все 23 SH
 Ссылки на реестры выше ведут на переносимый resource inventory. Реальные absolute-path реестры оставлены локально и исключены из релиза; для повторного live запуска используйте локальный реестр после новой attestation. Исторические данные не разрешают запуск на старом порту вслепую. Публичные evidence санитизированы, исходные локальные копии сохранены в игнорируемом owner-only `tests/release_acceptance/.local-originals/`.
 
 Локальная фиксация завершена на ветке `master`. Идентификатор принятого release commit: `git rev-parse v0.1.0^{commit}`. Повторный release commit/tag не требуется. Подготовка следующей версии возможна только по новой задаче; работа над v0.2 не начата.
+
+# v0.2 — активная разработка
+Новый запрос владельца разрешает B01–B06, зависимости, frontend, backend security, изолированные ресурсы и независимый review без промежуточного согласования. Ветка develop/v0.2 создана от 3da93cf; tag v0.1.0 сохранён. Нормативный scope и матрица: docs/v0.2/SPECIFICATION.md. B01 IN PROGRESS, B02–B06 TODO. Новые тесты ещё не запускались; новые ресурсы ещё не создавались. Следующий шаг: установить frontend exact dependencies и реализовать shell/API.
+
+## v0.2 checkpoint B01–B04, 02.12.2026
+Реализация оболочки, design tokens/light/dark/system, strict TS API, CRUD/form/Explorer/catalog/detail, explicit check/session output, tabs/panels/preferences/Dashboard/shortcuts создана. B01–B04 IMPLEMENTED, итоговая acceptance ещё открыта. React 19.3.1, Vite 8.4.1, Query 5.108.4; exact npm lock. Vitest 3 заменён 5.1.2 по audit, audit 0 vulnerabilities; Node 24 установлен только внутри frontend. CSS/native dialog вместо Tailwind/Radix, простой native table вместо TanStack Table (без лишних зависимостей). Backend зависимости не менялись.
+
+B05 IMPLEMENTED: LocalBrowserSecurity ASGI middleware (loopback Host, exact Origin, Sec-Fetch-Site, CSP/security headers), известные SPA маршруты из frontend/dist без перехвата API/health/assets. Tests используют loopback Host вместо testserver без test-only production исключений.
+
+Проверено: production build PASS; frontend 16 passed; backend boundary+HTTP 49 passed; полная регрессия вне sandbox 736 passed/21 opt-in skipped/2 warnings, tests/v02/backend.xml. Sandbox baseline: 724 pass/12 fail (11 bind/process permission + 1 testserver, исправлен). Независимый reviewer выполняет code review; выявленные 3 потери dirty form исправляются/перепроверяются. B06 IN PROGRESS.
+
+Ресурсы: существующий PG18 e401 повторно attest/start для isolated integration (harness tests/v02/run_live.py); защищённые ресурсы не меняются. Chromium скачивается в игнорируемый frontend/.browsers. Новые screenshots/E2E пока не получены. Raw browser reports private/ignored. Следующий шаг: закончить frontend тесты после review fixes, live integration и browser_harness с реальным PG14, просмотреть screenshots и исправить дефекты.
+
+## B06 packaging/runbook checkpoint
+Clean npm ci выполнился успешно (132 packages, audit0). Новый frontend suite25 passed (включая review5), report tests/v02/frontend-results.json. Build validation PASS: scripts/verify_release.py проверил два одинаковых asset manifests, wheel static match, installed-wheel HTTP SPA/health/API, отсутствие cache/secrets в sdist. tests/v02/build.json. Реальные documented production8000/dev5173 proxy smoke PASS, owned process groups закрыты (runbook.json). Backend lock diff: только project0.1→0.2. Финальная regression сейчас выполняется; далее final live integration+E2E (последняя успешная версия до дополнительного policy/pointer/output coverage уже PASS). Новые frontend tests дополняют обязательные сценарии, не меняют acceptance criteria.

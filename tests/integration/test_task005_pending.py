@@ -298,7 +298,7 @@ def test_failed_pre_ping_replacement_and_pg_gate(task005_real_integration, monke
 def test_lifespan_health_and_shutdown(task005_real_integration):
     from fastapi.testclient import TestClient
     from dataflow_manager.main import app
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         resources = app.state._dfm_db_resources
         assert resources is not None
         pool = resources[0].pool

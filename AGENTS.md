@@ -33,3 +33,12 @@ Acceptance evidence and current state: PROJECT_HANDOFF.md and tests/release_acce
 - Communicate in Russian.
 - Explain significant architectural decisions.
 - Summarize changed files and test results.
+
+## Active v0.2 scope
+Owner authorized DataOps Console implementation B01–B06, frontend dependencies, compatible backend browser security/static serving and isolated test infrastructure. Work on develop/v0.2; v0.1.0 tag/evidence immutable. Normative specification and acceptance: docs/v0.2/SPECIFICATION.md. No commit/push/public deployment. Existing protected PostgreSQL resources remain untouched. Frontend: React/strict TypeScript/Vite, local same-origin production.
+
+Status: v0.2 technically ACCEPTED / ready for local release; evidence tests/v02/REPORT.md and ACCEPTANCE.md. Changes remain uncommitted on develop/v0.2; no automatic commit/tag/push/publication. Preserve v0.1.0 and private test resources.
+
+UI Scaling amendment: implemented/verified (tests/ui_scaling/REPORT.md), awaiting owner visual review on their laptop. No release commit/tag/push before that review; do not start v0.3. Backend/API/dependencies unchanged; do not repeat full backend acceptance for this UI-only change.
+
+GitHub delivery authorization (2026-12-03): owner explicitly requested adding the changes to GitHub. Ordinary commit/push of the current implementation to origin develop/v0.2 is authorized, superseding previous commit/push restrictions for this delivery only. Preserve master/v0.1.0; do not create v0.2.0 release tag or publish a release. Owner visual review remains the release gate.

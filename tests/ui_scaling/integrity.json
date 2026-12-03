@@ -1,0 +1,27 @@
+{
+  "backend_unchanged": true,
+  "backend_files_verified": 27,
+  "frontend_sha256": {
+    "frontend/src/app/appearance.ts": "33c3461ae3f1cb8c304697d6d87471c06807b8c9bacf439877b2790ea4f13f02",
+    "frontend/src/app/App.tsx": "bb83cfdfd01283218ef00b6229872e32159d9bfe495123439f47040dcf6326fb",
+    "frontend/src/app/main.tsx": "9e7c89ed8f60214fe4f5e2e9d45717225474a67c7115a95e8be858eb3fa1c748",
+    "frontend/src/features/Settings.tsx": "8e48501df8680bdf278e68522f87b9554cff32295c65929fa3dc0bafa1b51bee",
+    "frontend/src/features/Sources.tsx": "82574281ce9e99bbc6a7c52f4eede4ea9ee7d80783196edb0cfe4bb86337d575",
+    "frontend/src/features/SourceForm.tsx": "77087bfed2f917e063a42605ac635b8bf09fb69a9be2354cb7f7e478fb7a8642",
+    "frontend/src/features/Dashboard.tsx": "03975e2b40f2c8e922a094ab5931fab006e5c6363e18fe3ef58954303b2ca5df",
+    "frontend/src/features/check.ts": "7585eed6c1b86000018d1b4966bdd30818a407d877fa0840115fe88e991d4bc8",
+    "frontend/src/stores/workspace.ts": "e6f4f08f90ca41a2e791367220506ffb82cc1c26a2b889e23bf9d5d1fc569025",
+    "frontend/src/styles/console.css": "993f654c7f9344aa633f15c83fe16d99764a45577a65470ed7db57b24f6cef92",
+    "frontend/src/components/TooltipLayer.tsx": "f251d8af787404c1372604b1dc11f70d8b1da4ecc682d78f7cd05321ca01aa30",
+    "frontend/src/components/ui.tsx": "6d05e1eec61ffa3ae881ec62c4059b15fca3eb704289ff8259dab49bba512725",
+    "frontend/src/api/queries.ts": "1531425537bd664d45676e6db4cf0b4697b2c3c44d6db23efe4364b0789ca81d",
+    "frontend/src/api/client.ts": "efe4614de42723a432d36094e82134820a46ed093d1fe68d32bae5024075bb03"
+  },
+  "latest_live_cleanup": {
+    "PG18": "exited",
+    "PG14": "stopped"
+  },
+  "v010": "3da93cf9290b9f3a3ea47392a6689b689350d003",
+  "release_gate": "OWNER_VISUAL_REVIEW_PENDING",
+  "commit_tag_push": false
+}

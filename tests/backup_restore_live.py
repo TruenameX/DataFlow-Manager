@@ -199,7 +199,7 @@ def main(run_id):
                     if k.startswith("DFM_DB_") or k.startswith("DATAFLOW_"):
                         del os.environ[k]
                 os.environ.update(app_env)
-                with TestClient(app) as client:
+                with TestClient(app, base_url="http://127.0.0.1") as client:
                     path = "/api/v1/sources/" + str(source_id)
                     before = client.get(path)
                     require(before.status_code == 200 and before.json()["name"] == name, "RESTORED_HTTP_GET")

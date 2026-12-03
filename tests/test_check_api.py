@@ -18,7 +18,7 @@ class Engine:
 def client(monkeypatch):
     import dataflow_manager.main as main
     monkeypatch.setattr(main, "_initialize_database", lambda: (Engine(), object()))
-    with TestClient(app) as value:
+    with TestClient(app, base_url="http://127.0.0.1") as value:
         yield value
 
 
@@ -79,7 +79,7 @@ def test_lifespan_policy_is_snapshot(monkeypatch, tmp_path):
     monkeypatch.setenv("DATAFLOW_NETWORK_POLICY", str(policy))
     monkeypatch.setenv("DATAFLOW_SOURCE_CA", str(tmp_path / "ca.pem"))
     monkeypatch.setattr(main, "_initialize_database", lambda: (Engine(), object()))
-    with TestClient(app):
+    with TestClient(app, base_url="http://127.0.0.1"):
         snapshot = app.state._dfm_check_policy
         assert snapshot.entries[0].host == "db.example"
         assert app.state._dfm_check_ca == str(tmp_path / "ca.pem")

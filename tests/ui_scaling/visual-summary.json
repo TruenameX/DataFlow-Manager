@@ -1,0 +1,1272 @@
+{
+  "status": "PASS",
+  "screenshots": [
+    "extra-1536-125-output",
+    "light-1024x768-100-dashboard",
+    "light-1024x768-100-catalog",
+    "light-1024x768-100-detail",
+    "light-1024x768-100-create",
+    "light-1024x768-100-edit",
+    "light-1024x768-100-check",
+    "light-1024x768-100-delete",
+    "light-1024x768-100-settings",
+    "light-1024x768-125-dashboard",
+    "light-1024x768-125-catalog",
+    "light-1024x768-125-detail",
+    "light-1024x768-125-create",
+    "light-1024x768-125-edit",
+    "light-1024x768-125-check",
+    "light-1024x768-125-delete",
+    "light-1024x768-125-settings",
+    "light-1024x768-150-dashboard",
+    "light-1024x768-150-catalog",
+    "light-1024x768-150-detail",
+    "light-1024x768-150-create",
+    "light-1024x768-150-edit",
+    "light-1024x768-150-check",
+    "light-1024x768-150-delete",
+    "light-1024x768-150-settings",
+    "dark-1024x768-100-dashboard",
+    "dark-1024x768-100-catalog",
+    "dark-1024x768-100-detail",
+    "dark-1024x768-100-create",
+    "dark-1024x768-100-edit",
+    "dark-1024x768-100-check",
+    "dark-1024x768-100-delete",
+    "dark-1024x768-100-settings",
+    "dark-1024x768-125-dashboard",
+    "dark-1024x768-125-catalog",
+    "dark-1024x768-125-detail",
+    "dark-1024x768-125-create",
+    "dark-1024x768-125-edit",
+    "dark-1024x768-125-check",
+    "dark-1024x768-125-delete",
+    "dark-1024x768-125-settings",
+    "dark-1024x768-150-dashboard",
+    "dark-1024x768-150-catalog",
+    "dark-1024x768-150-detail",
+    "dark-1024x768-150-create",
+    "dark-1024x768-150-edit",
+    "dark-1024x768-150-check",
+    "dark-1024x768-150-delete",
+    "dark-1024x768-150-settings",
+    "light-1280x800-100-dashboard",
+    "light-1280x800-100-catalog",
+    "light-1280x800-100-detail",
+    "light-1280x800-100-create",
+    "light-1280x800-100-edit",
+    "light-1280x800-100-check",
+    "light-1280x800-100-delete",
+    "light-1280x800-100-settings",
+    "light-1280x800-125-dashboard",
+    "light-1280x800-125-catalog",
+    "light-1280x800-125-detail",
+    "light-1280x800-125-create",
+    "light-1280x800-125-edit",
+    "light-1280x800-125-check",
+    "light-1280x800-125-delete",
+    "light-1280x800-125-settings",
+    "light-1280x800-150-dashboard",
+    "light-1280x800-150-catalog",
+    "light-1280x800-150-detail",
+    "light-1280x800-150-create",
+    "light-1280x800-150-edit",
+    "light-1280x800-150-check",
+    "light-1280x800-150-delete",
+    "light-1280x800-150-settings",
+    "dark-1280x800-100-dashboard",
+    "dark-1280x800-100-catalog",
+    "dark-1280x800-100-detail",
+    "dark-1280x800-100-create",
+    "dark-1280x800-100-edit",
+    "dark-1280x800-100-check",
+    "dark-1280x800-100-delete",
+    "dark-1280x800-100-settings",
+    "dark-1280x800-125-dashboard",
+    "dark-1280x800-125-catalog",
+    "dark-1280x800-125-detail",
+    "dark-1280x800-125-create",
+    "dark-1280x800-125-edit",
+    "dark-1280x800-125-check",
+    "dark-1280x800-125-delete",
+    "dark-1280x800-125-settings",
+    "dark-1280x800-150-dashboard",
+    "dark-1280x800-150-catalog",
+    "dark-1280x800-150-detail",
+    "dark-1280x800-150-create",
+    "dark-1280x800-150-edit",
+    "dark-1280x800-150-check",
+    "dark-1280x800-150-delete",
+    "dark-1280x800-150-settings",
+    "light-1440x900-100-dashboard",
+    "light-1440x900-100-catalog",
+    "light-1440x900-100-detail",
+    "light-1440x900-100-create",
+    "light-1440x900-100-edit",
+    "light-1440x900-100-check",
+    "light-1440x900-100-delete",
+    "light-1440x900-100-settings",
+    "light-1440x900-125-dashboard",
+    "light-1440x900-125-catalog",
+    "light-1440x900-125-detail",
+    "light-1440x900-125-create",
+    "light-1440x900-125-edit",
+    "light-1440x900-125-check",
+    "light-1440x900-125-delete",
+    "light-1440x900-125-settings",
+    "light-1440x900-150-dashboard",
+    "light-1440x900-150-catalog",
+    "light-1440x900-150-detail",
+    "light-1440x900-150-create",
+    "light-1440x900-150-edit",
+    "light-1440x900-150-check",
+    "light-1440x900-150-delete",
+    "light-1440x900-150-settings",
+    "dark-1440x900-100-dashboard",
+    "dark-1440x900-100-catalog",
+    "dark-1440x900-100-detail",
+    "dark-1440x900-100-create",
+    "dark-1440x900-100-edit",
+    "dark-1440x900-100-check",
+    "dark-1440x900-100-delete",
+    "dark-1440x900-100-settings",
+    "dark-1440x900-125-dashboard",
+    "dark-1440x900-125-catalog",
+    "dark-1440x900-125-detail",
+    "dark-1440x900-125-create",
+    "dark-1440x900-125-edit",
+    "dark-1440x900-125-check",
+    "dark-1440x900-125-delete",
+    "dark-1440x900-125-settings",
+    "dark-1440x900-150-dashboard",
+    "dark-1440x900-150-catalog",
+    "dark-1440x900-150-detail",
+    "dark-1440x900-150-create",
+    "dark-1440x900-150-edit",
+    "dark-1440x900-150-check",
+    "dark-1440x900-150-delete",
+    "dark-1440x900-150-settings",
+    "light-1536x960-100-dashboard",
+    "light-1536x960-100-catalog",
+    "light-1536x960-100-detail",
+    "light-1536x960-100-create",
+    "light-1536x960-100-edit",
+    "light-1536x960-100-check",
+    "light-1536x960-100-delete",
+    "light-1536x960-100-settings",
+    "light-1536x960-125-dashboard",
+    "light-1536x960-125-catalog",
+    "light-1536x960-125-detail",
+    "light-1536x960-125-create",
+    "light-1536x960-125-edit",
+    "light-1536x960-125-check",
+    "light-1536x960-125-delete",
+    "light-1536x960-125-settings",
+    "light-1536x960-150-dashboard",
+    "light-1536x960-150-catalog",
+    "light-1536x960-150-detail",
+    "light-1536x960-150-create",
+    "light-1536x960-150-edit",
+    "light-1536x960-150-check",
+    "light-1536x960-150-delete",
+    "light-1536x960-150-settings",
+    "dark-1536x960-100-dashboard",
+    "dark-1536x960-100-catalog",
+    "dark-1536x960-100-detail",
+    "dark-1536x960-100-create",
+    "dark-1536x960-100-edit",
+    "dark-1536x960-100-check",
+    "dark-1536x960-100-delete",
+    "dark-1536x960-100-settings",
+    "dark-1536x960-125-dashboard",
+    "dark-1536x960-125-catalog",
+    "dark-1536x960-125-detail",
+    "dark-1536x960-125-create",
+    "dark-1536x960-125-edit",
+    "dark-1536x960-125-check",
+    "dark-1536x960-125-delete",
+    "dark-1536x960-125-settings",
+    "dark-1536x960-150-dashboard",
+    "dark-1536x960-150-catalog",
+    "dark-1536x960-150-detail",
+    "dark-1536x960-150-create",
+    "dark-1536x960-150-edit",
+    "dark-1536x960-150-check",
+    "dark-1536x960-150-delete",
+    "dark-1536x960-150-settings",
+    "light-1792x1120-100-dashboard",
+    "light-1792x1120-100-catalog",
+    "light-1792x1120-100-detail",
+    "light-1792x1120-100-create",
+    "light-1792x1120-100-edit",
+    "light-1792x1120-100-check",
+    "light-1792x1120-100-delete",
+    "light-1792x1120-100-settings",
+    "light-1792x1120-125-dashboard",
+    "light-1792x1120-125-catalog",
+    "light-1792x1120-125-detail",
+    "light-1792x1120-125-create",
+    "light-1792x1120-125-edit",
+    "light-1792x1120-125-check",
+    "light-1792x1120-125-delete",
+    "light-1792x1120-125-settings",
+    "light-1792x1120-150-dashboard",
+    "light-1792x1120-150-catalog",
+    "light-1792x1120-150-detail",
+    "light-1792x1120-150-create",
+    "light-1792x1120-150-edit",
+    "light-1792x1120-150-check",
+    "light-1792x1120-150-delete",
+    "light-1792x1120-150-settings",
+    "dark-1792x1120-100-dashboard",
+    "dark-1792x1120-100-catalog",
+    "dark-1792x1120-100-detail",
+    "dark-1792x1120-100-create",
+    "dark-1792x1120-100-edit",
+    "dark-1792x1120-100-check",
+    "dark-1792x1120-100-delete",
+    "dark-1792x1120-100-settings",
+    "dark-1792x1120-125-dashboard",
+    "dark-1792x1120-125-catalog",
+    "dark-1792x1120-125-detail",
+    "dark-1792x1120-125-create",
+    "dark-1792x1120-125-edit",
+    "dark-1792x1120-125-check",
+    "dark-1792x1120-125-delete",
+    "dark-1792x1120-125-settings",
+    "dark-1792x1120-150-dashboard",
+    "dark-1792x1120-150-catalog",
+    "dark-1792x1120-150-detail",
+    "dark-1792x1120-150-create",
+    "dark-1792x1120-150-edit",
+    "dark-1792x1120-150-check",
+    "dark-1792x1120-150-delete",
+    "dark-1792x1120-150-settings",
+    "light-1920x1080-100-dashboard",
+    "light-1920x1080-100-catalog",
+    "light-1920x1080-100-detail",
+    "light-1920x1080-100-create",
+    "light-1920x1080-100-edit",
+    "light-1920x1080-100-check",
+    "light-1920x1080-100-delete",
+    "light-1920x1080-100-settings",
+    "light-1920x1080-125-dashboard",
+    "light-1920x1080-125-catalog",
+    "light-1920x1080-125-detail",
+    "light-1920x1080-125-create",
+    "light-1920x1080-125-edit",
+    "light-1920x1080-125-check",
+    "light-1920x1080-125-delete",
+    "light-1920x1080-125-settings",
+    "light-1920x1080-150-dashboard",
+    "light-1920x1080-150-catalog",
+    "light-1920x1080-150-detail",
+    "light-1920x1080-150-create",
+    "light-1920x1080-150-edit",
+    "light-1920x1080-150-check",
+    "light-1920x1080-150-delete",
+    "light-1920x1080-150-settings",
+    "dark-1920x1080-100-dashboard",
+    "dark-1920x1080-100-catalog",
+    "dark-1920x1080-100-detail",
+    "dark-1920x1080-100-create",
+    "dark-1920x1080-100-edit",
+    "dark-1920x1080-100-check",
+    "dark-1920x1080-100-delete",
+    "dark-1920x1080-100-settings",
+    "dark-1920x1080-125-dashboard",
+    "dark-1920x1080-125-catalog",
+    "dark-1920x1080-125-detail",
+    "dark-1920x1080-125-create",
+    "dark-1920x1080-125-edit",
+    "dark-1920x1080-125-check",
+    "dark-1920x1080-125-delete",
+    "dark-1920x1080-125-settings",
+    "dark-1920x1080-150-dashboard",
+    "dark-1920x1080-150-catalog",
+    "dark-1920x1080-150-detail",
+    "dark-1920x1080-150-create",
+    "dark-1920x1080-150-edit",
+    "dark-1920x1080-150-check",
+    "dark-1920x1080-150-delete",
+    "dark-1920x1080-150-settings"
+  ],
+  "metrics": [
+    {
+      "kind": "table",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1536,
+        960
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1536,
+        960
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1536,
+        960
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1536,
+        960
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1536,
+        960
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1536,
+        960
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1536,
+        960
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1536,
+        960
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1536,
+        960
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1536,
+        960
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1536,
+        960
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1536,
+        960
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1792,
+        1120
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1792,
+        1120
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1792,
+        1120
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1792,
+        1120
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1792,
+        1120
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1792,
+        1120
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1792,
+        1120
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1792,
+        1120
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1792,
+        1120
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1792,
+        1120
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1792,
+        1120
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1792,
+        1120
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": "1",
+      "table": "15px",
+      "row": 47,
+      "tab": 40,
+      "status": "14px",
+      "body": "16px"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "scale": "1",
+      "root": "16px",
+      "heading": "28px",
+      "button": 40,
+      "icon": 22,
+      "header": 56,
+      "activity": 60
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": "1.25",
+      "table": "18.75px",
+      "row": 58.5,
+      "tab": 50,
+      "status": "17.5px",
+      "body": "20px"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "scale": "1.25",
+      "root": "20px",
+      "heading": "35px",
+      "button": 50,
+      "icon": 27.5,
+      "header": 70,
+      "activity": 75
+    },
+    {
+      "kind": "table",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": "1.5",
+      "table": "22.5px",
+      "row": 70,
+      "tab": 60,
+      "status": "21px",
+      "body": "24px"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "scale": "1.5",
+      "root": "24px",
+      "heading": "42px",
+      "button": 60,
+      "icon": 33,
+      "header": 84,
+      "activity": 90
+    }
+  ],
+  "realCRUD": true,
+  "realCheck": true,
+  "HiDPI": "DPR2 CSS heading35px at125%",
+  "pageErrors": []
+}

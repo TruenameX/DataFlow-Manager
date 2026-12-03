@@ -1,0 +1,28 @@
+{
+  "run_id": "e401f3ef1f594977801e4ce6c0321c85",
+  "container_id": "413a0ab17cb04c27ce971872d59764ab3db700cdd44b885be24a215f0b501aca",
+  "host_port": 52969,
+  "initial_pg18": "exited",
+  "initial_pg14": "stopped",
+  "results": [
+    {
+      "scenario": "e2e",
+      "returncode": 0,
+      "status": "PASS",
+      "summary": [],
+      "safe_output": [
+        "PASS browser E2E real FastAPI/PG18/PG14",
+        "PASS real production HTTP + PG18 + PG14 TLS; success/wrong/PATCH/no-SQL; first_check_seconds=0.065"
+      ],
+      "private_log": "${REPO_ROOT}/tests/integration/.pg18_e401f3ef1f594977801e4ce6c0321c85/release_e2e_469726cf08c04d3e92cca6ba8037b89b.log"
+    }
+  ],
+  "previous_endpoint": {
+    "host_port": 52916,
+    "server_address": "172.20.0.2"
+  },
+  "server_address": "172.20.0.2",
+  "running_identity": "PASS",
+  "final_pg18": "exited",
+  "final_pg14": "stopped"
+}
