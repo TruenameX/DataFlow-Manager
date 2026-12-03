@@ -4,7 +4,7 @@ import { categories, type CheckCode } from "../../src/api/client";
 const password = process.env.DFM_E2E_TARGET_PASSWORD!;
 const targetPort = Number(process.env.DFM_E2E_TARGET_PORT);
 const stamp = Date.now();
-const name = `Browser ${stamp}`;
+const name = process.env.DFM_E2E_SOURCE_NAME ?? `Browser ${stamp}`;
 test("real PostgreSQL workspace, credentials, security and screenshots", async ({
   page,
   request,
@@ -151,45 +151,47 @@ test("real PostgreSQL workspace, credentials, security and screenshots", async (
       .selectOption("standard");
     // All principal screens in both themes and desktop viewport profiles. Forms are empty.
     console.log("E2E phase screenshots");
-    for (const theme of ["light", "dark"]) {
-      await page.goto("/settings");
-      await page.getByLabel("Тема", { exact: true }).selectOption(theme);
-      for (const size of [
-        { width: 1920, height: 1080 },
-        { width: 1440, height: 900 },
-        { width: 1280, height: 800 },
-        { width: 1024, height: 800 },
-      ]) {
-        await page.setViewportSize(size);
-        for (const [screen, path] of [
-          ["dashboard", "/"],
-          ["catalog", "/sources"],
-          ["detail", `/sources/${id}`],
-          ["settings", "/settings"],
-          ["create", "/sources/new"],
-          ["edit", `/sources/${id}`],
-          ["check", `/sources/${id}`],
+    if (!process.env.DFM_E2E_SKIP_SCREENSHOTS) {
+      for (const theme of ["light", "dark"]) {
+        await page.goto("/settings");
+        await page.getByLabel("Тема", { exact: true }).selectOption(theme);
+        for (const size of [
+          { width: 1920, height: 1080 },
+          { width: 1440, height: 900 },
+          { width: 1280, height: 800 },
+          { width: 1024, height: 800 },
         ]) {
-          await page.goto(path);
-          await expect(page.locator("h1")).toBeVisible();
-          if (screen === "edit")
-            await page
-              .getByRole("button", {
-                name: `Редактировать ${name} edited`,
-                exact: true,
-              })
-              .click();
-          if (screen === "check")
-            await page
-              .getByRole("tab", { name: "Connection Check", exact: true })
-              .click();
-          if (screen === "catalog")
-            await expect(page.getByLabel("Поиск в каталоге")).toBeVisible();
-          if (screen === "catalog")
-            await expect(page.locator("tbody tr").first()).toBeVisible();
-          await page.screenshot({
-            path: `../tests/v02/screenshots/${theme}-${size.width}-${screen}.png`,
-          });
+          await page.setViewportSize(size);
+          for (const [screen, path] of [
+            ["dashboard", "/"],
+            ["catalog", "/sources"],
+            ["detail", `/sources/${id}`],
+            ["settings", "/settings"],
+            ["create", "/sources/new"],
+            ["edit", `/sources/${id}`],
+            ["check", `/sources/${id}`],
+          ]) {
+            await page.goto(path);
+            await expect(page.locator("h1")).toBeVisible();
+            if (screen === "edit")
+              await page
+                .getByRole("button", {
+                  name: `Редактировать ${name} edited`,
+                  exact: true,
+                })
+                .click();
+            if (screen === "check")
+              await page
+                .getByRole("tab", { name: "Connection Check", exact: true })
+                .click();
+            if (screen === "catalog")
+              await expect(page.getByLabel("Поиск в каталоге")).toBeVisible();
+            if (screen === "catalog")
+              await expect(page.locator("tbody tr").first()).toBeVisible();
+            await page.screenshot({
+              path: `../tests/v02/screenshots/${theme}-${size.width}-${screen}.png`,
+            });
+          }
         }
       }
     }

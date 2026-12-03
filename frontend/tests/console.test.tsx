@@ -88,6 +88,7 @@ describe("console behavior", () => {
       await screen.findByRole("button", { name: "Удалить Warehouse" }),
     );
     expect(screen.getByText(/Внешняя PostgreSQL/)).toBeVisible();
+    expect(screen.getByText(/сохранённые снимки метаданных/)).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Отмена" }));
     expect(remove).not.toHaveBeenCalled();
   });

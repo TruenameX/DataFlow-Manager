@@ -1,0 +1,24 @@
+{
+  "run_id": "a951449dda4648f9b867e7b223788255",
+  "container_id": "b4cfc8a7ad7b5f68375aca3aa0814714da9c5f8675dddd6d1e5dc1562a94d1f8",
+  "container": "dfm_pg18_a951449dda4648f9b867e7b223788255",
+  "network": "dfm_pg18_a951449dda4648f9b867e7b223788255_net",
+  "volume": "dfm_pg18_a951449dda4648f9b867e7b223788255_vol",
+  "image_id": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+  "database": "task005_a951449dda4648f9b867e7b223788255",
+  "host_port": 59565,
+  "server_address": "172.21.0.2",
+  "metadata_revision": "0003_metadata_snapshots",
+  "status": "exited",
+  "host_binding": "127.0.0.1 dynamic;5432 excluded",
+  "private_registry": "tests/integration/pg18_resources_a951449dda4648f9b867e7b223788255.json",
+  "purpose": "v03 new isolated service PG18.6 / metadata target",
+  "pg14": {
+    "path": "tests/spike003_86d346a49a7e493a8e200143e77f401d",
+    "version": "14.17",
+    "status": "stopped",
+    "retained_configuration_changed": false,
+    "fixture_scope": "fresh UUID schemas/reader role removed; fresh owner-only TLS overrides"
+  },
+  "protected_resources_touched": false
+}

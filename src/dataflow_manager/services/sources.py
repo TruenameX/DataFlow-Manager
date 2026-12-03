@@ -19,7 +19,7 @@ from dataflow_manager.security.crypto import CryptoError
 class ServiceError(RuntimeError):
     """A fixed public classification; exception context is not safe to log."""
 
-    _CODES = frozenset(("source_not_found", "source_name_conflict", "operation_unavailable", "internal_error", "validation_error"))
+    _CODES = frozenset(("source_not_found", "source_name_conflict", "operation_unavailable", "internal_error", "validation_error", "metadata_conflict", "snapshot_not_found", "retention_limit"))
 
     def __init__(self, code: str):
         if type(code) is not str or code not in self._CODES:

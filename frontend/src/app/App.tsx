@@ -9,6 +9,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import {
   Database,
+  LibraryBig,
   LayoutDashboard,
   Settings as SettingsIcon,
   Search,
@@ -45,13 +46,19 @@ import { Dashboard } from "../features/Dashboard";
 import { Settings } from "../features/Settings";
 import { runCheck } from "../features/check";
 
+import { MetadataExplorer } from "../features/metadata/Explorer";
+import { MetadataWorkspace } from "../features/metadata/Workspace";
+import { useMetadata } from "../features/metadata/store";
+
 export function App() {
+  const metadata = useMetadata();
   const p = usePreferences();
   const session = useSession();
   const sources = useSources();
   const navigate = useNavigate();
   const location = useLocation();
   const narrow = useAppearance(p);
+  const inMetadata = location.pathname === "/metadata";
   const [globalSearch, setGlobalSearch] = useState("");
   const [explorerSearch, setExplorerSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -238,6 +245,9 @@ export function App() {
       }
     }
     const id = remove.id;
+    metadata.tabs
+      .filter((t) => t.source === id)
+      .forEach((t) => metadata.close(t.key));
     session.forget(id);
     session.close(id);
     queryClient.removeQueries({ queryKey: ["source", id] });
@@ -359,6 +369,7 @@ export function App() {
           {[
             { path: "/", icon: LayoutDashboard, label: "Обзор" },
             { path: "/sources", icon: Database, label: "Источники данных" },
+            { path: "/metadata", icon: LibraryBig, label: "Метаданные" },
             { path: "/settings", icon: SettingsIcon, label: "Настройки" },
           ].map(({ path, icon: Icon, label }) => (
             <button
@@ -395,115 +406,127 @@ export function App() {
               onClick={() => p.set({ explorer: false })}
             />
             <aside className="explorer">
-              <div className="panel-title">
-                <strong>ИСТОЧНИКИ</strong>
-                <div className="actions">
-                  <IconButton
-                    icon={Plus}
-                    label="Создать источник"
-                    onClick={create}
-                  />
-                  <IconButton
-                    icon={PanelLeftClose}
-                    label="Свернуть Explorer"
-                    onClick={() => p.set({ explorer: false })}
-                  />
-                </div>
-              </div>
-              <div className="explorer-search">
-                <Search size={14} />
-                <input
-                  aria-label="Поиск Explorer"
-                  placeholder="Фильтр источников…"
-                  value={explorerSearch}
-                  onChange={(e) => setExplorerSearch(e.target.value)}
-                />
-              </div>
-              <div className="explorer-section">
-                <ChevronDown size={14} />
-                PostgreSQL<span>{sources.data?.length ?? "—"}</span>
-              </div>
-              <div className="explorer-list">
-                {sources.isPending ? (
-                  <p className="muted">Загрузка…</p>
-                ) : sources.isError ? (
-                  <p className="muted">Каталог недоступен</p>
-                ) : list.length ? (
-                  list.map((s) => (
-                    <div
-                      className={`explorer-item ${active === s.id ? "selected" : ""}`}
-                      key={s.id}
-                    >
-                      <button
-                        className="explorer-open"
-                        data-tooltip={s.name + " · " + s.host}
-                        onClick={() => open(s.id)}
-                      >
-                        <Database size={17} />
-                        <span>
-                          <strong>{s.name}</strong>
-                          <small>
-                            {s.host}:{s.port}
-                          </small>
-                        </span>
-                      </button>
-                      <details
-                        className="context-menu"
-                        onToggle={(e) => {
-                          const details = e.currentTarget;
-                          if (!details.open) return;
-                          const menu = details.querySelector("div");
-                          if (!menu) return;
-                          const anchor = details.getBoundingClientRect();
-                          const box = menu.getBoundingClientRect();
-                          menu.style.left =
-                            Math.max(
-                              8,
-                              Math.min(
-                                anchor.right - box.width,
-                                window.innerWidth - box.width - 8,
-                              ),
-                            ) + "px";
-                          menu.style.top =
-                            Math.max(
-                              8,
-                              Math.min(
-                                anchor.bottom + box.height + 8 <=
-                                  window.innerHeight
-                                  ? anchor.bottom + 4
-                                  : anchor.top - box.height - 4,
-                                window.innerHeight - box.height - 8,
-                              ),
-                            ) + "px";
-                        }}
-                        onClick={(e) => {
-                          if ((e.target as Element).closest("button"))
-                            e.currentTarget.open = false;
-                        }}
-                      >
-                        <summary aria-label={`Меню ${s.name}`}>⋯</summary>
-                        <div>
-                          <button onClick={() => open(s.id)}>Открыть</button>
-                          <button onClick={() => edit(s)}>Редактировать</button>
-                          <button onClick={() => void runCheck(s)}>
-                            Connection Check
-                          </button>
-                          <button onClick={() => setRemove(s)}>Удалить</button>
-                        </div>
-                      </details>
-                      <div className="explorer-status">
-                        <Status source={s} />
-                      </div>
+              {inMetadata ? (
+                <MetadataExplorer />
+              ) : (
+                <>
+                  <div className="panel-title">
+                    <strong>ИСТОЧНИКИ</strong>
+                    <div className="actions">
+                      <IconButton
+                        icon={Plus}
+                        label="Создать источник"
+                        onClick={create}
+                      />
+                      <IconButton
+                        icon={PanelLeftClose}
+                        label="Свернуть Explorer"
+                        onClick={() => p.set({ explorer: false })}
+                      />
                     </div>
-                  ))
-                ) : (
-                  <p className="muted">Источники не найдены</p>
-                )}
-              </div>
-              <div className="explorer-bottom">
-                <Database size={14} />
-                Конфигурации · PostgreSQL
-              </div>
+                  </div>
+                  <div className="explorer-search">
+                    <Search size={14} />
+                    <input
+                      aria-label="Поиск Explorer"
+                      placeholder="Фильтр источников…"
+                      value={explorerSearch}
+                      onChange={(e) => setExplorerSearch(e.target.value)}
+                    />
+                  </div>
+                  <div className="explorer-section">
+                    <ChevronDown size={14} />
+                    PostgreSQL<span>{sources.data?.length ?? "—"}</span>
+                  </div>
+                  <div className="explorer-list">
+                    {sources.isPending ? (
+                      <p className="muted">Загрузка…</p>
+                    ) : sources.isError ? (
+                      <p className="muted">Каталог недоступен</p>
+                    ) : list.length ? (
+                      list.map((s) => (
+                        <div
+                          className={`explorer-item ${active === s.id ? "selected" : ""}`}
+                          key={s.id}
+                        >
+                          <button
+                            className="explorer-open"
+                            data-tooltip={s.name + " · " + s.host}
+                            onClick={() => open(s.id)}
+                          >
+                            <Database size={17} />
+                            <span>
+                              <strong>{s.name}</strong>
+                              <small>
+                                {s.host}:{s.port}
+                              </small>
+                            </span>
+                          </button>
+                          <details
+                            className="context-menu"
+                            onToggle={(e) => {
+                              const details = e.currentTarget;
+                              if (!details.open) return;
+                              const menu = details.querySelector("div");
+                              if (!menu) return;
+                              const anchor = details.getBoundingClientRect();
+                              const box = menu.getBoundingClientRect();
+                              menu.style.left =
+                                Math.max(
+                                  8,
+                                  Math.min(
+                                    anchor.right - box.width,
+                                    window.innerWidth - box.width - 8,
+                                  ),
+                                ) + "px";
+                              menu.style.top =
+                                Math.max(
+                                  8,
+                                  Math.min(
+                                    anchor.bottom + box.height + 8 <=
+                                      window.innerHeight
+                                      ? anchor.bottom + 4
+                                      : anchor.top - box.height - 4,
+                                    window.innerHeight - box.height - 8,
+                                  ),
+                                ) + "px";
+                            }}
+                            onClick={(e) => {
+                              if ((e.target as Element).closest("button"))
+                                e.currentTarget.open = false;
+                            }}
+                          >
+                            <summary aria-label={`Меню ${s.name}`}>⋯</summary>
+                            <div>
+                              <button onClick={() => open(s.id)}>
+                                Открыть
+                              </button>
+                              <button onClick={() => edit(s)}>
+                                Редактировать
+                              </button>
+                              <button onClick={() => void runCheck(s)}>
+                                Connection Check
+                              </button>
+                              <button onClick={() => setRemove(s)}>
+                                Удалить
+                              </button>
+                            </div>
+                          </details>
+                          <div className="explorer-status">
+                            <Status source={s} />
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="muted">Источники не найдены</p>
+                    )}
+                  </div>
+                  <div className="explorer-bottom">
+                    <Database size={14} />
+                    Конфигурации · PostgreSQL
+                  </div>
+                </>
+              )}
             </aside>
             <div
               className="separator vertical"
@@ -535,23 +558,31 @@ export function App() {
         <main className="main-column">
           <div className="workspace-tabs">
             <button
-              className={!active ? "active" : ""}
-              onClick={() =>
+              className={
+                !active && (!inMetadata || !metadata.active) ? "active" : ""
+              }
+              onClick={() => {
+                if (inMetadata) {
+                  metadata.selectSnapshot(metadata.snapshot);
+                  return;
+                }
                 go(
                   location.pathname === "/settings"
                     ? "/settings"
                     : location.pathname === "/"
                       ? "/"
                       : "/sources",
-                )
-              }
+                );
+              }}
             >
               <Database size={14} />
-              {location.pathname === "/settings"
-                ? "Настройки"
-                : location.pathname === "/"
-                  ? "Обзор"
-                  : "Каталог"}
+              {inMetadata
+                ? "Метаданные"
+                : location.pathname === "/settings"
+                  ? "Настройки"
+                  : location.pathname === "/"
+                    ? "Обзор"
+                    : "Каталог"}
             </button>
             {session.tabs.map((id) => (
               <div
@@ -576,6 +607,23 @@ export function App() {
                 />
               </div>
             ))}
+            {inMetadata &&
+              metadata.tabs.map((tab) => (
+                <div
+                  className={`object-tab ${metadata.active === tab.key ? "active" : ""}`}
+                  key={tab.key}
+                >
+                  <button onClick={() => metadata.open(tab)}>
+                    <LibraryBig />
+                    <span>{tab.name}</span>
+                  </button>
+                  <IconButton
+                    icon={X}
+                    label={"Закрыть объект " + tab.name}
+                    onClick={() => metadata.close(tab.key)}
+                  />
+                </div>
+              ))}
             <div className="tabs-spacer" />
             {!p.explorer && (
               <IconButton
@@ -640,6 +688,7 @@ export function App() {
                 }
               />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/metadata" element={<MetadataWorkspace />} />
               <Route
                 path="*"
                 element={
@@ -761,7 +810,7 @@ export function App() {
           Результаты{" "}
           {p.output ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
         </button>
-        <span>v0.2.0</span>
+        <span>v0.3.0</span>
       </footer>
       {(pending || blocker.state === "blocked") && (
         <Dialog
@@ -810,8 +859,8 @@ export function App() {
             Удалить источник <strong>{remove.name}</strong>?
           </p>
           <p className="muted">
-            Удаляется только конфигурация DataFlow Manager. Внешняя PostgreSQL и
-            её данные не удаляются.
+            Удаляются конфигурация DataFlow Manager и все её сохранённые снимки
+            метаданных. Внешняя PostgreSQL и её данные не удаляются.
           </p>
           {deleteError !== undefined && <ErrorBox error={deleteError} />}
           <div className="form-actions">

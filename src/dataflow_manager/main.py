@@ -14,6 +14,8 @@ from dataflow_manager.api.routes import ApiProblem, problem_response, router
 from dataflow_manager.api.access_log import acquire_access_filter, release_access_filter
 from dataflow_manager.security.ready_supervisor import ReadyCheckSupervisor
 from dataflow_manager.security.network_policy import load_network_policy, PolicyConfigurationError
+from dataflow_manager.metadata.service import CollectionJobs
+from dataflow_manager.metadata.api import router as metadata_router
 
 
 def _diagnose(code: str) -> None:
@@ -58,6 +60,7 @@ async def lifespan(application: FastAPI):
     application.state._dfm_check_policy = None
     application.state._dfm_check_ca = None
     application.state._dfm_check_supervisor = None
+    application.state._dfm_metadata_jobs = CollectionJobs()
     resources = None
     supervisor = None
     try:
@@ -91,6 +94,10 @@ async def lifespan(application: FastAPI):
         yield
     finally:
         try:
+            await application.state._dfm_metadata_jobs.shutdown()
+        except Exception:
+            _diagnose('METADATA_SHUTDOWN_FAILED')
+        try:
             if supervisor is not None:
                 await supervisor.shutdown()
         except Exception:
@@ -110,8 +117,9 @@ async def lifespan(application: FastAPI):
             release_access_filter()
 
 
-app = FastAPI(title="DataFlow Manager", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="DataFlow Manager", version="0.3.0", lifespan=lifespan)
 app.include_router(router)
+app.include_router(metadata_router)
 
 from dataflow_manager.api.browser_security import LocalBrowserSecurity
 app.add_middleware(LocalBrowserSecurity)

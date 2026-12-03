@@ -61,8 +61,8 @@ def compact(value):
 def test_single_root_and_secret_free_config(revision):
     config = Config(str(ROOT / "alembic.ini"))
     script = ScriptDirectory.from_config(config)
-    assert script.get_heads() == ["0002_host_policy"]
-    assert len(list(script.walk_revisions())) == 2
+    assert script.get_heads() == ["0003_metadata_snapshots"]
+    assert len(list(script.walk_revisions())) == 3
     assert revision.revision == "0001_data_sources"
     assert revision.down_revision is None
     assert config.get_main_option("sqlalchemy.url") is None

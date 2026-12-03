@@ -1,3 +1,80 @@
+# v0.3.0 — локальный релиз
+
+Владелец завершил пользовательскую оценку и разрешил локальный release commit/tag v0.3.0 и автономную v0.4. Проверка применимости прежних evidence/source hashes/секретов перед фиксацией PASS. Изменения релизного кода относительно принятого development build ограничены метаданными и отображением версии0.3.0; полная приёмка не повторяется. Релизная сборка и адресные frontend/metadata проверки записываются отдельно, прежние evidence сохранены. Push/публикация не разрешены. Следующий шаг — develop/v0.4, ETL Pipeline Designer, без исполнения ETL/SQL и без внешних подключений при проектировании.
+
+---
+
+# DataFlow Manager v0.3 — техническая приёмка завершена
+
+**M01–M07 реализованы. Все 20 технических критериев PASS. Независимый review: APPROVE.** Следующий шаг — оценка нового интерфейса владельцем. Рабочая версия — `0.3.0.dev0`, frontend — `0.3.0-dev.0`, ветка — `develop/v0.3`. Изменения v0.3 не закоммичены; tag, push и публикация не выполнялись. До оценки UI не создавать `v0.3.0` и не начинать v0.4.
+
+Принятые локальные релизы сохранены: v0.1.0 / `3da93cf9290b9f3a3ea47392a6689b689350d003` и v0.2.0 / `3b5dd46`. Локальный release commit и аннотированный tag v0.2.0 созданы по прямому разрешению владельца в этом задании. Исторические ограничения в checkpoints ниже заменены его новым распоряжением.
+
+Реализованы отдельный read-only metadata engine, потоковое чтение каталогов PG14/18, изолированные workers с лимитами и собственным SIGALRM, неизменяемые снимки и миграция0003, current/history/stale/retention, Metadata Explorer и Inspector, FK-переходы и маркированный generated DDL, сравнение версий и объектов разных источников, поиск и безопасный экспорт. Используются прежние темы, масштаб, плотности, панели и навигация Console. Connection Check остался без SQL. Последние исправления покрывают повторную отмену, потерю API-родителя, восстановление после job404, переключение корневой/объектной вкладки, смену scope и предупреждение о snapshot CASCADE при удалении источника.
+
+Фактические проверки:
+
+- Backend: **771 passed**, 2 warnings, 66.45s; `tests/integration` исключены этой командой и проверены отдельно.
+- Отдельная реальная прежняя integration: **22 passed** на новом PG18 после миграции0003.
+- Frontend: **38 passed**. Metadata unit/API/domain/lifecycle suite: **36 passed**, включая независимые regressions и реальный OS signal с ускоренным тестовым таймером.
+- Real PG14.17/18.6 и HTTP: **19 сценариев PASS**. Проверены nonadmin collection, типы/ключи/определения, read-only/no user rows и Check no-SQL, immutable snapshots, ошибки обновления, PATCH/DELETE во время сбора, cancel/dedup/cleanup, deadline/result limits, retention/history/current deletion/cascade.
+- Real Browser: legacy CRUD/Check и Metadata E2E — **2 теста PASS, без пропусков**. Отдельный браузерный просмотр сохранённой структуры при остановленном PG14: PASS, 0 запросов к источнику. **66 PNG** обеих тем при100/125/150%, responsive и offline; шесть contact sheets и оригиналы фактически просмотрены.
+- Две одинаковые frontend-сборки, Python/static hashes wheel, installed HTTP и sdist: PASS. Изолированный preview прошёл smoke; он подтверждает startup/cleanup прежнего снимка кода, текущий runtime подтверждён последним live run. Stable tags, принятые evidence, прежние security modules и backend dependencies сохранены; secret cross-check и совпадение текущего кода с build/live evidence — PASS.
+
+Итоговые артефакты: `tests/v03/REPORT.md`, `ACCEPTANCE.md`, `REVIEW.md`, `SECURITY.md`, `backend.xml`, `frontend-results.json`, `live-results.json`, `build.json`, `integrity.json`, `resources.json`, `changed-files.txt` и галерея `index.html`. Нормативы, модель и UX — `docs/v0.3/SPECIFICATION.md`; контракт и запуск — `API.md` и `RUNBOOK.md`. README, AGENTS, CHANGELOG и RELEASE_NOTES актуализированы.
+
+Ресурсы: новый PG18 run `a951449dda4648f9b867e7b223788255`, container `b4cfc8a7ad7b5f68375aca3aa0814714da9c5f8675dddd6d1e5dc1562a94d1f8`. Его игнорируемый registry расположен в `tests/integration/pg18_resources_<run>.json`, секреты и raw diagnostics — только в owner-only `.pg18_<run>`. Миграция0003 выполнена только в этой новой БД. PG14 — прежний disposable fixture с проверенными retained config/HBA и fresh TLS overrides. Итог: **PG18 exited, PG14 stopped, API stopped; собственные UUID schemas/reader role/source rows/snapshots удалены; cleanup_errors=[]**. Protected PG5432, dataflow_pgdata, TASK-004, старый e401 stand, действующие credentials и чужие процессы не менялись.
+
+Для оценки после запуска Docker Desktop:
+
+```bash
+uv --cache-dir .uv-cache run python tests/v03/live.py --preview
+```
+
+Команда проверяет registry, создаёт собственные синтетические fixtures и выводит динамический loopback URL. Ctrl+C выполняет очистку; одновременный запуск preview/live блокируется flock. Production/защищённая БД5432 не мигрировалась: перед её миграцией требуется отдельное разрешение. Полные команды установки и сборки — в runbook. Не повторять достаточные проверки без нового изменения или дефекта.
+
+---
+
+# v0.3 — реализация и проверки завершены; финальный review
+
+03.12.2026 · develop/v0.3 · версия0.3.0.dev0 /frontend0.3.0-dev.0. Принятые локальные tags v0.1.0/3da93cf иv0.2.0/3b5dd46 сохранены. v0.3 commit/tag/push/publication не выполнялись; tagv0.3.0 запрещён до оценки нового UI владельцем.
+
+M01–M06 реализованы: отдельный read-only streaming metadata engine/worker/runner; immutable snapshots +migration0003; Explorer/Inspector/FK/DDL; snapshot/object cross-source comparison; scope/visibility-aware search/export. M07: backend771passed/2warnings/0skip (tests/integration отдельно исключены), frontend38passed, standaloneintegration22passed на новом0003 stand. Real metadata live18phasesPASS, включая PG14.17/18.6 nonadmin attributes/types/default/identity/generated/constraints/indexes/comments/enum/sequence/partition, read-only/no user rows +ChecknoSQL, immutable/revision/runningPATCHDELETE/cancel/dedup/cleanup/limits/retention/history/current/cascade/offline. RealBrowser2testsPASS/no skips: legacyCRUD+Check иmetadata workspace.65PNG обеихтем100/125/150+5responsive,6contact sheets+originals фактическипросмотрены. Последние объективныеfixes: recovery послеjob404/APIrestart; независимыйSIGALRM58s при потереAPIparent; sourceDELETEdialog явно предупреждает оsnapshotCASCADE. Productioncode frozen.
+
+Build:2identicalfrontendbuilds, Python+static wheel hashes иinstalledHTTP/sdist PASS; install/start/isolatedpreview --preview-smoke PASS. Финальная integrity/sourcehash/secret сверка и independentfinalverdict остаются следующими действиями. AC01–19PASS, AC20PENDING доreview. REPORT/ACCEPTANCE/REVIEW/SECURITY/build/backend.xml/frontend-results/live-results/preview-results/index.html вtests/v03. PRD/architecture/model/UX/backlog:docs/v0.3/SPECIFICATION.md; API.md/RUNBOOK.md. README/CHANGELOG/RELEASE_NOTES обновлены, финальныеформулировкиreviewgate уточнитьпослеverdict.
+
+Ресурсы: новый v03 PG18 a951449dda4648f9b867e7b223788255, container b4cfc8a7ad7b5f68375aca3aa0814714da9c5f8675dddd6d1e5dc1562a94d1f8, registry tests/integration/pg18_resources_<run>.json ignored/private. Только его новая БД мигрирована0003; fresh per-runTLS иflock предотвращают одновременныйpreview/live. PG14 прежний disposable fixture с freshTLS command overrides, retainedconfig/HBA проверены и не менялись. Финал:PG18exited/PG14stopped/APIstopped, UUIDschemas/readerrole/source rows/snapshots очищены, cleanup_errors[]. Старыйe401/PG5432/dataflow_pgdata/TASK004/credentials не менялись. Publicresourceinventory tests/v03/resources.json; raw diagnostics owner-only .pg18_<run>, никогда не выводить секреты.
+
+Следующий шаг: дождаться независимогоreviewer /root/review_v02 после проверки новых38/771/build/live hashes, закрыть AC20, обновитьfinalcheckpoint/notes; finalgitdiffcheck/integrity. Не перезапускать достаточные тесты без нового дефекта. Затем передать владельцу gallery/runbook икоманду uv --cache-dir .uv-cache run python tests/v03/live.py --preview (Ctrl+Ccleanup), безrelease tag/push ибезv0.4.
+
+---
+
+# v0.3 — M01–M06 implementation / M07 active
+
+03.12.2026. Branch develop/v0.3; local baseline tag v0.2.0=3b5dd46, v0.1.0 preserved. No v0.3 commit/tag/push.
+
+Implemented: fixed read-only catalog engine/isolated worker/bounded runner; immutable snapshot ORM+migration0003, revision-locked publication, history/current/manualretention20, pagination; explicit collection/discovery jobs+cancel; Metadata Explorer/nav/object tabs/Inspector/FK/DDL; snapshot/object comparison; persisted global search; sanitized JSON/CSV/Markdown export with sensitive opt-in. Existing scale/themes/density retained; Check has no SQL. M01–M06 are implementation-complete, NOT acceptance-complete.
+
+Actual checks: engine/domain22 passed; model/migration targeted51 passed after updating legitimate schema/head expectations. Initial broad regression732 passed/3failed (old table/head assertions), rerun pending. Frontend baseline33passed and buildPASS; metadata component tests pending. Independent interimreview REQUEST CHANGES R01–08; fixes applied, repeatedcancel regression/re-review in progress. Review report tests/v03/REVIEW-INTERIM.md.
+
+New registered isolated PG18 run a951449dda4648f9b867e7b223788255, container full ID in tests/v03/stand-reference.json, private registry tests/integration/pg18_resources_<run>.json. Created only new UUID network/volume/container/db; migration0003 executed ONLY there. Existing22 live integration passed on new stand. TLS enabled ONLY new stand using fresh owner-only files. Existing e401 stand untouched. Protected PG5432/dataflow_pgdata/TASK004 untouched.
+
+Real v03 live native tests PASS: nonadmin collectors PG14.17/18.6, quoted/Unicode/same names/compositePK/FK/customtypes/views, visibilityfilter, real workerHTTPbothversions, immutable DBtrigger, refreshcomparison/failedrefreshretainedcurrent/stale, real publication revisionrace. Browser currently failed at testselectors (first exact snapshotlabel then searchlabel collision); product accessibility labels fixed, E2Elocator exact updated. Both runs cleanup PG18exited/PG14stopped and fixtures/rows removed. No final browserPASS yet. Native evidence tests/v03/live-results.json; raw diagnostics in newstand private directory only.
+
+Next: rerun tests/v03/live.py (escalated Docker/loopback/PG14 required), fix any browser defects and actuallyview both themes100/125/150 screenshots. Add actual deadline/resultlimit/cancel/DELETE races/security tests; final backend/frontendregression/build/wheel and independentreview. Improve live cleanup independent guards/transactionalfixtures already patched afterreview; validate on next run. Do not mark AC PASS without evidence. Do not v0.3.0 tag before ownerUIreview.
+
+---
+
+# v0.3 — M01/M02 implementation checkpoint
+
+Baseline v0.2.0 locally released at 3b5dd46; annotated tag created, v0.1.0 preserved. Branch develop/v0.3, no push. Frontend baseline re-run33 passed/build PASS; 27 backend baseline hashes and frontend evidence hashes verified before release.
+
+M01: fixed PG14/18 catalog collector, isolated worker and bounded separate runner implemented; unit11 passed. Real PG/security/lifecycle validation pending, M01 not accepted yet. Check code unchanged. M02: ORM/migration0003, immutable trigger, repository with revision-locked publication,20-snapshot retention, paginated repository projection and session-local jobs implemented; tests/API pending. Protected PG5432 untouched; no test stand started or migration executed yet.
+
+Next: finish metadata API/comparison/export; test storage and lifecycle, integrate Explorer/Inspector in existing shell; real isolated PG14/18 and browser tests then independent review. AC01–20 all pending. Normative docs/v0.3/SPECIFICATION.md; tests/v03/ACCEPTANCE.md. Never v0.3 release tag before owner UI review.
+
+---
+
 # v0.2.0 — локальный релиз, 03.12.2026
 
 Владелец принял DataOps Console и улучшения масштаба/читаемости, разрешил локальную фиксацию v0.2.0 и автономную разработку v0.3. Повторно выполнены frontend regression: 33 passed и production build: PASS. Прежние backend/live/browser evidence сохранены; backend не менялся. Версии Python package, API и frontend согласованы: 0.2.0. Локальный аннотированный tag v0.2.0 фиксирует этот выпуск; push и публикация в этом цикле запрещены. Следующий шаг — develop/v0.3, Metadata Management по docs/v0.3. Исторические ограничения ниже заменены текущим распоряжением владельца.

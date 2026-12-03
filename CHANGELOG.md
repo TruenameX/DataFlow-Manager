@@ -1,3 +1,22 @@
+# v0.3.0 — локальный релиз
+
+Владелец завершил пользовательскую оценку и разрешил локальный release commit/tag v0.3.0 и автономную v0.4. Проверка применимости прежних evidence/source hashes/секретов перед фиксацией PASS. Изменения релизного кода относительно принятого development build ограничены метаданными и отображением версии0.3.0; полная приёмка не повторяется. Релизная сборка и адресные frontend/metadata проверки записываются отдельно, прежние evidence сохранены. Push/публикация не разрешены. Следующий шаг — develop/v0.4, ETL Pipeline Designer, без исполнения ETL/SQL и без внешних подключений при проектировании.
+
+---
+
+# [Unreleased 0.3.0.dev0] — Metadata Management
+
+M01–M07 реализованы; технические проверки пройдены, независимый review APPROVE;20/20 AC PASS. v0.3.0 release tag, commit/push/publication не выполнялись; новый UI ожидает оценки владельцем.
+
+- Отдельный PG14/18 metadata engine: fixed catalog SQL, consistent read-only snapshot, streaming/result/time/resource caps, отдельные cancellable workers с безопасным TLS/policy и подтверждённым reap. Connection Check остался без SQL.
+- Immutable metadata snapshots и migration0003, atomic revision-checked publication, current/history/stale/manual retention20/delete/cascade, bounded local service SQL.
+- Metadata Explorer/Inspector/FK/columns/keys/constraints/indexes/generated DDL, object tabs, snapshot/object cross-source comparison с visibility-aware unknown/absence proof.
+- Repository-only global/scoped search и JSON/CSV/Markdown export с sensitive opt-in и CSV formula protection. Темы, масштабы и плотности Console сохранены.
+- Реально: backend771passed; отдельноintegration22passed; frontend38passed; nonadmin PG14.17/18.6 collector+HTTP+BrowserE2E PASS, cancellation/races/timeouts/limits/retention/offline PASS.66screenshots обеих тем100/125/150 просмотрены; воспроизводимая сборка/wheel/sdist/installedHTTP/preview smoke PASS.
+- Исправлены все замечания промежуточного review, включая repeatedcancel, quoted search, свежийstale, FK lookup и позднийcomparison. Полные evidence/границы: tests/v03/REPORT.md, ACCEPTANCE.md, REVIEW.md, docs/v0.3/RUNBOOK.md.
+
+---
+
 # v0.2.0 — локальный релиз, 03.12.2026
 
 Владелец принял DataOps Console и улучшения масштаба/читаемости, разрешил локальную фиксацию v0.2.0 и автономную разработку v0.3. Повторно выполнены frontend regression: 33 passed и production build: PASS. Прежние backend/live/browser evidence сохранены; backend не менялся. Версии Python package, API и frontend согласованы: 0.2.0. Локальный аннотированный tag v0.2.0 фиксирует этот выпуск; push и публикация в этом цикле запрещены. Следующий шаг — develop/v0.3, Metadata Management по docs/v0.3. Исторические ограничения ниже заменены текущим распоряжением владельца.

@@ -53,7 +53,7 @@ def logs(container):
     return (result.stdout + result.stderr).decode("utf-8", "replace")
 
 
-def main():
+def main(*, revision="0002_host_policy"):
     run_id = uuid4().hex
     name = "dfm_pg18_" + run_id
     network = name + "_net"
@@ -243,11 +243,13 @@ def main():
                 raise RuntimeError("PREPARATION_AUDIT_FAILED")
             alembic = Config(str(ROOT / "alembic.ini"))
             alembic.attributes["connection"] = connection
-            command.upgrade(alembic, "0002_host_policy")
+            command.upgrade(alembic, revision)
             connection.execute(text("CREATE TABLE task005_probe (probe_id text PRIMARY KEY, value text NOT NULL)"))
             connection.execute(text(f"GRANT USAGE ON SCHEMA public TO {role}"))
             connection.execute(text(f"GRANT SELECT, INSERT ON task005_probe TO {role}"))
             connection.execute(text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON data_sources TO {role}"))
+            if revision == "0003_metadata_snapshots":
+                connection.execute(text(f"GRANT SELECT, INSERT, DELETE ON metadata_snapshots TO {role}"))
     finally:
         engine.dispose()
     record("migrated")
@@ -276,6 +278,7 @@ def main():
     print(json.dumps({"registry": str(registry), "pytest_returncode": result.returncode, "pytest_summary": summary}))
     if result.returncode:
         raise RuntimeError("INTEGRATION_TESTS_FAILED")
+    return registry
 
 
 if __name__ == "__main__":

@@ -1,3 +1,23 @@
+# v0.3.0 — локальный релиз
+
+Владелец завершил пользовательскую оценку и разрешил локальный release commit/tag v0.3.0 и автономную v0.4. Проверка применимости прежних evidence/source hashes/секретов перед фиксацией PASS. Изменения релизного кода относительно принятого development build ограничены метаданными и отображением версии0.3.0; полная приёмка не повторяется. Релизная сборка и адресные frontend/metadata проверки записываются отдельно, прежние evidence сохранены. Push/публикация не разрешены. Следующий шаг — develop/v0.4, ETL Pipeline Designer, без исполнения ETL/SQL и без внешних подключений при проектировании.
+
+---
+
+# DataFlow Manager v0.3 — кандидат для оценки UI
+
+Development build0.3.0.dev0 /frontend0.3.0-dev.0, develop/v0.3. Реализация M01–M07 и технические проверки завершены; независимый verdict APPROVE,20/20 AC PASS (tests/v03/REVIEW.md). **До оценки нового интерфейса владельцем v0.3.0 tag не создавать. Push/публикация не выполнялись.** Принятые локальные v0.1.0 иv0.2.0 сохранены.
+
+Добавлены read-only metadata collection/schema selection, immutable snapshots/history/refresh/stale, Metadata Explorer/Object Inspector/FK/DDL, comparison версий и объектов разных источников, поиск и безопасный JSON/CSV/Markdown export. Architecture/model/UX/backlog: docs/v0.3/SPECIFICATION.md; contract: docs/v0.3/API.md; migration0003: migrations/versions/0003_metadata_snapshots.py.
+
+Проверки: backend771passed/2warnings, standaloneintegration22passed, frontend38passed. Real PG14.17/18.6 collectors иBrowserE2E PASS; read-only/ChecknoSQL, immutable publication, runningPATCH/DELETE/cancel/dedup/cleanup, deadline/result limits, retention/current/delete/cascade иoffline viewing подтверждены.66PNG×обе темы/scales100/125/150 плюс6contact sheets; реальные изображения просмотрены. Повторяемая frontend сборка, Python/static wheel hashes, sdist иinstalledHTTP smoke PASS. Полный состав/матрица/evidence — tests/v03/REPORT.md иACCEPTANCE.md.
+
+Установка/production/dev/migrations/isolated preview/проверки — docs/v0.3/RUNBOOK.md. Для оценки без изменения защищённой БД: послеbuild `uv --cache-dir .uv-cache run python tests/v03/live.py --preview`; URLдинамическийloopback, Ctrl+Cочищает толькоегоfixture. --preview-smoke фактически выполнен.
+
+Ограничения: trusted local одинAPIworker, без auth/publicdeploy/multi-user/SQL/data/DDL execution/ETL/monitoring. Только проверенные источники14.17/18.6. Metadata completeness ограничена видимостью и доступными usertype details; unknown вместо неподтверждённого удаления. DDL generated/incomplete. Jobs session-local, retentionручной20. Поздний cancel может завершиться атомарным сохранением; неподтверждённый reap закрывает admission до восстановления. Darwin memory ASlimit не заявляется. ЗащищённаяPG5432не мигрировалась; её миграция требует отдельного разрешения, автоматическийdowngrade не предусмотрен.
+
+---
+
 # v0.2.0 — локальный релиз, 03.12.2026
 
 Владелец принял DataOps Console и улучшения масштаба/читаемости, разрешил локальную фиксацию v0.2.0 и автономную разработку v0.3. Повторно выполнены frontend regression: 33 passed и production build: PASS. Прежние backend/live/browser evidence сохранены; backend не менялся. Версии Python package, API и frontend согласованы: 0.2.0. Локальный аннотированный tag v0.2.0 фиксирует этот выпуск; push и публикация в этом цикле запрещены. Следующий шаг — develop/v0.3, Metadata Management по docs/v0.3. Исторические ограничения ниже заменены текущим распоряжением владельца.

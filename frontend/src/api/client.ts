@@ -33,6 +33,11 @@ export interface CheckReply {
   error_category?: CheckCode;
 }
 const errors: Record<string, string> = {
+  metadata_conflict: "Конфигурация источника изменилась",
+  snapshot_not_found: "Снимок или объект не найден",
+  retention_limit: "Достигнут лимит20 снимков; удалите ненужные",
+  collection_busy: "Сбор уже выполняется или достигнут лимит операций",
+  job_not_found: "Операция не найдена в текущем запуске",
   source_not_found: "Источник больше не существует",
   source_name_conflict: "Имя уже занято",
   validation_error: "Проверьте параметры формы",

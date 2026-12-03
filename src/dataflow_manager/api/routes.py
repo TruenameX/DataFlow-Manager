@@ -18,6 +18,11 @@ from dataflow_manager.security.check_errors import CheckCategory
 
 
 _MESSAGES = {
+    "metadata_conflict": (409, "Конфигурация источника изменилась; снимок не опубликован"),
+    "snapshot_not_found": (404, "Снимок или объект не найден"),
+    "retention_limit": (409, "Достигнут лимит 20 снимков; удалите ненужные снимки"),
+    "collection_busy": (409, "Сбор уже выполняется или достигнут лимит операций"),
+    "job_not_found": (404, "Операция не найдена в текущем запуске приложения"),
     "malformed_json": (400, "Некорректный JSON"),
     "unsupported_media_type": (415, "Неподдерживаемый формат тела"),
     "validation_error": (422, "Некорректные параметры"),

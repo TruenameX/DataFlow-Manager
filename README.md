@@ -1,14 +1,10 @@
-**03.12.2026: владелец разрешил доставку изменений обычным commit/push в ветку `develop/v0.2` на GitHub. Это не выпуск релиза; tag v0.2.0 и публикация релиза не выполняются. Визуальная проверка владельцем остаётся условием выпуска.**
+# DataFlow Manager — Metadata Management v0.3
 
-**Предрелизная поправка UI Scaling & Readability реализована и проверена; ожидается повторная визуальная проверка владельцем. До неё release commit/tag/push запрещены.** [Галерея до/после](tests/ui_scaling/index.html), [результаты](tests/ui_scaling/REPORT.md). Backend не менялся. Техническая приёмка ниже относится к состоянию до этой UI-поправки.
+Локальная DataOps Console для PostgreSQL-источников и сохранённых метаданных. В рабочей v0.3 добавлены явный read-only сбор каталогов, неизменяемые снимки, Explorer/Inspector, FK-переходы, сравнение версий и объектов разных источников, поиск и JSON/CSV/Markdown export. Нет пользовательских записей, произвольного SQL, изменений структуры источника, ETL, monitoring или публичного deploy.
 
-# DataFlow Manager v0.2 — DataOps Console
+Принятые локальные релизы сохранены: v0.1.0 /3da93cf и v0.2.0 /3b5dd46 (DataOps Console с принятым владельцем масштабированием). Работа идёт в develop/v0.3, версия0.3.0.dev0 /frontend0.3.0-dev.0. **Новый release tag не создаётся до оценки UI владельцем. Push/публикация не выполняются.**
 
-Локальное веб-приложение управления PostgreSQL-источниками: Dashboard, каталог/CRUD, явный Connection Check, вкладки, изменяемые панели, темы и настройки. React/TypeScript frontend собран в Python-приложение; FastAPI обслуживает Console и API с одного origin. ETL execution и публичное сетевое развёртывание вне scope.
-
-**v0.2 технически принята:15/15 AC PASS, independent APPROVE** в проверенном локальном профиле. Изменения находятся на `develop/v0.2`. Принятая v0.1.0 сохранена tag `v0.1.0` / `3da93cf9290b9f3a3ea47392a6689b689350d003`. Commit/push/tag v0.2 не выполнялись.
-
-Установка и запуск после настройки служебной БД/Fernet/TLS/allowlist по [runbook v0.1](docs/RELEASE-RUNBOOK.md):
+После подготовки разрешённой выделенной служебной PG18.6, миграции0003, Fernet/CA/allowlist по [runbook v0.3](docs/v0.3/RUNBOOK.md):
 
 ```bash
 uv --cache-dir .uv-cache sync --locked
@@ -17,9 +13,13 @@ uv --cache-dir .uv-cache run python scripts/build_release.py
 uv --cache-dir .uv-cache run uvicorn dataflow_manager.main:app --host 127.0.0.1 --port 8000
 ```
 
-Открыть **http://127.0.0.1:8000**. Для сборки нужен Node 24 LTS/npm (локальный Node 24 входит в dev tools). Production использует только FastAPI, без Vite. Dev, wheel build, тесты и горячие клавиши описаны в [runbook v0.2](docs/v0.2/RUNBOOK.md).
+Открыть http://127.0.0.1:8000/metadata. FastAPI раздаёт frontend и API с одного origin, Node нужен только для build/dev. Настройки тем/scale90–150%/трёх плотностей и панелей сохранены. `/health` только liveness.
 
-[Спецификация и архитектура](docs/v0.2/SPECIFICATION.md) · [матрица приёмки](tests/v02/ACCEPTANCE.md) · [независимый review](tests/v02/REVIEW.md) · [security](tests/v02/SECURITY.md) · [ресурсы](docs/v0.2/RESOURCES.md) · [checkpoint](PROJECT_HANDOFF.md).
+Защищённая БД127.0.0.1:5432 в этом цикле не мигрировалась. Для оценки интерфейса без её изменения: `uv --cache-dir .uv-cache run python tests/v03/live.py --preview`. Команда использует только зарегистрированные изолированные ресурсы, выводит динамический loopback URL и очищает собственные fixtures после Ctrl+C; подробности в runbook.
+
+[Спецификация/архитектура/модель/UX/backlog](docs/v0.3/SPECIFICATION.md) · [API](docs/v0.3/API.md) · [проверки](tests/v03/REPORT.md) · [матрица20AC](tests/v03/ACCEPTANCE.md) · [галерея](tests/v03/index.html) · [checkpoint](PROJECT_HANDOFF.md).
+
+Прежние evidence сохранены: [v0.2](tests/v02/REPORT.md), [масштабирование](tests/ui_scaling/REPORT.md), [v0.1](tests/release_acceptance/REPORT.md). Устаревшие статусы в исторических checkpoints не меняют текущий итог.
 
 ## История принятой v0.1.0
 

@@ -1458,3 +1458,207 @@ th:last-child {
   right: auto;
   z-index: 30;
 }
+
+/* Metadata uses the Console's existing semantic tokens, rem scale and density. */
+.metadata-page .page-heading,
+.metadata-toolbar,
+.metadata-filters,
+.metadata-job,
+.metadata-snapshot-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.metadata-toolbar,
+.metadata-filters {
+  margin: 1rem 0;
+}
+.metadata-toolbar label,
+.metadata-filters label {
+  display: grid;
+  gap: 0.375rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.metadata-toolbar select,
+.metadata-filters select,
+.metadata-filters input {
+  width: 100%;
+  min-width: 0;
+}
+.metadata-job,
+.metadata-snapshot-info {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.375rem);
+  margin: 1rem 0;
+}
+.metadata-snapshot-info small {
+  flex-basis: 100%;
+}
+.metadata-inspector {
+  margin-top: 1.5rem;
+  min-width: 0;
+}
+.metadata-inspector .detail-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.metadata-inspector .detail-tabs [aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.metadata-inspector pre {
+  white-space: pre;
+  overflow: auto;
+  max-height: 28rem;
+  max-width: 100%;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.metadata-overview {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: 0.75rem;
+}
+.metadata-overview dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.preserve-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 30rem;
+}
+.relationship {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.metadata-tree {
+  overflow: auto;
+  min-height: 0;
+  padding: 0.75rem;
+}
+.metadata-tree summary {
+  cursor: pointer;
+  padding: 0.375rem 0;
+  overflow-wrap: anywhere;
+}
+.metadata-tree summary svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  margin-right: 0.375rem;
+}
+.tree-children {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+  margin-left: 0.25rem;
+}
+.metadata-tree-object {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.metadata-tree-object > button {
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 0.375rem;
+}
+.metadata-tree-object svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.metadata-object-menu {
+  position: relative;
+}
+.metadata-object-menu button {
+  white-space: normal;
+}
+.metadata-schema-list {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 1rem 0;
+}
+.metadata-schema-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.metadata-comparison-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.metadata-comparison-selectors fieldset {
+  min-width: 0;
+  border: 1px solid var(--border);
+}
+.metadata-comparison-selectors label {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.75rem 0;
+}
+.metadata-comparison-selectors select,
+.metadata-comparison-selectors input {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 60rem) {
+  .metadata-comparison-selectors {
+    grid-template-columns: 1fr;
+  }
+}
+/* Metadata pages contain multiple independent tables and toolbars. Their
+   document scroll must not inherit the single-table catalogue flex sizing. */
+.page.metadata-page {
+  display: block;
+  height: auto;
+  min-height: 100%;
+}
+.metadata-page .table-scroll {
+  flex: none;
+  max-height: 32rem;
+}
+.metadata-page td:last-child,
+.metadata-page th:last-child {
+  position: static;
+}
+.metadata-tree > input {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0.75rem;
+}
+.metadata-schema-list label {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+}
+.metadata-page dialog label:has(> input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+.metadata-page dialog input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}

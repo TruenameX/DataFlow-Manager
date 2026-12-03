@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "stable_tags_preserved": true,
+  "accepted_evidence_unchanged": true,
+  "legacy_security_modules_unchanged": [
+    "src/dataflow_manager/security/check_supervisor.py",
+    "src/dataflow_manager/security/source_connector.py",
+    "src/dataflow_manager/security/check_launcher.py",
+    "src/dataflow_manager/security/secret_file.py",
+    "src/dataflow_manager/security/check_worker.py",
+    "src/dataflow_manager/security/crypto.py",
+    "src/dataflow_manager/security/check_errors.py",
+    "src/dataflow_manager/security/ready_supervisor.py",
+    "src/dataflow_manager/security/network_policy.py"
+  ],
+  "backend_dependencies_unchanged": true,
+  "old_migrations_unchanged": true,
+  "outgoing_files_scanned": 157,
+  "private_credential_values_checked": 10,
+  "credential_matches": 0,
+  "live_source_hashes_match": true,
+  "wheel_python_hashes_match": true,
+  "git_commit_tag_push_v03": false
+}

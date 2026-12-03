@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "baseline_evidence_applicable": true,
+  "version_only_production_delta": [
+    "src/dataflow_manager/main.py",
+    "frontend/src/app/App.tsx",
+    "frontend/src/features/Settings.tsx"
+  ],
+  "frontend_passed": 38,
+  "metadata_tests_passed": 36,
+  "release_build": "release-build.json",
+  "outgoing_secret_matches": 0,
+  "owner_ui_review": "ACCEPTED",
+  "push": false
+}

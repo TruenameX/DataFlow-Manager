@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "sourceOfflineVerifiedByHarness": true,
+  "realBackend": true,
+  "sourceRequests": 0,
+  "persistedColumnVisible": true
+}

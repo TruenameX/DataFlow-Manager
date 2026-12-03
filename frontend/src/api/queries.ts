@@ -19,4 +19,5 @@ export const useSource = (id: string) =>
   });
 export async function refreshSources() {
   await queryClient.invalidateQueries({ queryKey: ["sources"] });
+  await queryClient.invalidateQueries({ queryKey: ["metadata"] });
 }

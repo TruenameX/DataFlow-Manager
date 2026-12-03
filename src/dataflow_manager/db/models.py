@@ -11,12 +11,14 @@ from sqlalchemy import (
     CheckConstraint,
     Computed,
     Integer,
+    ForeignKey,
+    Index,
     PrimaryKeyConstraint,
     Text,
     UniqueConstraint,
     text,
 )
-from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID
+from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -138,3 +140,22 @@ class DataSource(Base):
         server_default=text("transaction_timestamp()"),
         nullable=False,
     )
+
+
+class MetadataSnapshot(Base):
+    """Immutable catalog payload. Never serialize the source ORM or credentials."""
+    __tablename__ = 'metadata_snapshots'
+    __table_args__ = (
+        Index('ix_metadata_snapshots_source_time', 'source_id', 'collected_at'),
+        CheckConstraint('format_version = 1', name='ck_metadata_format'),
+        {'schema':'public'},
+    )
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    source_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('public.data_sources.id', ondelete='CASCADE'), nullable=False)
+    source_revision: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), nullable=False)
+    collected_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), server_default=text('clock_timestamp()'), nullable=False)
+    format_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    server_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    scope: Mapped[list] = mapped_column(JSONB, nullable=False)
+    completeness: Mapped[str] = mapped_column(Text, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSONB, nullable=False)

@@ -45,3 +45,8 @@ GitHub delivery authorization (2026-12-03): owner explicitly requested adding th
 
 ## Active v0.3 authorization (2026-12-03)
 Owner accepted v0.2 design/scaling and authorized its local release commit and annotated tag v0.2.0, followed by develop/v0.3 Metadata Management M01–M07. Preserve all stable tags/evidence. No push/publication; no v0.3.0 tag before owner UI review. Use isolated registered test resources only; never migrate protected PG5432. New instruction supersedes historical v0.2 gates above. Checkpoint in PROJECT_HANDOFF.md and NEXT_CHAT_PROMPT.md after each functional block.
+
+Current v0.3 implementation: metadata modules in src/dataflow_manager/metadata and frontend/src/features/metadata; migration0003 only validated on the new registered v03 isolated stand. Commands/evidence: docs/v0.3/RUNBOOK.md, tests/v03/REPORT.md and ACCEPTANCE.md. Use tests/v03/live.py for reuse/preview, not create_stand.py on every run. Production code frozen after validation unless a concrete defect is found. Preserve tests/v02, tests/ui_scaling and tests/release_acceptance; v03 evidence has its own paths. No v03 commit/tag/push without new authorization; owner UI review remains release gate.
+
+## Active v0.4 authorization
+Owner completed v0.3 UI acceptance and authorized its local release commit/annotated tag, then develop/v0.4 ETL Pipeline Designer P01–P07. Parallel implementation and independent review explicitly authorized. Preserve stable tags and accepted evidence. No push/publication; no v0.4.0 tag before owner UI review. No ETL/SQL execution, no outbound pipeline-design connections; snapshots only. No protectedPG5432 migrations. New instruction supersedes historical v0.3 gates above.
