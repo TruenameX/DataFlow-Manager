@@ -1,7 +1,7 @@
 [project]
 name = "dataflow-manager"
-version = "0.3.0"
-description = "Trusted local DataOps Console for PostgreSQL sources and metadata snapshots"
+version = "0.4.0"
+description = "Trusted local DataOps Console for PostgreSQL metadata and declarative ETL pipeline design"
 readme = "README.md"
 authors = [
     { name = "Constantine", email = "melihovks@icloud.com" }
@@ -22,6 +22,17 @@ dataflow-manager = "dataflow_manager:main"
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Explicit source allowlist: rebuild console and migrate from the sdist without
+# including local credentials, database stands, browser caches or test artifacts.
+source-include = [
+    "uv.lock", "alembic.ini", "migrations/**/*.py", "CHANGELOG.md", "RELEASE_NOTES.md",
+    "frontend/package.json", "frontend/package-lock.json", "frontend/.npmrc",
+    "frontend/index.html", "frontend/*.ts", "frontend/tsconfig*.json",
+    "frontend/src/**/*", "scripts/build_release.py", "scripts/verify_release.py",
+    "docs/**/*.md",
+]
 
 [dependency-groups]
 dev = [

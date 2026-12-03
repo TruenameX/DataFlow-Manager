@@ -1,3 +1,49 @@
+# Release v0.4.0 — распоряжение владельца
+
+Владелец прямо разрешил release commit, аннотированный tag v0.4.0 и push в GitHub. Это распоряжение заменяет прежний запрет фиксации/push до оценки UI. Релизная версия Python/frontend — 0.4.0, ветка develop/v0.4. Техническая приёмка22/22PASS и independentAPPROVE сохранены. Изменения runtime относительно принятого development snapshot ограничены версией; прежние live/screenshots evidence сохранены, адресные release-проверки записаны отдельно в tests/v04/release-preflight.json и release-build.json. Существующие stable tags не менять, force push и GitHub Release не создавать. v0.5 не начинать. Фактические release refs проверяются в Git/GitHub; исторические checkpoints ниже относятся к состоянию до этого распоряжения.
+
+---
+
+# DataFlow Manager v0.4 — техническая приёмка завершена
+
+03.12.2026 · develop/v0.4 · Python0.4.0.dev0/frontend0.4.0-dev.0. **P01–P07 реализованы,22/22ACPASS, independentreviewAPPROVE.** Следующий шаг — пользовательская оценка ETL Pipeline Designer. v0.4releasecommit/tag/push/publication не выполнялись; v0.5 не начата. Stablelocaltags v0.1.0/3da93cf, v0.2.0/3b5dd46 и v0.3.0/8dc9ea3 сохранены; последняя фиксация v0.3 выполнена по прямому разрешению владельца.
+
+Реализованы независимый DAG/13nodeRegistry/typedAST/typechecks/Mapping/validation, deterministic logicalplan и SELECT-onlypreview; optimistic drafts/immutableversions/history/restore/duplicate/import/export/compare; canonical metadata bindings с frozenstructuralexcerpt/constraintfingerprint, currentdrift/PATCH/DELETE/retention. FrontendReactFlow13.0.3 сcanvas/Inspector/Expression/Mapping/catalog/dirtytabs/panels/UndoRedo/keyboard ипрежними темами/масштабами. Никакого ETLexecution, userrecords или outbound design connections. Migration0004 выполнена только вновойизолированнойслужебнойБД.
+
+Фактические проверки: backend853passed (771прежних+82новых),frontend55passed,отдельнаяreal legacyintegration22passed,realpipeline storage11сценариевPASS,realBrowser2теста(legacyCRUD/Check+offlinePipeline)PASS/no skips. Проверены реальные nonadmin savedmetadata, disabledSourceDB, all13components14nodes, immutableversion/plan/preview, конкурентныеexpectedrevision иSourcePATCHpublicationlock, retention/drift/sourceDelete/history, strictimport/exports, циклы, UndoRedo/delete-save, UIbinding, keyboardCtrlS/InspectorArrowresize. Sourceoperations0 во времяпроектирования,0source sessionsпосле; всеUUIDfixtures/API очищены.
+
+78финальныхscreenshots обеихтем100/125/150 и6viewportprofiles,6contact sheets+originals реально просмотрены; исправленыReactFlowrenderloop, Save/cache/Reload/bindingraces, numericfalseguarantee, taboverlap,150%height/shortcanvas/minimap. На1024×768/150%canvas>=100px иSaveinviewport; maximizeувеличиваетобласть. Двеидентичныесборки,wheelPython/static,installedHTTP/SPArouting,sdistallowlist(migrations/frontendsource+lock/config/scripts/docs)PASS; uvlocked/npmci фактическипроверены. Source/live/build hashes и0fixturesecretmatchesPASS; прежниеsecurity/Check/metadata иacceptedv01–03evidence байт-неизменны.
+
+Evidence: tests/v04/REPORT.md,ACCEPTANCE.md,backend-regression.xml,domain-api-regression.xml,frontend.json,legacy-integration.json,storage-results.json,live-results.json,browser-stats.json,preview-results.json,build.json,integrity.json,visual-review.json,resources.json,changed-files.txt иindex.html. Нормативы/API/plan/UX/backlog:docs/v0.4/SPECIFICATION.md; security/review/runbook рядом. ReleaseNotes/CHANGELOG актуальны. Открытых технических blocker-дефектов нет. Runtime warnings и forward-only migration ограничения описаны в REPORT/RUNBOOK; owner UI gate сохраняется.
+
+НовыйisolatedPG18run1d18ad97a7b848ef961af13688d650af, container7254e0bfdd14665ff85b87c6629de7b856b650bba66769272170cd45b3b77055,loopback60199; volume/network retainedдляownerpreview. Dynamic endpoint/identity вprivateignoredregistry, publicinventory tests/v04/resources.json. API/ownSourceDB/reader/schemas/rows очищены,cleanup_errors[]. ProtectedPG5432,dataflow_pgdata,TASK004,старыеstands и действующиеcredentials не менялись. Не мигрировать защищённуюБД безотдельногоразрешения.
+
+Дляоценки послеDockerDesktop: `uv --cache-dir .uv-cache run python tests/v04/live.py --preview`. Команда обновляетsyntheticTLSтольконааттестованномv04stand, печатаетdynamicloopbackURL, создаётдемопотокпослеявногосбораmetadata, затемотключаеттестовуюSourceDB. Ctrl+Cочиститсобственныеfixtures/API; flockне допускаетодновременныйlive/preview. create_stand.py неповторятьбезнеобходимости. Не повторять достаточные тесты без нового дефекта или изменения. Не создаватьv0.4.0tag дооценкивладельцем.
+
+---
+
+# v0.4 — P07, финальная визуальная проверка
+
+Все7code-reviewдефектов исправлены, independent codeAPPROVE; backend771+82PASS, frontend55PASS, realstorage11PASS, прежняяintegration22PASS. RealBrowserlegacyCRUD/Check+offlinePipelinePASS,78screenshots. Просмотр6contact sheetsиresponsiveoriginals выявилпоследнийvisualblocker: на1024×768/1280×800 при150%canvasbodyсхлопываетсяв0height из-заheader/validation. Frontendagentдобавляетboundedshort-heightfallback; послеfixповторитьbuild+browser (включаяновуюпроверкуInspectorArrowresize/CtrlS) иvisualreview. Не закрыватьAC18/20/22доэтого.
+
+Сборка2identicalassets/wheelPythonstatic/installedHTTPPASS; обнаруженныйsdistgap исправленexplicit sourceallowlist(migrations/Alembic/frontendsource+lock/buildscripts/docs), проверенфактическийсоставархива. ФинальныйповторbuildнуженпослеCSSfix. tests/v04/verify_integrity.py связалcode/live/build и0knownfixturesecretmatches. Currentpreview-smokePASSсfreshTLS иcleanup. Стенд1d18ad97runningretainedдляownerpreview;rootAPI/UUIDfixturesудалены. Protectedресурсыиstabletagsнеизменны.
+
+---
+
+# v0.4 — реализация P01–P06, интеграция P07
+
+03.12.2026 · develop/v0.4 · version0.4.0.dev0/frontend0.4.0-dev.0. v0.3.0 локально зафиксирована commit8dc9ea3 и аннотированным tag; v0.1/v0.2 сохранены. Push/publication/v0.4tag не выполнялись и не разрешены до оценки владельцем.
+
+Реализованы domain/13registry/AST/types/DAG validation/plan/SELECT-preview, pipeline drafts с optimisticrevision и immutableversions+migration0004, safe canonical metadata excerpts+constraintfingerprint, retention/drift/sourceDelete, API CRUD/version/restore/compare/import/export. Frontend ReactFlow13.0.3 сcanvas/Inspector/Mapping/Expression/catalog/history. Блоки ещё не объявлены принятыми до завершения Browser/visual.
+
+Фактические проверки: старая backend регрессия735 + metadata36 =771passed; новые domain/API82passed; frontend52passed; отдельные прежние integration22passed при создании нового0004stand; realstorage11сценариевPASS включая threaded SourcePATCH/Version lockrace и immutabletrigger; realpreview-smoke PASS (metadata→offlineSourceDB→all13nodes→version/plan/preview→0sourceconnections→cleanup). Reproducible2build/wheel/sdist/installedHTTP PASS на снимке до текущего браузерного исправления — после него повторить build.
+
+Independent review нашёл4MAJOR и подтвердил их исправление, codeAPPROVE. RealBrowser выявил React maximum-depth при открытии нового Designer, frontendagent исправляет; browser/visual acceptance PENDING. Следующий шаг: исправить ReactFlow controlled-selection loop, пересобрать packagedstatic и выполнить tests/v04/live.py, просмотреть screenshots обеих тем100/125/150. Затем финальныйreview/integrity/docs. Не выдавать pending AC заPASS.
+
+Новый isolatedPG18run1d18ad97a7b848ef961af13688d650af, container7254e0bfdd14665ff85b87c6629de7b856b650bba66769272170cd45b3b77055, port60199, migration0004 только его новаяБД. Runningдляbrowser/preview; rootlive иstorage UUIDfixtures очищены. Publicref tests/v04/stand-reference.json, private registry/credentials ignored. ProtectedPG5432/dataflow_pgdata/TASK004/старыеstands иcredentials не менялись. Кодsecurity/ConnectionCheck не менялся. Нормативыdocs/v0.4/SPECIFICATION.md, runbook, tests/v04/ACCEPTANCE.md; old evidence сохранены.
+
+---
+
 # v0.3.0 — локальный релиз
 
 Владелец завершил пользовательскую оценку и разрешил локальный release commit/tag v0.3.0 и автономную v0.4. Проверка применимости прежних evidence/source hashes/секретов перед фиксацией PASS. Изменения релизного кода относительно принятого development build ограничены метаданными и отображением версии0.3.0; полная приёмка не повторяется. Релизная сборка и адресные frontend/metadata проверки записываются отдельно, прежние evidence сохранены. Push/публикация не разрешены. Следующий шаг — develop/v0.4, ETL Pipeline Designer, без исполнения ETL/SQL и без внешних подключений при проектировании.

@@ -1,0 +1,8 @@
+{
+  "registry": "tests/integration/pg18_resources_1d18ad97a7b848ef961af13688d650af.json",
+  "run_id": "1d18ad97a7b848ef961af13688d650af",
+  "container_id": "7254e0bfdd14665ff85b87c6629de7b856b650bba66769272170cd45b3b77055",
+  "host_port": 60199,
+  "purpose": "new isolated v04 pipeline service/PG18 metadata target",
+  "protected_resources_touched": false
+}

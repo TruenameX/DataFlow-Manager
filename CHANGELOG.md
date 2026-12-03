@@ -1,3 +1,13 @@
+# [0.4.0] — ETL Pipeline Designer
+
+Добавлены pipeline drafts с optimistic revision, неизменяемые версии, restore/duplicate/compare и migration0004; canonical metadata bindings со структурным excerpt, retention/drift и защитой конкурентной публикации. Реализованы13 ETL-компонентов, строгий Expression AST, типизация, DAG validation, Attribute Mapping, deterministic logical plan и параметризованный SELECT-only SQL Preview.
+
+В DataOps Console добавлены каталог потоков и ReactFlow canvas с Inspector, Expression Builder, Mapping, Undo/Redo, panels/zoom/minimap/fit/autolayout/keyboard, версиями и JSON/plan/Markdown/SVG export/import с явным rebinding. Исправлены найденные review/E2E гонки Save/Reload/binding, numeric false-guarantee и responsive canvas150%. Сохранены security/Connection Check/Metadata contracts v0.1–v0.3. Исполнение ETL/SQL отсутствует.
+
+Подготовлены real offline-source browser/PG18 стенд, screenshots обеих тем100/125/150, тестовые evidence, security review и воспроизводимый wheel/sdist с migrations/frontend source/lock. v0.3.0 локально зафиксирована по разрешению владельца; Релиз v0.4.0 разрешён владельцем к фиксации commit/tag и push в GitHub; отдельный GitHub Release не создаётся.
+
+---
+
 # v0.3.0 — локальный релиз
 
 Владелец завершил пользовательскую оценку и разрешил локальный release commit/tag v0.3.0 и автономную v0.4. Проверка применимости прежних evidence/source hashes/секретов перед фиксацией PASS. Изменения релизного кода относительно принятого development build ограничены метаданными и отображением версии0.3.0; полная приёмка не повторяется. Релизная сборка и адресные frontend/metadata проверки записываются отдельно, прежние evidence сохранены. Push/публикация не разрешены. Следующий шаг — develop/v0.4, ETL Pipeline Designer, без исполнения ETL/SQL и без внешних подключений при проектировании.

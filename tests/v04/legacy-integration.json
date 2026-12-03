@@ -1,0 +1,13 @@
+{
+  "run_id": "1d18ad97a7b848ef961af13688d650af",
+  "pytest_returncode": 0,
+  "pytest_summary": [
+    "22 passed"
+  ],
+  "posttest_log_audit": {
+    "status": "passed",
+    "passwords": 3,
+    "verifiers": 3,
+    "test_markers": 6
+  }
+}

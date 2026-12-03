@@ -1,3 +1,17 @@
+# DataFlow Manager v0.4.0 — ETL Pipeline Designer
+
+ETL Pipeline Designer добавляет декларативное проектирование потоков по сохранённым метаданным:13 компонентов, Expression Builder, Attribute Mapping, backend validation, immutable versions, logical plan и безопасный SQL Preview. Исполнение ETL, чтение пользовательских записей и запись в целевые PostgreSQL отсутствуют.
+
+Релизная ветка `develop/v0.4`, Python/frontend `0.4.0`. Владелец прямо разрешил release commit, аннотированный tag `v0.4.0` и push в GitHub. Предыдущие стабильные tags сохранены; v0.3.0 — локальный release8dc9ea3. Полная техническая приёмка22/22PASS; release-проверки версии и сборки записаны отдельно от принятых development evidence.
+
+Фактические проверки:853backend tests (771прежних+82новых),55frontend, отдельно22real legacyintegration,11real pipeline storageсценариев, realBrowserlegacyCRUD/Check+offlinePipeline,78screenshots. Финальный статус — [матрица22AC](tests/v04/ACCEPTANCE.md), подробности — [отчёт](tests/v04/REPORT.md), [security/review](docs/v0.4/REVIEW.md), [галерея](tests/v04/index.html).
+
+Для оценки: `uv --cache-dir .uv-cache run python tests/v04/live.py --preview`. Требуются Docker Desktop и установленный frontend/runtime по [runbook](docs/v0.4/RUNBOOK.md). Команда выводит динамический loopbackURL, создаёт собственные UUIDfixtures, собирает метаданные и отключает тестовую SourceDB перед проектированием. Ctrl+C завершает API и очищает собственные fixtures. Контейнер собственного v04стенда сохранён; protected5432/dataflow_pgdata/TASK004 не менялись.
+
+Migration0004 forward-only, только для отдельно разрешённой serviceDB; защищённая БД не мигрирована. Runtime warnings требуют будущих проверок данных; SQL Preview не является движком исполнения. На маленьком viewport при150% используйте maximize/collapse Inspector/palette и горизонтальный toolbar; miniMap скрывается, если перекрывала бы canvas. Открытых технических blocker-дефектов в отчёте нет; release commit/tag и push разрешены новым распоряжением владельца.
+
+---
+
 # v0.3.0 — локальный релиз
 
 Владелец завершил пользовательскую оценку и разрешил локальный release commit/tag v0.3.0 и автономную v0.4. Проверка применимости прежних evidence/source hashes/секретов перед фиксацией PASS. Изменения релизного кода относительно принятого development build ограничены метаданными и отображением версии0.3.0; полная приёмка не повторяется. Релизная сборка и адресные frontend/metadata проверки записываются отдельно, прежние evidence сохранены. Push/публикация не разрешены. Следующий шаг — develop/v0.4, ETL Pipeline Designer, без исполнения ETL/SQL и без внешних подключений при проектировании.

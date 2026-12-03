@@ -1,0 +1,35 @@
+{
+  "stand_run_id": "1d18ad97a7b848ef961af13688d650af",
+  "server_version": 180006,
+  "results": {
+    "real_collector_saved_bindings": "PASS",
+    "source_reader_disabled_before_design": "PASS",
+    "crud_invalid_draft_and_offline_design": "PASS",
+    "immutable_versions_plan_preview": "PASS",
+    "concurrency_history_restore_compare": "PASS",
+    "duplicate_import_export": "PASS",
+    "retention_frozen_structure": "PASS",
+    "metadata_constraint_drift": "PASS",
+    "source_patch_version_publication_race": "PASS",
+    "source_revision_delete_history": "PASS",
+    "no_execution_or_data_writes": "PASS"
+  },
+  "protected_resources_touched": false,
+  "fixture_resources": {
+    "schemas": [
+      "pipeline_681ec6fc35ba415e8fb37602a192256f"
+    ],
+    "roles": [
+      "pipeline_reader_681ec6fc35ba415e8fb37602a192256f"
+    ],
+    "pipeline_ids": [
+      "3d6d4239-163d-46c8-b0f2-2d36901ed8e8",
+      "4a55e264-fd6d-4c60-8841-75f5fab1bd02",
+      "0a1e1467-129a-4e90-b5e1-4a1007aba7db",
+      "cdaf4c6d-6b80-4adc-9940-cf3ace048afe"
+    ],
+    "source_ids": []
+  },
+  "cleanup": "PASS",
+  "status": "PASS"
+}

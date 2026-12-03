@@ -1,3 +1,9 @@
+# Текущий scope v0.4
+
+Нормативный PRD, домен, registry/AST/plan, UX и backlog v0.4 находятся в [v0.4/SPECIFICATION.md](v0.4/SPECIFICATION.md). Матрица22AC — `tests/v04/ACCEPTANCE.md`. Этот документ ниже сохраняет исторические требования предыдущих версий.
+
+---
+
 # DataFlow Manager v0.1.0 — Product Requirements Document
 
 Актуальное состояние реализации: **v0.1.0 ACCEPTED / READY FOR RELEASE, 02.12.2026** в проверенном локальном профиле, 30/30 AC. [Итог приёмки](../tests/release_acceptance/REPORT.md), [checkpoint](../PROJECT_HANDOFF.md). Исторические формулировки проектирования ниже сохраняют контекст; действующие решения и границы B01–B03/B09/B10 указаны в [утверждённых решениях](CONNECTION-CHECK-DECISIONS.md).

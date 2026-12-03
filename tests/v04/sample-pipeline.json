@@ -1,0 +1,669 @@
+{
+  "name": "Sales model",
+  "definition": {
+    "edges": [
+      {
+        "id": "orders_positive_in",
+        "source": "orders",
+        "target": "positive",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "positive_computed_in",
+        "source": "positive",
+        "target": "computed",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "computed_cast_in",
+        "source": "computed",
+        "target": "cast",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "cast_tag_in",
+        "source": "cast",
+        "target": "tag",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "tag_project_in",
+        "source": "tag",
+        "target": "project",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "project_join_left",
+        "source": "project",
+        "target": "join",
+        "source_port": "out",
+        "target_port": "left"
+      },
+      {
+        "id": "customers_join_right",
+        "source": "customers",
+        "target": "join",
+        "source_port": "out",
+        "target_port": "right"
+      },
+      {
+        "id": "join_union_left",
+        "source": "join",
+        "target": "union",
+        "source_port": "out",
+        "target_port": "left"
+      },
+      {
+        "id": "orders_union_right",
+        "source": "orders",
+        "target": "union",
+        "source_port": "out",
+        "target_port": "right"
+      },
+      {
+        "id": "union_aggregate_in",
+        "source": "union",
+        "target": "aggregate",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "aggregate_sort_in",
+        "source": "aggregate",
+        "target": "sort",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "sort_distinct_in",
+        "source": "sort",
+        "target": "distinct",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "distinct_mapping_in",
+        "source": "distinct",
+        "target": "mapping",
+        "source_port": "out",
+        "target_port": "in"
+      },
+      {
+        "id": "mapping_target_in",
+        "source": "mapping",
+        "target": "target",
+        "source_port": "out",
+        "target_port": "in"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "orders",
+        "type": "Source",
+        "label": "orders · Source",
+        "config": {
+          "binding": {
+            "kind": "table",
+            "name": "orders",
+            "schema": "pipeline_demo",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "id",
+                "identity": "",
+                "nullable": false,
+                "data_type": "integer",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c2",
+                "name": "customer_id",
+                "identity": "",
+                "nullable": false,
+                "data_type": "integer",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c3",
+                "name": "amount",
+                "identity": "",
+                "nullable": false,
+                "data_type": "numeric(12,2)",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c4",
+                "name": "region",
+                "identity": "",
+                "nullable": true,
+                "data_type": "character varying(20)",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c5",
+                "name": "created_at",
+                "identity": "",
+                "nullable": false,
+                "data_type": "timestamp with time zone",
+                "generated": "",
+                "has_default": true
+              }
+            ],
+            "source_id": "1d4ddd80-05c7-4133-a653-fa6ac11be0e0",
+            "has_checks": false,
+            "snapshot_id": "b61d6721-90ab-43a3-bb27-7bce86367266",
+            "unique_keys": [
+              {
+                "name": "orders_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "object_index": 1,
+            "source_revision": "2026-12-03T10:10:06.624743Z",
+            "constraints_fingerprint": "bda894fbb47e807eec8ab11aa3e71d9ef4fe15ca973f052d9e24f0fb9a215084"
+          },
+          "columns": [
+            "c1",
+            "c2",
+            "c3",
+            "c4"
+          ]
+        }
+      },
+      {
+        "id": "customers",
+        "type": "Source",
+        "label": "customers · Source",
+        "config": {
+          "binding": {
+            "kind": "table",
+            "name": "customers",
+            "schema": "pipeline_demo",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "id",
+                "identity": "",
+                "nullable": false,
+                "data_type": "integer",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c2",
+                "name": "name",
+                "identity": "",
+                "nullable": false,
+                "data_type": "character varying(50)",
+                "generated": "",
+                "has_default": false
+              }
+            ],
+            "source_id": "7264a272-4414-4c04-9e95-b2633467ae60",
+            "has_checks": false,
+            "snapshot_id": "15793e7f-351a-42b6-956f-c3de288e589e",
+            "unique_keys": [
+              {
+                "name": "customers_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "object_index": 0,
+            "source_revision": "2026-12-03T10:10:07.163692Z",
+            "constraints_fingerprint": "77b9bd84adccbadf8d8e60843b61c49f22aadf9010e85ca64d1c3f649d58f4d3"
+          },
+          "columns": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      {
+        "id": "positive",
+        "type": "Filter",
+        "label": "positive · Filter",
+        "config": {
+          "condition": {
+            "op": ">",
+            "kind": "binary",
+            "left": {
+              "id": "orders:c3",
+              "kind": "attribute"
+            },
+            "right": {
+              "kind": "literal",
+              "value": "0",
+              "data_type": "numeric"
+            }
+          }
+        }
+      },
+      {
+        "id": "computed",
+        "type": "Transform",
+        "label": "computed · Transform",
+        "config": {
+          "fields": [
+            {
+              "id": "fee",
+              "name": "fee",
+              "expression": {
+                "op": "*",
+                "kind": "binary",
+                "left": {
+                  "id": "orders:c3",
+                  "kind": "attribute"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "0.05",
+                  "data_type": "numeric"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "cast",
+        "type": "Cast",
+        "label": "cast · Cast",
+        "config": {
+          "fields": [
+            {
+              "to": "numeric(18,2)",
+              "attribute": "orders:c3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tag",
+        "type": "Constant",
+        "label": "tag · Constant",
+        "config": {
+          "fields": [
+            {
+              "id": "origin",
+              "name": "origin",
+              "value": "Sales",
+              "data_type": "text"
+            }
+          ]
+        }
+      },
+      {
+        "id": "project",
+        "type": "Select",
+        "label": "project · Select",
+        "config": {
+          "fields": [
+            {
+              "attribute": "orders:c2"
+            },
+            {
+              "attribute": "orders:c3"
+            },
+            {
+              "attribute": "orders:c4"
+            }
+          ]
+        }
+      },
+      {
+        "id": "join",
+        "type": "Join",
+        "label": "join · Join",
+        "config": {
+          "condition": {
+            "op": "=",
+            "kind": "binary",
+            "left": {
+              "id": "orders:c2",
+              "kind": "attribute",
+              "input": "left"
+            },
+            "right": {
+              "id": "customers:c1",
+              "kind": "attribute",
+              "input": "right"
+            }
+          },
+          "join_type": "left"
+        }
+      },
+      {
+        "id": "union",
+        "type": "Union",
+        "label": "union · Union",
+        "config": {
+          "mode": "all",
+          "fields": [
+            {
+              "id": "customer",
+              "left": "join:left:57996905040e6d78f0d4",
+              "name": "customer_id",
+              "right": "orders:c2"
+            },
+            {
+              "id": "amount",
+              "left": "join:left:edcd100aa35fcf2a3b23",
+              "name": "amount",
+              "right": "orders:c3"
+            },
+            {
+              "id": "region",
+              "left": "join:left:54415bc26700503a5384",
+              "name": "region",
+              "right": "orders:c4"
+            }
+          ]
+        }
+      },
+      {
+        "id": "aggregate",
+        "type": "Aggregate",
+        "label": "aggregate · Aggregate",
+        "config": {
+          "group_by": [
+            "union:customer",
+            "union:region"
+          ],
+          "aggregates": [
+            {
+              "id": "total",
+              "name": "total",
+              "function": "sum",
+              "attribute": "union:amount"
+            },
+            {
+              "id": "count",
+              "name": "count",
+              "function": "count"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sort",
+        "type": "Sort",
+        "label": "sort · Sort",
+        "config": {
+          "fields": [
+            {
+              "nulls": "last",
+              "attribute": "union:customer",
+              "direction": "asc"
+            }
+          ]
+        }
+      },
+      {
+        "id": "distinct",
+        "type": "Distinct",
+        "label": "distinct · Distinct",
+        "config": {}
+      },
+      {
+        "id": "mapping",
+        "type": "Mapping",
+        "label": "mapping · Mapping",
+        "config": {
+          "fields": [
+            {
+              "target": "c1",
+              "expression": {
+                "id": "union:customer",
+                "kind": "attribute"
+              }
+            },
+            {
+              "target": "c2",
+              "expression": {
+                "to": "numeric(18,2)",
+                "arg": {
+                  "id": "aggregate:total",
+                  "kind": "attribute"
+                },
+                "kind": "cast"
+              }
+            },
+            {
+              "target": "c3",
+              "expression": {
+                "id": "aggregate:count",
+                "kind": "attribute"
+              }
+            },
+            {
+              "target": "c4",
+              "expression": {
+                "id": "union:region",
+                "kind": "attribute"
+              }
+            }
+          ],
+          "binding": {
+            "kind": "table",
+            "name": "totals",
+            "schema": "pipeline_demo",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "customer_id",
+                "identity": "",
+                "nullable": false,
+                "data_type": "integer",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c2",
+                "name": "total",
+                "identity": "",
+                "nullable": false,
+                "data_type": "numeric(18,2)",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c3",
+                "name": "count",
+                "identity": "",
+                "nullable": false,
+                "data_type": "bigint",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c4",
+                "name": "region",
+                "identity": "",
+                "nullable": true,
+                "data_type": "character varying(20)",
+                "generated": "",
+                "has_default": false
+              }
+            ],
+            "source_id": "1d4ddd80-05c7-4133-a653-fa6ac11be0e0",
+            "has_checks": false,
+            "snapshot_id": "b61d6721-90ab-43a3-bb27-7bce86367266",
+            "unique_keys": [
+              {
+                "name": "totals_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "object_index": 2,
+            "source_revision": "2026-12-03T10:10:06.624743Z",
+            "constraints_fingerprint": "545fb420d6fa16494c58f33c5cdecfa4c836200bed5d16190173c409e8cb8c0c"
+          }
+        }
+      },
+      {
+        "id": "target",
+        "type": "Target",
+        "label": "target · Target",
+        "config": {
+          "mode": "upsert",
+          "binding": {
+            "kind": "table",
+            "name": "totals",
+            "schema": "pipeline_demo",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "customer_id",
+                "identity": "",
+                "nullable": false,
+                "data_type": "integer",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c2",
+                "name": "total",
+                "identity": "",
+                "nullable": false,
+                "data_type": "numeric(18,2)",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c3",
+                "name": "count",
+                "identity": "",
+                "nullable": false,
+                "data_type": "bigint",
+                "generated": "",
+                "has_default": false
+              },
+              {
+                "id": "c4",
+                "name": "region",
+                "identity": "",
+                "nullable": true,
+                "data_type": "character varying(20)",
+                "generated": "",
+                "has_default": false
+              }
+            ],
+            "source_id": "1d4ddd80-05c7-4133-a653-fa6ac11be0e0",
+            "has_checks": false,
+            "snapshot_id": "b61d6721-90ab-43a3-bb27-7bce86367266",
+            "unique_keys": [
+              {
+                "name": "totals_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "object_index": 2,
+            "source_revision": "2026-12-03T10:10:06.624743Z",
+            "constraints_fingerprint": "545fb420d6fa16494c58f33c5cdecfa4c836200bed5d16190173c409e8cb8c0c"
+          },
+          "conflict_keys": [
+            "c1"
+          ],
+          "update_columns": [
+            "c2",
+            "c3",
+            "c4"
+          ]
+        }
+      }
+    ],
+    "format_version": 1
+  },
+  "layout": {
+    "grid": true,
+    "nodes": {
+      "tag": {
+        "x": 0,
+        "y": 270
+      },
+      "cast": {
+        "x": 1320,
+        "y": 0
+      },
+      "join": {
+        "x": 660,
+        "y": 270
+      },
+      "sort": {
+        "x": 0,
+        "y": 540
+      },
+      "union": {
+        "x": 990,
+        "y": 270
+      },
+      "orders": {
+        "x": 0,
+        "y": 0
+      },
+      "target": {
+        "x": 990,
+        "y": 540
+      },
+      "mapping": {
+        "x": 660,
+        "y": 540
+      },
+      "project": {
+        "x": 330,
+        "y": 270
+      },
+      "computed": {
+        "x": 990,
+        "y": 0
+      },
+      "distinct": {
+        "x": 330,
+        "y": 540
+      },
+      "positive": {
+        "x": 660,
+        "y": 0
+      },
+      "aggregate": {
+        "x": 1320,
+        "y": 270
+      },
+      "customers": {
+        "x": 330,
+        "y": 0
+      }
+    },
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.5
+    },
+    "snap_to_grid": true
+  }
+}

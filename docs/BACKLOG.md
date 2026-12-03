@@ -1,3 +1,9 @@
+# Backlog v0.4
+
+P01–P07 завершены;22/22 технических AC PASS и independent review APPROVE. Следующий шаг — пользовательская оценка конструктора перед release tag v0.4.0. Точные актуальные статусы — PROJECT_HANDOFF.md и `tests/v04/ACCEPTANCE.md`; контракты — [v0.4/SPECIFICATION.md](v0.4/SPECIFICATION.md). Исторический backlog ниже сохранён.
+
+---
+
 # DataFlow Manager v0.1.0 — Product Backlog
 
 ## 1. Overview & Scope

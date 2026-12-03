@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "phase": "before_release_commit",
+  "version": "0.4.0",
+  "acceptance": "22/22 PASS",
+  "runtime_changes_from_accepted_live": "version strings only",
+  "changed_production_files": [
+    "src/dataflow_manager/main.py",
+    "frontend/src/app/App.tsx",
+    "frontend/src/features/Settings.tsx"
+  ],
+  "metadata_files_verified": 7,
+  "release_frontend_passed": 55,
+  "release_backend_passed": 118,
+  "release_build": "release-build.json",
+  "preserved_development_build": "accepted-development-build.json",
+  "files_scanned": 915,
+  "outgoing_ancestor_commits_scanned": 2,
+  "history_blobs_scanned": 774,
+  "known_fixture_secrets_checked": 13,
+  "secret_matches": 0,
+  "stable_tags_preserved": {
+    "v0.1.0": "3da93cf9290b9f3a3ea47392a6689b689350d003",
+    "v0.2.0": "3b5dd468c08d012a32ad1695e405a46ccf627b62",
+    "v0.3.0": "8dc9ea31ccb1048805fe4471233c556f6e781c05"
+  },
+  "authorized_push_refs": [
+    "refs/heads/develop/v0.4",
+    "refs/tags/v0.4.0"
+  ]
+}

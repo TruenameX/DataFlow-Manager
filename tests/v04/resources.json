@@ -1,0 +1,53 @@
+{
+  "scope": "v0.4 ETL Pipeline Designer isolated test infrastructure",
+  "recorded_date": "2026-12-03",
+  "protected_resources_touched": false,
+  "service_postgresql": {
+    "run_id": "1d18ad97a7b848ef961af13688d650af",
+    "registry": "tests/integration/pg18_resources_1d18ad97a7b848ef961af13688d650af.json",
+    "container_id": "7254e0bfdd14665ff85b87c6629de7b856b650bba66769272170cd45b3b77055",
+    "container_name": "dfm_pg18_1d18ad97a7b848ef961af13688d650af",
+    "network": "dfm_pg18_1d18ad97a7b848ef961af13688d650af_net",
+    "volume": "dfm_pg18_1d18ad97a7b848ef961af13688d650af_vol",
+    "database": "task005_1d18ad97a7b848ef961af13688d650af",
+    "version": "18.6",
+    "image": "postgres:18.6-bookworm",
+    "image_digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+    "loopback_endpoint": "127.0.0.1:60199",
+    "migration_revision": "0004_pipelines",
+    "status": "running_retained_for_v04_browser_and_preview",
+    "purpose": "v04_pipeline_isolated",
+    "disposition": "Retain until owner preview and explicit cleanup; do not alter protected PostgreSQL5432 or earlier stands."
+  },
+  "completed_run_cleanup": {
+    "storage": {
+      "evidence": "tests/v04/storage-results.json",
+      "scenarios_passed": 11,
+      "cleanup": "PASS",
+      "uuid_schema_and_reader_removed": true,
+      "owned_pipeline_and_source_rows_removed": true
+    },
+    "root_live": {
+      "evidence": "tests/v04/live-results.json",
+      "cleanup": {
+        "api_stopped": true,
+        "owned_rows_removed": true,
+        "owned_source_database_removed": true,
+        "owned_reader_removed": true
+      },
+      "cleanup_errors": []
+    },
+    "root_preview_smoke": {
+      "evidence": "tests/v04/preview-results.json",
+      "cleanup": {
+        "api_stopped": true,
+        "owned_rows_removed": true,
+        "owned_source_database_removed": true,
+        "owned_reader_removed": true
+      },
+      "cleanup_errors": []
+    }
+  },
+  "browser_visual_validation": "PASS: 2real browser tests (legacy +pipeline),78screenshots both themes100/125/150,6contact sheets and originals viewed; owner assessment still required",
+  "secrets": "Credentials, private directories, tokens, keys and DSNs intentionally excluded."
+}

@@ -25,7 +25,7 @@ async def frontend(path: str, request: Request):
         return FileResponse(candidate)
     # Only known client-side routes get the HTML fallback; missing assets stay 404.
     parts = path.split("/")
-    route = path in ("", "sources", "settings", "metadata") or (len(parts) == 2 and parts[0] == "sources" and bool(parts[1]) and "." not in parts[1])
+    route = path in ("", "sources", "settings", "metadata", "pipelines") or (len(parts) == 2 and parts[0] in {"sources", "pipelines"} and bool(parts[1]) and "." not in parts[1])
     if not route or not (root / "index.html").is_file():
         raise HTTPException(404)
     return FileResponse(root / "index.html")

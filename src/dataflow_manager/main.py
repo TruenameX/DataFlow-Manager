@@ -16,6 +16,7 @@ from dataflow_manager.security.ready_supervisor import ReadyCheckSupervisor
 from dataflow_manager.security.network_policy import load_network_policy, PolicyConfigurationError
 from dataflow_manager.metadata.service import CollectionJobs
 from dataflow_manager.metadata.api import router as metadata_router
+from dataflow_manager.pipelines.api import router as pipelines_router
 
 
 def _diagnose(code: str) -> None:
@@ -117,9 +118,10 @@ async def lifespan(application: FastAPI):
             release_access_filter()
 
 
-app = FastAPI(title="DataFlow Manager", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="DataFlow Manager", version="0.4.0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(metadata_router)
+app.include_router(pipelines_router)
 
 from dataflow_manager.api.browser_security import LocalBrowserSecurity
 app.add_middleware(LocalBrowserSecurity)

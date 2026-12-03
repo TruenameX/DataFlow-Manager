@@ -1,4 +1,13 @@
+# Release v0.4.0 — распоряжение владельца
+
+Владелец прямо разрешил release commit, аннотированный tag v0.4.0 и push в GitHub. Это распоряжение заменяет прежний запрет фиксации/push до оценки UI. Релизная версия Python/frontend — 0.4.0, ветка develop/v0.4. Техническая приёмка22/22PASS и independentAPPROVE сохранены. Изменения runtime относительно принятого development snapshot ограничены версией; прежние live/screenshots evidence сохранены, адресные release-проверки записаны отдельно в tests/v04/release-preflight.json и release-build.json. Существующие stable tags не менять, force push и GitHub Release не создавать. v0.5 не начинать. Фактические release refs проверяются в Git/GitHub; исторические checkpoints ниже относятся к состоянию до этого распоряжения.
+
+---
+
 # DataFlow Manager
+
+## Current v0.4 scope
+Owner accepted v0.3 and explicitly authorized local v0.3.0 commit/tag and autonomous v0.4 implementation, tests, isolated resources and parallel independent work. Baseline v0.3.0 is commit8dc9ea3; current branch develop/v0.4. Preserve all stable tags/evidence. Pipeline Designer is declarative only: no execution, user-record reads/writes or new outbound source connections. Reuse saved metadata; explicit refresh remains v0.3. Do not migrate protected5432. No push/publication/v0.4tag before owner UI evaluation, no v0.5. Current status in top PROJECT_HANDOFF and tests/v04; historical instructions/checkpoints below are subordinate to current owner authorization. New isolated v04 resource registry: tests/v04/stand-reference.json.
 
 ## Project purpose
 Educational application for managing ETL source configurations.

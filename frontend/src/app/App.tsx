@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  lazy,
+  Suspense,
+  type PointerEvent,
+} from "react";
 import {
   useLocation,
   useNavigate,
@@ -9,6 +16,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import {
   Database,
+  Workflow,
   LibraryBig,
   LayoutDashboard,
   Settings as SettingsIcon,
@@ -50,14 +58,30 @@ import { MetadataExplorer } from "../features/metadata/Explorer";
 import { MetadataWorkspace } from "../features/metadata/Workspace";
 import { useMetadata } from "../features/metadata/store";
 
+import {
+  PipelineCatalog,
+  PipelineExplorer,
+} from "../features/pipelines/Management";
+const PipelineDesigner = lazy(() =>
+  import("../features/pipelines/Designer").then((m) => ({
+    default: m.PipelineDesigner,
+  })),
+);
+import { usePipelineUI } from "../features/pipelines/store";
+
 export function App() {
   const metadata = useMetadata();
+  const pipelines = usePipelineUI();
   const p = usePreferences();
   const session = useSession();
   const sources = useSources();
   const navigate = useNavigate();
   const location = useLocation();
   const narrow = useAppearance(p);
+  const inPipelines = location.pathname.startsWith("/pipelines");
+  const activePipeline = location.pathname.startsWith("/pipelines/")
+    ? location.pathname.split("/")[2]
+    : undefined;
   const inMetadata = location.pathname === "/metadata";
   const [globalSearch, setGlobalSearch] = useState("");
   const [explorerSearch, setExplorerSearch] = useState("");
@@ -68,17 +92,20 @@ export function App() {
   const [deleteError, setDeleteError] = useState<unknown>();
   const [deleting, setDeleting] = useState(false);
   const [pending, setPending] = useState<() => void>();
+  const [pendingPipelineDiscard, setPendingPipelineDiscard] =
+    useState<string>();
   const [outputFilter, setOutputFilter] = useState("all");
   const [outputMax, setOutputMax] = useState(false);
   const [workspaceMax, setWorkspaceMax] = useState(false);
   const active = location.pathname.startsWith("/sources/")
     ? location.pathname.split("/")[2]
     : undefined;
+  const dirtyKey = activePipeline ? "pipeline:" + activePipeline : active;
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
       currentLocation.pathname !== nextLocation.pathname &&
-      !!active &&
-      !!useSession.getState().dirty[active],
+      !!dirtyKey &&
+      !!useSession.getState().dirty[dirtyKey],
   );
   const health = useQuery({
     queryKey: ["health"],
@@ -101,7 +128,7 @@ export function App() {
     return () => window.removeEventListener("beforeunload", prevent);
   }, []);
   function guard(action: () => void) {
-    if (active && session.dirty[active]) setPending(() => action);
+    if (dirtyKey && session.dirty[dirtyKey]) setPending(() => action);
     else action();
   }
   function go(path: string) {
@@ -370,6 +397,7 @@ export function App() {
             { path: "/", icon: LayoutDashboard, label: "Обзор" },
             { path: "/sources", icon: Database, label: "Источники данных" },
             { path: "/metadata", icon: LibraryBig, label: "Метаданные" },
+            { path: "/pipelines", icon: Workflow, label: "Потоки данных" },
             { path: "/settings", icon: SettingsIcon, label: "Настройки" },
           ].map(({ path, icon: Icon, label }) => (
             <button
@@ -406,7 +434,9 @@ export function App() {
               onClick={() => p.set({ explorer: false })}
             />
             <aside className="explorer">
-              {inMetadata ? (
+              {inPipelines ? (
+                <PipelineExplorer />
+              ) : inMetadata ? (
                 <MetadataExplorer />
               ) : (
                 <>
@@ -559,11 +589,17 @@ export function App() {
           <div className="workspace-tabs">
             <button
               className={
-                !active && (!inMetadata || !metadata.active) ? "active" : ""
+                !active && !activePipeline && (!inMetadata || !metadata.active)
+                  ? "active"
+                  : ""
               }
               onClick={() => {
                 if (inMetadata) {
                   metadata.selectSnapshot(metadata.snapshot);
+                  return;
+                }
+                if (inPipelines) {
+                  go("/pipelines");
                   return;
                 }
                 go(
@@ -576,14 +612,44 @@ export function App() {
               }}
             >
               <Database size={14} />
-              {inMetadata
-                ? "Метаданные"
-                : location.pathname === "/settings"
-                  ? "Настройки"
-                  : location.pathname === "/"
-                    ? "Обзор"
-                    : "Каталог"}
+              {inPipelines
+                ? "Потоки данных"
+                : inMetadata
+                  ? "Метаданные"
+                  : location.pathname === "/settings"
+                    ? "Настройки"
+                    : location.pathname === "/"
+                      ? "Обзор"
+                      : "Каталог"}
             </button>
+            {pipelines.tabs.map((tab) => (
+              <div
+                key={"pipeline:" + tab.id}
+                className={`object-tab ${activePipeline === tab.id ? "active" : ""}`}
+              >
+                <button onClick={() => go("/pipelines/" + tab.id)}>
+                  <span title={tab.name}>{tab.name}</span>
+                  {session.dirty["pipeline:" + tab.id] && (
+                    <span aria-label="Несохранённые изменения">●</span>
+                  )}
+                </button>
+                <IconButton
+                  icon={X}
+                  label={"Закрыть поток " + tab.name}
+                  onClick={() => {
+                    const perform = () => {
+                      pipelines.close(tab.id);
+                      session.mark("pipeline:" + tab.id, false);
+                      if (activePipeline === tab.id) navigate("/pipelines");
+                    };
+                    if (session.dirty["pipeline:" + tab.id]) {
+                      setPendingPipelineDiscard(tab.id);
+                      setPending(() => perform);
+                    } else perform();
+                  }}
+                />
+              </div>
+            ))}
             {session.tabs.map((id) => (
               <div
                 className={`object-tab ${active === id ? "active" : ""}`}
@@ -689,6 +755,17 @@ export function App() {
               />
               <Route path="/settings" element={<Settings />} />
               <Route path="/metadata" element={<MetadataWorkspace />} />
+              <Route path="/pipelines" element={<PipelineCatalog />} />
+              <Route
+                path="/pipelines/:id"
+                element={
+                  <Suspense
+                    fallback={<p className="page">Загрузка конструктора…</p>}
+                  >
+                    <PipelineDesigner />
+                  </Suspense>
+                }
+              />
               <Route
                 path="*"
                 element={
@@ -810,13 +887,14 @@ export function App() {
           Результаты{" "}
           {p.output ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
         </button>
-        <span>v0.3.0</span>
+        <span>v0.4.0</span>
       </footer>
       {(pending || blocker.state === "blocked") && (
         <Dialog
           title="Несохранённые изменения"
           onClose={() => {
             setPending(undefined);
+            setPendingPipelineDiscard(undefined);
             if (blocker.state === "blocked") blocker.reset();
           }}
         >
@@ -827,7 +905,12 @@ export function App() {
               onClick={() => {
                 const action = pending;
                 setPending(undefined);
-                if (active) session.mark(active, false);
+                const discardId = pendingPipelineDiscard ?? activePipeline;
+                if (pendingPipelineDiscard)
+                  session.mark("pipeline:" + pendingPipelineDiscard, false);
+                else if (dirtyKey) session.mark(dirtyKey, false);
+                if (discardId) pipelines.discard(discardId);
+                setPendingPipelineDiscard(undefined);
                 if (action) action();
                 else if (blocker.state === "blocked") blocker.proceed();
               }}
@@ -837,6 +920,7 @@ export function App() {
             <button
               onClick={() => {
                 setPending(undefined);
+                setPendingPipelineDiscard(undefined);
                 if (blocker.state === "blocked") blocker.reset();
               }}
             >

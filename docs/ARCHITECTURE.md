@@ -1,3 +1,9 @@
+# Расширение v0.4
+
+Модуль `dataflow_manager.pipelines`: independent definition/types/expressions/registry/validation/planning/compiler; local metadata bindings; Service/UoW repository/API/export. PostgreSQL pipelines+immutable pipeline_versions, migration0004. Frontend feature pipelines использует ReactFlow13.0.3 и прежние Console tokens. Execution отсутствует. Контракты и ограничения — [v0.4/SPECIFICATION.md](v0.4/SPECIFICATION.md). Историческая архитектура ниже сохранена.
+
+---
+
 # DataFlow Manager v0.1.0 — техническая архитектура
 
 Актуальное состояние реализации: **v0.1.0 ACCEPTED / READY FOR RELEASE, 02.12.2026** в проверенном локальном профиле, 30/30 AC. [Итог приёмки](../tests/release_acceptance/REPORT.md), [checkpoint](../PROJECT_HANDOFF.md). Исторические формулировки проектирования ниже сохраняют контекст; действующие решения и границы B01–B03/B09/B10 указаны в [утверждённых решениях](CONNECTION-CHECK-DECISIONS.md).

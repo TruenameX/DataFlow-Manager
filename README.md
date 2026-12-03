@@ -1,4 +1,10 @@
-# DataFlow Manager — Metadata Management v0.3
+# DataFlow Manager — ETL Pipeline Designer v0.4
+
+Ветка `develop/v0.4`, релиз `0.4.0`. Конструктор декларативных ETL DAG по сохранённым метаданным:13 компонентов, Expression Builder, Mapping, серверная валидация, неизменяемые версии, логический план и SELECT-only SQL Preview. Исполнение ETL и SQL отсутствует. v0.1.0, v0.2.0 и v0.3.0 сохранены локальными tags; Владелец разрешил release commit/tag `v0.4.0` и push в GitHub.
+
+Установка, single-origin запуск, изолированный preview и проверки — [runbook v0.4](docs/v0.4/RUNBOOK.md). Контракты — [спецификация](docs/v0.4/SPECIFICATION.md), фактическая приёмка — [матрица22AC](tests/v04/ACCEPTANCE.md), текущий checkpoint — [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md). Preview: `uv --cache-dir .uv-cache run python tests/v04/live.py --preview`. Защищённая БД5432 не мигрируется.
+
+## История v0.3
 
 Локальная DataOps Console для PostgreSQL-источников и сохранённых метаданных. В рабочей v0.3 добавлены явный read-only сбор каталогов, неизменяемые снимки, Explorer/Inspector, FK-переходы, сравнение версий и объектов разных источников, поиск и JSON/CSV/Markdown export. Нет пользовательских записей, произвольного SQL, изменений структуры источника, ETL, monitoring или публичного deploy.
 

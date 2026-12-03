@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "python_and_frontend_source_match_live": true,
+  "python_and_static_match_wheel_build": true,
+  "prior_security_and_metadata_unchanged": true,
+  "outgoing_files_scanned": 183,
+  "known_fixture_secrets_checked": 13,
+  "secret_matches": 0,
+  "stable_tags": {
+    "v0.1.0": "3da93cf9290b9f3a3ea47392a6689b689350d003",
+    "v0.2.0": "3b5dd468c08d012a32ad1695e405a46ccf627b62",
+    "v0.3.0": "8dc9ea31ccb1048805fe4471233c556f6e781c05"
+  },
+  "v04_release_tag_created": false,
+  "push_or_publication": false
+}

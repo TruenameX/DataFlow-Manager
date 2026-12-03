@@ -1,0 +1,18 @@
+{
+  "legacy": {
+    "startTime": "2026-12-03T10:03:32.156Z",
+    "duration": 1653.7730000000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "pipeline": {
+    "startTime": "2026-12-03T10:03:34.539Z",
+    "duration": 28138.627999999997,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

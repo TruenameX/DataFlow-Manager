@@ -1,0 +1,9 @@
+{
+  "pyproject.toml": "41fb56a0485b4679993c09836e7d4ef47618753a31d0ab3544ad451504cdc5bc",
+  "uv.lock": "baccf5d821c3217ea1eedaaf191317011916f2caa86bb952f0b257a19e7b5e46",
+  "frontend/package.json": "f961c65564799086f2cfc1a8404d3743894bbd191ef84d41dfe4b497c25f2ec6",
+  "frontend/package-lock.json": "032e97ddf25707d862f093afc03a5c1dc36d2e5791453e3a950fc699be20c57a",
+  "src/dataflow_manager/main.py": "af0338e7531534158e32292fc62a3fec1b2335dd95346253f4a4de2efa88d606",
+  "frontend/src/app/App.tsx": "ac637f5bc52945df83c950c9875597b48c3439d533195ee70c57f1818525436b",
+  "frontend/src/features/Settings.tsx": "328c5e852b3b74bff3011d9c45b20c62705f98e85c7e0a2e1faab01b5a12a930"
+}

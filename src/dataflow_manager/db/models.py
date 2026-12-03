@@ -159,3 +159,45 @@ class MetadataSnapshot(Base):
     scope: Mapped[list] = mapped_column(JSONB, nullable=False)
     completeness: Mapped[str] = mapped_column(Text, nullable=False)
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
+
+
+class Pipeline(Base):
+    """Editable draft; bindings contain only frozen structural metadata."""
+    __tablename__ = 'pipelines'
+    __table_args__ = (
+        CheckConstraint('revision > 0 AND latest_version >= 0', name='ck_pipeline_revision'),
+        CheckConstraint('char_length(name) BETWEEN 1 AND 255', name='ck_pipeline_name'),
+        CheckConstraint('char_length(description) <= 4096', name='ck_pipeline_description'),
+        {'schema': 'public'},
+    )
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False, default='')
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    latest_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    definition: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    layout: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    validation: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), server_default=text('clock_timestamp()'), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), server_default=text('clock_timestamp()'), nullable=False)
+
+
+class PipelineVersion(Base):
+    """Immutable validated specification, independently reproducible after retention."""
+    __tablename__ = 'pipeline_versions'
+    __table_args__ = (
+        UniqueConstraint('pipeline_id', 'number', name='uq_pipeline_version'),
+        CheckConstraint('number > 0', name='ck_pipeline_version_number'),
+        {'schema': 'public'},
+    )
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    pipeline_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('public.pipelines.id', ondelete='CASCADE'), nullable=False)
+    number: Mapped[int] = mapped_column(Integer, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    definition: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    layout: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    validation: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    logical_plan: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    sql_preview: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), server_default=text('clock_timestamp()'), nullable=False)
