@@ -1,3 +1,9 @@
+# v0.2.0 — локальный релиз, 03.12.2026
+
+Владелец принял DataOps Console и улучшения масштаба/читаемости, разрешил локальную фиксацию v0.2.0 и автономную разработку v0.3. Повторно выполнены frontend regression: 33 passed и production build: PASS. Прежние backend/live/browser evidence сохранены; backend не менялся. Версии Python package, API и frontend согласованы: 0.2.0. Локальный аннотированный tag v0.2.0 фиксирует этот выпуск; push и публикация в этом цикле запрещены. Следующий шаг — develop/v0.3, Metadata Management по docs/v0.3. Исторические ограничения ниже заменены текущим распоряжением владельца.
+
+---
+
 # Поправка v0.2 — UI Scaling & Readability
 
 Реализовано, frontend/browser проверки пройдены; **ожидается повторная визуальная проверка владельцем до release commit/tag/push**. Дизайн DataOps Console, палитра, API, backend и зависимости сохранены.

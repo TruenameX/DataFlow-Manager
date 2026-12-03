@@ -42,3 +42,6 @@ Status: v0.2 technically ACCEPTED / ready for local release; evidence tests/v02/
 UI Scaling amendment: implemented/verified (tests/ui_scaling/REPORT.md), awaiting owner visual review on their laptop. No release commit/tag/push before that review; do not start v0.3. Backend/API/dependencies unchanged; do not repeat full backend acceptance for this UI-only change.
 
 GitHub delivery authorization (2026-12-03): owner explicitly requested adding the changes to GitHub. Ordinary commit/push of the current implementation to origin develop/v0.2 is authorized, superseding previous commit/push restrictions for this delivery only. Preserve master/v0.1.0; do not create v0.2.0 release tag or publish a release. Owner visual review remains the release gate.
+
+## Active v0.3 authorization (2026-12-03)
+Owner accepted v0.2 design/scaling and authorized its local release commit and annotated tag v0.2.0, followed by develop/v0.3 Metadata Management M01–M07. Preserve all stable tags/evidence. No push/publication; no v0.3.0 tag before owner UI review. Use isolated registered test resources only; never migrate protected PG5432. New instruction supersedes historical v0.2 gates above. Checkpoint in PROJECT_HANDOFF.md and NEXT_CHAT_PROMPT.md after each functional block.
