@@ -1,0 +1,63 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "real_browser_full_etl_and_exact_target_values": {
+      "status": "PASS"
+    },
+    "installed_runbook_empty_then_exact_result_cli": {
+      "status": "PASS"
+    }
+  },
+  "source_ids": [
+    "5c415ffe-53d9-42bd-a375-54f15d4144c0",
+    "f543e850-1de4-4b57-ba50-bcb395ea647a",
+    "a46f5fea-db9f-4bc5-87b2-39b6bcbc6297"
+  ],
+  "pipeline_ids": [
+    "82c56a45-e713-40fb-b6db-5de3399a8471"
+  ],
+  "run_ids": [
+    "375d55c3-e56e-495f-b574-039e1067ffae"
+  ],
+  "fixtures": [
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_47e9def1447248b8",
+      "role": "e05_role_47e9def1447248b8",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_74236d77acd74f13",
+      "role": "e05_role_74236d77acd74f13",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_889e6bb2770f405b",
+      "role": "e05_role_889e6bb2770f405b",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "api_profile": "same_origin_loopback_enabled",
+  "installed_wheel_runtime": true,
+  "fixture_pipeline_id": "82c56a45-e713-40fb-b6db-5de3399a8471",
+  "browser_stats": {
+    "startTime": "2026-12-04T07:23:00.452Z",
+    "duration": 23567.413,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

@@ -17,6 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Database,
   Workflow,
+  PlayCircle,
   LibraryBig,
   LayoutDashboard,
   Settings as SettingsIcon,
@@ -68,10 +69,17 @@ const PipelineDesigner = lazy(() =>
   })),
 );
 import { usePipelineUI } from "../features/pipelines/store";
+import {
+  ExecutionCatalog,
+  ExecutionDetail,
+  ExecutionExplorer,
+} from "../features/execution/Workspace";
+import { useExecutionUI } from "../features/execution/store";
 
 export function App() {
   const metadata = useMetadata();
   const pipelines = usePipelineUI();
+  const execution = useExecutionUI();
   const p = usePreferences();
   const session = useSession();
   const sources = useSources();
@@ -79,6 +87,10 @@ export function App() {
   const location = useLocation();
   const narrow = useAppearance(p);
   const inPipelines = location.pathname.startsWith("/pipelines");
+  const inExecution = location.pathname.startsWith("/execution");
+  const activeRun = location.pathname.startsWith("/execution/")
+    ? location.pathname.split("/")[2]
+    : undefined;
   const activePipeline = location.pathname.startsWith("/pipelines/")
     ? location.pathname.split("/")[2]
     : undefined;
@@ -398,6 +410,7 @@ export function App() {
             { path: "/sources", icon: Database, label: "Источники данных" },
             { path: "/metadata", icon: LibraryBig, label: "Метаданные" },
             { path: "/pipelines", icon: Workflow, label: "Потоки данных" },
+            { path: "/execution", icon: PlayCircle, label: "Выполнение" },
             { path: "/settings", icon: SettingsIcon, label: "Настройки" },
           ].map(({ path, icon: Icon, label }) => (
             <button
@@ -434,7 +447,9 @@ export function App() {
               onClick={() => p.set({ explorer: false })}
             />
             <aside className="explorer">
-              {inPipelines ? (
+              {inExecution ? (
+                <ExecutionExplorer />
+              ) : inPipelines ? (
                 <PipelineExplorer />
               ) : inMetadata ? (
                 <MetadataExplorer />
@@ -589,11 +604,18 @@ export function App() {
           <div className="workspace-tabs">
             <button
               className={
-                !active && !activePipeline && (!inMetadata || !metadata.active)
+                !active &&
+                !activePipeline &&
+                !activeRun &&
+                (!inMetadata || !metadata.active)
                   ? "active"
                   : ""
               }
               onClick={() => {
+                if (inExecution) {
+                  go("/execution");
+                  return;
+                }
                 if (inMetadata) {
                   metadata.selectSnapshot(metadata.snapshot);
                   return;
@@ -612,16 +634,39 @@ export function App() {
               }}
             >
               <Database size={14} />
-              {inPipelines
-                ? "Потоки данных"
-                : inMetadata
-                  ? "Метаданные"
-                  : location.pathname === "/settings"
-                    ? "Настройки"
-                    : location.pathname === "/"
-                      ? "Обзор"
-                      : "Каталог"}
+              {inExecution
+                ? "Выполнение"
+                : inPipelines
+                  ? "Потоки данных"
+                  : inMetadata
+                    ? "Метаданные"
+                    : location.pathname === "/settings"
+                      ? "Настройки"
+                      : location.pathname === "/"
+                        ? "Обзор"
+                        : "Каталог"}
             </button>
+            {execution.tabs.map((tab) => (
+              <div
+                key={"run:" + tab.id}
+                className={`object-tab ${activeRun === tab.id ? "active" : ""}`}
+              >
+                <button onClick={() => go("/execution/" + tab.id)}>
+                  <PlayCircle />
+                  <span>
+                    {tab.name} · {tab.id.slice(0, 8)}
+                  </span>
+                </button>
+                <IconButton
+                  icon={X}
+                  label={"Закрыть запуск " + tab.id.slice(0, 8)}
+                  onClick={() => {
+                    execution.close(tab.id);
+                    if (activeRun === tab.id) go("/execution");
+                  }}
+                />
+              </div>
+            ))}
             {pipelines.tabs.map((tab) => (
               <div
                 key={"pipeline:" + tab.id}
@@ -756,6 +801,8 @@ export function App() {
               <Route path="/settings" element={<Settings />} />
               <Route path="/metadata" element={<MetadataWorkspace />} />
               <Route path="/pipelines" element={<PipelineCatalog />} />
+              <Route path="/execution" element={<ExecutionCatalog />} />
+              <Route path="/execution/:id" element={<ExecutionDetail />} />
               <Route
                 path="/pipelines/:id"
                 element={
@@ -887,7 +934,7 @@ export function App() {
           Результаты{" "}
           {p.output ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
         </button>
-        <span>v0.4.0</span>
+        <span>v0.5.0.dev0</span>
       </footer>
       {(pending || blocker.state === "blocked") && (
         <Dialog

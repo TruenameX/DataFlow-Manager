@@ -1,0 +1,1758 @@
+{
+  "pipeline_definition": {
+    "format_version": 1,
+    "nodes": [
+      {
+        "id": "left",
+        "type": "Source",
+        "config": {
+          "binding": {
+            "source_id": "5c415ffe-53d9-42bd-a375-54f15d4144c0",
+            "source_revision": "2026-12-04T07:22:57.243440Z",
+            "snapshot_id": "45d1219f-680b-49c3-b2e1-7159ea012538",
+            "object_index": 0,
+            "schema": "etl",
+            "name": "a",
+            "kind": "table",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "id",
+                "data_type": "integer",
+                "nullable": false,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c2",
+                "name": "qty",
+                "data_type": "integer",
+                "nullable": true,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c3",
+                "name": "grp",
+                "data_type": "text",
+                "nullable": true,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              }
+            ],
+            "unique_keys": [
+              {
+                "name": "a_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "has_checks": false,
+            "constraints_fingerprint": "e8bc8b39237ec0da244305fb6b7a2918603b35a9f14799b0ebff7e90e639f036"
+          },
+          "columns": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        }
+      },
+      {
+        "id": "right",
+        "type": "Source",
+        "config": {
+          "binding": {
+            "source_id": "f543e850-1de4-4b57-ba50-bcb395ea647a",
+            "source_revision": "2026-12-04T07:22:57.424044Z",
+            "snapshot_id": "418ce5d9-e8a5-44be-ae8a-d00b4f83d6db",
+            "object_index": 1,
+            "schema": "etl",
+            "name": "b",
+            "kind": "table",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "id",
+                "data_type": "integer",
+                "nullable": false,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c2",
+                "name": "category",
+                "data_type": "text",
+                "nullable": false,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              }
+            ],
+            "unique_keys": [
+              {
+                "name": "b_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "has_checks": false,
+            "constraints_fingerprint": "28c00c69e4905bffe94ff07f320a7759cea18601b2d69b2a4026b7d3126c3b1f"
+          },
+          "columns": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      {
+        "id": "join",
+        "type": "Join",
+        "config": {
+          "join_type": "inner",
+          "condition": {
+            "kind": "binary",
+            "op": "=",
+            "left": {
+              "kind": "attribute",
+              "id": "left:c1",
+              "input": "left"
+            },
+            "right": {
+              "kind": "attribute",
+              "id": "right:c1",
+              "input": "right"
+            }
+          }
+        }
+      },
+      {
+        "id": "filter",
+        "type": "Filter",
+        "config": {
+          "condition": {
+            "kind": "binary",
+            "op": ">",
+            "left": {
+              "kind": "attribute",
+              "id": "join:left:4bcf56fea3ee40da7e51"
+            },
+            "right": {
+              "kind": "literal",
+              "value": 0,
+              "data_type": "integer"
+            }
+          }
+        }
+      },
+      {
+        "id": "select",
+        "type": "Select",
+        "config": {
+          "fields": [
+            {
+              "attribute": "join:left:4bcf56fea3ee40da7e51",
+              "name": "qty"
+            },
+            {
+              "attribute": "join:right:696280652a626c91d448",
+              "name": "category"
+            }
+          ]
+        }
+      },
+      {
+        "id": "transform",
+        "type": "Transform",
+        "config": {
+          "fields": [
+            {
+              "id": "twice",
+              "name": "twice",
+              "expression": {
+                "kind": "binary",
+                "op": "*",
+                "left": {
+                  "kind": "attribute",
+                  "id": "join:left:4bcf56fea3ee40da7e51"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 2,
+                  "data_type": "integer"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "cast",
+        "type": "Cast",
+        "config": {
+          "fields": [
+            {
+              "attribute": "join:left:4bcf56fea3ee40da7e51",
+              "to": "bigint",
+              "name": "qty"
+            }
+          ]
+        }
+      },
+      {
+        "id": "constant",
+        "type": "Constant",
+        "config": {
+          "fields": [
+            {
+              "id": "tag",
+              "name": "tag",
+              "data_type": "text",
+              "value": "ok"
+            }
+          ]
+        }
+      },
+      {
+        "id": "union",
+        "type": "Union",
+        "config": {
+          "mode": "all",
+          "fields": [
+            {
+              "id": "category",
+              "name": "category",
+              "left": "join:right:696280652a626c91d448",
+              "right": "join:right:696280652a626c91d448"
+            },
+            {
+              "id": "twice",
+              "name": "twice",
+              "left": "transform:twice",
+              "right": "transform:twice"
+            },
+            {
+              "id": "tag",
+              "name": "tag",
+              "left": "constant:tag",
+              "right": "constant:tag"
+            }
+          ]
+        }
+      },
+      {
+        "id": "aggregate",
+        "type": "Aggregate",
+        "config": {
+          "group_by": [
+            "union:category"
+          ],
+          "aggregates": [
+            {
+              "id": "total",
+              "name": "total",
+              "function": "sum",
+              "attribute": "union:twice"
+            },
+            {
+              "id": "n",
+              "name": "n",
+              "function": "count",
+              "attribute": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "sort",
+        "type": "Sort",
+        "config": {
+          "fields": [
+            {
+              "attribute": "aggregate:total",
+              "direction": "desc",
+              "nulls": "last"
+            }
+          ]
+        }
+      },
+      {
+        "id": "distinct",
+        "type": "Distinct",
+        "config": {}
+      },
+      {
+        "id": "mapping",
+        "type": "Mapping",
+        "config": {
+          "binding": {
+            "source_id": "a46f5fea-db9f-4bc5-87b2-39b6bcbc6297",
+            "source_revision": "2026-12-04T07:22:57.625110Z",
+            "snapshot_id": "d1c398e1-ae95-4187-a3fa-eb774c611003",
+            "object_index": 0,
+            "schema": "etl",
+            "name": "result",
+            "kind": "table",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "category",
+                "data_type": "text",
+                "nullable": false,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c2",
+                "name": "total",
+                "data_type": "bigint",
+                "nullable": true,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c3",
+                "name": "n",
+                "data_type": "bigint",
+                "nullable": true,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              }
+            ],
+            "unique_keys": [
+              {
+                "name": "result_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "has_checks": false,
+            "constraints_fingerprint": "fb2fa7db719a7f56470d70ff5d9094413e5d1383472477c10aac6588e60e9add"
+          },
+          "fields": [
+            {
+              "target": "c1",
+              "expression": {
+                "kind": "attribute",
+                "id": "union:category"
+              }
+            },
+            {
+              "target": "c2",
+              "expression": {
+                "kind": "attribute",
+                "id": "aggregate:total"
+              }
+            },
+            {
+              "target": "c3",
+              "expression": {
+                "kind": "attribute",
+                "id": "aggregate:n"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "target",
+        "type": "Target",
+        "config": {
+          "binding": {
+            "source_id": "a46f5fea-db9f-4bc5-87b2-39b6bcbc6297",
+            "source_revision": "2026-12-04T07:22:57.625110Z",
+            "snapshot_id": "d1c398e1-ae95-4187-a3fa-eb774c611003",
+            "object_index": 0,
+            "schema": "etl",
+            "name": "result",
+            "kind": "table",
+            "columns": [
+              {
+                "id": "c1",
+                "name": "category",
+                "data_type": "text",
+                "nullable": false,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c2",
+                "name": "total",
+                "data_type": "bigint",
+                "nullable": true,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              },
+              {
+                "id": "c3",
+                "name": "n",
+                "data_type": "bigint",
+                "nullable": true,
+                "has_default": false,
+                "identity": "",
+                "generated": ""
+              }
+            ],
+            "unique_keys": [
+              {
+                "name": "result_pkey",
+                "columns": [
+                  "c1"
+                ],
+                "validated": true,
+                "deferrable": false
+              }
+            ],
+            "has_checks": false,
+            "constraints_fingerprint": "fb2fa7db719a7f56470d70ff5d9094413e5d1383472477c10aac6588e60e9add"
+          },
+          "mode": "upsert",
+          "conflict_keys": [
+            "c1"
+          ],
+          "update_columns": [
+            "c2",
+            "c3"
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "left_join_left",
+        "source": "left",
+        "source_port": "out",
+        "target": "join",
+        "target_port": "left"
+      },
+      {
+        "id": "right_join_right",
+        "source": "right",
+        "source_port": "out",
+        "target": "join",
+        "target_port": "right"
+      },
+      {
+        "id": "join_filter_in",
+        "source": "join",
+        "source_port": "out",
+        "target": "filter",
+        "target_port": "in"
+      },
+      {
+        "id": "filter_select_in",
+        "source": "filter",
+        "source_port": "out",
+        "target": "select",
+        "target_port": "in"
+      },
+      {
+        "id": "select_transform_in",
+        "source": "select",
+        "source_port": "out",
+        "target": "transform",
+        "target_port": "in"
+      },
+      {
+        "id": "transform_cast_in",
+        "source": "transform",
+        "source_port": "out",
+        "target": "cast",
+        "target_port": "in"
+      },
+      {
+        "id": "cast_constant_in",
+        "source": "cast",
+        "source_port": "out",
+        "target": "constant",
+        "target_port": "in"
+      },
+      {
+        "id": "constant_union_left",
+        "source": "constant",
+        "source_port": "out",
+        "target": "union",
+        "target_port": "left"
+      },
+      {
+        "id": "constant_union_right",
+        "source": "constant",
+        "source_port": "out",
+        "target": "union",
+        "target_port": "right"
+      },
+      {
+        "id": "union_aggregate_in",
+        "source": "union",
+        "source_port": "out",
+        "target": "aggregate",
+        "target_port": "in"
+      },
+      {
+        "id": "aggregate_sort_in",
+        "source": "aggregate",
+        "source_port": "out",
+        "target": "sort",
+        "target_port": "in"
+      },
+      {
+        "id": "sort_distinct_in",
+        "source": "sort",
+        "source_port": "out",
+        "target": "distinct",
+        "target_port": "in"
+      },
+      {
+        "id": "distinct_mapping_in",
+        "source": "distinct",
+        "source_port": "out",
+        "target": "mapping",
+        "target_port": "in"
+      },
+      {
+        "id": "mapping_target_in",
+        "source": "mapping",
+        "source_port": "out",
+        "target": "target",
+        "target_port": "in"
+      }
+    ]
+  },
+  "run": {
+    "pipeline_name": "Synthetic sales ETL",
+    "version_number": 1,
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "cleanup_confirmed": true,
+    "id": "375d55c3-e56e-495f-b574-039e1067ffae",
+    "pipeline_id": "82c56a45-e713-40fb-b6db-5de3399a8471",
+    "pipeline_version_id": "6438fca5-193b-4d95-a8aa-66941fd854c7",
+    "specification_digest": "792777a402a5a2653fc52d17664b5fb81aad672a038c062a340d24edbc48fca1",
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 2,
+      "peak_batch_rows": 5,
+      "peak_batch_bytes": 78,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    },
+    "readiness": {
+      "ready": true,
+      "objects": {
+        "left": {
+          "oid": 17217,
+          "server_version": 140017,
+          "permissions_checked": true
+        },
+        "right": {
+          "oid": 19747,
+          "server_version": 180006,
+          "permissions_checked": true
+        },
+        "target": {
+          "oid": 19759,
+          "server_version": 180006,
+          "permissions_checked": true
+        }
+      },
+      "checked_at_unix": 1796368987,
+      "record_values_returned": false
+    },
+    "created_at": "2026-12-04T07:23:04.385453Z",
+    "started_at": "2026-12-04T07:23:07.035908Z",
+    "finished_at": "2026-12-04T07:23:09.671342Z",
+    "updated_at": "2026-12-04T07:23:09.674753Z",
+    "target_outcomes": [
+      {
+        "node_id": "target",
+        "state": "COMMITTED",
+        "rows_committed": 2
+      }
+    ]
+  },
+  "plan": {
+    "checks": [
+      "actual_catalog_and_permissions",
+      "exact_mapping_before_coercion",
+      "write_grants_and_confirmations",
+      "per_target_transaction",
+      "no_automatic_retry"
+    ],
+    "limits": {
+      "rss_mb": 1536,
+      "disk_mb": 2048,
+      "threads": 2,
+      "memory_mb": 512,
+      "row_bytes": 262144,
+      "batch_rows": 10000,
+      "batch_bytes": 8388608,
+      "deadline_seconds": 3600
+    },
+    "stages": [
+      {
+        "id": "left",
+        "kind": "postgres_extract",
+        "nodes": [
+          "left"
+        ],
+        "source_id": "5c415ffe-53d9-42bd-a375-54f15d4144c0",
+        "dependencies": [],
+        "metrics_scope": "rows received",
+        "output_schema": [
+          {
+            "id": "left:c1",
+            "name": "id",
+            "identity": "",
+            "nullable": false,
+            "data_type": "integer",
+            "generated": "",
+            "has_default": false,
+            "source_column_id": "c1"
+          },
+          {
+            "id": "left:c2",
+            "name": "qty",
+            "identity": "",
+            "nullable": true,
+            "data_type": "integer",
+            "generated": "",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "left:c3",
+            "name": "grp",
+            "identity": "",
+            "nullable": true,
+            "data_type": "text",
+            "generated": "",
+            "has_default": false,
+            "source_column_id": "c3"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "right",
+        "kind": "postgres_extract",
+        "nodes": [
+          "right"
+        ],
+        "source_id": "f543e850-1de4-4b57-ba50-bcb395ea647a",
+        "dependencies": [],
+        "metrics_scope": "rows received",
+        "output_schema": [
+          {
+            "id": "right:c1",
+            "name": "id",
+            "identity": "",
+            "nullable": false,
+            "data_type": "integer",
+            "generated": "",
+            "has_default": false,
+            "source_column_id": "c1"
+          },
+          {
+            "id": "right:c2",
+            "name": "category",
+            "identity": "",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "has_default": false,
+            "source_column_id": "c2"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "join",
+        "kind": "duckdb",
+        "nodes": [
+          "join"
+        ],
+        "dependencies": [
+          "left",
+          "right"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "join:left:986570cfe0083c4d8da0",
+            "name": "left.id",
+            "identity": "",
+            "input_id": "left:c1",
+            "nullable": false,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c1"
+          },
+          {
+            "id": "join:left:4bcf56fea3ee40da7e51",
+            "name": "qty",
+            "identity": "",
+            "input_id": "left:c2",
+            "nullable": true,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "join:left:12cb24bb1391d424a503",
+            "name": "grp",
+            "identity": "",
+            "input_id": "left:c3",
+            "nullable": true,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c3"
+          },
+          {
+            "id": "join:right:23006a4f3fd3faa52297",
+            "name": "right.id",
+            "identity": "",
+            "input_id": "right:c1",
+            "nullable": false,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c1"
+          },
+          {
+            "id": "join:right:696280652a626c91d448",
+            "name": "category",
+            "identity": "",
+            "input_id": "right:c2",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c2"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "filter",
+        "kind": "duckdb",
+        "nodes": [
+          "filter"
+        ],
+        "dependencies": [
+          "join"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "join:left:986570cfe0083c4d8da0",
+            "name": "left.id",
+            "identity": "",
+            "input_id": "left:c1",
+            "nullable": false,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c1"
+          },
+          {
+            "id": "join:left:4bcf56fea3ee40da7e51",
+            "name": "qty",
+            "identity": "",
+            "input_id": "left:c2",
+            "nullable": true,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "join:left:12cb24bb1391d424a503",
+            "name": "grp",
+            "identity": "",
+            "input_id": "left:c3",
+            "nullable": true,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c3"
+          },
+          {
+            "id": "join:right:23006a4f3fd3faa52297",
+            "name": "right.id",
+            "identity": "",
+            "input_id": "right:c1",
+            "nullable": false,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c1"
+          },
+          {
+            "id": "join:right:696280652a626c91d448",
+            "name": "category",
+            "identity": "",
+            "input_id": "right:c2",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c2"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "select",
+        "kind": "duckdb",
+        "nodes": [
+          "select"
+        ],
+        "dependencies": [
+          "filter"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "join:left:4bcf56fea3ee40da7e51",
+            "name": "qty",
+            "identity": "",
+            "input_id": "left:c2",
+            "nullable": true,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "join:right:696280652a626c91d448",
+            "name": "category",
+            "identity": "",
+            "input_id": "right:c2",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c2"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "transform",
+        "kind": "duckdb",
+        "nodes": [
+          "transform"
+        ],
+        "dependencies": [
+          "select"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "join:left:4bcf56fea3ee40da7e51",
+            "name": "qty",
+            "identity": "",
+            "input_id": "left:c2",
+            "nullable": true,
+            "data_type": "integer",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "join:right:696280652a626c91d448",
+            "name": "category",
+            "identity": "",
+            "input_id": "right:c2",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "transform:twice",
+            "name": "twice",
+            "nullable": true,
+            "data_type": "integer"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "cast",
+        "kind": "duckdb",
+        "nodes": [
+          "cast"
+        ],
+        "dependencies": [
+          "transform"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "join:left:4bcf56fea3ee40da7e51",
+            "name": "qty",
+            "identity": "",
+            "input_id": "left:c2",
+            "nullable": true,
+            "data_type": "bigint",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "join:right:696280652a626c91d448",
+            "name": "category",
+            "identity": "",
+            "input_id": "right:c2",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "transform:twice",
+            "name": "twice",
+            "nullable": true,
+            "data_type": "integer"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "constant",
+        "kind": "duckdb",
+        "nodes": [
+          "constant"
+        ],
+        "dependencies": [
+          "cast"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "join:left:4bcf56fea3ee40da7e51",
+            "name": "qty",
+            "identity": "",
+            "input_id": "left:c2",
+            "nullable": true,
+            "data_type": "bigint",
+            "generated": "",
+            "input_port": "left",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "join:right:696280652a626c91d448",
+            "name": "category",
+            "identity": "",
+            "input_id": "right:c2",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "input_port": "right",
+            "has_default": false,
+            "source_column_id": "c2"
+          },
+          {
+            "id": "transform:twice",
+            "name": "twice",
+            "nullable": true,
+            "data_type": "integer"
+          },
+          {
+            "id": "constant:tag",
+            "name": "tag",
+            "nullable": false,
+            "data_type": "text"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "union",
+        "kind": "duckdb",
+        "nodes": [
+          "union"
+        ],
+        "dependencies": [
+          "constant"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "union:category",
+            "name": "category",
+            "left_id": "join:right:696280652a626c91d448",
+            "nullable": false,
+            "right_id": "join:right:696280652a626c91d448",
+            "data_type": "text"
+          },
+          {
+            "id": "union:twice",
+            "name": "twice",
+            "left_id": "transform:twice",
+            "nullable": true,
+            "right_id": "transform:twice",
+            "data_type": "integer"
+          },
+          {
+            "id": "union:tag",
+            "name": "tag",
+            "left_id": "constant:tag",
+            "nullable": false,
+            "right_id": "constant:tag",
+            "data_type": "text"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "aggregate",
+        "kind": "duckdb",
+        "nodes": [
+          "aggregate"
+        ],
+        "dependencies": [
+          "union"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "union:category",
+            "name": "category",
+            "left_id": "join:right:696280652a626c91d448",
+            "nullable": false,
+            "right_id": "join:right:696280652a626c91d448",
+            "data_type": "text"
+          },
+          {
+            "id": "aggregate:total",
+            "name": "total",
+            "nullable": true,
+            "data_type": "bigint"
+          },
+          {
+            "id": "aggregate:n",
+            "name": "n",
+            "nullable": false,
+            "data_type": "bigint"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "sort",
+        "kind": "duckdb",
+        "nodes": [
+          "sort"
+        ],
+        "dependencies": [
+          "aggregate"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "union:category",
+            "name": "category",
+            "left_id": "join:right:696280652a626c91d448",
+            "nullable": false,
+            "right_id": "join:right:696280652a626c91d448",
+            "data_type": "text"
+          },
+          {
+            "id": "aggregate:total",
+            "name": "total",
+            "nullable": true,
+            "data_type": "bigint"
+          },
+          {
+            "id": "aggregate:n",
+            "name": "n",
+            "nullable": false,
+            "data_type": "bigint"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "distinct",
+        "kind": "duckdb",
+        "nodes": [
+          "distinct"
+        ],
+        "dependencies": [
+          "sort"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "union:category",
+            "name": "category",
+            "left_id": "join:right:696280652a626c91d448",
+            "nullable": false,
+            "right_id": "join:right:696280652a626c91d448",
+            "data_type": "text"
+          },
+          {
+            "id": "aggregate:total",
+            "name": "total",
+            "nullable": true,
+            "data_type": "bigint"
+          },
+          {
+            "id": "aggregate:n",
+            "name": "n",
+            "nullable": false,
+            "data_type": "bigint"
+          }
+        ],
+        "numeric_storage": "decimal"
+      },
+      {
+        "id": "mapping",
+        "kind": "duckdb",
+        "nodes": [
+          "mapping"
+        ],
+        "dependencies": [
+          "distinct"
+        ],
+        "metrics_scope": "physical stage output rows",
+        "output_schema": [
+          {
+            "id": "mapping:c1",
+            "name": "category",
+            "identity": "",
+            "nullable": false,
+            "data_type": "text",
+            "generated": "",
+            "has_default": false,
+            "target_column_id": "c1"
+          },
+          {
+            "id": "mapping:c2",
+            "name": "total",
+            "identity": "",
+            "nullable": true,
+            "data_type": "bigint",
+            "generated": "",
+            "has_default": false,
+            "target_column_id": "c2"
+          },
+          {
+            "id": "mapping:c3",
+            "name": "n",
+            "identity": "",
+            "nullable": true,
+            "data_type": "bigint",
+            "generated": "",
+            "has_default": false,
+            "target_column_id": "c3"
+          }
+        ],
+        "numeric_storage": "decimal"
+      }
+    ],
+    "runtime": "duckdb-2.0.1/pg14-18-v1",
+    "targets": [
+      {
+        "mode": "upsert",
+        "binding": {
+          "kind": "table",
+          "name": "result",
+          "schema": "etl",
+          "columns": [
+            {
+              "id": "c1",
+              "name": "category",
+              "identity": "",
+              "nullable": false,
+              "data_type": "text",
+              "generated": "",
+              "has_default": false
+            },
+            {
+              "id": "c2",
+              "name": "total",
+              "identity": "",
+              "nullable": true,
+              "data_type": "bigint",
+              "generated": "",
+              "has_default": false
+            },
+            {
+              "id": "c3",
+              "name": "n",
+              "identity": "",
+              "nullable": true,
+              "data_type": "bigint",
+              "generated": "",
+              "has_default": false
+            }
+          ],
+          "source_id": "a46f5fea-db9f-4bc5-87b2-39b6bcbc6297",
+          "has_checks": false,
+          "snapshot_id": "d1c398e1-ae95-4187-a3fa-eb774c611003",
+          "unique_keys": [
+            {
+              "name": "result_pkey",
+              "columns": [
+                "c1"
+              ],
+              "validated": true,
+              "deferrable": false
+            }
+          ],
+          "object_index": 0,
+          "source_revision": "2026-12-04T07:22:57.625110Z",
+          "constraints_fingerprint": "fb2fa7db719a7f56470d70ff5d9094413e5d1383472477c10aac6588e60e9add"
+        },
+        "node_id": "target",
+        "mapping_node": "mapping",
+        "conflict_keys": [
+          "c1"
+        ],
+        "update_columns": [
+          "c2",
+          "c3"
+        ],
+        "conflict_constraint": "result_pkey"
+      }
+    ],
+    "strategy": "local",
+    "source_ids": [
+      "5c415ffe-53d9-42bd-a375-54f15d4144c0",
+      "f543e850-1de4-4b57-ba50-bcb395ea647a"
+    ],
+    "commit_scope": "one transaction per Target; independent outcomes; no distributed atomicity",
+    "format_version": 1,
+    "snapshot_scope": "repeatable-read per registered Source; no distributed snapshot",
+    "connections": {
+      "5c415ffe-53d9-42bd-a375-54f15d4144c0": {
+        "id": "5c415ffe-53d9-42bd-a375-54f15d4144c0",
+        "host": "127.0.0.1",
+        "name": "Synthetic 878a1ea5b4f741e889e79889a582ea34",
+        "port": 63151,
+        "database": "e05_db_47e9def1447248b8",
+        "revision": "2026-12-04T07:22:57.243440Z"
+      },
+      "a46f5fea-db9f-4bc5-87b2-39b6bcbc6297": {
+        "id": "a46f5fea-db9f-4bc5-87b2-39b6bcbc6297",
+        "host": "127.0.0.1",
+        "name": "Synthetic 543b9b87803b45baa444ef53b381ef49",
+        "port": 62756,
+        "database": "e05_db_889e6bb2770f405b",
+        "revision": "2026-12-04T07:22:57.625110Z"
+      },
+      "f543e850-1de4-4b57-ba50-bcb395ea647a": {
+        "id": "f543e850-1de4-4b57-ba50-bcb395ea647a",
+        "host": "127.0.0.1",
+        "name": "Synthetic a41bb69510b341ee883f6fc8affd2f4d",
+        "port": 62756,
+        "database": "e05_db_74236d77acd74f13",
+        "revision": "2026-12-04T07:22:57.424044Z"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "aggregate",
+      "stage_id": "aggregate",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 2
+      }
+    },
+    {
+      "node_id": "cast",
+      "stage_id": "cast",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "constant",
+      "stage_id": "constant",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "distinct",
+      "stage_id": "distinct",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 2
+      }
+    },
+    {
+      "node_id": "filter",
+      "stage_id": "filter",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "join",
+      "stage_id": "join",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "left",
+      "stage_id": "left",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 5
+      }
+    },
+    {
+      "node_id": "mapping",
+      "stage_id": "mapping",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 2
+      }
+    },
+    {
+      "node_id": "right",
+      "stage_id": "right",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "select",
+      "stage_id": "select",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "sort",
+      "stage_id": "sort",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 2
+      }
+    },
+    {
+      "node_id": "transform",
+      "stage_id": "transform",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 3
+      }
+    },
+    {
+      "node_id": "union",
+      "stage_id": "union",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "grouped": false,
+        "rows_returned": 6
+      }
+    }
+  ],
+  "targets": [
+    {
+      "node_id": "target",
+      "state": "COMMITTED",
+      "rows_transferred": 2,
+      "rows_committed": 2,
+      "backend_pid": 4364,
+      "verification": "engine",
+      "error_code": null,
+      "updated_at": "2026-12-04T07:23:09.480956Z"
+    }
+  ],
+  "metrics": {
+    "batches": 2,
+    "rows_read": 8,
+    "rows_committed": 2,
+    "peak_batch_rows": 5,
+    "peak_batch_bytes": 78,
+    "rows_transferred": 2,
+    "rows_committed_unknown_targets": 0
+  },
+  "events": [
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 1,
+      "code": "PREPARE_REQUESTED",
+      "description": "Запрошена подготовка сохранённой версии",
+      "stage_id": null,
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:04.411669Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 2,
+      "code": "START_REQUESTED",
+      "description": "Пользователь подтвердил фактический запуск",
+      "stage_id": null,
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:06.997278Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 3,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "left",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.845583Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 4,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "left",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.888551Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 5,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "right",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.906452Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 6,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "right",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.926103Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 7,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "join",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.946231Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 8,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "join",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.967112Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 9,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "filter",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:08.989522Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 10,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "filter",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.007818Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 11,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "select",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.025084Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 12,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "select",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.059043Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 13,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "transform",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.080299Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 14,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "transform",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.098468Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 15,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "cast",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.117547Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 16,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "cast",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.142072Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 17,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "constant",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.159682Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 18,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "constant",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.185304Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 19,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "union",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.205620Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 20,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "union",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.223618Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 21,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "aggregate",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.240620Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 22,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "aggregate",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.257551Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 23,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "sort",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.276650Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 24,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "sort",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.293657Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 25,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "distinct",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.317679Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 26,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "distinct",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.335703Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 27,
+      "code": "STAGE_RUNNING",
+      "description": "Физическая стадия запущена",
+      "stage_id": "mapping",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.352548Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 28,
+      "code": "STAGE_SUCCEEDED",
+      "description": "Физическая стадия завершена",
+      "stage_id": "mapping",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.375616Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 29,
+      "code": "TARGET_LOADING",
+      "description": "Начата передача в целевую транзакцию",
+      "stage_id": "target",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.411918Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 30,
+      "code": "TARGET_COMMITTING",
+      "description": "Целевая транзакция готовится к commit",
+      "stage_id": "target",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.433560Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 31,
+      "code": "COMMIT_PERMISSION",
+      "description": "Намерение commit сохранено; worker получил разрешение",
+      "stage_id": "target",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.461647Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 32,
+      "code": "TARGET_COMMITTED",
+      "description": "Целевой commit подтверждён",
+      "stage_id": "target",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.486053Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 33,
+      "code": "COMMIT_ACKNOWLEDGED",
+      "description": "Результат целевого commit сохранён",
+      "stage_id": "target",
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.522059Z"
+    },
+    {
+      "run_id": "375d55c3-e56e-495f-b574-039e1067ffae",
+      "sequence": 34,
+      "code": "RUN_SUCCEEDED",
+      "description": "Сохранено итоговое состояние запуска",
+      "stage_id": null,
+      "level": "INFO",
+      "created_at": "2026-12-04T07:23:09.669536Z"
+    }
+  ],
+  "synthetic_target_actual_rows": [
+    [
+      "x",
+      16,
+      4
+    ],
+    [
+      "y",
+      12,
+      2
+    ]
+  ],
+  "independent_expected_values_match": true
+}

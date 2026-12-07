@@ -1,0 +1,556 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "empty_input": {
+      "status": "PASS"
+    },
+    "exact_conversion_postgres": {
+      "status": "PASS"
+    },
+    "canonical_duplicate_upsert_postgres": {
+      "status": "PASS"
+    },
+    "exact_conversion_local": {
+      "status": "PASS"
+    },
+    "canonical_duplicate_upsert_local": {
+      "status": "PASS"
+    },
+    "composite_upsert_preserves_other_rows": {
+      "status": "PASS"
+    },
+    "server_trigger_affected_row_metrics": {
+      "status": "PASS"
+    },
+    "target_default_deny_before_worker": {
+      "status": "PASS"
+    },
+    "insufficient_target_privilege": {
+      "status": "PASS"
+    },
+    "forbidden_network_source": {
+      "status": "PASS"
+    },
+    "forbidden_network_target": {
+      "status": "PASS"
+    },
+    "actual_schema_drift_after_preparation": {
+      "status": "PASS"
+    },
+    "bounded_deadline_during_source_read": {
+      "status": "PASS"
+    },
+    "cancel_during_read": {
+      "status": "PASS"
+    },
+    "cancel_during_local_transform": {
+      "status": "PASS"
+    },
+    "temporary_disk_cap": {
+      "status": "PASS"
+    },
+    "memory_allocator_or_rss_guard": {
+      "status": "PASS"
+    },
+    "source_revision_change_before_start": {
+      "status": "PASS"
+    }
+  },
+  "source_ids": [
+    "5a4fc1e6-ca01-47bd-99f0-45f473e551b8",
+    "e2bc9a9c-9844-4f29-b8a7-e0db70e7d965",
+    "f0c1de3e-8ead-4f67-a747-428d70f20efc",
+    "bf85f16d-6867-4023-af85-257969fabab8",
+    "aef49b78-8770-4a1c-9865-f11870da3043",
+    "f8069b1f-d5ce-454a-8993-4ee96634a38c",
+    "ddf79e18-bd10-4e89-815e-ef50b10ce981",
+    "bf71d078-7b0e-4ecd-bc05-912f4b2f0748",
+    "efbf3731-41c7-42a2-b34b-b31782d8fc43",
+    "eb253ea7-b666-48e9-9d22-4425bc55f827",
+    "1f373fce-545f-435f-91fc-bb4035d65ba2",
+    "59ec8e8d-12d3-4a07-bee4-a5b0dc10ab93",
+    "752cfb57-d6d3-4f7a-8858-3e8019e878c2",
+    "bca7423d-0a7f-4e27-83a7-a95907981d76",
+    "85353ba1-3730-4b66-9c00-6f419308df3c",
+    "309d16ba-164a-44f9-8a4c-456ae312c962",
+    "bc5f2ad5-247a-4c63-99b1-1272a39d71f3",
+    "fe47b49e-44e6-4153-9910-fa3c877b3143",
+    "f72b02a8-e75a-4b90-846c-5dd99f85bba8",
+    "01232dc1-efd4-4abf-a133-1642f5dfac77",
+    "9e046ed6-d9f0-4764-b292-c312ea95545c",
+    "f20ffa72-7da0-433d-82cb-38623a073a91",
+    "532a1561-2930-4910-ad11-fa2f98a8cfc3",
+    "513d560c-075c-4667-a03c-e9b1a19dee2c",
+    "24ee538a-8a7b-4652-b9dc-d91d4d5bad48",
+    "6ad77adc-eb37-4d42-91d2-a9ddb07e7720",
+    "4f045599-11c7-42bf-a18f-707656ef4093",
+    "c81b50f7-62d7-4051-85c5-ea6b50f5347a"
+  ],
+  "pipeline_ids": [
+    "3741573c-9e1b-4e29-bedc-e71e258f9579",
+    "c52b09e4-10e2-4b72-bc25-7cd2690d2886",
+    "f862eafc-960e-47ef-8bd7-e6317635118c",
+    "2f46ff6b-87aa-448f-aaf3-1b75e77434e3",
+    "5b984fee-0a8b-4879-8305-e52c80c57006",
+    "583c8503-cc58-4587-b384-23a0b26f46fe",
+    "f006ea28-8bea-4f9c-827b-820dd9a8ee03",
+    "1f5ca274-a861-4ab9-8ed4-a7d8ca7ea17c",
+    "a639a9f0-d13e-412c-8244-83ecaa0a6c42",
+    "c2206927-ac74-4fbb-8835-886f67344af3",
+    "c8bd0d5f-0ea0-4636-a1e4-0377fac28b4c",
+    "d4443e74-2c82-4056-baea-a1b8948b8b65",
+    "658d054c-4a28-4cc9-bf8a-fa1898f202a6",
+    "b512a005-7f8c-44ed-91b3-88d9616382e2",
+    "7e68a6be-8e24-4635-8fb7-f75f4997d223",
+    "84608c61-f5f6-43da-8787-965a6eb5d89f",
+    "d5cb1682-e744-4e97-a70f-2bf635493e56",
+    "19a98b41-2430-4bb1-bf1a-878f4a9de618"
+  ],
+  "run_ids": [
+    "025157b6-eaa2-4181-8ecb-c99b8ca40e7c",
+    "52a8ce86-5707-4a81-bbbd-224664c63a49",
+    "262e347f-8040-495f-9c4b-5e41265731f3",
+    "03bef80c-938d-49fc-a01d-84b30793f3b2",
+    "2e5e0107-4e06-48c5-a42c-9db5d7fe554e",
+    "2171506f-c6d5-455a-a24f-a011914b6569",
+    "4899a131-7505-4e59-94f9-23ed7f8bd8f2",
+    "a2ff2785-a946-46de-8551-57c30e8bff34",
+    "f039d941-cde6-4bcc-8004-77abbc79e941",
+    "e32232f8-5dbe-4467-a8d0-70262e09f962",
+    "52bba04d-74ab-4f99-aaf6-1d7f19737bcb",
+    "6b972ca6-c8fc-43a9-9a6e-7e1516c26ae0",
+    "860b25df-75dd-492a-95dd-f9e379a8b04a",
+    "07a84561-eabb-4660-b1be-2a9292255436",
+    "fd9b526b-3f18-414c-8b9a-31636f9718d5",
+    "4cae9881-c681-43fb-b45e-232a5f4872b8",
+    "5d276aef-088b-41e5-bb5d-c155d51f0a33"
+  ],
+  "fixtures": [
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_c5b1bc0b20284ff8",
+      "role": "e05_role_c5b1bc0b20284ff8",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_66c5243a0781459b",
+      "role": "e05_role_66c5243a0781459b",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_1bc0138213b944bd",
+      "role": "e05_role_1bc0138213b944bd",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_ec266b3fdac74cfa",
+      "role": "e05_role_ec266b3fdac74cfa",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_254fe92fb5f44723",
+      "role": "e05_role_254fe92fb5f44723",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_592c1ef5a6774363",
+      "role": "e05_role_592c1ef5a6774363",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_f76b93ab12eb4074",
+      "role": "e05_role_f76b93ab12eb4074",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_04a989dae9704f93",
+      "role": "e05_role_04a989dae9704f93",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_321befa878b84b12",
+      "role": "e05_role_321befa878b84b12",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_555810774319417d",
+      "role": "e05_role_555810774319417d",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_2529dc78c60d46b1",
+      "role": "e05_role_2529dc78c60d46b1",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_b1967b554489466f",
+      "role": "e05_role_b1967b554489466f",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_2b71fe218ee9404d",
+      "role": "e05_role_2b71fe218ee9404d",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_e40ed57838224272",
+      "role": "e05_role_e40ed57838224272",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_15cdcc64596449a3",
+      "role": "e05_role_15cdcc64596449a3",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_39ecbb7448e74b80",
+      "role": "e05_role_39ecbb7448e74b80",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_a32497dd95b2456e",
+      "role": "e05_role_a32497dd95b2456e",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_bf13075796014026",
+      "role": "e05_role_bf13075796014026",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_986b7523fd6b4445",
+      "role": "e05_role_986b7523fd6b4445",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_54d75ca7c45e4617",
+      "role": "e05_role_54d75ca7c45e4617",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_45b7bc5d61394d5f",
+      "role": "e05_role_45b7bc5d61394d5f",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_3fbdc7011abd420d",
+      "role": "e05_role_3fbdc7011abd420d",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_03ada56bead54ef3",
+      "role": "e05_role_03ada56bead54ef3",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_ef8dd27c03bf4852",
+      "role": "e05_role_ef8dd27c03bf4852",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_3ff738d549d743ef",
+      "role": "e05_role_3ff738d549d743ef",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_9ef35136170d4ee2",
+      "role": "e05_role_9ef35136170d4ee2",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_00e85fc965e14a3b",
+      "role": "e05_role_00e85fc965e14a3b",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_abfdc2c150c14ca4",
+      "role": "e05_role_abfdc2c150c14ca4",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "empty_input": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 0,
+      "rows_read": 0,
+      "rows_committed": 0,
+      "peak_batch_rows": 0,
+      "peak_batch_bytes": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "exact_conversion_postgres": {
+    "state": "FAILED",
+    "error_code": "conversion_error",
+    "metrics": {
+      "batches": 0,
+      "rows_read": 1,
+      "rows_committed": 0,
+      "peak_batch_rows": 0,
+      "peak_batch_bytes": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "canonical_duplicate_upsert_postgres": {
+    "state": "FAILED",
+    "error_code": "duplicate_target_keys",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 9,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "exact_conversion_local": {
+    "state": "FAILED",
+    "error_code": "conversion_error",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 1,
+      "rows_committed": 0,
+      "peak_batch_rows": 1,
+      "peak_batch_bytes": 4,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "canonical_duplicate_upsert_local": {
+    "state": "FAILED",
+    "error_code": "duplicate_target_keys",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 3,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "composite_upsert_preserves_other_rows": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 3,
+      "rows_committed": 3,
+      "peak_batch_rows": 3,
+      "peak_batch_bytes": 59,
+      "rows_transferred": 3,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "server_trigger_affected_row_metrics": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 22,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "insufficient_target_privilege": {
+    "state": "FAILED",
+    "error_code": "insufficient_privilege",
+    "metrics": {
+      "rows_committed": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "forbidden_network_source": {
+    "state": "FAILED",
+    "error_code": "network_policy_denied",
+    "metrics": {
+      "rows_committed": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "forbidden_network_target": {
+    "state": "FAILED",
+    "error_code": "network_policy_denied",
+    "metrics": {
+      "rows_committed": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "bounded_deadline_during_source_read": {
+    "state": "FAILED",
+    "error_code": "timeout",
+    "metrics": {
+      "batches": 0,
+      "rows_read": 0,
+      "rows_committed": 0,
+      "peak_batch_rows": 0,
+      "peak_batch_bytes": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "cancel_during_read": {
+    "state": "CANCELLED",
+    "error_code": "cancelled",
+    "metrics": {
+      "batches": 0,
+      "rows_read": 0,
+      "rows_committed": 0,
+      "peak_batch_rows": 0,
+      "peak_batch_bytes": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "cancel_during_local_transform": {
+    "state": "CANCELLED",
+    "error_code": "cancelled",
+    "metrics": {
+      "batches": 2,
+      "rows_read": 20000,
+      "rows_committed": 0,
+      "peak_batch_rows": 10000,
+      "peak_batch_bytes": 80000,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "temporary_disk_cap": {
+    "state": "FAILED",
+    "error_code": "resource_limit",
+    "metrics": {
+      "batches": 0,
+      "rows_read": 10112,
+      "rows_committed": 0,
+      "peak_batch_rows": 0,
+      "peak_batch_bytes": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "memory_allocator_or_rss_guard": {
+    "state": "FAILED",
+    "error_code": "memory_limit",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 10112,
+      "rows_committed": 0,
+      "peak_batch_rows": 10000,
+      "peak_batch_bytes": 5200000,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

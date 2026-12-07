@@ -1,7 +1,7 @@
 [project]
 name = "dataflow-manager"
-version = "0.4.0"
-description = "Trusted local DataOps Console for PostgreSQL metadata and declarative ETL pipeline design"
+version = "0.5.0"
+description = "Trusted local DataOps Console for PostgreSQL metadata, ETL design and bounded execution"
 readme = "README.md"
 authors = [
     { name = "Constantine", email = "melihovks@icloud.com" }
@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic==1.20.1",
     "cryptography>=50.0.2",
+    "duckdb==2.0.1",
     "fastapi>=0.143.0",
     "psycopg[binary]==3.3.8",
     "sqlalchemy==2.0.57",

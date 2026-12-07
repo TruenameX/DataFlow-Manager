@@ -248,11 +248,14 @@ def main(*, revision="0002_host_policy"):
             connection.execute(text(f"GRANT USAGE ON SCHEMA public TO {role}"))
             connection.execute(text(f"GRANT SELECT, INSERT ON task005_probe TO {role}"))
             connection.execute(text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON data_sources TO {role}"))
-            if revision in ("0003_metadata_snapshots", "0004_pipelines"):
+            if revision in ("0003_metadata_snapshots", "0004_pipelines", "0005_execution"):
                 connection.execute(text(f"GRANT SELECT, INSERT, DELETE ON metadata_snapshots TO {role}"))
-            if revision == "0004_pipelines":
+            if revision in ("0004_pipelines", "0005_execution"):
                 connection.execute(text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON pipelines TO {role}"))
                 connection.execute(text(f"GRANT SELECT, INSERT, DELETE ON pipeline_versions TO {role}"))
+            if revision == "0005_execution":
+                for table in ("execution_target_grants","execution_runs","execution_nodes","execution_target_outcomes","execution_events"):
+                    connection.execute(text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON {table} TO {role}"))
     finally:
         engine.dispose()
     record("migrated")

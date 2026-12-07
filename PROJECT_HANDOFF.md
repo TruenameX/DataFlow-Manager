@@ -1,3 +1,93 @@
+# Распоряжение владельца 07.12.2026 — локальный baseline v0.5.0 и автономная v0.5.1
+
+Разрешены локальные release commit/tag v0.5.0 по техническим evidence и реализация Universal Data Connector Framework C01–C09 в develop/v0.5.1. Пользовательская UI-приёмка v0.5 не подтверждена предоставленными evidence. Push/publication/destructive Git запрещены; tag v0.5.1 только после пользовательской оценки. Protected PG5432/dataflow_pgdata/TASK004/credentials не менять. Исторические ограничения ниже заменены новым распоряжением.
+
+---
+
+# v0.5 — техническая приёмка завершена, owner preview активен
+
+Работа возобновлена04.12.2026 по сообщению владельца. E01–E09 реализованы;28/28AC PASS, независимый production review APPROVE. Python/FastAPI0.5.0.dev0/frontend0.5.0-dev.0, develop/v0.5, HEADv0.4.0/c946a4b. v0.5 commit/tag/push/publication не выполнялись; finaltag только после пользовательской оценки и отдельного разрешения фиксации. v0.6 не начинать.
+
+Фактические результаты: backend881PASS/2deprecationwarnings, frontend61PASS, прежнийrealintegration22PASS; all13nodes/nativePG14/18+crossSource, scalar6/relations11/controls18/faults7/admission8/api-crash2, Append30005/4batches/все30006values+sentinel/Upsert30005exact. Installedwheel Browser2PASS (CRUD/Check/actualMetadata + crossSourceETL), CLIverifierempty→actual(x,16,4),(y,12,2), cleanupPASS. Build2identical/static+Python/wheel/sdist/installedvenv/hashlock PASS, stabletags/acceptedv01–04evidence/oldlockeddeps preserved, knownprivatefixturesecrets absentpublic/wheel/sdist. Новаязависимость толькоDuckDB2.0.1.58свежихscreenshots/7contacts обеихтем100/125/150+CSS1024..1920+Retina ФАКТИЧЕСКИ ПРОСМОТРЕНЫ04.12.2026.
+
+Evidenceharnessdefect: первоначальныйpreviewиспользовалHarness('browser')иперезаписалBrowserreport. СвойpreviewостановленCtrlC+cleanup, исправленоимянаpreview/browser. РеальныйinstalledBrowser2E2E повторён04.12.2026T07:23UTC, все58PNG/galleryперегенерированыи7contactsпросмотреныповторно. Примерactualrun375d55c3-e56e-495f-b574-039e1067ffae. Preview-isolation-results PASS: SHA Browserreportдо/послестартановогопревьюодинаковы. Productionнеизменялся, fullregressionнеповторялсябезнеобходимости. Финальныйreviewevidencefollowup CLOSED/APPROVE вdocs/v0.5/REVIEW.md; повторныйdocs-onlyuvbuild/reinstall/integrityPASS, Python/assetsбайты прежние.
+
+Документы: docs/v0.5/SPECIFICATION/API/SECURITY/RUNBOOK/REVIEW; tests/v05/REPORT (все30обязательныхсценариев), ACCEPTANCE28AC, RESOURCES, CHANGES, integrity/build/install/frontend/integration/visual/resourceaudit JSON, example-execution.json, index.html. README/CHANGELOG/RELEASE_NOTES/pointersPRD/ARCH/BACKLOG обновлены. Resourceauditпередpreview:0fixtureDB/roles/serviceruns,12workerrootsпусты. НовыебазовыесобственныеPG18run36ccbf2f60d24ff3b75f1811c5925fdc/container1a447f05b7c14bf9321bf3f81e7db776253b345e7bce1a6334c31c38d2bad175/loopback62756 иPG14.17run47a22ab7ce2c43aa99ae58bdb2bb5488/port63151 retainedrunning. TLSrefreshтолькоэтихstandпроверен. ProtectedPG5432/dataflow_pgdata/TASK004/oldstands/credentials не менялись.
+
+**Активный owner preview:** http://127.0.0.1:61438/pipelines/d849f81e-8e20-4e4c-820c-5cc8a6165ab8 . ToolPTYsession42497; harnessPID95004, API PID95020, privateidentityвtests/v05/preview-reference.json→owner-onlypreview.json. НОВЫЕ3syntheticSourceDB/TargetDB+rolesживуттолькодооценки; прежниеcompletedharnessfixturesудалены. Targetпуст, explicitwritegrant/Prepare/Startдолженсделатьвладелец. CLI uv --cache-dir .uv-cache run python tests/v05/verify_preview.py. Ожидается(x,16,4),(y,12,2). Не запускатьдругиеrealharnessодновременносpreview (singleexecutionowner). Дляостановки: write_stdin session42497 CtrlC, дождатьсяcleanupPASS; не массовыйkill/drop. Послеостановкиперезапускчерезlive.py --installed --previewсоздаётновыйURL/UUIDfixtures.
+
+Следующийпользовательскийшаг: оценитьExecutionUIиsyntheticETL; при замечаниях исправитьзатронутоеиповторитьадресныепроверки. Не создаватьv05tag/pushавтоматически. Нижеисторическиепауза/checkpoints, неактуальныеограничениянеприменять.
+
+---
+
+# ПАУЗА ПО ПРОСЬБЕ ВЛАДЕЛЬЦА — v0.5
+
+Владелец попросил паузу до завтра. Работа остановлена; не продолжать автономно до нового сообщения. Текущий live.py --installed успел успешно завершиться, его API/worker и UUID SourceDB/TargetDB/роли очищены; активных execution worker/Browser harness нет. Два собственных базовых PG14/18 стенда сохранены. Protected ресурсы не менялись. Commit/tag/push не выполнялись.
+
+Последние факты сверх checkpoint ниже:
+- Полная backend regression881PASS/2warnings, frontend61PASS послеformat/npmci.
+- admission.py завершён PASS, включая changed workspace root barrier и восстановление original root. Два ранних падения были неполными тестовыми owner/nonce fixtures; исправлены только tests, точечные markers очищены. Production recovery fail-closed работал корректно.
+- verify_release.py PASS:2идентичныеfrontendbuilds, wheel/static/Python hashes, sdist contents и installedHTTPsmoke. Установка реального wheel в .release_install_verify/v05env с hash-locked25runtime dependencies PASS, editable package не используется. Initial sandbox PyPI DNSfail → разрешённый network retry PASS.
+- **live.py --installed PASS**:2реальныхBrowser E2E (legacyCRUD/explicitConnectionCheck/actualMetadataCollection + полныйcross-sourceETL), installedwheel API+worker, exactTarget(x,16,4),(y,12,2), runbook verifier доETL(empty) и после(actualrows) PASS; cleanupPASS. browser-results.json, install-results.json, example-execution.json и свежие58screenshots записаны.
+- Свежие screenshots с исправленным читаемым graph **ЕЩЁ НЕ ПРОСМОТРЕНЫ**, gallery contacts пока от предыдущего прогона! Не объявлятьvisualAC PASS до gallery.py и фактического просмотра.
+- Добавлены docs/v0.5/RUNBOOK.md/API.md/SECURITY.md, актуализированы SPECIFICATION и pointers docs/PRD/ARCHITECTURE/BACKLOG. README/CHANGELOG/RELEASE_NOTES ещёстарыеv04. tests/v05/ACCEPTANCE.md всёещёPENDING, REPORT.md/RESOURCES.md ещёнужно создать. Финальныйindependentreview ещёнужен; reviewerпокане нашёлновыхblockers, targeted28PASS.
+
+Следующий шаг ПОСЛЕ ВОЗОБНОВЛЕНИЯ: gallery.py → фактическипросмотреть7контактов/нужныеоригиналы; убратьстарыеfailure.png/layout-failure.json изпубличнойгалереи вprivate; закончить report/30scenario mapping/28AC/resources/securityintegrity/README/CHANGELOG/RELEASE_NOTES; финальныйreview; повторитьbuildпоследокументовиустановкутолькоеслименялсякод; syntheticownerpreview. No v05tag/push доUIоценки. Не начинатьv06.
+
+---
+
+# v0.5 — E01–E08 реализованы, финал E09
+
+Baseline v0.4.0/c946a4b сохранён; develop/v0.5, Python/FastAPI0.5.0.dev0/frontend0.5.0-dev.0. No commit/push/tagv0.5; release ждёт оценки владельца. Защищённые PG5432/dataflow_pgdata/TASK004/старые stands не менялись.
+
+Реализованы durable execution domain/5tables/migration0005, deterministic PG/local physical planner, isolated DuckDB2.0.1 worker, bounded PG extract/Append/Upsert, default-deny Target grants, single-owner queue4, cancellation/recovery/IN_DOUBT/operator attestation, execution API/Console. Нормативный scope/profile/state/resources/UX: docs/v0.5/SPECIFICATION.md; API.md/SECURITY.md/RUNBOOK.md. Старые backend dependency versions сохранены, добавлен только exact DuckDB2.0.1.
+
+Фактические проверки: полная backend regression **881passed/2warnings**, frontend **61passed**. Свежий XML tests/v05/backend.xml green. 22legacy real integration на новом PG18 при создании stand PASS. first_append.py:30005rows/4batches, все30006Targetrows с sentinel/Decimal/Unicode/UTC проверены, Upsert exact30005, durable history/idempotency/defaultdeny PASS. scenarios.py:all13nodes × PG14/18 pushdown и cross-source local PASS. semantics.py:4known-value profiles + booleanCONCAT native PG14/18/local failclosed PASS. relations.py:11scenarios всех4Join, UnionALL/DISTINCT/NULL/compositekeys, decimals nativeAVG/localSUM, quotedUnicodeUpsert PASS.
+
+controls.py:empty/conversion/canonicalduplicates/compositeUpsert/triggeraffectedmetrics/defaultdeny/insufficientprivilege/Source+Targetnetworkdenial/schema drift/deadline/cancelread+transform/tempdisk1MiB/memory32MiB+RSS128MiB/sourceRevision PASS, cleanup PASS. faults.py:constraint+deferredCOMMITrejection confirmedrollback/PARTIAL/cancelbeforecommit/actualcommitlostnotification→IN_DOUBT+durablebarrier+manualattestation/ownedworkerSIGKILL PASS+cleanup. api_crash.py:actual ownAPI SIGKILL/restart/history/noretry/newexplicitrun PASS+cleanup. admission.py:queue4/cancelwaiting/singleowner/immutableDBtrigger/no credentials/sourceUnavailable/concurrentPATCH/DELETE/revoke PASS; дополнительный root-mismatch test повторяется после исправления тестового owner.json, productionне менялась.
+
+Независимый reviewer перепроверил прежние blockers и targeted repro: Mappingprecoercion, canonicalTargetkeys, repeatedcancelowner, watchdogprobeTimeout, explicitgrantmodepreservation, latePrepareguard, localboolCONCAT, nondecreasingmetrics исправлены; tests/v05 отдельно28PASS. Финальный verdict после E09 ещё нужен.
+
+Browser прежний PASS(58PNG обеихтем100/125/150+CSSviewport1024..1920+RetinaDPR2), все7contact sheets просмотрены. Обнаружен нечитаемый fitall длинногоgraph; исправлен initialzoom1/first3/minimap/remcontrols; **обновлённый Browser/screenshots ещё выполнить послеbuild**. Frontend formatting done. npmci/syncfrozen выполнены; npmci вsandbox DNSfailed, повторсnetwork PASS/audit0vulnerabilities. Node24 изlockedlocaldependency используется build/test, globalnpmNode23далwarninginstall.
+
+Собственные ресурсы retainedrunning: PG18run36ccbf2f60d24ff3b75f1811c5925fdc/container1a447f05b7c14bf9321bf3f81e7db776253b345e7bce1a6334c31c38d2bad175/loopback62756; migration0005 только там. PG14.17run47a22ab7ce2c43aa99ae58bdb2bb5488/port63151. Publicrefs tests/v05/*reference.json; приватные registry/.pg14_/.pg18_ игнорируются0700/0600. refresh_tls.py проверен: renew/start только этих аттестованных UUID стендов. Все завершённыеharness fixtures DB/roles удалены; temporary marker failedrootfixture убран точечно. Не запускать harness одновременно (одинexecutionowner). Не запускатьcreate_stand повторно безнеобходимости.
+
+Следующий шаг: дождаться admission root recovery PASS; обновить README/CHANGELOG/RELEASE_NOTES/evidence/report/matrix; verify_release→install.py→live.py --installed (реальный HTTP Browser на установленном wheel + runbook verifier empty/actual), gallery.py и ФАКТИЧЕСКИЙ просмотр обновлённых58PNG. Проверить source/wheel/sdist/no secrets/oldtags evidence, финальныйreview. Acceptance28AC пока PENDING до доказательств. Затем owner synthetic preview, безv05tag/push/v06. commands/details в docs/v0.5/RUNBOOK.md. Ниже исторические checkpoints, ихнеприниматьзаактуальные ограничения.
+
+---
+
+# v0.5 — исторический первый Append checkpoint
+
+Текущий checkpoint: execution worker/runner/controller/lease/API реализованы в первом сквозном варианте. Добавлены **5** execution tables, migration0005 применена только на НОВОМ собственном PG18.6 stand: run36ccbf2f60d24ff3b75f1811c5925fdc, container1a447f05b7c14bf9321bf3f81e7db776253b345e7bce1a6334c31c38d2bad175, loopback62756. Public reference tests/v05/stand-reference.json, private registry tests/integration/pg18_resources_<run>.json и owner-only .pg18_<run> игнорируются. Factory выполнила22legacy real integration PASS. Старые stands/PG5432/данные не менялись.
+
+Фактически выполнен `uv --cache-dir .uv-cache run python tests/v05/first_append.py --control`: PASS. Собственные синтетические SourceDB/TargetDB и минимальные роли создаются заново, после проверки удаляются. Worker Append30005 строк в4пакетах, peak10000строк/629000bytes; проверены **все30006строк** назначения, включая прежнюю sentinel: Decimal/Unicode/UTC timestamps точно совпали. История сохранена после удаления pipeline. Controller prepare, idempotency, constraint failure с подтверждённым rollback, restart history и cancel prepare PASS. Worker temp cleanup и удаление собственных БД/ролей PASS. Evidence tests/v05/first-append-results.json. Это первый сквозной путь, не полная28AC acceptance.
+
+Reviewer нашёл3дефекта раннего runtime: округление Mapping до проверки, canonical Upsert keys/collation и repeatedcancel cleanupowner. Исправления внесены, повторный review запрошен; отдельные regression нужны. Исправлен shutdown buffered reader и порядок безопасной конфигурации DuckDB2. Controller использует serviceDB advisory sessionlock (без долгойserviceTX), queue4/oneworker, intent/outcome ACK, sourceRevision/writeGrant fencing. Execution startup opt-in `DATAFLOW_EXECUTION_ENABLED=true`; default старых deployments не изменён. Main version0.5.0.dev0. API namespace /api/v1/execution. UI/E09/recovery и полный профиль пока не завершены; не объявлятьreleaseготовым.
+
+Следующий конкретный шаг: unit regression review fixes + successful controller/Upsert, затем новый private nativePG14 и расширение real scenarios всех13nodes/type/fault/resource. Реализовать bounded recovery resolution и Execution UI/preview. Full regression/build/wheel/sdist/screenshots/browser/review/28AC впереди. Ниже сохранён предыдущий foundation checkpoint как история (утверждения «нет стенда/worker/API» устарели).
+
+---
+
+# v0.5 — исторический foundation checkpoint
+
+Baseline v0.4.0/c946a4b проверен наmaster, clean; созданаdevelop/v0.5. Stabletagsне менялись, no push/tagv0.5. ДобавленDuckDB2.0.1 exact(единственнаяноваяbackenddependency; остальныеlockversionsне изменены), Pythonproject0.5.0.dev0. Minimalnormative docs/v0.5/SPECIFICATION.md содержитPRD/architecture/physicalplan/state/recovery/profile/resources/UX/backlog;28ACвtests/v05/ACCEPTANCE.mdPENDING. Независимыйdesignreview docs/v0.5/REVIEW.md(неacceptance).
+
+Код: execution/domain.py states/limits/digest/truthfulterminaloutcomes; repository.py shortService/UoW/nooutbound, models5executiontables+0005_executionmigration (на момент этого checkpoint ещё не применялась). execution/profile.py failclosedscalar/cast/AST classifier, planner.py deterministicSingleSourcePGfullpushdownwhenoneMapping vslocalDuckcrosssource, trustedlocal_querystubs; v04compilerдобавленыoptional mapping_casts/local_types(defaultsстарогоповедениясохранены), нуженfullregressionвE09. Tests:9domainPASS;последнийtests/v05=13PASS,совместно+v04compiler=15PASS;ещёраньше31targetedPASS(domain+oldcompiler/domain). CompileallPASS.
+
+В разработке external.py pinnedTLS/Fernet/networkpolicy, actualcatalog/privileges+relationlocks/OIDcontinuity/Ccollations; values.py exactprecoercionrow/batch/Targetchecks; control.py cancellation/EOF/deadline/commitpermission; runtime.py readOnlyservercursor128→bounded10k/8MiBUNNEST→DuckCTAS→allTargetvalue/globalUpsertduplicatechecks→AppendCOPY/UpsertexecutemanyoneTX→durablecommitACKprotocolcallbacks. Runtime пока НЕ подключён кAPI/worker/controller и НЕ проверенреальнымETL;необъявлятьработающимпродуктом. Требуется actualPG14/18 differentialproof(особенноcasts/NULL/intoverflow/decimal/timestamps/collations), eventprotocol persistence, resource/recovery guards, frontend.
+
+Следующийшаг: создатьНОВЫЙregisteredv05PG18stand черезрасширениесуществующейfactoryrevision0005иотдельныйNEWnativePG14cluster(старыйPG14логируетSQLall, не менятьеговресурсы). НикакихprotectedPG5432/oldstandmutations. Затемmigration/repositoryrealtests иминимальныйAppendend-to-end, worker/control/API. Регистровv05/новыхресурсовЕЩЁНЕТ;v04stand1d18ad97не менять(принятыйpreview). Native14binary/usr/local/bin/initdb/postgres14.17 ужеесть;newprivatefixturecluster подtests/integration/.pg14_UUIDсTLS/initialsafe logging/readers/TargetDB, зарегистрироватьUUID/pid/datadir/port/version. ДляPG18copyv04create_stand.pyтов05, расширитьfactorygrantsна6newtables,defaultrevision2не менять. Старыеevidencev01–04сохранятьбайт-неизменными.
+
+Важныефиксированныеархитектурныеграницы: нетMappingimplicitnarrowCAST (runtimechecksдоcoercion); PGAVG/decimaldivisionтолькодоказанныйPGpushdown, localrejectbeforeeffects; localASCII/Ccollation, numericSourcep<=18s<=6→Duckdecimal, fullPGnumericoutputstagedexactVARCHARбезfloat. Materializeallbranches/validateallTargetsдоLoad. CommitworkerpermissionтолькопослеAPIpersistintent/свежихgrant+SourceRevchecks; outcomeACKпослеpersist. APIdeath/lease lossunresolvedintent→IN_DOUBT/globaladmissionbarrier,noretry. Новыетargetswritedefaultdenyexplicitgrant+startconfirmation. Independentreviewer/root/review_v02можнопроситьreview(неimplementation). Текущийuserнепросилparallelimplementationagents;rootсамведёткод.
+
+---
+
+# Текущая авторизация v0.5 — ETL Execution Engine
+
+Владелец принял v0.4 и разрешил автономную v0.5/E01–E09, необходимые зависимости, изолированные PG14/18 испытания, фактическое исполнение синтетического ETL, frontend/backend, исправления и независимый review. Предыдущие запреты на v0.5 и исполнение относятся к историческим версиям. Baseline v0.4.0/c946a4b уже зафиксирован и сохранён. Рабочая ветка develop/v0.5; push/publication/destructive Git запрещены, tagv0.5.0 до пользовательской оценки не создавать, v0.6 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/действующиеcredentials не менять; ETL/миграции только в идентифицированных собственных ресурсах. Connection Check и Metadata Collection контракты сохраняются. Write default-deny, explicit Target grant+run confirmation. Текущая разработка и acceptance: docs/v0.5/SPECIFICATION.md и tests/v05/ACCEPTANCE.md. Старые checkpoints ниже — история.
+
+---
+
 # Release v0.4.0 — распоряжение владельца
 
 Владелец прямо разрешил release commit, аннотированный tag v0.4.0 и push в GitHub. Это распоряжение заменяет прежний запрет фиксации/push до оценки UI. Релизная версия Python/frontend — 0.4.0, ветка develop/v0.4. Техническая приёмка22/22PASS и independentAPPROVE сохранены. Изменения runtime относительно принятого development snapshot ограничены версией; прежние live/screenshots evidence сохранены, адресные release-проверки записаны отдельно в tests/v04/release-preflight.json и release-build.json. Существующие stable tags не менять, force push и GitHub Release не создавать. v0.5 не начинать. Фактические release refs проверяются в Git/GitHub; исторические checkpoints ниже относятся к состоянию до этого распоряжения.

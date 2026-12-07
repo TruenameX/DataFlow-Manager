@@ -36,6 +36,9 @@ dist/
 .secrets/
 tests/integration/.pg18_*/
 tests/integration/pg18_resources_*.json
+tests/integration/.pg14_*/
+tests/integration/pg14_resources_*.json
+.execution/
 tests/spike003_435d744efd084868bb5e056b8a5bd666/
 
 # Keep sanitized acceptance evidence; exclude redundant local intermediates

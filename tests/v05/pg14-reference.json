@@ -1,0 +1,8 @@
+{
+  "registry": "tests/integration/pg14_resources_47a22ab7ce2c43aa99ae58bdb2bb5488.json",
+  "run_id": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "host_port": 63151,
+  "version": "14.17",
+  "purpose": "new isolated v05 execution fixture",
+  "protected_resources_touched": false
+}

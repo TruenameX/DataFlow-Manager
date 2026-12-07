@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "servers": [
+    {
+      "run_id": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "port": 63151,
+      "remaining_v05_fixture_databases": 0,
+      "remaining_v05_fixture_roles": 0,
+      "retained_running": true
+    },
+    {
+      "run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "port": 62756,
+      "remaining_v05_fixture_databases": 0,
+      "remaining_v05_fixture_roles": 0,
+      "retained_running": true
+    }
+  ],
+  "owned_worker_roots_checked": 12,
+  "remaining_worker_temporary_entries": 0,
+  "service_migration": "0005_execution",
+  "execution_history_fixture_rows": 0,
+  "protected_resources_touched": false
+}

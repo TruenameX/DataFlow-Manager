@@ -17,6 +17,7 @@ from dataflow_manager.security.network_policy import load_network_policy, Policy
 from dataflow_manager.metadata.service import CollectionJobs
 from dataflow_manager.metadata.api import router as metadata_router
 from dataflow_manager.pipelines.api import router as pipelines_router
+from dataflow_manager.execution.api import router as execution_router
 
 
 def _diagnose(code: str) -> None:
@@ -62,6 +63,7 @@ async def lifespan(application: FastAPI):
     application.state._dfm_check_ca = None
     application.state._dfm_check_supervisor = None
     application.state._dfm_metadata_jobs = CollectionJobs()
+    application.state._dfm_execution = None
     resources = None
     supervisor = None
     try:
@@ -92,8 +94,29 @@ async def lifespan(application: FastAPI):
                 _diagnose("CHECK_STARTUP_FAILED")
             else:
                 application.state._dfm_check_supervisor = supervisor
+        # Execution is opt-in. Existing local v01-v04 deployments retain their
+        # behavior and never acquire execution ownership implicitly.
+        if (os.environ.get('DATAFLOW_EXECUTION_ENABLED')=='true' and resources is not None
+                and application.state._dfm_check_key is not None
+                and application.state._dfm_check_policy is not None
+                and application.state._dfm_check_ca is not None):
+            try:
+                from dataflow_manager.execution.controller import ExecutionController
+                config=load_database_config(os.environ)
+                policy=application.state._dfm_check_policy
+                execution=ExecutionController(resources[0],resources[1],root=os.environ.get('DATAFLOW_EXECUTION_ROOT','.execution'),
+                    key=application.state._dfm_check_key,ca_file=application.state._dfm_check_ca,
+                    policy=[{'host':p.host,'ports':sorted(p.ports),'cidrs':[str(n) for n in p.cidrs]} for p in policy.entries],
+                    service_guard={'host':config.host,'port':config.port,'database':config.name})
+                await execution.start()
+                application.state._dfm_execution=execution
+            except Exception:_diagnose('EXECUTION_STARTUP_FAILED')
         yield
     finally:
+        try:
+            if application.state._dfm_execution is not None:await application.state._dfm_execution.shutdown()
+        except Exception:_diagnose('EXECUTION_SHUTDOWN_FAILED')
+        application.state._dfm_execution=None
         try:
             await application.state._dfm_metadata_jobs.shutdown()
         except Exception:
@@ -118,10 +141,11 @@ async def lifespan(application: FastAPI):
             release_access_filter()
 
 
-app = FastAPI(title="DataFlow Manager", version="0.4.0", lifespan=lifespan)
+app = FastAPI(title="DataFlow Manager", version="0.5.0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(metadata_router)
 app.include_router(pipelines_router)
+app.include_router(execution_router)
 
 from dataflow_manager.api.browser_security import LocalBrowserSecurity
 app.add_middleware(LocalBrowserSecurity)

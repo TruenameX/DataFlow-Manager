@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pytest_returncode": 0,
+  "pytest_summary": [
+    "22 passed"
+  ],
+  "migration_head": "0005_execution",
+  "posttest_log_audit": {
+    "status": "passed",
+    "passwords": 3,
+    "verifiers": 3,
+    "test_markers": 6
+  },
+  "protected_resources_touched": false
+}

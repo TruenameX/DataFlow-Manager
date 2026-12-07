@@ -1,4 +1,8 @@
-# Backlog v0.4
+# Backlog v0.5
+
+E01–E09 завершены;28/28 технических AC PASS, independent review APPROVE. Выполнены real PG14/18, browser, regression, build/install, документация и review. Следующий шаг — пользовательская оценка Execution UI и synthetic preview. Текущие проверенные статусы — [матрица28AC](../tests/v05/ACCEPTANCE.md), [отчёт](../tests/v05/REPORT.md), PROJECT_HANDOFF.md. Новый tag/push не выполняются, v0.6 не начинается. Нормативный scope — [v0.5/SPECIFICATION.md](v0.5/SPECIFICATION.md).
+
+## Backlog v0.4 (история)
 
 P01–P07 завершены;22/22 технических AC PASS и independent review APPROVE. Следующий шаг — пользовательская оценка конструктора перед release tag v0.4.0. Точные актуальные статусы — PROJECT_HANDOFF.md и `tests/v04/ACCEPTANCE.md`; контракты — [v0.4/SPECIFICATION.md](v0.4/SPECIFICATION.md). Исторический backlog ниже сохранён.
 

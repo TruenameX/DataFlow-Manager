@@ -46,7 +46,8 @@ def ddl() -> str:
 
 def test_table_identity_columns_and_nullability() -> None:
     assert TABLE.fullname == "public.data_sources"
-    assert set(Base.metadata.tables) == {"public.data_sources", "public.metadata_snapshots", "public.pipelines", "public.pipeline_versions"}
+    assert set(Base.metadata.tables) == {"public.data_sources", "public.metadata_snapshots", "public.pipelines", "public.pipeline_versions",
+        "public.execution_runs","public.execution_nodes","public.execution_target_outcomes","public.execution_events","public.execution_target_grants"}
     assert tuple(TABLE.columns.keys()) == COLUMNS
     assert all(column.nullable is False for column in TABLE.columns)
     assert not TABLE.foreign_keys
@@ -276,7 +277,8 @@ def test_fresh_import_has_no_io_or_application_side_effects() -> None:
             # Importing main already imports the models through the router.
             # Reload to execute their module body while all guards are active.
             module = importlib.reload(importlib.import_module('dataflow_manager.db.models'))
-            assert set(module.Base.metadata.tables) == {'public.data_sources', 'public.metadata_snapshots', 'public.pipelines', 'public.pipeline_versions'}
+            assert set(module.Base.metadata.tables) == {'public.data_sources', 'public.metadata_snapshots', 'public.pipelines', 'public.pipeline_versions',
+                'public.execution_runs','public.execution_nodes','public.execution_target_outcomes','public.execution_events','public.execution_target_grants'}
         assert tuple(app.routes) == registered_before
         assert routes_before == public_routes()
         from fastapi.testclient import TestClient

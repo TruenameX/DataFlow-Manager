@@ -1,0 +1,66 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "cross_source_pg14_pg18": {
+      "status": "PASS",
+      "component_types": 13,
+      "expected_rows": 2,
+      "exact_result_verified": true
+    },
+    "pg14_pushdown": {
+      "status": "PASS",
+      "component_types": 13,
+      "expected_rows": 2,
+      "exact_result_verified": true
+    },
+    "pg18_pushdown": {
+      "status": "PASS",
+      "component_types": 13,
+      "expected_rows": 2,
+      "exact_result_verified": true
+    }
+  },
+  "cross_source_pg14_pg18": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 2,
+      "peak_batch_rows": 5,
+      "peak_batch_bytes": 78,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg14_pushdown": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 2,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 34,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg18_pushdown": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 2,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 34,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

@@ -1,0 +1,187 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "pg14_postgres_known_scalar_semantics": {
+      "status": "PASS",
+      "rows": 4,
+      "columns": 20,
+      "independent_expected_values": true
+    },
+    "pg14_local_known_scalar_semantics": {
+      "status": "PASS",
+      "rows": 4,
+      "columns": 20,
+      "independent_expected_values": true
+    },
+    "pg14_boolean_concat_native_and_local_rejected": {
+      "status": "PASS",
+      "rows": 4
+    },
+    "pg18_postgres_known_scalar_semantics": {
+      "status": "PASS",
+      "rows": 4,
+      "columns": 20,
+      "independent_expected_values": true
+    },
+    "pg18_local_known_scalar_semantics": {
+      "status": "PASS",
+      "rows": 4,
+      "columns": 20,
+      "independent_expected_values": true
+    },
+    "pg18_boolean_concat_native_and_local_rejected": {
+      "status": "PASS",
+      "rows": 4
+    }
+  },
+  "source_ids": [
+    "c4b3b0f1-4a7e-471e-a4d5-57475b24a983",
+    "4d76ddf6-ea67-4258-9cda-9c8def79bbbc",
+    "b61bbd46-c6ff-4a15-9791-1c9df3bab239",
+    "576b11bc-d30a-46fb-bb21-8c0062473108",
+    "0f52abbc-434c-42dd-a8ea-bf0167646413",
+    "e3dc5b3d-83e5-469d-a96f-6f75a79bdf01",
+    "01d1afb7-48e0-459f-8c99-c69e175226cb",
+    "2f916d2c-274d-42e2-9a7e-c3f6282ea0f5"
+  ],
+  "pipeline_ids": [
+    "6c34274c-8623-4acc-9cba-7897eb3072d4",
+    "3e0dfc45-2224-49b6-90bd-ebb362530c5e",
+    "bdb3895c-c23b-4593-9d80-a7247e56370b",
+    "9eb983dc-3ca5-4b09-b08b-cfafe6cea0e7",
+    "dc5dea2c-93a0-4d10-bedd-514b253d02a9",
+    "f9b71656-3261-49c4-bad8-54154deb8efe",
+    "f93576d5-b399-49b2-99e6-913b18b2ddf4",
+    "2cc7deef-51f2-44c6-bc7e-7c3a53897cea"
+  ],
+  "run_ids": [
+    "b3f7d90c-541d-4061-a241-b76c636bc09d",
+    "1c2e16ce-a8bb-4b91-b268-c4b49fd1d242",
+    "b1de319a-f634-438a-a34a-1ba438f1637f",
+    "f5a7e314-456f-48a0-87f3-34850d60f0f9",
+    "15b0257e-8ef0-497a-88b6-50cc4da9433e",
+    "cafccbf6-18b0-4792-808d-aed36ae7b6e7"
+  ],
+  "fixtures": [
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_6b33f2e1aaf8419f",
+      "role": "e05_role_6b33f2e1aaf8419f",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_b9fe3feccc3d4930",
+      "role": "e05_role_b9fe3feccc3d4930",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_0451b35fe865462b",
+      "role": "e05_role_0451b35fe865462b",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_78c9a13773c946b9",
+      "role": "e05_role_78c9a13773c946b9",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_9e09be02d7a44474",
+      "role": "e05_role_9e09be02d7a44474",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_790b7e3b42d1461a",
+      "role": "e05_role_790b7e3b42d1461a",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_a56eb55b36464ad1",
+      "role": "e05_role_a56eb55b36464ad1",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_717fe596e4d44957",
+      "role": "e05_role_717fe596e4d44957",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "pg14_postgres_known_scalar_semantics": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 4,
+      "rows_committed": 4,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 445,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg14_local_known_scalar_semantics": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 4,
+      "rows_committed": 4,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 252,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg18_postgres_known_scalar_semantics": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 4,
+      "rows_committed": 4,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 445,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg18_local_known_scalar_semantics": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 4,
+      "rows_committed": 4,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 252,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

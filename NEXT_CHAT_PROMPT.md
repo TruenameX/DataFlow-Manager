@@ -1,3 +1,43 @@
+# Распоряжение владельца 07.12.2026 — локальный baseline v0.5.0 и автономная v0.5.1
+
+Разрешены локальные release commit/tag v0.5.0 по техническим evidence и реализация Universal Data Connector Framework C01–C09 в develop/v0.5.1. Пользовательская UI-приёмка v0.5 не подтверждена предоставленными evidence. Push/publication/destructive Git запрещены; tag v0.5.1 только после пользовательской оценки. Protected PG5432/dataflow_pgdata/TASK004/credentials не менять. Исторические ограничения ниже заменены новым распоряжением.
+
+---
+
+# v0.5 — ожидание пользовательской оценки
+
+E01–E09 завершены,28/28AC PASS, independentAPPROVE, backend881/frontend61/integration22/installedBrowser2E2EPASS. ПрочитайактуальныйверхPROJECT_HANDOFF/REPORT/ACCEPTANCE/REVIEW. Currentbranchdevelop/v0.5; code0.5.0.dev0. Все58screenshots/7contactsпросмотрены, finaldocs/build/install/integrityготовы. Не перепроектируйпродуктине начинайv06.
+
+Ownerpreviewактивен: http://127.0.0.1:61438/pipelines/d849f81e-8e20-4e4c-820c-5cc8a6165ab8 ; PTYsession42497/ownharnessPID95004/APIPID95020. ТолькоsyntheticUUIDfixturesнадвухNEWv05stand. Targetпустдоexplicitgrant/Start. Verifycommandвrunbook. Не запускайконкурентныйharness; стоптолькоCtrlCсвоегосеансаидождатьсяcleanup. PreviewreportотделёнотBrowserreport, SHAunchangedregressionPASS. Codeнеизмененпослеfullregression. ProtectedPG5432/oldstands/данныенетрогать.
+
+Следующийшаг: принятьfeedbackвладельца. v0.5commit/tag/pushне выполнялись и неразрешены автоматически; finaltagтолькопослеоценки/новогопоручения. Историческаяпауза нижеотмененасообщением«Продолжаем».
+
+---
+
+# Пауза v0.5 по просьбе владельца
+
+Работа приостановлена до следующего сообщения владельца. После возобновления прочитай актуальный верх PROJECT_HANDOFF.md: installedwheel Browser2E2E и runbook actualTarget verifier PASS+cleanup, backend881/frontend61PASS. Осталось фактически посмотреть СВЕЖИЕscreenshots послеgraphfix (contact sheets ещёстарые), завершитьE09report/resources/securityintegrity/28AC/finalreview иREADME/CHANGELOG/RELEASE_NOTES. No releasev05tag/push, protectedPG5432/oldstandsне трогать. ДваNEWv05standretainedrunning; всеharnessAPI/workers/UUIDfixtureDB/roles последнегоrun очищены. Не перепроектируй выполненное.
+
+---
+
+# Продолжение v0.5 — ETL Execution Engine
+
+Продолжи авторизованную реализацию E01–E09 без промежуточных согласований. Прочитай актуальный верх PROJECT_HANDOFF.md, docs/v0.5/SPECIFICATION.md/RUNBOOK.md/API.md/SECURITY.md и фактический код. E01–E08 реализованы, финал E09 впереди. Full backend881PASS, frontend61PASS, real all13/PG14/PG18/type/relations/controls/faults/admission/APIcrash испытания выполнены; смотри актуальные JSON. Старые v01–04 acceptance artifacts неизменны. Осталось installedwheel Browser+обновлённыеscreenshots и фактический просмотр послеgraphreadabilityfix, runbook verifier, финальный security/build/review/28AC/report. Не объявляй непроверенное PASS.
+
+Работа develop/v0.5, версия0.5.0.dev0. Никаких push/release tagv0.5 до оценки владельца, v0.6 не начинать. ProtectedPG5432/dataflow_pgdata/TASK004/oldstands/credentials не трогать. Только два зарегистрированных newv05stands изtests/v05/*reference.json; harness создаёт/удаляет собственныеUUIDfixtures, не запускай ихпараллельно. Независимый reviewer /root/review_v02 разрешён прямым требованием пользователя, implementationagents не нужны. При continuation не перепроектируй выполненное. Детальные ресурсы/команды/границы в handoff/runbook.
+
+---
+
+# Текущая авторизация v0.5 — ETL Execution Engine
+
+НОВЕЙШИЙcheckpoint вверхуPROJECT_HANDOFF: all13PG14/18+cross-source,4typeprofiles,6fault/recoveryсценариев, realHTTPBrowserETL1test PASS/58screenshots/7sheetsфактическипросмотрены. Найден и исправлен initialgraphfitall readability; affectedbuild/Browserregenerationещёpending. E09незавершён (resource/admission/morefaults/security/immutable/APIcrash/build/wheel/sdist/fullreview/docs). Fullregression874PASS+1устаревшийmigrationcountassertисправлен→targeted6PASS; XMLещёс1failure, невыдаватьfullPASS. НовыйPG14run47a22ab7ce2c43aa99ae58bdb2bb5488port63151 иновыйPG18run36ccbf2f60d24ff3b75f1811c5925fdcport62756runningretained. ТестовыеUUIDБД/роли/APIпоследнихrunsочищены. Старыеprotectedresourcesне трогались. Неостанавливатьсяпослеworkingprototype:довести28AC. Никакихpush/tagv0.5доownerоценки.
+
+Продолжение: читай текущий верх PROJECT_HANDOFF.md. Первый реальный worker Append30005строк и controlled failure/rollback/idempotency/restart/cancel PASS на новом PG18run36ccbf2f60d24ff3b75f1811c5925fdc/port62756. Reference tests/v05/stand-reference.json; create_stand.py НЕ повторять для обычного retest. `tests/v05/first_append.py --control` создаёт/очищает только собственные базы/роли. Все30006targetrows реально сверены, cleanupPASS. Код controller/lease/api добавлен, ещё неполон; UI отсутствует, PG14новый ещё не создан. Reviewfixes внесены, перепроверка запрошена;28AC всё ещё PENDING. Следующий шаг: адресные regressions reviewfixes, успешный controllerUpsert, расширение PG14/18 allnodes/fault/resources, recoveryresolve, ExecutionUI+preview, затемE09. Полный scope не заменять первым прототипом. Никаких push/tagv0.5 до оценки.
+
+Владелец принял v0.4 и разрешил автономную v0.5/E01–E09, необходимые зависимости, изолированные PG14/18 испытания, фактическое исполнение синтетического ETL, frontend/backend, исправления и независимый review. Предыдущие запреты на v0.5 и исполнение относятся к историческим версиям. Baseline v0.4.0/c946a4b уже зафиксирован и сохранён. Рабочая ветка develop/v0.5; push/publication/destructive Git запрещены, tagv0.5.0 до пользовательской оценки не создавать, v0.6 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/действующиеcredentials не менять; ETL/миграции только в идентифицированных собственных ресурсах. Connection Check и Metadata Collection контракты сохраняются. Write default-deny, explicit Target grant+run confirmation. Текущая разработка и acceptance: docs/v0.5/SPECIFICATION.md и tests/v05/ACCEPTANCE.md. Старые checkpoints ниже — история.
+
+---
+
 # Release v0.4.0 — распоряжение владельца
 
 Владелец прямо разрешил release commit, аннотированный tag v0.4.0 и push в GitHub. Это распоряжение заменяет прежний запрет фиксации/push до оценки UI. Релизная версия Python/frontend — 0.4.0, ветка develop/v0.4. Техническая приёмка22/22PASS и independentAPPROVE сохранены. Изменения runtime относительно принятого development snapshot ограничены версией; прежние live/screenshots evidence сохранены, адресные release-проверки записаны отдельно в tests/v04/release-preflight.json и release-build.json. Существующие stable tags не менять, force push и GitHub Release не создавать. v0.5 не начинать. Фактические release refs проверяются в Git/GitHub; исторические checkpoints ниже относятся к состоянию до этого распоряжения.

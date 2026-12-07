@@ -1,0 +1,170 @@
+"""Explicit preparation/start boundary; no SQL or record datasets in responses."""
+from uuid import UUID
+from typing import Literal
+from fastapi import APIRouter,Request
+from fastapi.responses import JSONResponse,Response
+from pydantic import Field
+from dataflow_manager.pipelines.api import StrictInput,BindingInput,inputs,identifier,number,body_docs
+from dataflow_manager.api.routes import ApiProblem
+from .domain import ExecutionError,State
+
+router=APIRouter(prefix='/api/v1/execution',tags=['execution'])
+
+
+class PrepareInput(StrictInput):
+    pipeline_id:str
+    version:int=Field(ge=1,le=2147483647)
+    limits:dict|None=None
+    strategy:Literal['auto','local','postgres']='auto'
+
+
+class LaunchInput(StrictInput):
+    idempotency_key:str
+    confirmed_targets:list[str]=Field(max_length=4)
+    acknowledge_effects:bool
+
+
+class GrantInput(BindingInput):
+    modes:list[Literal['append','upsert']]=Field(min_length=1,max_length=2)
+    confirm_destination:bool
+
+
+class ResolutionOutcomeInput(StrictInput):
+    node_id:str=Field(min_length=1,max_length=80)
+    state:Literal['COMMITTED','ROLLED_BACK','NOT_STARTED']
+    rows_committed:int|None=Field(ge=0,le=9223372036854775807)
+
+
+class ResolutionInput(StrictInput):
+    run_confirmation:str=Field(min_length=36,max_length=36)
+    external_effects_verified:bool
+    outcomes:list[ResolutionOutcomeInput]=Field(min_length=1,max_length=4)
+
+
+def controller(request):
+    value=getattr(request.app.state,'_dfm_execution',None)
+    if value is None:raise ApiProblem('operation_unavailable')
+    return value
+
+
+async def action(call,*args,**kwargs):
+    try:return await call(*args,**kwargs)
+    except ExecutionError as error:
+        status=404 if error.code=='execution_not_found' else 503 if error.code in ('execution_unavailable','recovery_required') else 409 if error.code in ('execution_busy','execution_conflict','source_changed','preparation_expired') else 422
+        return JSONResponse({'error':{'code':error.code,'message':MESSAGES.get(error.code,'Операция исполнения отклонена; проверьте безопасный код ошибки')}},status_code=status)
+    except Exception:raise ApiProblem('internal_error') from None
+
+
+MESSAGES={
+    'target_forbidden':'Запись запрещена: сначала явно разрешите таблицу назначения и режим загрузки',
+    'target_confirmation_required':'Подтвердите каждое назначение и последствия запуска',
+    'unsupported_profile':'Поток выходит за пределы поддерживаемого профиля исполнения',
+    'execution_busy':'Очередь исполнения заполнена',
+    'execution_conflict':'Состояние запуска изменилось; обновите сведения',
+    'recovery_required':'Новые запуски заблокированы до сверки неопределённых результатов или cleanup',
+    'preparation_expired':'Подготовка устарела; подготовьте сохранённую версию снова',
+    'source_changed':'Конфигурация подключения изменилась; сохранённая версия не перепривязана',
+    'invalid_version':'Сохранённая версия недоступна или не прошла проверку',
+}
+
+
+@router.get('/capabilities')
+async def capabilities(request:Request):
+    await inputs(request)
+    value=getattr(request.app.state,'_dfm_execution',None)
+    return {'enabled':value is not None,'admission_blocked':value.blocked if value is not None else True,
+        'max_active':1,'queue_capacity':4,'runtime':'duckdb-2.0.1/pg14-18-v1','profile_version':1}
+
+
+@router.get('/permissions')
+async def permissions(request:Request):
+    await inputs(request)
+    return await action(controller(request).db,'grants')
+
+
+@router.post('/permissions',status_code=201,openapi_extra=body_docs(GrantInput))
+async def grant(request:Request):
+    body=await inputs(request,GrantInput)
+    if not body.confirm_destination:raise ApiProblem('validation_error',('request',))
+    reference={'source_id':str(identifier(body.source_id)),'snapshot_id':str(identifier(body.snapshot_id)),'object_index':body.object_index}
+    return await action(controller(request).db,'grant',reference,body.modes,write=True)
+
+
+@router.delete('/permissions/{permission_id}',status_code=204)
+async def revoke(permission_id:str,request:Request):
+    await inputs(request)
+    result=await action(controller(request).db,'revoke',identifier(permission_id),write=True)
+    return result if isinstance(result,Response) else Response(status_code=204)
+
+
+@router.post('/preparations',status_code=202,openapi_extra=body_docs(PrepareInput))
+async def prepare(request:Request):
+    body=await inputs(request,PrepareInput)
+    return await action(controller(request).prepare,identifier(body.pipeline_id),body.version,body.limits,body.strategy)
+
+
+@router.get('/runs')
+async def runs(request:Request):
+    await inputs(request,allow_query=('offset','limit','state','search','sort'))
+    q=request.query_params;state=q.get('state');sort=q.get('sort','created_at');search=q.get('search','')
+    if state is not None and state not in {s.value for s in State} or sort not in ('created_at','pipeline','state') or len(search)>255:
+        raise ApiProblem('validation_error',('request',))
+    return await action(controller(request).db,'list',offset=number(q.get('offset','0'),minimum=0,maximum=100000),
+        limit=number(q.get('limit','50'),maximum=100),state=state,sort=sort,search=search)
+
+
+@router.get('/runs/{run_id}')
+async def get_run(run_id:str,request:Request):
+    await inputs(request)
+    return await action(controller(request).db,'read',identifier(run_id))
+
+
+@router.get('/runs/{run_id}/plan')
+async def get_plan(run_id:str,request:Request):
+    await inputs(request)
+    return await action(controller(request).plan,identifier(run_id))
+
+
+@router.get('/runs/{run_id}/nodes')
+async def nodes(run_id:str,request:Request):
+    await inputs(request)
+    return await action(controller(request).db,'nodes',identifier(run_id))
+
+
+@router.get('/runs/{run_id}/targets')
+async def targets(run_id:str,request:Request):
+    await inputs(request)
+    return await action(controller(request).db,'targets',identifier(run_id))
+
+
+@router.get('/runs/{run_id}/metrics')
+async def run_metrics(run_id:str,request:Request):
+    await inputs(request)
+    result=await action(controller(request).db,'read',identifier(run_id))
+    return result if isinstance(result,Response) else result['metrics']
+
+
+@router.get('/runs/{run_id}/events')
+async def events(run_id:str,request:Request):
+    await inputs(request,allow_query=('after','limit'))
+    q=request.query_params
+    return await action(controller(request).db,'events',identifier(run_id),after=number(q.get('after','0'),minimum=0,maximum=2000),
+        limit=number(q.get('limit','100'),maximum=100))
+
+
+@router.post('/runs/{run_id}/start',openapi_extra=body_docs(LaunchInput))
+async def launch(run_id:str,request:Request):
+    body=await inputs(request,LaunchInput)
+    return await action(controller(request).launch,identifier(run_id),identifier(body.idempotency_key),body.confirmed_targets,body.acknowledge_effects)
+
+
+@router.post('/runs/{run_id}/cancel')
+async def cancel(run_id:str,request:Request):
+    await inputs(request)
+    return await action(controller(request).cancel,identifier(run_id))
+
+
+@router.post('/runs/{run_id}/resolve',openapi_extra=body_docs(ResolutionInput))
+async def resolve(run_id:str,request:Request):
+    body=await inputs(request,ResolutionInput)
+    return await action(controller(request).resolve,identifier(run_id),body.run_confirmation,[o.model_dump() for o in body.outcomes],body.external_effects_verified)

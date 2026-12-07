@@ -1,3 +1,21 @@
+Локальный baseline v0.5.0 разрешён владельцем 07.12.2026 по технической приёмке; это не утверждение о проведённых пользовательских испытаниях. Исторические gate-формулировки ниже относятся к development snapshot.
+
+# DataFlow Manager v0.5 — кандидат для пользовательской оценки
+
+Техническая приёмка28/28PASS, independent review APPROVE; новый UI ожидает оценки владельца.
+
+`develop/v0.5`, Python/FastAPI `0.5.0`, frontend `0.5.0`. Execution Engine исполняет конкретные неизменяемые версии Designer v0.4: все13компонентов в опубликованном ограниченном профиле, PostgreSQL pushdown и cross-source DuckDB2.0.1, пакетный Append/Upsert, явные Target permissions и Start, durable история/отмена/recovery.
+
+Реально проверены PostgreSQL14.17/18.6, точные значения Decimal/NULL/timezone, составной Upsert, quoted identifiers, всеJoin/Union/Aggregate modes в заявленных границах, rollback/deferredcommitfailure/PARTIAL/IN_DOUBT, crash/restart/no replay, queue/resources/cleanup. Регрессия:881backend/61frontend/22reallegacyintegration; установленный wheel прошёл2BrowserE2E с проверкой реальных Target rows.58screenshots обеихтем100/125/150 и laptop/Retina просмотрены. Полные доказательства и итоговая рекомендация: [REPORT](tests/v05/REPORT.md), [28AC](tests/v05/ACCEPTANCE.md), [REVIEW](docs/v0.5/REVIEW.md), [галерея](tests/v05/index.html).
+
+Установка/production/migration/recovery/preview — [RUNBOOK](docs/v0.5/RUNBOOK.md), [API](docs/v0.5/API.md), [runtime profile](docs/v0.5/SPECIFICATION.md), [security](docs/v0.5/SECURITY.md), [ресурсы](tests/v05/RESOURCES.md). Preview: `uv --cache-dir .uv-cache run python tests/v05/live.py --preview`. Владелец отдельно подтверждает синтетический Target и Start, затем проверяет фактические `(x,16,4),(y,12,2)` через `tests/v05/verify_preview.py`.
+
+Execution opt-in `DATAFLOW_EXECUTION_ENABLED=true`; default старых deploy сохраняется. Migration0005 только для отдельно разрешённой serviceDB, forward-only; защищённаяPG5432 не мигрируется и не используется как ETL Target. Wheel содержит готовую Console, sdist включает Alembic/frontend source/lock. Фактическая установленная wheel installation с25hash-lockedruntime dependencies проверена, editable source не использовался.
+
+Ограничения: trusted-local одинAPIworker/active1/queue4, finite scalar/collation/type whitelist, Source snapshot на подключение, один atomicTargetTX без распределённой атомарности. Нет exactly-once/auto retry/resume/CDC/расписаний/publicdeploy/multiuser. Cancel после commit permission может завершиться commit или IN_DOUBT. Внешние triggers/functions/audit не контролируются engine. Memory allocator/RSS polling не гарантируют абсолютный whole-process cap; физическое стирание temp/памяти не обещается. Новая версия UI требует пользовательской оценки перед финальным tagv0.5.0; commit/push/publication не выполнялись. v0.1.0–v0.4.0 сохранены.
+
+---
+
 # DataFlow Manager v0.4.0 — ETL Pipeline Designer
 
 ETL Pipeline Designer добавляет декларативное проектирование потоков по сохранённым метаданным:13 компонентов, Expression Builder, Attribute Mapping, backend validation, immutable versions, logical plan и безопасный SQL Preview. Исполнение ETL, чтение пользовательских записей и запись в целевые PostgreSQL отсутствуют.

@@ -1,0 +1,39 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "actual_api_sigkill_restart_durable_history_and_owned_cleanup": {
+      "status": "PASS",
+      "no_automatic_retry": true
+    },
+    "new_explicit_etl_after_confirmed_recovery": {
+      "status": "PASS"
+    }
+  },
+  "fixtures": [
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_c15e294a69064d49",
+      "role": "e05_role_c15e294a69064d49",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_67407efc39684809",
+      "role": "e05_role_67407efc39684809",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "recovered": {
+    "state": "FAILED",
+    "error_code": "recovery_required",
+    "cleanup_confirmed": true
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

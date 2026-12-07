@@ -1,0 +1,8 @@
+{
+  "registry": "tests/integration/pg18_resources_36ccbf2f60d24ff3b75f1811c5925fdc.json",
+  "run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "container_id": "1a447f05b7c14bf9321bf3f81e7db776253b345e7bce1a6334c31c38d2bad175",
+  "host_port": 49676,
+  "purpose": "new isolated v05 execution service; external targets use separate databases",
+  "protected_resources_touched": false
+}

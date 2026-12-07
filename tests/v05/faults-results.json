@@ -1,0 +1,195 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "constraint_failure_confirmed_rollback": {
+      "status": "PASS",
+      "injection_fired": false,
+      "expected_state": "FAILED"
+    },
+    "deferred_constraint_commit_rejection_rollback": {
+      "status": "PASS",
+      "injection_fired": false,
+      "expected_state": "FAILED"
+    },
+    "multiple_targets_partial": {
+      "status": "PASS",
+      "injection_fired": false,
+      "expected_state": "PARTIAL"
+    },
+    "cancel_before_commit_confirmed_rollback": {
+      "status": "PASS",
+      "injection_fired": true,
+      "expected_state": "CANCELLED"
+    },
+    "lost_commit_confirmation": {
+      "status": "PASS",
+      "injection_fired": true,
+      "expected_state": "IN_DOUBT"
+    },
+    "restart_recovery_barrier_manual_commit_attestation": {
+      "status": "PASS",
+      "no_automatic_retry": true
+    },
+    "worker_crash_before_target": {
+      "status": "PASS",
+      "injection_fired": true,
+      "expected_state": "FAILED"
+    }
+  },
+  "fixtures": [
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_883c588406f04d1f",
+      "role": "e05_role_883c588406f04d1f",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_52fc827c9d424b8a",
+      "role": "e05_role_52fc827c9d424b8a",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_dfa62370591f4f02",
+      "role": "e05_role_dfa62370591f4f02",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_9f80ea34c3bf4133",
+      "role": "e05_role_9f80ea34c3bf4133",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_e79e412395ea446c",
+      "role": "e05_role_e79e412395ea446c",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_d40e5e7dcbb74176",
+      "role": "e05_role_d40e5e7dcbb74176",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_d849e5fb46a94093",
+      "role": "e05_role_d849e5fb46a94093",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_31bd50276e434b79",
+      "role": "e05_role_31bd50276e434b79",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "constraint_failure_confirmed_rollback": {
+    "id": "4e6a76c2-f5d2-42d0-b106-4a75fc1df6cd",
+    "state": "FAILED",
+    "error_code": "constraint_error",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 22,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "deferred_constraint_commit_rejection_rollback": {
+    "id": "6b94124c-fbd8-4c3d-b829-3120f4b2097b",
+    "state": "FAILED",
+    "error_code": "constraint_error",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 22,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "multiple_targets_partial": {
+    "id": "0198a88d-408f-4278-b2dc-12b48452d265",
+    "state": "PARTIAL",
+    "error_code": "constraint_error",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 2,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 22,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "cancel_before_commit_confirmed_rollback": {
+    "id": "f7950652-f60d-4229-befd-348a064e88c5",
+    "state": "CANCELLED",
+    "error_code": "cancelled",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 22,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "lost_commit_confirmation": {
+    "id": "063d7867-fcb1-40ac-a3a3-978435353f9e",
+    "state": "IN_DOUBT",
+    "error_code": "execution_unavailable",
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 0,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 22,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 1
+    },
+    "cleanup_confirmed": true
+  },
+  "worker_crash_before_target": {
+    "id": "f6f6d5b5-720f-4b6f-bbc3-3c33d3296a0d",
+    "state": "FAILED",
+    "error_code": "worker_failed",
+    "metrics": {
+      "rows_committed": 0,
+      "rows_transferred": 0,
+      "rows_committed_unknown_targets": 0
+    },
+    "cleanup_confirmed": true
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

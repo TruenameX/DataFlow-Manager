@@ -21,7 +21,7 @@ def _type(value):
     return base
 
 
-def sql_preview(definition,validation):
+def sql_preview(definition,validation,*,mapping_casts=True,local_types=False):
     graph=parse_definition(definition);result={'format_version':1,'fragments':[],'logical_operations':[],'limitations':['Read-only preview; never executed.','Cross-connection operations remain logical; no FDW or dblink.','Ordering is explicit only in a terminal Sort preview.'],'executed':False}
     if not validation['structural_valid']:result['limitations'].append('Invalid definition has no compiled preview.');return result
     nodes={n['id']:n for n in graph['nodes']};schemas=validation['schemas'];compiled={};sources={};params={};ancestors={};preview_bytes=0
@@ -34,9 +34,13 @@ def sql_preview(definition,validation):
                 if p not in parents:raise Unsupported('EXPRESSION_INPUT')
                 return prefix+'.'+quote_identifier(_alias(e['id']))
             if k=='literal':
-                counter[0]+=1;key='p_'+sha256(ident.encode()).hexdigest()[:12]+'_'+str(counter[0]);localparams[key]=e['value'];return 'CAST(%('+key+')s AS '+_type(e['data_type'])+')'
-            if k=='cast':return 'CAST('+expression(e['arg'])+' AS '+_type(e['to'])+')'
-            if k=='binary':return '('+expression(e['left'])+' '+{'and':'AND','or':'OR','!=':'<>'}.get(e['op'],e['op'])+' '+expression(e['right'])+')'
+                counter[0]+=1;key='p_'+sha256(ident.encode()).hexdigest()[:12]+'_'+str(counter[0]);value=e['value']
+                if local_types and value is not None and parse_type(e['data_type']).base=='timestamp with time zone':
+                    from datetime import datetime,timezone
+                    value=datetime.fromisoformat(value.replace('Z','+00:00')).astimezone(timezone.utc).replace(tzinfo=None)
+                localparams[key]=value;return 'CAST(%('+key+')s AS '+type_name(e['data_type'],e['value'])+')'
+            if k=='cast':return 'CAST('+expression(e['arg'])+' AS '+type_name(e['to'])+')'
+            if k=='binary':return '('+expression(e['left'])+' '+{'and':'AND','or':'OR','!=':'<>','/':'//' if local_types else '/'}.get(e['op'],e['op'])+' '+expression(e['right'])+')'
             if k=='unary':
                 a=expression(e['arg']);op=e['op'];return '('+a+' '+('IS NULL' if op=='is_null' else 'IS NOT NULL')+')' if op in ('is_null','is_not_null') else '('+('NOT ' if op=='not' else '-')+a+')'
             if k=='case':return '(CASE '+''.join('WHEN '+expression(c['when'])+' THEN '+expression(c['then'])+' ' for c in e['cases'])+('ELSE '+expression(e['else'])+' ' if e.get('else') else '')+'END)'
@@ -44,7 +48,14 @@ def sql_preview(definition,validation):
             if name=='DATE_ADD_DAYS':return '('+args[0]+' + CAST('+args[1]+' AS integer))'
             if name=='DATE_DIFF_DAYS':return '('+args[0]+' - '+args[1]+')'
             if name=='EXTRACT_YEAR':return 'CAST(EXTRACT(YEAR FROM '+args[0]+') AS integer)'
+            if local_types and name=='TRIM':return "TRIM("+args[0]+", ' ')"
             return name+'('+', '.join(args)+')'
+        def type_name(value,literal=None):
+            if not local_types:return _type(value)
+            # Execution's physical classifier rejects unsupported combinations
+            # before this compiler. Defaults keep the v04 preview contract intact.
+            from dataflow_manager.execution.profile import local_type
+            return local_type(value,literal)
         def col(a,p='i'):return p+'.'+quote_identifier(_alias(a['id']))
         def projection(values):return ', '.join(v+' AS '+quote_identifier(_alias(a['id'])) for a,v in values)
         try:
@@ -59,7 +70,7 @@ def sql_preview(definition,validation):
             elif kind=='Select':values=[(a,col(next(v for v in up if v['id']==f['attribute']))) for a,f in zip(attrs,cfg['fields'])]
             elif kind in ('Transform','Constant','Cast'):
                 for f in cfg['fields']:
-                    if kind=='Cast':aid=f['attribute'];value='CAST('+col(next(a for a in up if a['id']==aid))+' AS '+_type(f['to'])+')'
+                    if kind=='Cast':aid=f['attribute'];value='CAST('+col(next(a for a in up if a['id']==aid))+' AS '+type_name(f['to'])+')'
                     else:
                         aid=f.get('replace') or ident+':'+f['id'];value=expression(f['expression']) if kind=='Transform' else expression({'kind':'literal','data_type':f['data_type'],'value':f['value']})
                     values=[(a,value if a['id']==aid else old) for a,old in values]
@@ -68,14 +79,14 @@ def sql_preview(definition,validation):
             elif kind=='Union':
                 sides=[]
                 for p in ('left','right'):
-                    sides.append('SELECT '+projection([(a,'CAST('+('l' if p=='left' else 'r')+'.'+quote_identifier(_alias(a[p+'_id']))+' AS '+_type(a['data_type'])+')') for a in attrs])+' FROM '+quote_identifier(_cte(parents[p]))+' AS '+('l' if p=='left' else 'r'))
+                    sides.append('SELECT '+projection([(a,'CAST('+('l' if p=='left' else 'r')+'.'+quote_identifier(_alias(a[p+'_id']))+' AS '+type_name(a['data_type'])+')') for a in attrs])+' FROM '+quote_identifier(_cte(parents[p]))+' AS '+('l' if p=='left' else 'r'))
                 sql=(' UNION ALL ' if cfg['mode']=='all' else ' UNION ').join(sides)
             elif kind=='Aggregate':
                 values=[(a,col(a)) for a in attrs[:len(cfg['group_by'])]]
                 for a,f in zip(attrs[len(cfg['group_by']):],cfg['aggregates']):values.append((a,f['function'].upper()+'('+(col(next(v for v in up if v['id']==f['attribute'])) if f.get('attribute') else '*')+')'))
                 if cfg['group_by']:suffix=' GROUP BY '+', '.join(col(next(a for a in up if a['id']==i)) for i in cfg['group_by'])
             elif kind=='Sort':suffix=' ORDER BY '+', '.join(col(next(a for a in attrs if a['id']==f['attribute']))+' '+f['direction'].upper()+' NULLS '+f['nulls'].upper() for f in cfg['fields'])
-            elif kind=='Mapping':values=[(a,'CAST('+expression(f['expression'])+' AS '+_type(a['data_type'])+')') for a,f in zip(attrs,cfg['fields'])]
+            elif kind=='Mapping':values=[(a,'CAST('+expression(f['expression'])+' AS '+type_name(a['data_type'])+')' if mapping_casts else expression(f['expression'])) for a,f in zip(attrs,cfg['fields'])]
             if kind!='Union':sql='SELECT '+('DISTINCT ' if kind=='Distinct' else '')+projection(values)+fromsql+suffix
             compiled[ident]=sql;sources[ident]=sourceids;params[ident]=localparams;ancestors[ident]=set(parents.values()).union(*(ancestors.get(p,set()) for p in parents.values()))
             ordered=[i for i in validation['order'] if i in ancestors[ident] or i==ident];bindings={k:v for i in ordered for k,v in params[i].items()};preview='WITH '+',\n'.join(quote_identifier(_cte(i))+' AS ('+compiled[i]+')' for i in ordered)+'\nSELECT * FROM '+quote_identifier(_cte(ident))

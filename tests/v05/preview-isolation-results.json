@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "browser_evidence_sha256_before_preview": "51d4b42d00cc40b2aec904c31966429195c5ec85d31dbfb3bd89809561eb6b47",
+  "browser_expected_tests": 2,
+  "browser_evidence_sha256_after_preview": "51d4b42d00cc40b2aec904c31966429195c5ec85d31dbfb3bd89809561eb6b47",
+  "preview_uses_separate_report": true,
+  "preview_api_ready": true
+}

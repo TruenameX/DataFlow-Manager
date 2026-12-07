@@ -113,7 +113,7 @@ export function Settings() {
         Показывать результаты
       </label>
       <h2>О приложении</h2>
-      <p>DataFlow Manager 0.4.0 · DataOps Console</p>
+      <p>DataFlow Manager 0.5.0-dev.0 · DataOps Console</p>
       <p className="muted">
         Доверенный локальный профиль. Исполнение ETL и сетевое развёртывание в
         эту версию не входят.

@@ -1,7 +1,11 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/e2e",
-  testIgnore: ["**/scaling.spec.ts", "**/metadata.spec.ts"],
+  testIgnore: [
+    "**/scaling.spec.ts",
+    "**/metadata.spec.ts",
+    "**/execution.spec.ts",
+  ],
   workers: 1,
   retries: 0,
   timeout: 180000,

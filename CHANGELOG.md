@@ -1,3 +1,16 @@
+# [0.5.0] — ETL Execution Engine
+
+- Добавлены durable execution runs/node executions/target outcomes/events/Target grants и migration0005. Неизменяемая исполняемая спецификация защищена digest и DB trigger; история переживает удаление pipeline/source и перезапуск API.
+- Реализованы deterministic Physical Plan, actual schema/rights preflight, все13компонентов в ограниченном PG14.17/18.6 профиле, PostgreSQL pushdown и isolated DuckDB2.0.1 для cross-source. Decimal/NULL/timezone/quoted identifiers проверены реальными expected values; неподдерживаемые комбинации отклоняются до Target DML.
+- Добавлены bounded extract/server cursors, AppendCOPY и UpsertONCONSTRAINT, точные pre-coercion Target checks, canonical duplicate keys, отдельная атомарная TX/Target, безопасные affected/committed/unknown метрики.
+- Write default-deny, explicit revision-bound grants и подтверждение каждого запуска. Один owner/advisory lease, active1/queue4, idempotency, cancellation/deadline/memory/RSS/disk limits, managed workers/cleanup, durable commit-intent/outcome ACK, IN_DOUBT/PARTIAL/recovery/operator attestation без auto retry.
+- Console «Выполнение»: каталог, граф физических стадий, узлы, метрики, события, Physical Plan, Target Transactions; Designer preparation сохранённой версии. Сохранены темы/масштаб/плотность/tabs/panels; исправлена читаемость длинного execution graph и layout таблиц при125/150%.
+- Выполнены backend881/frontend61, legacyintegration22, реальные PG14/18 scalar/relational/resource/transaction/crash испытания, installed-wheel Browser2E2E с actual Target verification.58screenshots просмотрены. Отчёт/28AC/build/security/review/runbook/ресурсы — `tests/v05` и `docs/v0.5`.
+
+Техническая приёмка28/28PASS, independent review APPROVE. Локальная фиксация v0.5.0 разрешена владельцем 07.12.2026 по технической приёмке. Evidence пользовательской UI-приёмки не предоставлены. Push и публикация запрещены. Предыдущие stable tags/evidence сохранены. Единственная новая backend dependency — exact DuckDB2.0.1; прежние locked versions не обновлены. Нет exactly-once/distributedTX/resume/CDC/schedules/publicdeploy/v0.6.
+
+---
+
 # [0.4.0] — ETL Pipeline Designer
 
 Добавлены pipeline drafts с optimistic revision, неизменяемые версии, restore/duplicate/compare и migration0004; canonical metadata bindings со структурным excerpt, retention/drift и защитой конкурентной публикации. Реализованы13 ETL-компонентов, строгий Expression AST, типизация, DAG validation, Attribute Mapping, deterministic logical plan и параметризованный SELECT-only SQL Preview.

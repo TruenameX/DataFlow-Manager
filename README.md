@@ -1,4 +1,33 @@
-# DataFlow Manager — ETL Pipeline Designer v0.4
+# DataFlow Manager — ETL Execution Engine v0.5
+
+DataOps Console для PostgreSQL: подключения, сохранённые метаданные, визуальный ETL Designer и фактическое исполнение сохранённых версий pipeline. Ветка `develop/v0.5`, кандидат `0.5.0.dev0`. Поддержаны все13компонентов в ограниченном проверенном профиле: PostgreSQL pushdown и isolated DuckDB2.0.1 для cross-source, пакетный Append/Upsert, явные разрешения Target, отмена, durable history и recovery при неопределённом commit.
+
+Execution выключен по умолчанию. Создание/валидация/сохранение pipeline не запускают ETL. Для записи нужны отдельный grant конкретного назначения и подтверждение Start. Приложение работает только в доверенном локальном профиле; публичное развёртывание не поддерживается. Защищённая БД127.0.0.1:5432 не используется для миграций/испытаний/preview.
+
+[Установка и запуск](docs/v0.5/RUNBOOK.md) · [архитектура/runtime profile](docs/v0.5/SPECIFICATION.md) · [API](docs/v0.5/API.md) · [испытания](tests/v05/REPORT.md) · [28AC](tests/v05/ACCEPTANCE.md) · [screenshots](tests/v05/index.html) · [security/review](docs/v0.5/REVIEW.md).
+
+Из корня репозитория, Python3.12/uv и Node24:
+
+```bash
+uv --cache-dir .uv-cache sync --frozen
+npm ci --prefix frontend --cache .npm-cache
+uv --cache-dir .uv-cache run python scripts/build_release.py
+uv --cache-dir .uv-cache run python tests/v05/live.py --preview
+```
+
+Последняя команда использует только зарегистрированные собственные синтетические PG14/18 ресурсы, выводит динамический loopback URL и не пишет в Target без явных действий владельца. Подробный walkthrough, проверка фактических `(x,16,4),(y,12,2)` и Ctrl+C cleanup — в runbook. Production single-origin запуск с отдельно подготовленной разрешённой serviceDB/migration0005/Fernet/allowlist/CA:
+
+```bash
+export DATAFLOW_EXECUTION_ENABLED=true
+export DATAFLOW_EXECUTION_ROOT="$PWD/.execution"
+uv --cache-dir .uv-cache run uvicorn dataflow_manager.main:app --host 127.0.0.1 --port 8000
+```
+
+Регрессия: backend881passed, frontend61passed, legacy real integration22passed; установленный wheel прошёл2BrowserE2E с реальными PostgreSQL и сверкой Target values. Scope/доказательства/известные ограничения перечислены в отчёте. **Финальный tagv0.5.0, push и публикация не выполняются до пользовательской оценки нового Execution UI.** Релизыv0.1.0–v0.4.0 сохранены. Ниже — история прежних версий; их ограничения относятся к указанным версиям.
+
+---
+
+# ETL Pipeline Designer v0.4 — история
 
 Ветка `develop/v0.4`, релиз `0.4.0`. Конструктор декларативных ETL DAG по сохранённым метаданным:13 компонентов, Expression Builder, Mapping, серверная валидация, неизменяемые версии, логический план и SELECT-only SQL Preview. Исполнение ETL и SQL отсутствует. v0.1.0, v0.2.0 и v0.3.0 сохранены локальными tags; Владелец разрешил release commit/tag `v0.4.0` и push в GitHub.
 

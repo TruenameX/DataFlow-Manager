@@ -1,0 +1,100 @@
+{
+  "stand_run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "results": {
+    "real_metadata_version_default_deny_explicit_grant": "PASS",
+    "isolated_worker_append_actual_rows_decimal_timezone_unicode": "PASS",
+    "controller_prepare_idempotency_rollback_restart_cancel": "PASS",
+    "controller_success_upsert_exact_rows": "PASS",
+    "history_independent_of_pipeline": "PASS"
+  },
+  "protected_resources_touched": false,
+  "prepare": {
+    "state": "READY",
+    "cleanup_confirmed": true
+  },
+  "worker_events": [
+    {
+      "type": "stage",
+      "stage_id": "mapping",
+      "state": "RUNNING",
+      "rows": null,
+      "grouped": true
+    },
+    {
+      "type": "stage",
+      "stage_id": "mapping",
+      "state": "SUCCEEDED",
+      "rows": 30005,
+      "grouped": true
+    },
+    {
+      "type": "validated"
+    },
+    {
+      "type": "target",
+      "node_id": "target",
+      "state": "LOADING",
+      "rows_transferred": 0,
+      "rows_committed": null,
+      "backend_pid": 1490
+    },
+    {
+      "type": "target",
+      "node_id": "target",
+      "state": "COMMITTING",
+      "rows_transferred": 30005,
+      "rows_committed": null,
+      "backend_pid": 1490
+    },
+    {
+      "type": "target",
+      "node_id": "target",
+      "state": "COMMITTED",
+      "rows_transferred": 30005,
+      "rows_committed": 30005,
+      "backend_pid": 1490
+    }
+  ],
+  "execute": {
+    "state": "SUCCEEDED",
+    "metrics": {
+      "rows_read": 30005,
+      "rows_transferred": 30005,
+      "rows_committed": 30005,
+      "batches": 4,
+      "peak_batch_rows": 10000,
+      "peak_batch_bytes": 629000
+    },
+    "cleanup_confirmed": true
+  },
+  "metrics": {
+    "rows_read": 30005,
+    "rows_transferred": 30005,
+    "rows_committed": 30005,
+    "batches": 4,
+    "peak_batch_rows": 10000,
+    "peak_batch_bytes": 629000
+  },
+  "rows_content_verified": 30006,
+  "controller_failed_append": {
+    "state": "FAILED",
+    "error_code": "constraint_error",
+    "cleanup_confirmed": true
+  },
+  "controller_upsert": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "cleanup_confirmed": true,
+    "metrics": {
+      "batches": 4,
+      "rows_read": 30005,
+      "rows_committed": 30005,
+      "peak_batch_rows": 10000,
+      "peak_batch_bytes": 629000,
+      "rows_transferred": 30005,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cleanup_errors": [],
+  "cleanup": "PASS"
+}

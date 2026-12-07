@@ -11,6 +11,7 @@ from sqlalchemy import (
     CheckConstraint,
     Computed,
     Integer,
+    BigInteger,
     ForeignKey,
     Index,
     PrimaryKeyConstraint,
@@ -201,3 +202,77 @@ class PipelineVersion(Base):
     logical_plan: Mapped[dict] = mapped_column(JSONB, nullable=False)
     sql_preview: Mapped[dict] = mapped_column(JSONB, nullable=False)
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), server_default=text('clock_timestamp()'), nullable=False)
+
+
+class ExecutionTargetGrant(Base):
+    __tablename__='execution_target_grants'
+    __table_args__=(UniqueConstraint('source_id','schema_name','object_name',name='uq_execution_target_grant'),{'schema':'public'})
+    id: Mapped[uuid.UUID]=mapped_column(UUID(as_uuid=True),primary_key=True,default=uuid.uuid4)
+    source_id: Mapped[uuid.UUID]=mapped_column(ForeignKey('public.data_sources.id',ondelete='CASCADE'),nullable=False)
+    source_revision: Mapped[datetime]=mapped_column(TIMESTAMP(timezone=True,precision=6),nullable=False)
+    schema_name: Mapped[str]=mapped_column(Text,nullable=False)
+    object_name: Mapped[str]=mapped_column(Text,nullable=False)
+    modes: Mapped[list]=mapped_column(JSONB,nullable=False)
+    created_at: Mapped[datetime]=mapped_column(TIMESTAMP(timezone=True,precision=6),server_default=text('clock_timestamp()'),nullable=False)
+
+
+class ExecutionRun(Base):
+    """Immutable configuration + bounded safe control/metrics, never result rows."""
+    __tablename__='execution_runs'
+    __table_args__=(UniqueConstraint('idempotency_key',name='uq_execution_idempotency'),
+        Index('ix_execution_run_time','created_at','id'),Index('ix_execution_run_state','state'),{'schema':'public'})
+    id: Mapped[uuid.UUID]=mapped_column(UUID(as_uuid=True),primary_key=True,default=uuid.uuid4)
+    pipeline_id: Mapped[uuid.UUID]=mapped_column(UUID(as_uuid=True),nullable=False)
+    pipeline_version_id: Mapped[uuid.UUID]=mapped_column(UUID(as_uuid=True),nullable=False)
+    pipeline_name: Mapped[str]=mapped_column(Text,nullable=False)
+    version_number: Mapped[int]=mapped_column(Integer,nullable=False)
+    specification: Mapped[dict]=mapped_column(JSONB,nullable=False)
+    specification_digest: Mapped[str]=mapped_column(Text,nullable=False)
+    state: Mapped[str]=mapped_column(Text,nullable=False)
+    idempotency_key: Mapped[uuid.UUID|None]=mapped_column(UUID(as_uuid=True),nullable=True)
+    owner_id: Mapped[uuid.UUID|None]=mapped_column(UUID(as_uuid=True),nullable=True)
+    worker_pid: Mapped[int|None]=mapped_column(Integer,nullable=True)
+    worker_nonce: Mapped[uuid.UUID|None]=mapped_column(UUID(as_uuid=True),nullable=True)
+    error_code: Mapped[str|None]=mapped_column(Text,nullable=True)
+    readiness: Mapped[dict]=mapped_column(JSONB,nullable=False,default=dict)
+    metrics: Mapped[dict]=mapped_column(JSONB,nullable=False,default=dict)
+    cleanup_confirmed: Mapped[bool]=mapped_column(nullable=False,default=False)
+    created_at: Mapped[datetime]=mapped_column(TIMESTAMP(timezone=True,precision=6),server_default=text('clock_timestamp()'),nullable=False)
+    started_at: Mapped[datetime|None]=mapped_column(TIMESTAMP(timezone=True,precision=6),nullable=True)
+    finished_at: Mapped[datetime|None]=mapped_column(TIMESTAMP(timezone=True,precision=6),nullable=True)
+    updated_at: Mapped[datetime]=mapped_column(TIMESTAMP(timezone=True,precision=6),server_default=text('clock_timestamp()'),nullable=False)
+
+
+class ExecutionNode(Base):
+    __tablename__='execution_nodes'
+    __table_args__=({'schema':'public'},)
+    run_id: Mapped[uuid.UUID]=mapped_column(ForeignKey('public.execution_runs.id',ondelete='CASCADE'),primary_key=True)
+    node_id: Mapped[str]=mapped_column(Text,primary_key=True)
+    stage_id: Mapped[str]=mapped_column(Text,nullable=False)
+    state: Mapped[str]=mapped_column(Text,nullable=False)
+    metrics: Mapped[dict]=mapped_column(JSONB,nullable=False,default=dict)
+
+
+class ExecutionTargetOutcome(Base):
+    __tablename__='execution_target_outcomes'
+    __table_args__=({'schema':'public'},)
+    run_id: Mapped[uuid.UUID]=mapped_column(ForeignKey('public.execution_runs.id',ondelete='CASCADE'),primary_key=True)
+    node_id: Mapped[str]=mapped_column(Text,primary_key=True)
+    state: Mapped[str]=mapped_column(Text,nullable=False)
+    rows_transferred: Mapped[int]=mapped_column(BigInteger,nullable=False,default=0)
+    rows_committed: Mapped[int|None]=mapped_column(BigInteger,nullable=True)
+    backend_pid: Mapped[int|None]=mapped_column(Integer,nullable=True)
+    verification: Mapped[str]=mapped_column(Text,nullable=False,default='engine')
+    error_code: Mapped[str|None]=mapped_column(Text,nullable=True)
+    updated_at: Mapped[datetime]=mapped_column(TIMESTAMP(timezone=True,precision=6),server_default=text('clock_timestamp()'),nullable=False)
+
+
+class ExecutionEvent(Base):
+    __tablename__='execution_events'
+    __table_args__=({'schema':'public'},)
+    run_id: Mapped[uuid.UUID]=mapped_column(ForeignKey('public.execution_runs.id',ondelete='CASCADE'),primary_key=True)
+    sequence: Mapped[int]=mapped_column(Integer,primary_key=True)
+    code: Mapped[str]=mapped_column(Text,nullable=False)
+    stage_id: Mapped[str|None]=mapped_column(Text,nullable=True)
+    level: Mapped[str]=mapped_column(Text,nullable=False)
+    created_at: Mapped[datetime]=mapped_column(TIMESTAMP(timezone=True,precision=6),server_default=text('clock_timestamp()'),nullable=False)

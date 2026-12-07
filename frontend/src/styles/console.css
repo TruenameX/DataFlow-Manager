@@ -2253,3 +2253,41 @@ th:last-child {
     height: 2rem;
   }
 }
+
+/* Execution uses the existing console tokens and independent UI scaling. */
+.execution-workspace { min-width: 0; }
+.page.execution-workspace:has(.table-scroll) { display: block; height: auto; min-height: 100%; }
+.execution-workspace .table-scroll { flex: initial; max-height: 34rem; }
+.execution-workspace th:last-child, .execution-workspace td:last-child { position: static; }
+.execution-workspace .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.execution-workspace .page-heading h1 { margin-bottom: .35rem; }
+.execution-workspace .toolbar { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
+.execution-workspace .toolbar input { flex: 1 1 14rem; min-width: 10rem; }
+.execution-workspace .toolbar select { width: auto; max-width: 100%; }
+.execution-workspace .detail-tabs { display: flex; gap: .25rem; overflow-x: auto; flex-wrap: nowrap; margin: 1rem 0; border-bottom: 1px solid var(--border); }
+.execution-workspace .detail-tabs button { flex-shrink: 0; white-space: nowrap; }
+.execution-workspace .detail-tabs .active { color: var(--accent); border-bottom-color: var(--accent); }
+.execution-target-summary { display: block; white-space: nowrap; }
+.execution-event-description { display: block; color: var(--muted); font-size: var(--font-small); white-space: normal; min-width: 14rem; max-width: 28rem; }
+.execution-overview { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 2fr); gap: .65rem 1rem; margin: 1.25rem 0; }
+.execution-overview > div { display: contents; }
+.execution-overview dt { color: var(--muted); }
+.execution-overview dd { margin: 0; overflow-wrap: anywhere; }
+.execution-path { overflow-wrap: anywhere; }
+.execution-destination { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; border: 1px solid var(--border); border-radius: .375rem; padding: 1rem; margin: .75rem 0; }
+.execution-destination p { margin: 0; }
+.execution-graph { height: clamp(14rem, 48vh, 30rem); min-width: 0; border: 1px solid var(--border); background: var(--panel); }
+.execution-graph .react-flow { --xy-background-color: var(--panel); --xy-edge-stroke: var(--muted); --xy-minimap-background-color: var(--panel); }
+.execution-graph .react-flow__controls-button { width: var(--button-height); height: var(--button-height); }
+.execution-graph .react-flow__controls-button svg { width: 1.25rem; height: 1.25rem; max-width: none; max-height: none; }
+.execution-graph .react-flow__minimap { width: 12rem; height: 7rem; }
+.execution-stage { width: 16rem; padding: 1rem; border: 1px solid var(--border); border-radius: .375rem; background: var(--workspace); color: var(--text); display: flex; flex-direction: column; gap: .5rem; font-size: 1rem; }
+.execution-stage strong { overflow-wrap: anywhere; }
+.execution-stage small { color: var(--muted); font-size: .875rem; }
+.execution-stage.state-succeeded,.execution-stage.state-committed { border-color: var(--accent); }
+.execution-stage.state-running,.execution-stage.state-loading,.execution-stage.state-committing { border: 2px solid var(--accent); }
+.execution-stage.state-failed,.execution-stage.state-in_doubt,.execution-stage.state-interrupted { border-color: var(--danger); }
+@media (max-width: 900px) {
+  .execution-overview { grid-template-columns: 1fr; }
+  .execution-workspace .page-heading .actions { width: 100%; }
+}

@@ -1,0 +1,196 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "cross_source_composite_inner": {
+      "status": "PASS",
+      "rows": 1
+    },
+    "cross_source_composite_left": {
+      "status": "PASS",
+      "rows": 4
+    },
+    "cross_source_composite_right": {
+      "status": "PASS",
+      "rows": 4
+    },
+    "cross_source_composite_full": {
+      "status": "PASS",
+      "rows": 7
+    },
+    "cross_source_union_all": {
+      "status": "PASS",
+      "rows": 6
+    },
+    "cross_source_union_distinct": {
+      "status": "PASS",
+      "rows": 3
+    },
+    "pg14_postgres_decimal_aggregates": {
+      "status": "PASS",
+      "rows": 1
+    },
+    "pg14_local_decimal_aggregates": {
+      "status": "PASS",
+      "rows": 1
+    },
+    "pg18_postgres_decimal_aggregates": {
+      "status": "PASS",
+      "rows": 1
+    },
+    "pg18_local_decimal_aggregates": {
+      "status": "PASS",
+      "rows": 1
+    },
+    "quoted_unicode_identifiers_upsert": {
+      "status": "PASS",
+      "rows": 2
+    }
+  },
+  "cross_source_composite_inner": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 1,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 68,
+      "rows_transferred": 1,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cross_source_composite_left": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 4,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 68,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cross_source_composite_right": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 4,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 68,
+      "rows_transferred": 4,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cross_source_composite_full": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 7,
+      "peak_batch_rows": 4,
+      "peak_batch_bytes": 68,
+      "rows_transferred": 7,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cross_source_union_all": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 6,
+      "rows_committed": 6,
+      "peak_batch_rows": 3,
+      "peak_batch_bytes": 17,
+      "rows_transferred": 6,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cross_source_union_distinct": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 6,
+      "rows_committed": 3,
+      "peak_batch_rows": 3,
+      "peak_batch_bytes": 17,
+      "rows_transferred": 3,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg14_postgres_decimal_aggregates": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 1,
+      "rows_committed": 1,
+      "peak_batch_rows": 1,
+      "peak_batch_bytes": 38,
+      "rows_transferred": 1,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg14_local_decimal_aggregates": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 3,
+      "rows_committed": 1,
+      "peak_batch_rows": 3,
+      "peak_batch_bytes": 9,
+      "rows_transferred": 1,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg18_postgres_decimal_aggregates": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 1,
+      "rows_committed": 1,
+      "peak_batch_rows": 1,
+      "peak_batch_bytes": 38,
+      "rows_transferred": 1,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg18_local_decimal_aggregates": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 3,
+      "rows_committed": 1,
+      "peak_batch_rows": 3,
+      "peak_batch_bytes": 9,
+      "rows_transferred": 1,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "quoted_unicode_identifiers_upsert": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 2,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 26,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

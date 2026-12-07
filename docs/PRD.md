@@ -1,4 +1,8 @@
-# Текущий scope v0.4
+# Текущий scope v0.5
+
+ETL Execution Engine E01–E09: [нормативная спецификация](v0.5/SPECIFICATION.md), [28AC](../tests/v05/ACCEPTANCE.md), [испытания](../tests/v05/REPORT.md). Исполняется только явно подтверждённая неизменяемая версия в ограниченном local profile; preview синтетический. Финальный tag v0.5.0 ожидает оценки владельца. Защищённая БД5432 не используется, push запрещён. Ниже история v0.4 и ранних версий.
+
+## Scope v0.4 (история)
 
 Нормативный PRD, домен, registry/AST/plan, UX и backlog v0.4 находятся в [v0.4/SPECIFICATION.md](v0.4/SPECIFICATION.md). Матрица22AC — `tests/v04/ACCEPTANCE.md`. Этот документ ниже сохраняет исторические требования предыдущих версий.
 

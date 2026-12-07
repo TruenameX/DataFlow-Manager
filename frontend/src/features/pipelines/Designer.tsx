@@ -51,6 +51,7 @@ import {
   pruneLayout,
 } from "./graph";
 import { refreshPipelines } from "./Management";
+import { PrepareRun } from "../execution/Prepare";
 interface CanvasData extends Record<string, unknown> {
   node: GraphNode;
   registry: RegistryNode;
@@ -714,6 +715,7 @@ function Designer({ id: pipeId }: { id: string }) {
         </div>
       )}
       <div className="pipeline-toolbar" inert={busy}>
+        <PrepareRun pipelineId={pipeId} />
         <button disabled={!undo.current.length} onClick={() => undoRedo()}>
           Undo
         </button>
@@ -1017,8 +1019,8 @@ function Designer({ id: pipeId }: { id: string }) {
           </div>
         )}
         <small>
-          Проверки значений данных выполняются только будущим runtime. ETL не
-          исполняется.
+          Структурная проверка не заменяет preflight и проверки данных. Загрузка
+          требует отдельного подтверждения сохранённой версии.
         </small>
       </section>
       {context && (
