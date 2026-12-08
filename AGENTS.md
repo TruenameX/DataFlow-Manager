@@ -1,3 +1,9 @@
+# Текущая авторизация v0.5.1
+
+Владелец 07.12.2026 разрешил localbaseline commit/tagv0.5.0 и автономныеC01–C09 Universal Connector Framework, зависимости/изолированные испытания/независимыйreview. Baseline842dffb/v0.5.0 сохранён; веткаdevelop/v0.5.1. Распоряжение владельца 08.12.2026 «Внеси все изменения в github» разрешает обычные commit/push текущей реализации в origin/develop/v0.5.1 и доставку существующего baseline tag v0.5.0. Это заменяет прежний запрет commit/push для этой доставки. GitHub Release, публичное развёртывание и destructive Git не разрешены; tag v0.5.1 только после пользовательской оценки; v0.5.2 не начинать. ProtectedPG5432/dataflow_pgdata/TASK004/старыеданные/credentials не менять. Нормативныйscope docs/v0.5.1/SPECIFICATION.md,30AC tests/v051/ACCEPTANCE.md; currentstatus вверхуPROJECT_HANDOFF. Исторические ограничения ниже подчинены этому распоряжению.
+
+---
+
 # Распоряжение владельца 07.12.2026 — локальный baseline v0.5.0 и автономная v0.5.1
 
 Разрешены локальные release commit/tag v0.5.0 по техническим evidence и реализация Universal Data Connector Framework C01–C09 в develop/v0.5.1. Пользовательская UI-приёмка v0.5 не подтверждена предоставленными evidence. Push/publication/destructive Git запрещены; tag v0.5.1 только после пользовательской оценки. Protected PG5432/dataflow_pgdata/TASK004/credentials не менять. Исторические ограничения ниже заменены новым распоряжением.

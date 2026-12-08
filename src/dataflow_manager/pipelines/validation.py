@@ -56,8 +56,12 @@ def validate_definition(definition,binding_issues=None):
         if n not in reaches:issue('TARGET_UNREACHABLE',n)
     def binding(c,n,target=False):
         b=c.get('binding')
-        if not b or not BINDING_REQUIRED_KEYS<=b.keys():issue('BINDING_REQUIRED',n);return None
-        if b['kind'] not in (('table','partitioned_table') if target else ('table','partitioned_table','view','materialized_view')):issue('BINDING_KIND',n)
+        required=BINDING_REQUIRED_KEYS-{'schema'} if b and b.get('format_version')==2 else BINDING_REQUIRED_KEYS
+        if not b or not required<=b.keys():issue('BINDING_REQUIRED',n);return None
+        kinds=('table','partitioned_table','view','materialized_view')
+        if b.get('connector_id')=='s3':kinds=('object','files','partitioned_dataset')
+        elif target:kinds=('table','partitioned_table')
+        if b['kind'] not in kinds:issue('BINDING_KIND',n)
         cols=b['columns']
         if not cols or any(not COLUMN_KEYS<=a.keys() for a in cols) or len({a.get('id') for a in cols})!=len(cols):issue('BINDING_COLUMNS_INVALID',n);return None
         return b
@@ -192,7 +196,8 @@ def validate_definition(definition,binding_issues=None):
             b=binding(c,n,True);parents=incoming[n].get('in',[]);parent=nodes[parents[0]['source']] if len(parents)==1 else None
             pb=parent['config'].get('binding') if parent else None
             if not parent or parent['type']!='Mapping' or pb!=b:issue('TARGET_MAPPING_REQUIRED',n)
-            if c['mode'] not in ('append','upsert'):issue('TARGET_MODE_REQUIRED',n)
+            modes=('create',) if b and b.get('connector_id')=='s3' else ('append',) if b and b.get('connector_id')=='clickhouse' else ('append','upsert')
+            if c['mode'] not in modes:issue('TARGET_MODE_REQUIRED',n)
             if b:
                 check('TARGET_CONSTRAINTS_RUNTIME',n)
                 mapped={a.get('target_column_id') for a in attrs};columns={a['id']:a for a in b['columns']}

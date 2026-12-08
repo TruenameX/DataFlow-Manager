@@ -12,6 +12,7 @@ from sqlalchemy import (
     Computed,
     Integer,
     BigInteger,
+    Boolean,
     ForeignKey,
     Index,
     PrimaryKeyConstraint,
@@ -79,6 +80,10 @@ class DataSource(Base):
 
     __tablename__ = "data_sources"
     __table_args__ = (
+        CheckConstraint("connector_id IN ('postgresql','clickhouse','s3')", name="ck_data_sources_connector"),
+        CheckConstraint("connector_config_version = 1", name="ck_data_sources_connector_version"),
+        CheckConstraint("jsonb_typeof(public_config) = 'object'", name="ck_data_sources_public_config"),
+        CheckConstraint("connector_id <> 'postgresql' OR (host IS NOT NULL AND port IS NOT NULL AND database_name IS NOT NULL AND username IS NOT NULL)", name="ck_data_sources_pg_required"),
         PrimaryKeyConstraint("id", name="pk_data_sources"),
         UniqueConstraint(
             "name_key", name="uq_data_sources_name_key", deferrable=False
@@ -126,10 +131,16 @@ class DataSource(Base):
         Computed(_NAME_KEY_EXPRESSION, persisted=True),
         nullable=False,
     )
-    host: Mapped[str] = mapped_column(Text, nullable=False)
-    port: Mapped[int] = mapped_column(Integer, nullable=False)
-    database_name: Mapped[str] = mapped_column(Text, nullable=False)
-    username: Mapped[str] = mapped_column(Text, nullable=False)
+    connector_id: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'postgresql'"))
+    connector_config_version: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("1"))
+    description: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("''"))
+    public_config: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    authentication_method: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'password'"))
+    read_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    host: Mapped[str | None] = mapped_column(Text, nullable=True)
+    port: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    database_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    username: Mapped[str | None] = mapped_column(Text, nullable=True)
     password_encrypted: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True, precision=6),
@@ -148,7 +159,7 @@ class MetadataSnapshot(Base):
     __tablename__ = 'metadata_snapshots'
     __table_args__ = (
         Index('ix_metadata_snapshots_source_time', 'source_id', 'collected_at'),
-        CheckConstraint('format_version = 1', name='ck_metadata_format'),
+        CheckConstraint('format_version IN (1,2)', name='ck_metadata_format'),
         {'schema':'public'},
     )
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -157,6 +168,7 @@ class MetadataSnapshot(Base):
     collected_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True, precision=6), server_default=text('clock_timestamp()'), nullable=False)
     format_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     server_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    native_system_version: Mapped[str|None] = mapped_column(Text,nullable=True)
     scope: Mapped[list] = mapped_column(JSONB, nullable=False)
     completeness: Mapped[str] = mapped_column(Text, nullable=False)
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
@@ -261,6 +273,7 @@ class ExecutionTargetOutcome(Base):
     state: Mapped[str]=mapped_column(Text,nullable=False)
     rows_transferred: Mapped[int]=mapped_column(BigInteger,nullable=False,default=0)
     rows_committed: Mapped[int|None]=mapped_column(BigInteger,nullable=True)
+    effects: Mapped[dict]=mapped_column(JSONB,nullable=False,server_default=text("'{}'::jsonb"))
     backend_pid: Mapped[int|None]=mapped_column(Integer,nullable=True)
     verification: Mapped[str]=mapped_column(Text,nullable=False,default='engine')
     error_code: Mapped[str|None]=mapped_column(Text,nullable=True)

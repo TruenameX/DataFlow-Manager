@@ -29,6 +29,7 @@ async def finish(task):
 
 
 class MetadataRunner:
+    worker_module = 'dataflow_manager.metadata.worker'
     def __init__(self, *, budget=60, limit=2, cleanup_timeout=2):
         if not 0 < cleanup_timeout < budget or not 1 <= limit <= 2:
             raise ValueError('invalid_metadata_limits')
@@ -52,7 +53,7 @@ class MetadataRunner:
             async with asyncio.timeout(self.budget-self.cleanup_timeout):
                 # Shield spawn so cancellation cannot orphan a just-created child.
                 spawn = asyncio.create_task(asyncio.create_subprocess_exec(
-                    sys.executable, '-B', '-m', 'dataflow_manager.metadata.worker',
+                    sys.executable, '-B', '-m', self.worker_module,
                     stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.DEVNULL, close_fds=True,
                     env={'PATH':os.defpath,'PYTHONUTF8':'1'}, limit=65536,

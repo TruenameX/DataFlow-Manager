@@ -2291,3 +2291,14 @@ th:last-child {
   .execution-overview { grid-template-columns: 1fr; }
   .execution-workspace .page-heading .actions { width: 100%; }
 }
+
+.connector-cards { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:1.5rem 0; }
+.connector-card { border:1px solid var(--border);border-radius:.6rem;padding:1.2rem;min-width:0;overflow-wrap:anywhere; }
+.connector-form { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;padding:1.3rem 0; }
+.connector-form h2,.connector-form h3,.connector-form .actions,.connector-form p { grid-column:1/-1; }
+.connector-form textarea { min-height:6rem;width:100%;font:inherit; }
+.connector-manager label { display:grid;gap:.45rem;margin:.5rem 0; }
+.connector-json { max-height:24rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere; }
+
+.connector-card button { max-width:100%;height:auto;min-height:var(--button-height);white-space:normal;overflow-wrap:anywhere; }
+.connector-form textarea { background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:.35rem;padding:.65rem; }

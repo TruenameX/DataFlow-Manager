@@ -17,6 +17,9 @@ def timestamp(value):
 
 def excerpt(source_id, revision, snapshot_id, index, obj):
     """Allowlist only structure. Never include SQL, comments, or credentials."""
+    if obj.get('connector_id') in ('clickhouse','s3'):
+        from dataflow_manager.connectors.metadata import binding
+        return binding(source_id,revision,snapshot_id,index,obj)
     columns = [{'id': f"c{c['ordinal']}", 'name': c['name'], 'data_type': c['data_type'],
                 'nullable': c['nullable'], 'has_default': c.get('default') is not None,
                 'identity': c.get('identity', ''), 'generated': c.get('generated', '')}
@@ -41,6 +44,8 @@ def excerpt(source_id, revision, snapshot_id, index, obj):
 
 
 def structural(binding):
+    if binding.get('format_version')==2:
+        return {k:binding.get(k) for k in ('connector_id','dataset_id','path','kind','columns','structure_digest','format')}
     return {k: binding.get(k) for k in ('schema','name','kind','columns','unique_keys','has_checks','constraints_fingerprint')}
 
 
@@ -122,6 +127,20 @@ class BindingRepository:
                 continue
             if timestamp(revision) != binding['source_revision']:
                 results.append(issue(node['id'], 'SOURCE_REVISION_CHANGED', 'Конфигурация источника изменена; требуется явная перепривязка'))
+                continue
+            if binding.get('format_version')==2:
+                # Generic native hierarchies have no SQL schema scope. Compare
+                # the latest available dataset with the same stable identity.
+                rows=self.repo._run(lambda s:list(s.execute(select(MetadataSnapshot.id,MetadataSnapshot.source_revision,
+                    MetadataSnapshot.payload).where(MetadataSnapshot.source_id==source).order_by(MetadataSnapshot.collected_at.desc()).limit(20))))
+                found=None
+                for sid,rev,payload in rows:
+                    found=next(((sid,rev,i,obj) for i,obj in enumerate(payload.get('objects',[])) if obj.get('dataset_id')==binding['dataset_id']),None)
+                    if found:break
+                if found is None:
+                    results.append(issue(node['id'],'SNAPSHOT_RETAINED','Сохранённая структура Dataset; видимость актуального объекта неизвестна','WARNING'))
+                elif structural(excerpt(source,found[1],found[0],found[2],found[3]))!=structural(binding):
+                    results.append(issue(node['id'],'METADATA_CHANGED','Структура Dataset изменилась; требуется явная перепривязка'))
                 continue
             if source not in self._latest:
                 # Catalog bounded by metadata collector; read once for every source.

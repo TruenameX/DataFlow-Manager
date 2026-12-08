@@ -25,13 +25,13 @@ class LaunchInput(StrictInput):
 
 
 class GrantInput(BindingInput):
-    modes:list[Literal['append','upsert']]=Field(min_length=1,max_length=2)
+    modes:list[Literal['append','upsert','create']]=Field(min_length=1,max_length=2)
     confirm_destination:bool
 
 
 class ResolutionOutcomeInput(StrictInput):
     node_id:str=Field(min_length=1,max_length=80)
-    state:Literal['COMMITTED','ROLLED_BACK','NOT_STARTED']
+    state:Literal['COMMITTED','ROLLED_BACK','NOT_STARTED','ACKNOWLEDGED','PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS']
     rows_committed:int|None=Field(ge=0,le=9223372036854775807)
 
 
@@ -39,6 +39,12 @@ class ResolutionInput(StrictInput):
     run_confirmation:str=Field(min_length=36,max_length=36)
     external_effects_verified:bool
     outcomes:list[ResolutionOutcomeInput]=Field(min_length=1,max_length=4)
+
+
+class ObjectCleanupInput(StrictInput):
+    run_confirmation:str=Field(min_length=36,max_length=36)
+    confirm_abort_owned_uploads:bool
+    confirm_remote_requests_settled:bool=False
 
 
 def controller(request):
@@ -168,3 +174,53 @@ async def cancel(run_id:str,request:Request):
 async def resolve(run_id:str,request:Request):
     body=await inputs(request,ResolutionInput)
     return await action(controller(request).resolve,identifier(run_id),body.run_confirmation,[o.model_dump() for o in body.outcomes],body.external_effects_verified)
+
+
+@router.post('/runs/{run_id}/object-cleanup',openapi_extra=body_docs(ObjectCleanupInput))
+async def object_cleanup(run_id:str,request:Request):
+    body=await inputs(request,ObjectCleanupInput);identifier_value=identifier(run_id)
+    if body.run_confirmation!=run_id or not body.confirm_abort_owned_uploads:raise ApiProblem('validation_error',('request',))
+    owner=controller(request)
+    async with owner.lock:
+        import asyncio
+        await asyncio.to_thread(owner.lease.check)
+        if owner.current==identifier_value:raise ApiProblem('collection_busy')
+        row=await owner.db('read',identifier_value)
+        if not row['cleanup_confirmed']:raise ApiProblem('operation_unavailable')
+        if row['state'] not in ('IN_DOUBT','RECOVERY_REQUIRED','PARTIAL','FAILED','CANCELLED'):raise ApiProblem('validation_error',('request',))
+        spec=await owner.db('specification',identifier_value);outcomes=await owner.db('targets',identifier_value)
+        from dataflow_manager.connectors.api import ConnectorRunner
+        from dataflow_manager.connectors.service import ConnectionService
+        from dataflow_manager.services.connection_check import _policy_snapshot
+        from starlette.concurrency import run_in_threadpool
+        service=ConnectionService(request.app.state._dfm_db_resources[1],None)
+        total=0
+        runner=ConnectorRunner()
+        try:
+            for target in spec['physical_plan']['targets']:
+                binding=target['binding'];outcome=next(o for o in outcomes if o['node_id']==target['node_id'])
+                pending=outcome.get('effects',{}).get('pending_uploads',[])
+                if binding.get('connector_id')!='s3' or not pending:continue
+                # With a lost Create response, a zero-result listing cannot
+                # prove that an in-flight remote request has finished. Require
+                # explicit external settlement attestation before clearing it.
+                if any(u['upload_id'] is None for u in pending) and not body.confirm_remote_requests_settled:
+                    raise ApiProblem('validation_error',('request',))
+                prefix=dict(binding['path'])['prefix']+run_id+'/'+target['node_id']+'/'
+                keys=[u['key'] for u in pending]
+                if any(not k.startswith(prefix) for k in keys):raise ApiProblem('validation_error',('request',))
+                source=await run_in_threadpool(service.worker_snapshot,UUID(binding['source_id']))
+                if source['revision']!=binding['source_revision']:raise ApiProblem('metadata_conflict')
+                result=await runner.run(identifier_value,{'source':source,'fernet_key':owner.key,'ca_file':owner.ca_file,
+                    'policy':owner.policy,'operation':'cleanup','parameters':{'keys':keys}})
+                if result.get('cleanup_confirmed') is not True:raise ApiProblem('operation_unavailable')
+                effect={**outcome['effects'],'pending_uploads':[],'cleanup_confirmed':True}
+                await owner.db('target_update',identifier_value,target['node_id'],{'effects':effect},write=True)
+                total+=result['aborted_uploads']
+        finally:await runner.shutdown()
+        active=await owner.db('active')
+        owner.blocked=any(r['state'] in ('IN_DOUBT','RECOVERY_REQUIRED') or not r['cleanup_confirmed'] for r in active)
+        owner.wake.set()
+        # This verifies multipart cleanup only; data publication/unknown rows
+        # remain unresolved until the existing explicit operator attestation.
+        return {'aborted_uploads':total,'cleanup_confirmed':True,'external_effects_resolution_required':True}

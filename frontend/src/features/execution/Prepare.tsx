@@ -1,3 +1,5 @@
+import { request } from "../../api/client";
+import type { Connection } from "../connectors/Manager";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -80,7 +82,8 @@ function Preparation({
           <p>
             Разрешить запись <strong>{grant.mode.toUpperCase()}</strong> в{" "}
             <strong>
-              {grant.binding.schema}.{grant.binding.name}
+              {grant.binding.path?.map((p) => p[1]).join(" / ") ??
+                `${grant.binding.schema}.${grant.binding.name}`}
             </strong>
             ?
           </p>
@@ -174,15 +177,17 @@ function Preparation({
                   (p) =>
                     p.source_id === b.source_id &&
                     p.source_revision === b.source_revision &&
-                    p.schema === b.schema &&
-                    p.name === b.name &&
+                    p.schema === (b.dataset_id ? "" : b.schema) &&
+                    p.name === (b.dataset_id ?? b.name) &&
                     p.modes.includes(mode),
                 );
                 const source = sources.data?.find((s) => s.id === b.source_id);
                 return (
                   <div key={target.id} className="execution-destination">
                     <strong>
-                      {b.schema}.{b.name} · {mode.toUpperCase()}
+                      {b.path?.map((p) => p[1]).join(" / ") ??
+                        `${b.schema}.${b.name}`}{" "}
+                      · {mode.toUpperCase()}
                     </strong>
                     <Destination binding={b} />
                     {allowed ? (
@@ -204,8 +209,9 @@ function Preparation({
                                   (p) =>
                                     p.source_id === b.source_id &&
                                     p.source_revision === b.source_revision &&
-                                    p.schema === b.schema &&
-                                    p.name === b.name,
+                                    p.schema ===
+                                      (b.dataset_id ? "" : b.schema) &&
+                                    p.name === (b.dataset_id ?? b.name),
                                 )?.modes ?? []),
                                 mode,
                               ]),
@@ -273,12 +279,25 @@ export function Destination({
 }) {
   const sources = useSources();
   const source = sources.data?.find((s) => s.id === binding.source_id);
+  const generic = useQuery({
+    queryKey: ["connections"],
+    queryFn: () => request<Connection[]>("/api/v1/connections"),
+    enabled: binding.format_version === 2,
+    retry: false,
+  });
+  const currentGeneric = generic.data?.find(
+    (c) => c.source_id === binding.source_id,
+  );
   const descriptor = connections?.[binding.source_id] ?? source;
   return (
     <p className="mono small execution-path">
       {descriptor
-        ? `${descriptor.name} · ${descriptor.host}:${descriptor.port} / ${descriptor.database}`
-        : "Подключение недоступно"}
+        ? "connector_id" in descriptor && descriptor.connector_id
+          ? `${descriptor.name} · ${descriptor.connector_id} · ${JSON.stringify(descriptor.configuration)}`
+          : `${descriptor.name} · ${descriptor.host}:${descriptor.port} / ${descriptor.database}`
+        : currentGeneric
+          ? `${currentGeneric.name} · ${currentGeneric.connector_id} · ${JSON.stringify(currentGeneric.configuration)}`
+          : "Подключение недоступно"}
       {source && !sameRevision(source.updated_at, binding.source_revision) && (
         <strong className="error-text"> · Ревизия изменилась</strong>
       )}

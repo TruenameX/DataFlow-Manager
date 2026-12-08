@@ -1,3 +1,19 @@
+# DataFlow Manager — Universal Data Connector Framework v0.5.1
+
+DataOps Console: PostgreSQL, ClickHouse и S3-compatible Object Storage (проверен MinIO), native metadata и визуальные межплатформенные ETL. C01–C09 технически реализованы на `develop/v0.5.1`, кандидат `0.5.1.dev0`; финальный tag ожидает пользовательской оценки. Baseline v0.5.0 — local842dffb/annotatedtag, предыдущие релизы сохранены.
+
+[Установка/запуск/preview](docs/v0.5.1/RUNBOOK.md) · [архитектура/SDK/types/capabilities/новый коннектор](docs/v0.5.1/SPECIFICATION.md) · [отчёт](tests/v051/REPORT.md) · [30AC](tests/v051/ACCEPTANCE.md) · [48screenshots](tests/v051/index.html) · [review](docs/v0.5.1/REVIEW.md).
+
+Python3.12/uv, Node24. Базовый профиль: `uv --cache-dir .uv-cache sync --frozen`. Для трёх коннекторов добавьте `--all-extras`; затем `npm ci --prefix frontend` и `uv run --all-extras python scripts/build_release.py`. Wheel содержит готовую Console, sdist — migrations/frontend/lock. Проверены отдельные installedwheel с extras и без них.
+
+Preview на зарегистрированных собственных стендах: `uv --cache-dir .uv-cache run --all-extras python tests/v051/cross_platform.py --preview --installed`. Команда сначала выполняет6синтетических проверок, затем выводит loopbackURL и оставляет6готовых pipelines. Для повторного запуска в UI нужны grant конкретного Target и подтверждение Start. Ctrl+C завершает собственный preview/UUID fixtures. Полная инструкция и безопасный lifecycle — RUNBOOK.
+
+Работа только в trustedlocal/loopback; protectedPG127.0.0.1:5432 не используется. PostgreSQL сохраняет perTargetTX/Append/Upsert; ClickHouse — только испытанный MergeTree Append с batchACK без rollback/retry; MinIO — create-only conditional objects и manifest без обещания глобальной транзакции. Execution выключен по умолчанию, метаданные/импорт ничего не исполняют. Ограничения типов/версий/форматов/partialunknown/recovery опубликованы в отчёте. AmazonS3 и другие engines не заявлены испытанными.
+
+---
+
+## История v0.5
+
 # DataFlow Manager — ETL Execution Engine v0.5
 
 DataOps Console для PostgreSQL: подключения, сохранённые метаданные, визуальный ETL Designer и фактическое исполнение сохранённых версий pipeline. Ветка `develop/v0.5`, кандидат `0.5.0.dev0`. Поддержаны все13компонентов в ограниченном проверенном профиле: PostgreSQL pushdown и isolated DuckDB2.0.1 для cross-source, пакетный Append/Upsert, явные разрешения Target, отмена, durable history и recovery при неопределённом commit.

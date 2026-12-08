@@ -80,7 +80,7 @@ class SourceRepository:
 
     def create(self, *, name, host, port, database_name, username, password_encrypted):
         def operation(session):
-            item = DataSource(name=name, host=host, port=port, database_name=database_name,
+            item = DataSource(connector_id="postgresql", name=name, host=host, port=port, database_name=database_name,
                               username=username, password_encrypted=password_encrypted)
             session.add(item)
             session.flush()
@@ -88,15 +88,18 @@ class SourceRepository:
         return self._run(operation)
 
     def get(self, source_id):
-        return self._run(lambda session: session.get(DataSource, source_id))
+        def read(session):
+            item = session.get(DataSource, source_id)
+            return item if item is not None and getattr(item, "connector_id", "postgresql") == "postgresql" else None
+        return self._run(read)
 
     def list(self):
-        return self._run(lambda session: list(session.scalars(select(DataSource)).all()))
+        return self._run(lambda session: list(session.scalars(select(DataSource).where(DataSource.connector_id == "postgresql")).all()))
 
     def _get_for_update(self, source_id):
         """Lock and refresh one row, retaining it only within this repository."""
         self._locked = self._run(lambda session: session.scalars(
-            select(DataSource).where(DataSource.id == source_id).with_for_update()
+            select(DataSource).where(DataSource.id == source_id, DataSource.connector_id == "postgresql").with_for_update()
             .execution_options(populate_existing=True)).first())
         return self._locked
 
@@ -128,7 +131,7 @@ class SourceRepository:
 
     def delete(self, source_id):
         def operation(session):
-            item = session.scalars(select(DataSource).where(DataSource.id == source_id).with_for_update()).first()
+            item = session.scalars(select(DataSource).where(DataSource.id == source_id, DataSource.connector_id == "postgresql").with_for_update()).first()
             if item is None:
                 return False
             session.delete(item)

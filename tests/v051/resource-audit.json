@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "clickhouse_running_with_owned_label": true,
+  "minio_pid_and_exact_owned_arguments_verified": true,
+  "loopback_only": true,
+  "postgresql": [
+    {
+      "version": "14.17 (Homebrew)",
+      "run_id": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "port": 63151,
+      "system_identity_verified": true
+    },
+    {
+      "version": "18.6 (Debian 18.6-1.pgdg12+2)",
+      "run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "port": 49676,
+      "system_identity_verified": true
+    }
+  ],
+  "protected_resources_touched": false,
+  "cleanup": "UUID cross-platform and crash fixtures cleaned (see harness reports); base stands retained for owner preview; confirmed synthetic objects retained without broad deletes."
+}

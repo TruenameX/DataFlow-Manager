@@ -80,7 +80,7 @@ class ExecutionController:
                 'workspace_root_digest':digest(str(self.root))}
             def create(repo):
                 connections=repo.sources(frozen['definition'],lock=True);repo.check_grants(frozen['definition'],lock=True)
-                connections={sid:{k:v for k,v in values.items() if k in ('id','name','revision','host','port','database')} for sid,values in connections.items()}
+                connections={sid:{k:v for k,v in values.items() if k in ('id','name','revision','host','port','database','connector_id','configuration')} for sid,values in connections.items()}
                 result=repo.create(frozen,{**specification,'connections':connections})
                 return repo.update(UUID(result['id']),owner_id=self.owner)
             result=await self.db(create,write=True)
@@ -160,10 +160,24 @@ class ExecutionController:
             def settle(repo):
                 row=repo.get(identifier,lock=True)
                 known={t['node_id']:t for t in repo.targets(identifier)}
+                if any(t.get('effects',{}).get('pending_uploads') for t in known.values()):raise ExecutionError('recovery_required')
                 if len(outcomes)!=len(known) or {t['node_id'] for t in outcomes}!=set(known):raise ExecutionError('invalid_request')
                 for supplied in outcomes:
                     if set(supplied)!={'node_id','state','rows_committed'}:raise ExecutionError('invalid_request')
                     prior=known[supplied['node_id']];state=supplied['state'];count=counter(supplied['rows_committed'],True)
+                    target=next(t for t in spec['physical_plan']['targets'] if t['node_id']==supplied['node_id'])
+                    generic=target['binding'].get('connector_id')
+                    if generic:
+                        allowed={'ACKNOWLEDGED','NO_EFFECT','PARTIAL_EFFECTS'} if generic=='clickhouse' else {'PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS'}
+                        if state not in allowed or count is not None:raise ExecutionError('invalid_request')
+                        if prior['state'] in ('ACKNOWLEDGED','PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS'):
+                            if state!=prior['state']:raise ExecutionError('execution_conflict')
+                        else:
+                            if state=='NO_EFFECT' and (prior.get('effects',{}).get('acknowledged_rows') or prior.get('effects',{}).get('created_objects')):
+                                raise ExecutionError('execution_conflict')
+                            effect={**prior['effects'],'unknown':False,'cleanup_confirmed':True}
+                            repo.target_update(identifier,supplied['node_id'],{'state':state,'effects':effect,'verification':'operator_attestation','error_code':None})
+                        continue
                     if state not in ('COMMITTED','ROLLED_BACK','NOT_STARTED') or (state!='COMMITTED' and count is not None):raise ExecutionError('invalid_request')
                     if prior['state'] in ('COMMITTED','ROLLED_BACK','NOT_STARTED'):
                         if state!=prior['state'] or count!=prior['rows_committed']:raise ExecutionError('execution_conflict')
@@ -221,19 +235,22 @@ class ExecutionController:
                 if event['grouped']!=(len(stage['nodes'])>1):raise ExecutionError('worker_failed')
                 repo.node_update(identifier,stage['id'],event['state'],{'rows_returned':counter(event['rows'],True),'grouped':event['grouped']})
                 repo.event(identifier,'STAGE_'+event['state'],stage['id'])
-            elif kind in ('target','commit_intent','outcome'):
+            elif kind in ('target','commit_intent','outcome','checkpoint'):
                 node=event['node_id']
                 if node not in targets:raise ExecutionError('worker_failed')
                 prior=next(t for t in repo.targets(identifier) if t['node_id']==node)
                 if kind=='target':
                     values={k:v for k,v in event.items() if k not in ('type','node_id')}
                     allowed={'NOT_STARTED':{'LOADING'},'LOADING':{'COMMITTING','ROLLED_BACK','IN_DOUBT'},
-                        'COMMITTING':{'COMMITTED','ROLLED_BACK','IN_DOUBT'}}
+                        'COMMITTING':{'COMMITTING','COMMITTED','ROLLED_BACK','IN_DOUBT','ACKNOWLEDGED','PUBLISHED','PARTIAL_EFFECTS','NO_EFFECT'}}
                     if values.get('state') not in allowed.get(prior['state'],set()):raise ExecutionError('worker_failed')
                     for key in ('rows_transferred','rows_committed'):
                         if key in values:counter(values[key],key=='rows_committed')
                     if values.get('error_code') is not None and values['error_code'] not in ERRORS:raise ExecutionError('worker_failed')
                     if 'backend_pid' in values:counter(values['backend_pid'])
+                    if 'effects' in values:
+                        from dataflow_manager.connectors.effects import validate_effect
+                        validate_effect(values['effects'],targets[node]['binding'])
                     if values.get('rows_committed') is not None and values['state']!='COMMITTED':raise ExecutionError('worker_failed')
                     repo.target_update(identifier,node,values);repo.event(identifier,'TARGET_'+values['state'],node)
                 elif kind=='commit_intent':
@@ -245,8 +262,14 @@ class ExecutionController:
                         repo.update(identifier,error_code=error.code);repo.event(identifier,'COMMIT_DENIED',node,level='ERROR')
                         return False
                     repo.update(identifier,state='COMMITTING');repo.event(identifier,'COMMIT_PERMISSION',node)
+                elif kind=='checkpoint':
+                    if prior['state']!='COMMITTING':raise ExecutionError('worker_failed')
+                    if row.state=='CANCEL_REQUESTED' or self.closing:return False
+                    try:repo.sources(spec['definition'],lock=True);repo.check_grants(spec['definition'],lock=True)
+                    except ExecutionError:return False
+                    repo.event(identifier,'PUBLICATION_CHECKPOINT',node)
                 else:
-                    if prior['state']!='COMMITTED':raise ExecutionError('worker_failed')
+                    if prior['state'] not in ('COMMITTED','ACKNOWLEDGED','PUBLISHED'):raise ExecutionError('worker_failed')
                     if row.state=='COMMITTING':repo.update(identifier,state='RUNNING')
                     repo.event(identifier,'COMMIT_ACKNOWLEDGED',node)
             elif kind not in ('boot','validated'):raise ExecutionError('worker_failed')
@@ -280,7 +303,12 @@ class ExecutionController:
                 ready=prepared['readiness']
                 required={n['id'] for n in spec['definition']['nodes'] if n['type'] in ('Source','Target')}
                 if set(ready.get('objects',{}))!=required or ready.get('ready') is not True:raise ExecutionError('worker_failed')
-                for value in ready['objects'].values():counter(value['oid']);counter(value['server_version'])
+                bindings={n['id']:n['config'].get('binding') for n in spec['definition']['nodes']}
+                for node_id,value in ready['objects'].items():
+                    binding=bindings[node_id]
+                    if binding.get('format_version')==2:
+                        if value.get('structure_digest')!=binding['structure_digest']:raise ExecutionError('schema_drift')
+                    else:counter(value['oid']);counter(value['server_version'])
                 current=await self.db('read',identifier)
                 if current['state']=='CANCEL_REQUESTED':
                     result={'state':'CANCELLED','error_code':'cancelled','cleanup_confirmed':True,'metrics':{}}
@@ -300,6 +328,10 @@ class ExecutionController:
             code=row.error_code or result.get('error_code')
             if row.state=='CANCEL_REQUESTED' and code in ('execution_conflict',None):code='cancelled'
             state=terminal_outcome(outcomes,cancelled=code=='cancelled',error=result.get('state')!='SUCCEEDED')
+            if any(t.get('effects',{}).get('pending_uploads') for t in outcomes):
+                # Local reap is separate from remote multipart cleanup. Keep
+                # durable admission/restart barrier until verified abort.
+                state='IN_DOUBT';self.blocked=True;code='cleanup_failed'
             if not result.get('cleanup_confirmed'):self.blocked=True
             if state=='IN_DOUBT':self.blocked=True
             for target in outcomes:
@@ -347,7 +379,7 @@ class ExecutionController:
                 try:await asyncio.to_thread(shutil.rmtree,directory)
                 except OSError:clean=False
             outcomes=await self.db('targets',identifier)
-            uncertain=any(t['state'] in ('LOADING','COMMITTING','IN_DOUBT') for t in outcomes)
+            uncertain=any(t['state'] in ('LOADING','COMMITTING','IN_DOUBT') or t.get('effects',{}).get('pending_uploads') for t in outcomes)
             def save(repo):
                 for target in outcomes:
                     if target['state'] in ('LOADING','COMMITTING'):repo.target_update(identifier,target['node_id'],{'state':'IN_DOUBT','error_code':'recovery_required'})

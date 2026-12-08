@@ -108,7 +108,8 @@ def digest(value):
 def terminal_outcome(outcomes, *, cancelled=False, error=False):
     states=[v['state'] for v in outcomes]
     if any(v in ('IN_DOUBT','COMMITTING','LOADING') for v in states):return State.IN_DOUBT.value
-    committed=states.count('COMMITTED')
+    committed=sum(v in ('COMMITTED','ACKNOWLEDGED','PUBLISHED') for v in states)
+    if 'PARTIAL_EFFECTS' in states:return State.PARTIAL.value
     if committed and committed==len(states):return State.SUCCEEDED.value
     if committed:return State.PARTIAL.value
     return State.CANCELLED.value if cancelled else State.FAILED.value if error else State.SUCCEEDED.value

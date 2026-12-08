@@ -1,0 +1,10 @@
+{
+  "results": {
+    "clickhouse_lost_actual_insert_response_no_retry_exact_rows": "PASS",
+    "multipart_upload_exact_bytes_and_journal": "PASS",
+    "multipart_cancellation_aborts_owned_upload": "PASS",
+    "multipart_lost_completion_unknown_no_retry": "PASS"
+  },
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

@@ -61,6 +61,13 @@ def probe(payload,control):
     sources=payload['sources'];objects={}
     by_id={n['id']:n for n in definition['nodes']}
     for source_id in sorted(sources):
+        if sources[source_id].get('connector_id') in ('clickhouse','s3'):
+            from dataflow_manager.connectors.runtime import inspect as inspect_dataset
+            for node in definition['nodes']:
+                b=node['config'].get('binding')
+                if b and b['source_id']==source_id and node['type'] in ('Source','Target'):
+                    objects[node['id']]=inspect_dataset(sources[source_id],b,payload,target=node['type']=='Target')
+            continue
         connection=connect(sources[source_id],payload,control)
         try:
             begin(connection)
@@ -93,6 +100,21 @@ def execute(payload,control):
         db=connection_store(control.directory,limits);control.duck=db
         # All SQL read stages of a registered connection share one Source TX.
         for source_id in plan['source_ids']:
+            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3'):
+                from dataflow_manager.connectors.runtime import read_batches,inspect as inspect_dataset
+                for stage in plan['stages']:
+                    if stage.get('source_id')!=source_id:continue
+                    binding=next(n for n in definition['nodes'] if n['id']==stage['id'])['config']['binding']
+                    inspect_dataset(payload['sources'][source_id],binding,payload)
+                    control.check();stage_event(stage,'RUNNING');attrs=stage['output_schema'];name=table(stage['id'])
+                    db.execute('CREATE TABLE '+ident(name)+' ('+','.join(ident(_alias(a['id']))+' '+local_type(a['data_type']) for a in attrs)+')')
+                    count=0
+                    for batch,size in read_batches(payload['sources'][source_id],binding,attrs,payload,control,limits):
+                        _insert(db,name,attrs,batch);count+=len(batch);metrics['rows_read']+=len(batch);metrics['batches']+=1
+                        metrics['peak_batch_rows']=max(metrics['peak_batch_rows'],len(batch));metrics['peak_batch_bytes']=max(metrics['peak_batch_bytes'],size)
+                        control.send({'type':'metrics',**metrics})
+                    stage_rows[stage['id']]=count;stage_event(stage,'SUCCEEDED',count)
+                continue
             connection=connect(payload['sources'][source_id],payload,control)
             try:
                 begin(connection)
@@ -163,6 +185,13 @@ def execute(payload,control):
         control.send({'type':'validated'})
         for target in plan['targets']:
             control.check();node_id=target['node_id'];outcome=outcomes[node_id];connection=None
+            if target['binding'].get('format_version')==2:
+                from dataflow_manager.connectors.runtime import load,inspect as inspect_dataset
+                source=payload['sources'][target['binding']['source_id']]
+                inspect_dataset(source,target['binding'],payload,target=True)
+                load(source,target,db,plan,payload,control,outcome)
+                metrics['rows_transferred']+=outcome['rows_transferred']
+                continue
             try:
                 connection=connect(payload['sources'][target['binding']['source_id']],payload,control)
                 begin(connection,read_only=False)

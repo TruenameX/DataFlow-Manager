@@ -76,6 +76,8 @@ import {
 } from "../features/execution/Workspace";
 import { useExecutionUI } from "../features/execution/store";
 
+import { ConnectorManager } from "../features/connectors/Manager";
+
 export function App() {
   const metadata = useMetadata();
   const pipelines = usePipelineUI();
@@ -411,6 +413,7 @@ export function App() {
             { path: "/metadata", icon: LibraryBig, label: "Метаданные" },
             { path: "/pipelines", icon: Workflow, label: "Потоки данных" },
             { path: "/execution", icon: PlayCircle, label: "Выполнение" },
+            { path: "/connectors", icon: PlugZap, label: "Коннекторы" },
             { path: "/settings", icon: SettingsIcon, label: "Настройки" },
           ].map(({ path, icon: Icon, label }) => (
             <button
@@ -612,6 +615,10 @@ export function App() {
                   : ""
               }
               onClick={() => {
+                if (location.pathname === "/connectors") {
+                  go("/connectors");
+                  return;
+                }
                 if (inExecution) {
                   go("/execution");
                   return;
@@ -634,17 +641,19 @@ export function App() {
               }}
             >
               <Database size={14} />
-              {inExecution
-                ? "Выполнение"
-                : inPipelines
-                  ? "Потоки данных"
-                  : inMetadata
-                    ? "Метаданные"
-                    : location.pathname === "/settings"
-                      ? "Настройки"
-                      : location.pathname === "/"
-                        ? "Обзор"
-                        : "Каталог"}
+              {location.pathname === "/connectors"
+                ? "Коннекторы"
+                : inExecution
+                  ? "Выполнение"
+                  : inPipelines
+                    ? "Потоки данных"
+                    : inMetadata
+                      ? "Метаданные"
+                      : location.pathname === "/settings"
+                        ? "Настройки"
+                        : location.pathname === "/"
+                          ? "Обзор"
+                          : "Каталог"}
             </button>
             {execution.tabs.map((tab) => (
               <div
@@ -798,6 +807,7 @@ export function App() {
                   />
                 }
               />
+              <Route path="/connectors" element={<ConnectorManager />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/metadata" element={<MetadataWorkspace />} />
               <Route path="/pipelines" element={<PipelineCatalog />} />
@@ -934,7 +944,7 @@ export function App() {
           Результаты{" "}
           {p.output ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
         </button>
-        <span>v0.5.0.dev0</span>
+        <span>v0.5.1.dev0</span>
       </footer>
       {(pending || blocker.state === "blocked") && (
         <Dialog

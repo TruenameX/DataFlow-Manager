@@ -61,3 +61,6 @@ tests/v02/*.private.json
 frontend/.browsers/
 src/dataflow_manager/static/
 .npm-cache/
+
+# v0.5.1 owned connector fixtures and private diagnostics
+tests/v051/.private/

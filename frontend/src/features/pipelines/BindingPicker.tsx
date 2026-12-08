@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { request } from "../../api/client";
+import type { Connection } from "../connectors/Manager";
 import { useSources } from "../../api/queries";
 import { metadataApi } from "../metadata/api";
 import { pipelineApi } from "./api";
@@ -26,21 +28,51 @@ export function BindingPicker({
     };
   }, []);
   const sources = useSources();
+  const connections = useQuery({
+    queryKey: ["connections"],
+    queryFn: () => request<Connection[]>("/api/v1/connections"),
+    retry: false,
+  });
   const [source, setSource] = useState(binding?.source_id ?? "");
   const [snapshot, setSnapshot] = useState("");
   const [search, setSearch] = useState("");
   const [offset, setOffset] = useState(0);
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
+  const generic =
+    connections.data?.find((c) => c.source_id === source)?.connector_id !==
+      "postgresql" && connections.data?.some((c) => c.source_id === source);
   const snapshots = useQuery({
     queryKey: ["metadata-history", source],
-    queryFn: () => metadataApi.history(source),
+    queryFn: () =>
+      generic
+        ? request<Awaited<ReturnType<typeof metadataApi.history>>>(
+            `/api/v1/connections/${source}/snapshots`,
+          )
+        : metadataApi.history(source),
     enabled: !!source,
     retry: false,
   });
   const objects = useQuery({
     queryKey: ["pipeline-objects", snapshot, search, offset],
-    queryFn: () => metadataApi.objects(snapshot, { search, offset, limit: 50 }),
+    queryFn: async () => {
+      if (!generic)
+        return metadataApi.objects(snapshot, { search, offset, limit: 50 });
+      const saved = await request<{
+        payload: {
+          objects: { name: string; kind: string; path: string[][] }[];
+        };
+      }>(`/api/v1/connector-snapshots/${snapshot}`);
+      return saved.payload.objects
+        .map((o, id) => ({
+          id,
+          name: o.path.map((p) => p[1]).join(" / "),
+          kind: o.kind,
+          schema: "",
+        }))
+        .filter((o) => o.name.includes(search))
+        .slice(offset, offset + 50);
+    },
     enabled: !!snapshot,
     retry: false,
   });
@@ -63,8 +95,10 @@ export function BindingPicker({
       <h3>{target ? "Целевая структура" : "Источник данных"}</h3>
       {binding && (
         <p className="badge neutral">
-          {binding.schema}.{binding.name} · сохранённый снимок{" "}
-          {binding.snapshot_id.slice(0, 8)}
+          {binding.path
+            ? binding.path.map((p) => p[1]).join(" / ")
+            : `${binding.schema}.${binding.name}`}{" "}
+          · сохранённый снимок {binding.snapshot_id.slice(0, 8)}
         </p>
       )}
       <label>
@@ -80,7 +114,12 @@ export function BindingPicker({
           }}
         >
           <option value="">Выберите подключение</option>
-          {sources.data?.map((s) => (
+          {[
+            ...(sources.data ?? []),
+            ...(connections.data ?? [])
+              .filter((c) => c.connector_id !== "postgresql")
+              .map((c) => ({ id: c.source_id, name: c.name })),
+          ].map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
             </option>
@@ -126,12 +165,20 @@ export function BindingPicker({
               : objects.data
                   ?.filter((o) =>
                     target
-                      ? ["table", "partitioned_table"].includes(o.kind)
+                      ? [
+                          "table",
+                          "partitioned_table",
+                          "files",
+                          "partitioned_dataset",
+                        ].includes(o.kind)
                       : [
                           "table",
                           "partitioned_table",
                           "view",
                           "materialized_view",
+                          "object",
+                          "files",
+                          "partitioned_dataset",
                         ].includes(o.kind),
                   )
                   .map((o) => (
@@ -140,7 +187,7 @@ export function BindingPicker({
                       disabled={busy}
                       onClick={() => void choose(o.id)}
                     >
-                      {o.schema}.{o.name}
+                      {o.schema ? `${o.schema}.${o.name}` : o.name}
                       <small>{o.kind}</small>
                     </button>
                   ))}

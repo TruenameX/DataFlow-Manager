@@ -97,7 +97,7 @@ class ExecutionRunner:
             if len(data)>8*1024**2:raise ExecutionError('unsupported_profile')
             process.stdin.write(data);await process.stdin.drain();del data
             monitor=asyncio.create_task(watch())
-            allowed={'boot','stage','metrics','target','commit_intent','outcome','validated','done'}
+            allowed={'boot','stage','metrics','target','commit_intent','outcome','checkpoint','validated','done'}
             lines=0
             while True:
                 raw=await process.stdout.readline()
@@ -117,7 +117,7 @@ class ExecutionRunner:
                 else:
                     answer=await callback(value)
                     if kind=='commit_intent':await self.command({'command':'commit' if answer and self.reason is None else 'deny','node_id':value['node_id']})
-                    elif kind=='outcome':await self.command({'command':'ack' if answer else 'deny','node_id':value['node_id']})
+                    elif kind in ('outcome','checkpoint'):await self.command({'command':'ack' if answer else 'deny','node_id':value['node_id']})
             code=await process.wait()
             if code!=0 or done is None:
                 done={'type':'done','state':'FAILED','error_code':self.reason or 'worker_failed','metrics':{},'outcomes':[]}

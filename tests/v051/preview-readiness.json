@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:52916",
+  "health": "ok",
+  "execution_enabled": true,
+  "drivers_available": [
+    "postgresql",
+    "clickhouse",
+    "s3"
+  ],
+  "ready_demo_pipelines": [
+    {
+      "id": "9370ad25-1331-4ae4-8725-1cd5fabb5a7d",
+      "name": "postgresql \u2192 to \u2192 clickhouse",
+      "saved_version": 2
+    },
+    {
+      "id": "6410c0ef-5bc5-4c32-bb0e-d939bb0b28a1",
+      "name": "clickhouse \u2192 to \u2192 postgresql",
+      "saved_version": 2
+    },
+    {
+      "id": "107dac9b-db3a-4874-88bc-dac5ee01efb2",
+      "name": "postgresql \u2192 to \u2192 minio \u2192 parquet",
+      "saved_version": 2
+    },
+    {
+      "id": "cf33e3ba-bec3-4f9f-be99-2d1ade12a89c",
+      "name": "minio \u2192 parquet \u2192 to \u2192 postgresql",
+      "saved_version": 2
+    },
+    {
+      "id": "61b48c39-2efe-46fe-97da-8ed6f0c7a4af",
+      "name": "minio \u2192 csv \u2192 to \u2192 clickhouse",
+      "saved_version": 2
+    },
+    {
+      "id": "f1e293ad-733f-4d90-87bb-856fd8fff13f",
+      "name": "postgresql \u2192 clickhouse \u2192 join \u2192 to \u2192 minio",
+      "saved_version": 2
+    }
+  ],
+  "synthetic_only": true,
+  "installed_wheel": true,
+  "owner_ui_acceptance_claimed": false
+}

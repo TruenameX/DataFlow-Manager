@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "actual_worker_hard_exit": true,
+  "durable_upload_id_before_parts": true,
+  "restart_barrier": true,
+  "owned_upload_abort": true,
+  "explicit_operator_resolution": true,
+  "protected_resources_touched": false
+}

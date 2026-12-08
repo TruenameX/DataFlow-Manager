@@ -20,10 +20,11 @@ from dataflow_manager.db.models import Base, DataSource
 
 TABLE = DataSource.__table__
 COLUMNS = (
-    "id", "name", "name_key", "host", "port", "database_name", "username",
+    "id", "name", "name_key", "connector_id", "connector_config_version", "description", "public_config", "authentication_method", "read_enabled", "host", "port", "database_name", "username",
     "password_encrypted", "created_at", "updated_at",
 )
 CHECK_NAMES = {
+    "ck_data_sources_connector", "ck_data_sources_connector_version", "ck_data_sources_public_config", "ck_data_sources_pg_required",
     "ck_data_sources_name_nonempty", "ck_data_sources_name_length",
     "ck_data_sources_name_edges", "ck_data_sources_name_controls",
     "ck_data_sources_name_key_bytes", "ck_data_sources_host", "ck_data_sources_port",
@@ -49,7 +50,7 @@ def test_table_identity_columns_and_nullability() -> None:
     assert set(Base.metadata.tables) == {"public.data_sources", "public.metadata_snapshots", "public.pipelines", "public.pipeline_versions",
         "public.execution_runs","public.execution_nodes","public.execution_target_outcomes","public.execution_events","public.execution_target_grants"}
     assert tuple(TABLE.columns.keys()) == COLUMNS
-    assert all(column.nullable is False for column in TABLE.columns)
+    assert {c.name for c in TABLE.columns if c.nullable} == {"host", "port", "database_name", "username"}
     assert not TABLE.foreign_keys
 
 

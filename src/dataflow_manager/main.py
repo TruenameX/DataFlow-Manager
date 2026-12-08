@@ -63,6 +63,7 @@ async def lifespan(application: FastAPI):
     application.state._dfm_check_ca = None
     application.state._dfm_check_supervisor = None
     application.state._dfm_metadata_jobs = CollectionJobs()
+    application.state._dfm_connector_runner = None
     application.state._dfm_execution = None
     resources = None
     supervisor = None
@@ -117,6 +118,8 @@ async def lifespan(application: FastAPI):
             if application.state._dfm_execution is not None:await application.state._dfm_execution.shutdown()
         except Exception:_diagnose('EXECUTION_SHUTDOWN_FAILED')
         application.state._dfm_execution=None
+        if application.state._dfm_connector_runner is not None:
+            await application.state._dfm_connector_runner.shutdown()
         try:
             await application.state._dfm_metadata_jobs.shutdown()
         except Exception:
@@ -141,11 +144,13 @@ async def lifespan(application: FastAPI):
             release_access_filter()
 
 
-app = FastAPI(title="DataFlow Manager", version="0.5.0", lifespan=lifespan)
+app = FastAPI(title="DataFlow Manager", version="0.5.1.dev0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(metadata_router)
 app.include_router(pipelines_router)
 app.include_router(execution_router)
+from dataflow_manager.connectors.api import router as connectors_router
+app.include_router(connectors_router)
 
 from dataflow_manager.api.browser_security import LocalBrowserSecurity
 app.add_middleware(LocalBrowserSecurity)

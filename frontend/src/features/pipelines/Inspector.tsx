@@ -165,8 +165,12 @@ export function Inspector({
               onChange={(e) => config({ mode: e.target.value || null })}
             >
               <option value="">Выберите явно</option>
-              <option value="append">Append</option>
-              <option value="upsert">Upsert</option>
+              {binding?.connector_id === "s3" ? (
+                <option value="create">Создать новые объекты</option>
+              ) : (
+                <option value="append">Append</option>
+              )}
+              {!binding?.connector_id && <option value="upsert">Upsert</option>}
             </select>
           </label>
           {c.mode === "upsert" && (

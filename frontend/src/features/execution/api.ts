@@ -8,7 +8,11 @@ export const states: Record<string, string> = {
   VALIDATING: "Проверка готовности",
   RUNNING: "Выполняется",
   CANCEL_REQUESTED: "Запрошена отмена",
-  COMMITTING: "Подтверждение транзакции",
+  COMMITTING: "Подтверждение записи / публикация",
+  ACKNOWLEDGED: "Пакеты подтверждены",
+  PUBLISHED: "Manifest опубликован",
+  PARTIAL_EFFECTS: "Подтверждены частичные эффекты",
+  NO_EFFECT: "Эффекты не подтверждены",
   SUCCEEDED: "Завершён",
   FAILED: "Ошибка",
   CANCELLED: "Отменён",
@@ -157,14 +161,26 @@ export interface Stage {
   metrics_scope: string;
 }
 export interface Target {
+  publication_strategy?: string;
+  effects?: {
+    strategy: string;
+    acknowledged_rows: number | null;
+    created_objects: string[];
+    published_objects: string[];
+    partial: boolean;
+    unknown: boolean;
+    cleanup_confirmed: boolean | null;
+  };
   node_id: string;
   mapping_node: string;
   binding: Binding;
-  mode: "append" | "upsert";
+  mode: "append" | "upsert" | "create";
   conflict_keys: string[];
   update_columns: string[];
 }
 export interface ConnectionDescriptor {
+  connector_id?: string;
+  configuration?: Record<string, unknown>;
   name: string;
   host: string;
   port: number;
@@ -184,6 +200,15 @@ export interface Plan {
   connections?: Record<string, ConnectionDescriptor>;
 }
 export interface Outcome {
+  effects?: {
+    strategy: string;
+    acknowledged_rows: number | null;
+    created_objects: string[];
+    published_objects: string[];
+    partial: boolean;
+    unknown: boolean;
+    cleanup_confirmed: boolean | null;
+  };
   node_id: string;
   state: string;
   rows_transferred: number;

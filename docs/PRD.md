@@ -1,3 +1,7 @@
+# Текущая v0.5.1
+
+Нормативный scope, архитектура, контракты и backlog: [Universal Connector Framework](v0.5.1/SPECIFICATION.md). Статус IMPLEMENTATION IN PROGRESS; baseline v0.5.0/842dffb сохранён. История ниже.
+
 # Текущий scope v0.5
 
 ETL Execution Engine E01–E09: [нормативная спецификация](v0.5/SPECIFICATION.md), [28AC](../tests/v05/ACCEPTANCE.md), [испытания](../tests/v05/REPORT.md). Исполняется только явно подтверждённая неизменяемая версия в ограниченном local profile; preview синтетический. Финальный tag v0.5.0 ожидает оценки владельца. Защищённая БД5432 не используется, push запрещён. Ниже история v0.4 и ранних версий.

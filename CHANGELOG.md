@@ -1,3 +1,9 @@
+# [Unreleased 0.5.1.dev0] — Universal Data Connector Framework
+
+Добавлены trusted Connector SDK/Registry, contextual capabilities, versioned encrypted connections, typed Dataset/Arrow bridge и generic snapshots. PostgreSQL вынесен в adapter без утраты legacy API/plans. Реализованы TLS ClickHouse25.8.33.6 MergeTree batch Append и S3/MinIO Parquet/CSV/JSONL/create-only multipart/manifest с native effects/recovery. Universal planner/runtime и Console поддерживают6реальных межплатформенных потоков. Migration0006/0007, connector UI, exact integration/fault/security/installedbrowser/build/visual evidence и guide добавлены. Ограничения и результаты — tests/v051/REPORT.md; окончательный tagv0.5.1 до owner evaluation не создан.
+
+---
+
 # [0.5.0] — ETL Execution Engine
 
 - Добавлены durable execution runs/node executions/target outcomes/events/Target grants и migration0005. Неизменяемая исполняемая спецификация защищена digest и DB trigger; история переживает удаление pipeline/source и перезапуск API.

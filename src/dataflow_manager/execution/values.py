@@ -53,11 +53,20 @@ def target_value(value,column):
                     ctx.prec=100
                     quantum=Decimal(1).scaleb(-t.scale)
                     if d.quantize(quantum)!=d or abs(d)>=Decimal(10)**(t.precision-t.scale):raise ValueError
+            native=column.get('native_type','')
+            integer=re.fullmatch(r'(u?int)(8|16|32|64|128|256)',native,re.IGNORECASE)
+            if integer:
+                bits=int(integer[2]);unsigned=integer[1].lower().startswith('u')
+                if d!=d.to_integral_value() or not (0 if unsigned else -2**(bits-1))<=d<(2**bits if unsigned else 2**(bits-1)):raise ValueError
             return d
         if t.base in INT_BITS:
             if isinstance(value,Decimal) and value.is_finite() and value==value.to_integral_value():value=int(value)
             elif isinstance(value,str) and re.fullmatch(r'[+-]?[0-9]+',value):value=int(value)
             if type(value) is not int or not -(2**(INT_BITS[t.base]-1))<=value<2**(INT_BITS[t.base]-1):raise ValueError
+            integer=re.fullmatch(r'(u?int)(8|16|32|64|128|256)',column.get('native_type',''),re.IGNORECASE)
+            if integer:
+                bits=int(integer[2]);unsigned=integer[1].lower().startswith('u')
+                if not (0 if unsigned else -2**(bits-1))<=value<(2**bits if unsigned else 2**(bits-1)):raise ValueError
         elif t.base in ('text','character varying'):
             if type(value) is bool:value='true' if value else 'false'
             elif type(value) is int:value=str(value)
@@ -70,6 +79,12 @@ def target_value(value,column):
             if t.base=='timestamp with time zone':value=value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
             elif value.tzinfo is not None:raise ValueError
             if t.precision is not None and value.microsecond%(10**(6-t.precision)):raise ValueError
+            native=column.get('native_type','')
+            native_timestamp=re.fullmatch(r'timestamp\[(s|ms|us|ns)(?:, tz=([^\]]+))?\]',native)
+            if native_timestamp:
+                precision={'s':0,'ms':3,'us':6,'ns':9}[native_timestamp[1]]
+                if precision<6 and value.microsecond%(10**(6-precision)):raise ValueError
+                if bool(native_timestamp[2])!=(t.base=='timestamp with time zone'):raise ValueError
         elif t.base=='date':
             if type(value) is not date:raise ValueError
         else:raise ValueError

@@ -1,3 +1,7 @@
+# Текущая v0.5.1
+
+Нормативный scope, архитектура, контракты и backlog: [Universal Connector Framework](v0.5.1/SPECIFICATION.md). Статус IMPLEMENTATION IN PROGRESS; baseline v0.5.0/842dffb сохранён. История ниже.
+
 # Расширение v0.5
 
 `dataflow_manager.execution`: domain/repository/controller+lease/planner/profile/external/worker/runner/control/runtime/values/API. Пять execution tables, migration0005, Service/UoW без транзакций во время внешних сетевых операций. SafePG extract/load, PostgreSQL pushdown и isolated DuckDB2.0.1 для cross-source; durable commit-intent/outcome protocol и recovery barrier. Frontend execution feature интегрирована в прежнюю Console. Контракты — [v0.5/SPECIFICATION.md](v0.5/SPECIFICATION.md); [security](v0.5/SECURITY.md). Ниже история v0.4 и ранних версий.

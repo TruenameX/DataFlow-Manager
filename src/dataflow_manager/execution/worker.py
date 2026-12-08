@@ -10,6 +10,10 @@ from uuid import UUID
 
 
 def main():
+    # Driver diagnostics may embed remote row fragments or request bodies.
+    # Only the closed stdout event protocol leaves this owned worker.
+    import logging
+    logging.disable(logging.CRITICAL)
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     signal.signal(signal.SIGALRM,signal.SIG_DFL)

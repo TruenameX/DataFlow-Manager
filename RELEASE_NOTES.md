@@ -1,3 +1,9 @@
+# DataFlow Manager v0.5.1 — кандидат для пользовательской оценки
+
+Реализованы C01–C09: универсальные подключения/Dataset/capabilities, PostgreSQL, ClickHouse и S3/MinIO, межплатформенное исполнение и Connector Manager. Фактически925backend/61frontend/22legacyintegration PASS,6exactcrossflows, installedBrowser1PASS/no skips с тремя коннекторами,48screenshots обеихтем100/125/150 просмотрены. Native partial/unknown effects, multipart hardexit/recovery, conditional overwrite, UInt/Decimal/NULL/timezone и миграция installedv05 проверены. [Полный отчёт](tests/v051/REPORT.md), [30AC](tests/v051/ACCEPTANCE.md), [установка и preview](docs/v0.5.1/RUNBOOK.md), [SDK guide и ограничения](docs/v0.5.1/SPECIFICATION.md). Это техническая рекомендация для оценки, не пользовательская приёмка; releasecommit/tag/push/publication v0.5.1 не выполнены.
+
+---
+
 Локальный baseline v0.5.0 разрешён владельцем 07.12.2026 по технической приёмке; это не утверждение о проведённых пользовательских испытаниях. Исторические gate-формулировки ниже относятся к development snapshot.
 
 # DataFlow Manager v0.5 — кандидат для пользовательской оценки

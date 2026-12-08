@@ -65,6 +65,17 @@ def sql_preview(definition,validation,*,mapping_casts=True,local_types=False):
             if len(sourceids)!=1 or any(p not in compiled for p in parents.values()):raise Unsupported('CROSS_SOURCE_OR_LOGICAL_INPUT')
             attrs=schemas[ident];up=schemas[parents['in']] if 'in' in parents else [];fromsql=' FROM '+quote_identifier(_cte(parents['in']))+' AS i' if 'in' in parents else '';values=[(a,col(a)) for a in attrs];suffix=''
             if kind=='Source':
+                if cfg['binding'].get('format_version')==2:
+                    b=cfg['binding']
+                    if b['connector_id']=='clickhouse' and 1<=len(attrs)<=128:
+                        from dataflow_manager.connectors.clickhouse import projection
+                        query=projection(dict(b['path'])['database'],b['name'],tuple(a['name'] for a in attrs))
+                        result['fragments'].append({'node_id':ident,'source_ids':sorted(sourceids),'sql':query,'parameters':{},'dialect':'clickhouse'})
+                        sources[ident]=sourceids
+                        # Only this proven projection is compiled. Downstream
+                        # transforms remain local; no PG SQL is transplanted.
+                        continue
+                    raise Unsupported('CONNECTOR_DIALECT_REQUIRED')
                 b=cfg['binding'];values=[(a,quote_identifier(a['name'])) for a in attrs];fromsql=' FROM '+quote_identifier(b['schema'])+'.'+quote_identifier(b['name'])
             elif kind=='Filter':suffix=' WHERE '+expression(cfg['condition'])
             elif kind=='Select':values=[(a,col(next(v for v in up if v['id']==f['attribute']))) for a,f in zip(attrs,cfg['fields'])]

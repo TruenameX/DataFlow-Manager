@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "runner": "Vitest 5.1.2",
+  "files_passed": 8,
+  "tests_passed": 61,
+  "typescript_production_build": "PASS",
+  "source": "Actual npm test --prefix frontend -- --run and two verify_release production builds on 2026-12-07; test stdout observed by primary agent."
+}

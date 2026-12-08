@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Database,
   Plus,
@@ -89,7 +90,7 @@ export function Catalog({
         <div>
           <div className="eyebrow">WORKSPACE / SOURCES</div>
           <h1>Источники данных</h1>
-          <p className="muted">Сохранённые конфигурации PostgreSQL</p>
+          <p className="muted">PostgreSQL · другие подключения доступны в Коннекторах</p>
         </div>
         <button className="primary" onClick={create}>
           <Plus size={16} />
@@ -97,6 +98,7 @@ export function Catalog({
         </button>
       </div>
       <div className="toolbar">
+        <a className="button" href="/connectors">Выбрать тип подключения</a>
         <input
           aria-label="Поиск в каталоге"
           placeholder="Поиск по названию, host, database…"

@@ -52,7 +52,7 @@ def registry_data():
             if key=='binding':schema={'type':['object','null'],'description':'Server-canonical metadata binding'}
             elif key in ('condition',):schema={'type':['object','null'],'description':'Structured expression AST'}
             elif isinstance(value,list):schema={'type':'array','maxItems':1600,'items':{'type':'object'} if key in ('fields','aggregates') else {'type':'string'}}
-            elif key=='mode':schema={'type':['string','null'],'enum':['append','upsert',None] if node['type']=='Target' else ['all','distinct']}
+            elif key=='mode':schema={'type':['string','null'],'enum':['append','upsert','create',None] if node['type']=='Target' else ['all','distinct']}
             elif key=='join_type':schema={'type':'string','enum':['inner','left','right','full']}
             properties[key]=schema
         node['config_schema']={'type':'object','additionalProperties':False,'properties':properties}

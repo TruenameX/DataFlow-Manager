@@ -30,7 +30,11 @@ export interface Binding {
   source_revision: string;
   snapshot_id: string;
   object_index: number;
-  schema: string;
+  schema?: string;
+  format_version?: number;
+  connector_id?: string;
+  dataset_id?: string;
+  path?: string[][];
   name: string;
   kind: string;
   columns: Attribute[];

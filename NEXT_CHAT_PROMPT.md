@@ -1,3 +1,22 @@
+# v0.5.1 — C01–C09 технически завершены
+
+Доставка в GitHub разрешена владельцем 08.12.2026: обычный commit/push всех изменений v0.5.1 в origin/develop/v0.5.1 и существующего baseline tag v0.5.0. Финальный tag v0.5.1, GitHub Release и развёртывание не входят в это разрешение. Фактический commit и remote refs проверяются по Git; результаты испытаний ниже относятся к завершённой технической приёмке 07.12.2026.
+
+Активный preview: http://127.0.0.1:52916/connectors · pipelines: http://127.0.0.1:52916/pipelines. Проверены live health,3drivers и6savedversion2 demos (preview-readiness.json). Command session18756 оставлена работающей. Матрица30/30 технических AC PASS; независимый finaldocbuild/hashcheck APPROVE. Финальный tagv0.5.1 ожидает пользовательской оценки.
+
+07.12.2026. Ветка `develop/v0.5.1`, Python `0.5.1.dev0`, frontend `0.5.1-dev.0`. Baseline v0.5.0 локально зафиксирован: release842dffb и annotated tag. Это технический baseline, не утверждение пользовательской UI-приёмки. Стабильные tags/evidence v0.1–v0.5 сохранены. Изменения v0.5.1 подготовлены к разрешённым commit/push. Финальный tag v0.5.1 и v0.5.2 не разрешены; destructive Git и deployment не выполнять.
+
+Реализованы SDK/registry/contextual capabilities, versioned configurations/Fernet, typed Dataset/Arrow bridge, PG compatibility adapter, реальные ClickHouse25.8.33.6 и MinIO2025-09-07, universal planner/runtime, Connector Manager/Designer/effects. Migration0006/0007 выполнены только на собственном зарегистрированном PG18; protectedPG5432/dataflow_pgdata/TASK004/данные/credentials не изменялись.
+
+Проверено:925backend PASS,61frontend PASS,22real legacyintegration PASS, PG30005Append/Upsert exact,6межплатформенных потоков exact (включая2Parquetparts/manifest read), native types/formats/partialunknown/multipart/cancel/actualworkercrash/restart/ownedabort. InstalledBrowser1PASS/no skips с3Check/metadata и явным PG+CH Join→MinIO; значения назначения независимо сверены.48screenshots обеихтем100/125/150 просмотрены через6contact sheets; formbuttons доступны после scroll. Независимый production/security и runtime/UI/evidence review APPROVE. Full/base installed wheel, reproducible assets, knownsecret/publicarchive scan PASS. Подробности и ограничения: tests/v051/REPORT.md, ACCEPTANCE.md, docs/v0.5.1/SPECIFICATION.md/RUNBOOK.md/REVIEW.md; ресурсы tests/v051/RESOURCES.md.
+
+Preview: `uv --cache-dir .uv-cache run --all-extras python tests/v051/cross_platform.py --preview --installed`. Текущий URL/PID/6pipeline IDs — tests/v051/preview-reference.json после запуска. Только синтетика, только loopback, явные Target grant и Start. Не запускать параллельный execution harness. Private registry читать через tests/v051/stand-reference.json; PID/CA/порты не угадывать. Ctrl+C завершает собственный preview и UUID fixtures, base stands retained.
+
+Следующий шаг владельца — пользовательская оценка preview. Не создавать финальный tagv0.5.1 без неё, не начинать v0.5.2. Не повторять стенды/миграции/полную приёмку без нового дефекта; production после финальной проверки менять только при конкретном дефекте. Исторические checkpoints ниже подчинены этому состоянию.
+
+---
+
+
 # Распоряжение владельца 07.12.2026 — локальный baseline v0.5.0 и автономная v0.5.1
 
 Разрешены локальные release commit/tag v0.5.0 по техническим evidence и реализация Universal Data Connector Framework C01–C09 в develop/v0.5.1. Пользовательская UI-приёмка v0.5 не подтверждена предоставленными evidence. Push/publication/destructive Git запрещены; tag v0.5.1 только после пользовательской оценки. Protected PG5432/dataflow_pgdata/TASK004/credentials не менять. Исторические ограничения ниже заменены новым распоряжением.

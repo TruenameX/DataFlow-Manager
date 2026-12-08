@@ -1,0 +1,23 @@
+{
+  "run_id": "992e89eed11d4f1aaa33d56001b01046",
+  "registry": "tests/v051/.private/992e89eed11d4f1aaa33d56001b01046/registry.json",
+  "resources": {
+    "network": "dfm_v051_992e89eed11d4f1aaa33d56001b01046",
+    "clickhouse": {
+      "container_id": "7e48a489d5e45164fe0b32ca350188e7dbe8a7605ea94e5974cf762b33f30d68",
+      "image": "clickhouse/clickhouse-server@sha256:0152dd511befe6a2c2ef53e930726179669b08116da78500b37c51c96ff5ee77",
+      "port": 49891
+    },
+    "minio": {
+      "pid": 12363,
+      "port": 49892,
+      "console_port": 49893,
+      "binary_sha256": "4759080aeef7385aaceaac1131c30aaeb99605921553967dc6d3ef4e16ac64f9",
+      "version": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+      "data_dir": "/Users/konstantinmelihov/Projects/dataflow-manager/tests/v051/.private/992e89eed11d4f1aaa33d56001b01046/minio/data",
+      "virtual_domain": "storage.test"
+    },
+    "loopback_network": "dfm_v051_992e89eed11d4f1aaa33d56001b01046_loopback"
+  },
+  "protected_resources_touched": false
+}

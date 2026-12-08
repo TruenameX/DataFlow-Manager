@@ -1,0 +1,26 @@
+{
+  "verdict": "APPROVE",
+  "scope": "production correctness/security and runtime/UI/evidence in bounded trusted-local profile",
+  "reviewer": "independent review_v051 agent; production not authored by reviewer",
+  "targeted_tests_passed": 121,
+  "independent_cases": 25,
+  "real_tls_deselected_in_reviewer_run": 1,
+  "full_primary_run_includes_real_tls": true,
+  "current_source_wheel_full_install_hash_comparisons": 271,
+  "current_source_base_install_hash_comparisons": 88,
+  "screenshot_hashes_checked": 48,
+  "contact_sheets_actually_viewed": 6,
+  "final_docbuild_archives_match_integrity": true,
+  "open_blockers": 0,
+  "owner_ui_acceptance_claimed": false,
+  "archives": [
+    {
+      "path": "dist/dataflow_manager-0.5.1.dev0-py3-none-any.whl",
+      "sha256": "5cac2d574f067e3e87e4e56026f454b0bb3a836280bcbd909d28298a0a1c7496"
+    },
+    {
+      "path": "dist/dataflow_manager-0.5.1.dev0.tar.gz",
+      "sha256": "491029a9b40890c9f63db237d3b444bea09d63a4caf3acb51ff0cd1db5f5dfda"
+    }
+  ]
+}

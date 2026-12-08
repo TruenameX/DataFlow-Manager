@@ -17,6 +17,12 @@ def now():return datetime.now(timezone.utc)
 def stamp(value):return timestamp(value) if value is not None else None
 
 
+def grant_identity(binding):
+    # Empty internal namespace is not a fabricated SQL schema in a Dataset.
+    if binding.get('format_version')==2:return '',binding['dataset_id']
+    return binding['schema'],binding['name']
+
+
 def run_read(row):
     value={k:getattr(row,k) for k in ('pipeline_name','version_number','state','error_code','cleanup_confirmed')}
     value.update(id=str(row.id),pipeline_id=str(row.pipeline_id),pipeline_version_id=str(row.pipeline_version_id),
@@ -64,33 +70,42 @@ class ExecutionRepository:
             if row is None:raise ExecutionError('source_missing')
             if timestamp(row.updated_at)!=binding['source_revision']:raise ExecutionError('source_changed')
         results={}
+        read_ids={n['config']['binding']['source_id'] for n in definition['nodes'] if n.get('type')=='Source'}
         for sid,row in by_id.items():
+            if sid in read_ids and not row.read_enabled:raise ExecutionError('source_unavailable')
             results[sid]={'id':sid,'name':row.name,'revision':timestamp(row.updated_at),'host':row.host,
-                'port':row.port,'database':row.database_name,'username':row.username}
+                'port':row.port,'database':row.database_name,'username':row.username,'read_enabled':row.read_enabled}
             if secret:results[sid]['token']=row.password_encrypted
+            if row.connector_id!='postgresql':
+                results[sid]={'id':sid,'name':row.name,'revision':timestamp(row.updated_at),'connector_id':row.connector_id,
+                    'connector_config_version':row.connector_config_version,'configuration':deepcopy(row.public_config),'read_enabled':row.read_enabled,
+                    **({'token':row.password_encrypted} if secret else {})}
         return results
 
     def check_grants(self,definition,*,lock=False):
         for node in definition['nodes']:
             if node['type']!='Target':continue
             b=node['config']['binding']
+            namespace,name=grant_identity(b)
             q=select(ExecutionTargetGrant).where(ExecutionTargetGrant.source_id==UUID(b['source_id']),
-                ExecutionTargetGrant.schema_name==b['schema'],ExecutionTargetGrant.object_name==b['name'])
+                ExecutionTargetGrant.schema_name==namespace,ExecutionTargetGrant.object_name==name)
             if lock:q=q.with_for_update(read=True)
             row=self.db(lambda s:s.scalar(q))
             if row is None or timestamp(row.source_revision)!=b['source_revision'] or node['config']['mode'] not in row.modes:
                 raise ExecutionError('target_forbidden')
 
     def grant(self,reference,modes):
-        if type(modes) is not list or not modes or set(modes)-{'append','upsert'}:raise ExecutionError('invalid_request')
+        if type(modes) is not list or not modes or set(modes)-{'append','upsert','create'}:raise ExecutionError('invalid_request')
         b=BindingRepository(self.source).resolve(UUID(reference['source_id']),UUID(reference['snapshot_id']),reference['object_index'])
-        if b['kind'] not in ('table','partitioned_table'):raise ExecutionError('target_forbidden')
+        allowed={'create'} if b.get('connector_id')=='s3' else {'append'} if b.get('connector_id')=='clickhouse' else {'append','upsert'}
+        if set(modes)-allowed or b['kind'] not in ('table','partitioned_table','files','partitioned_dataset'):raise ExecutionError('target_forbidden')
         rows=self.sources({'nodes':[{'config':{'binding':b}}]},lock=True)
+        namespace,name=grant_identity(b)
         q=select(ExecutionTargetGrant).where(ExecutionTargetGrant.source_id==UUID(b['source_id']),
-            ExecutionTargetGrant.schema_name==b['schema'],ExecutionTargetGrant.object_name==b['name']).with_for_update()
+            ExecutionTargetGrant.schema_name==namespace,ExecutionTargetGrant.object_name==name).with_for_update()
         row=self.db(lambda s:s.scalar(q))
         if row is None:
-            row=ExecutionTargetGrant(id=uuid4(),source_id=UUID(b['source_id']),schema_name=b['schema'],object_name=b['name'])
+            row=ExecutionTargetGrant(id=uuid4(),source_id=UUID(b['source_id']),schema_name=namespace,object_name=name)
             self.db(lambda s:s.add(row))
         row.source_revision=datetime.fromisoformat(b['source_revision'].replace('Z','+00:00'))
         row.modes=sorted(set(modes));self.db(lambda s:s.flush())
@@ -150,9 +165,10 @@ class ExecutionRepository:
         return [run_read(r)|{'target_outcomes':[{'node_id':t.node_id,'state':t.state,'rows_committed':t.rows_committed} for t in targets if t.run_id==r.id]} for r in rows]
 
     def active(self):
+        remote_pending=select(ExecutionTargetOutcome.run_id).where(ExecutionTargetOutcome.effects['pending_uploads'].astext!='[]')
         return self.db(lambda s:[run_read(r)|{'worker_pid':r.worker_pid,'worker_nonce':str(r.worker_nonce) if r.worker_nonce else None,
             'owner_id':str(r.owner_id) if r.owner_id else None} for r in s.scalars(select(ExecutionRun).where(
-                or_(ExecutionRun.cleanup_confirmed.is_(False),ExecutionRun.state.in_(['PREPARING','QUEUED','VALIDATING','RUNNING','CANCEL_REQUESTED','COMMITTING','RECOVERY_REQUIRED','IN_DOUBT']))).order_by(ExecutionRun.created_at))])
+                or_(ExecutionRun.id.in_(remote_pending),ExecutionRun.cleanup_confirmed.is_(False),ExecutionRun.state.in_(['PREPARING','QUEUED','VALIDATING','RUNNING','CANCEL_REQUESTED','COMMITTING','RECOVERY_REQUIRED','IN_DOUBT']))).order_by(ExecutionRun.created_at))])
 
     def specification(self,identifier):
         row=self.get(identifier)
@@ -166,7 +182,7 @@ class ExecutionRepository:
     def targets(self,identifier):
         self.get(identifier)
         return self.db(lambda s:[{'node_id':r.node_id,'state':r.state,'rows_transferred':r.rows_transferred,'rows_committed':r.rows_committed,
-            'backend_pid':r.backend_pid,'verification':r.verification,'error_code':r.error_code,'updated_at':stamp(r.updated_at)} for r in s.scalars(select(ExecutionTargetOutcome).where(ExecutionTargetOutcome.run_id==identifier).order_by(ExecutionTargetOutcome.node_id))])
+            'effects':deepcopy(r.effects),'backend_pid':r.backend_pid,'verification':r.verification,'error_code':r.error_code,'updated_at':stamp(r.updated_at)} for r in s.scalars(select(ExecutionTargetOutcome).where(ExecutionTargetOutcome.run_id==identifier).order_by(ExecutionTargetOutcome.node_id))])
 
     def events(self,identifier,*,after=0,limit=100):
         self.get(identifier)
@@ -180,7 +196,7 @@ class ExecutionRepository:
     def target_update(self,identifier,node_id,values):
         row=self.db(lambda s:s.scalar(select(ExecutionTargetOutcome).where(ExecutionTargetOutcome.run_id==identifier,ExecutionTargetOutcome.node_id==node_id).with_for_update()))
         if row is None:raise ExecutionError('invalid_request')
-        if set(values)-{'state','rows_transferred','rows_committed','backend_pid','verification','error_code'}:raise ExecutionError('invalid_request')
+        if set(values)-{'state','rows_transferred','rows_committed','backend_pid','verification','error_code','effects'}:raise ExecutionError('invalid_request')
         for key,value in values.items():setattr(row,key,value)
         row.updated_at=now();self.db(lambda s:s.flush());return True
 

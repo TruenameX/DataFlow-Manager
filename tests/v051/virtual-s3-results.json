@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "real_minio": true,
+  "tls_hostname_verified": "dfm-synthetic.storage.test",
+  "addressing": "virtual",
+  "dns": "controlled test resolver -> 127.0.0.1; physical HTTPS request uses production pinned transport",
+  "credentials_unchanged": true,
+  "protected_resources_touched": false
+}

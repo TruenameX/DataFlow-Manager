@@ -96,7 +96,7 @@ def check_node(node,inputs,schemas,*,local=False):
     for attr in schemas:supported(attr['data_type'])
     if kind=='Source':
         for c in cfg['binding']['columns']:
-            if c['id'] in cfg['columns']:supported(c['data_type'],source=True)
+            if c['id'] in cfg['columns']:supported(c['data_type'],source=cfg['binding'].get('format_version')!=2)
     if kind=='Aggregate' and local and any(f['function']=='avg' for f in cfg['aggregates']):raise ExecutionError('unsupported_profile')
     if kind=='Union' and local:
         for a in schemas:local_type(a['data_type'])

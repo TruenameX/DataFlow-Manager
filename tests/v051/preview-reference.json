@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:52916",
+  "purpose": "v051_synthetic_preview",
+  "api_pid": 16337,
+  "harness_pid": 16220,
+  "pipeline_ids": [
+    "9370ad25-1331-4ae4-8725-1cd5fabb5a7d",
+    "6410c0ef-5bc5-4c32-bb0e-d939bb0b28a1",
+    "107dac9b-db3a-4874-88bc-dac5ee01efb2",
+    "cf33e3ba-bec3-4f9f-be99-2d1ade12a89c",
+    "61b48c39-2efe-46fe-97da-8ed6f0c7a4af",
+    "f1e293ad-733f-4d90-87bb-856fd8fff13f"
+  ],
+  "connectors": [
+    "postgresql",
+    "clickhouse",
+    "s3"
+  ],
+  "private_registry": "tests/v051/.private/992e89eed11d4f1aaa33d56001b01046/preview_76ccb09681dd45859a873c467e389991/browser-fixture.json"
+}

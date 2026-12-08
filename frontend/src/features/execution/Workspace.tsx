@@ -849,6 +849,7 @@ function Detail({ id }: { id: string }) {
                     <th>Состояние</th>
                     <th>Передано</th>
                     <th>Commit, затронуто</th>
+                    <th>Стратегия / эффекты</th>
                     <th>Backend PID</th>
                     <th>Подтверждение</th>
                   </tr>
@@ -862,6 +863,25 @@ function Detail({ id }: { id: string }) {
                       </td>
                       <td>{t.rows_transferred}</td>
                       <td>{t.rows_committed ?? "Не подтверждено"}</td>
+                      <td>
+                        {t.effects?.strategy ?? "transactional_commit"}
+                        {t.effects?.strategy && (
+                          <>
+                            <br />
+                            Подтверждено строк:{" "}
+                            {t.effects.acknowledged_rows ?? "неизвестно"}
+                            <br />
+                            Объектов: {t.effects.created_objects.length} /
+                            опубликовано: {t.effects.published_objects.length}
+                            <br />
+                            {t.effects.unknown
+                              ? "Неопределённый результат"
+                              : t.effects.partial
+                                ? "Частичные эффекты"
+                                : "Эффекты подтверждены"}
+                          </>
+                        )}
+                      </td>
                       <td>{t.backend_pid ?? "—"}</td>
                       <td>
                         {t.verification === "engine"

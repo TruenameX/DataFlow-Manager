@@ -1,0 +1,14 @@
+{
+  "stats": {
+    "startTime": "2026-12-07T12:27:15.920Z",
+    "duration": 25701.117,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "installed_wheel_runtime": true,
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "exact_published_values_verified": true
+}

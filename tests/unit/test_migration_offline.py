@@ -61,8 +61,8 @@ def compact(value):
 def test_single_root_and_secret_free_config(revision):
     config = Config(str(ROOT / "alembic.ini"))
     script = ScriptDirectory.from_config(config)
-    assert script.get_heads() == ["0005_execution"]
-    assert len(list(script.walk_revisions())) == 5
+    assert script.get_heads() == ["0007_dataset_metadata"]
+    assert len(list(script.walk_revisions())) == 7
     assert revision.revision == "0001_data_sources"
     assert revision.down_revision is None
     assert config.get_main_option("sqlalchemy.url") is None
@@ -91,9 +91,21 @@ def test_environment_offline_and_missing_online_connection(monkeypatch, no_netwo
 
 
 def test_revision_matches_full_model_ddl(generated_sql, revision):
-    expected = str(CreateTable(DataSource.__table__).compile(dialect=postgresql.dialect()))
+    # Verify the immutable original migration against the legacy projection.
+    from sqlalchemy import MetaData
+    legacy=DataSource.__table__.to_metadata(MetaData())
+    for name in ('connector_id','connector_config_version','description','public_config','authentication_method','read_enabled'):
+        legacy._columns.remove(legacy.c[name])
+    for constraint in list(legacy.constraints):
+        if constraint.name in {'ck_data_sources_connector','ck_data_sources_connector_version','ck_data_sources_public_config','ck_data_sources_pg_required'}:
+            legacy.constraints.remove(constraint)
+    for name in ('host','port','database_name','username'):legacy.c[name].nullable=False
+    expected = str(CreateTable(legacy).compile(dialect=postgresql.dialect()))
     correction = runpy.run_path(str(ROOT / "migrations/versions/0002_host_policy.py"))
-    assert compact(generated_sql).replace(compact(revision._HOST), compact(correction["HOST_CHECK"])).rstrip(";") == compact(expected)
+    def canonical(value):
+        parts=compact(value).rstrip(';').rsplit(')',1)[0].split(', CONSTRAINT ')
+        return parts[0].strip(),sorted(p.strip() for p in parts[1:])
+    assert canonical(compact(generated_sql).replace(compact(revision._HOST), compact(correction["HOST_CHECK"]))) == canonical(expected)
 
 
 def test_host_correction_only(no_network):

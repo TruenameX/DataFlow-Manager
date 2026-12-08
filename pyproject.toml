@@ -1,6 +1,6 @@
 [project]
 name = "dataflow-manager"
-version = "0.5.0"
+version = "0.5.1.dev0"
 description = "Trusted local DataOps Console for PostgreSQL metadata, ETL design and bounded execution"
 readme = "README.md"
 authors = [
@@ -19,6 +19,15 @@ dependencies = [
 
 [project.scripts]
 dataflow-manager = "dataflow_manager:main"
+
+[project.optional-dependencies]
+clickhouse = [
+    "clickhouse-connect==1.14.0",
+]
+s3 = [
+    "boto3==1.44.19",
+    "pyarrow==26.0.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

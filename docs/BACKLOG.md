@@ -1,3 +1,7 @@
+# Текущая v0.5.1
+
+Нормативный scope, архитектура, контракты и backlog: [Universal Connector Framework](v0.5.1/SPECIFICATION.md). Статус IMPLEMENTATION IN PROGRESS; baseline v0.5.0/842dffb сохранён. История ниже.
+
 # Backlog v0.5
 
 E01–E09 завершены;28/28 технических AC PASS, independent review APPROVE. Выполнены real PG14/18, browser, regression, build/install, документация и review. Следующий шаг — пользовательская оценка Execution UI и synthetic preview. Текущие проверенные статусы — [матрица28AC](../tests/v05/ACCEPTANCE.md), [отчёт](../tests/v05/REPORT.md), PROJECT_HANDOFF.md. Новый tag/push не выполняются, v0.6 не начинается. Нормативный scope — [v0.5/SPECIFICATION.md](v0.5/SPECIFICATION.md).

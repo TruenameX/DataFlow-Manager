@@ -1,0 +1,23 @@
+"""Worker-only connector construction from an encrypted configuration snapshot."""
+import json
+from ipaddress import ip_network
+from dataflow_manager.security.crypto import CryptoService
+from dataflow_manager.security.network_policy import NetworkPolicy,NetworkTarget
+from .configuration import CONFIGURATIONS,AUTHENTICATION
+from .sdk import ConnectorError
+
+
+def open_connector(source,payload):
+    ident=source['connector_id']
+    config=CONFIGURATIONS[ident,source['connector_config_version']].model_validate_json(json.dumps(source['configuration']))
+    secret=CryptoService(payload['fernet_key']).decrypt(source['token'])
+    auth=AUTHENTICATION[ident].model_validate_json(secret)
+    policy=NetworkPolicy(tuple(NetworkTarget(p['host'],frozenset(p['ports']),tuple(ip_network(n,strict=True) for n in p['cidrs'])) for p in payload['policy']))
+    kwargs={'policy':policy,'ca_file':payload['ca_file']}
+    if ident=='clickhouse':
+        from .clickhouse import ClickHouseConnector
+        return ClickHouseConnector(config,auth,**kwargs)
+    if ident=='s3':
+        from .s3 import S3Connector
+        return S3Connector(config,auth,**kwargs)
+    raise ConnectorError('unsupported_operation')

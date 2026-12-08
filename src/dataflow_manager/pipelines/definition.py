@@ -18,7 +18,9 @@ _FORBIDDEN={'password','password_encrypted','ciphertext','fernet_key','dsn','con
 BINDING_KEYS={'source_id','source_revision','snapshot_id','object_index','schema','name','kind','columns','unique_keys','has_checks'}
 BINDING_REQUIRED_KEYS=frozenset(BINDING_KEYS)
 BINDING_KEYS=BINDING_KEYS|{'constraints_fingerprint'}
+CROSS_BINDING_KEYS=(BINDING_KEYS-{'schema'})|{'format_version','connector_id','dataset_id','path','structure_digest','format'}
 COLUMN_KEYS={'id','name','data_type','nullable','has_default','identity','generated'}
+COLUMN_OPTIONAL_KEYS={'native_type','universal_type','ordinal'}
 KEY_KEYS={'name','columns','validated','deferrable'}
 
 
@@ -63,7 +65,19 @@ def _walk(value):
 
 def _binding(value):
     if value is None:return
-    _keys(value,BINDING_KEYS)
+    generic=type(value) is dict and value.get('format_version')==2
+    _keys(value,CROSS_BINDING_KEYS if generic else BINDING_KEYS)
+    if generic:
+        if value.get('connector_id') not in ('clickhouse','s3'):_bad()
+        if not re.fullmatch(r'ds_[0-9a-f]{64}',value.get('dataset_id','')):_bad()
+        if not re.fullmatch(r'[0-9a-f]{64}',value.get('structure_digest','')):_bad()
+        path=value.get('path')
+        if type(path) is not list or not 1<=len(path)<=8:_bad()
+        for component in path:
+            if type(component) is not list or len(component)!=2:_bad()
+            for part in component:_string(part,1024)
+        if value['connector_id']=='s3' and any(c[0]=='schema' for c in path):_bad()
+        if 'format' in value and value['format'] not in ('parquet','csv','jsonl'):_bad()
     if 'constraints_fingerprint' in value and (type(value['constraints_fingerprint']) is not str or not re.fullmatch(r'[0-9a-f]{64}',value['constraints_fingerprint'])):_bad()
     for key in ('source_id','snapshot_id'):
         if key in value:_uuid(value[key])
@@ -80,11 +94,11 @@ def _binding(value):
         cols=value['columns']
         if type(cols) is not list or len(cols)>MAX_ATTRIBUTES:_bad()
         for col in cols:
-            _keys(col,COLUMN_KEYS)
+            _keys(col,COLUMN_KEYS|COLUMN_OPTIONAL_KEYS if generic else COLUMN_KEYS)
             for key in ('id','name','data_type','identity','generated'):
                 if key in col:
                     _string(col[key],512)
-                    if key=='id' and not re.fullmatch(r'c[1-9][0-9]{0,4}',col[key]):_bad()
+                    if key=='id' and not re.fullmatch(r'(?:c[1-9][0-9]{0,4}|f_[0-9a-f]{24})' if generic else r'c[1-9][0-9]{0,4}',col[key]):_bad()
             for key in ('nullable','has_default'):
                 if key in col and type(col[key]) is not bool:_bad()
     if 'unique_keys' in value:
@@ -172,7 +186,7 @@ def parse_definition(raw):
             if 'binding' in cfg:_binding(cfg['binding'])
             if 'condition' in cfg:_expr(cfg['condition'],counter)
             if 'join_type' in cfg and cfg['join_type'] not in ('inner','left','right','full'):_bad()
-            if 'mode' in cfg and cfg['mode'] not in (None,'all','distinct','append','upsert'):_bad()
+            if 'mode' in cfg and cfg['mode'] not in (None,'all','distinct','append','upsert','create'):_bad()
             for key in ('fields','aggregates'):
                 if key not in cfg:continue
                 if type(cfg[key]) is not list or len(cfg[key])>MAX_ATTRIBUTES:_bad()

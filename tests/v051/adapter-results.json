@@ -1,0 +1,19 @@
+{
+  "results": {
+    "clickhouse_metadata_batch_append_exact_values": "PASS",
+    "clickhouse_write_permission_enforcement": "PASS",
+    "clickhouse_native_uint_decimal_datetime_lowcard_fixed_array_tuple_exact": "PASS",
+    "unsupported_engine_rejected_without_effects": "PASS",
+    "minio_parquet_read_write_exact_no_overwrite_manifest": "PASS",
+    "minio_csv_read_write_exact_no_overwrite_manifest": "PASS",
+    "minio_jsonl_read_write_exact_no_overwrite_manifest": "PASS",
+    "tls_pinned_transport_both_adapters": "PASS",
+    "explicit_memory_only_sample_without_row_history": "PASS",
+    "scoped_prefix_object_pagination": "PASS"
+  },
+  "clickhouse_version": "25.8.33.6",
+  "minio_version": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "fixture_prefix": "runs/a4ddf7e170a44b1b862456b5eec33d38/"
+}

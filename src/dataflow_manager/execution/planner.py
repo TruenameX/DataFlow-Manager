@@ -25,10 +25,20 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
     if len(sources)>4:raise ExecutionError('unsupported_profile')
     parents={ident:{e['target_port']:e['source'] for e in graph['edges'] if e['target']==ident} for ident in node}
     mappings=sorted({parents[t['id']]['in'] for t in targets})
-    pg= len(sources)==1 and len(mappings)==1 and strategy!='local'
+    universal=any(n['config'].get('binding',{}).get('format_version')==2 for n in graph['nodes'] if n['config'].get('binding'))
+    pg= not universal and len(sources)==1 and len(mappings)==1 and strategy!='local'
     if strategy=='postgres' and not pg:raise ExecutionError('unsupported_profile')
     for ident in v['order']:
         n=node[ident]
+        binding=n['config'].get('binding')
+        if binding and binding.get('format_version')==2:
+            from dataflow_manager.connectors.registry import registry
+            from dataflow_manager.connectors.sdk import Capability,Operation
+            descriptor=registry.get(binding['connector_id'])
+            if not descriptor.driver_available:raise ExecutionError('unsupported_profile')
+            if n['type']=='Source':
+                decision=descriptor.capability(Capability.BATCH_READ,Operation(dataset_kind=binding['kind'],format=binding.get('format')))
+                if not decision.supported:raise ExecutionError('unsupported_profile')
         if n['type']!='Target':check_node(n,{p:v['schemas'][sid] for p,sid in parents[ident].items()},v['schemas'][ident],local=not pg)
     target_values=[]
     for t in targets:
@@ -36,6 +46,10 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
         target_values.append({'node_id':t['id'],'mapping_node':mapping,'binding':deepcopy(b),'mode':cfg['mode'],
             'conflict_keys':deepcopy(cfg.get('conflict_keys',[])),'update_columns':deepcopy(cfg.get('update_columns',[])),
             'fields':deepcopy(node[mapping]['config']['fields'])})
+        if b.get('format_version')==2:
+            if b['connector_id']=='clickhouse' and cfg['mode']!='append' or b['connector_id']=='s3' and cfg['mode']!='create':
+                raise ExecutionError('unsupported_profile')
+            target_values[-1]['publication_strategy']='batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication'
         if cfg['mode']=='upsert':
             matches=sorted(k['name'] for k in b['unique_keys'] if k['validated'] and not k['deferrable'] and set(k['columns'])==set(cfg['conflict_keys']))
             if not matches:raise ExecutionError('unsupported_profile')
@@ -55,18 +69,22 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             if n['type']=='Target':continue
             if n['type']=='Source':
                 b=n['config']['binding'];attrs=v['schemas'][ident]
+                if b.get('format_version')==2:
+                    stages.append({'id':ident,'kind':'connector_extract','connector_id':b['connector_id'],'nodes':[ident],
+                        'dependencies':[],'source_id':b['source_id'],'output_schema':deepcopy(attrs),'numeric_storage':'decimal','metrics_scope':'rows received'})
+                    continue
                 sql='SELECT '+', '.join(quote_identifier(a['name'])+' AS '+quote_identifier(_alias(a['id'])) for a in attrs)+' FROM '+quote_identifier(b['schema'])+'.'+quote_identifier(b['name'])
                 stages.append({'id':ident,'kind':'postgres_extract','nodes':[ident],'dependencies':[],
                     'source_id':b['source_id'],'output_schema':deepcopy(attrs),'sql':sql,'parameters':{},'numeric_storage':'decimal','metrics_scope':'rows received'})
             else:
                 stages.append({'id':ident,'kind':'duckdb','nodes':[ident],'dependencies':sorted(set(parents[ident].values())),
                     'output_schema':deepcopy(v['schemas'][ident]),'numeric_storage':'decimal','metrics_scope':'physical stage output rows'})
-    return {'format_version':1,'runtime':'duckdb-2.0.1/pg14-18-v1','strategy':'postgres' if pg else 'local',
+    return {'format_version':2 if universal else 1,'runtime':'duckdb-2.0.1/connectors-v1' if universal else 'duckdb-2.0.1/pg14-18-v1','strategy':'postgres' if pg else 'local',
         'stages':stages,'targets':sorted(target_values,key=lambda t:t['node_id']),'limits':Limits.parse(limits).json(),
         'source_ids':sources,'schemas':deepcopy(v['schemas']),'validation':v,
         'checks':['actual_catalog_and_permissions','exact_mapping_before_coercion','write_grants_and_confirmations','per_target_transaction','no_automatic_retry'],
-        'snapshot_scope':'repeatable-read per registered Source; no distributed snapshot',
-        'commit_scope':'one transaction per Target; independent outcomes; no distributed atomicity'}
+        'snapshot_scope':('per-connector read consistency; ClickHouse/S3 have no PG snapshot guarantee' if universal else 'repeatable-read per registered Source; no distributed snapshot'),
+        'commit_scope':('per-connector transaction / batch acknowledgement / manifest publication; no global atomicity' if universal else 'one transaction per Target; independent outcomes; no distributed atomicity')}
 
 
 def local_query(definition,plan,ident):
