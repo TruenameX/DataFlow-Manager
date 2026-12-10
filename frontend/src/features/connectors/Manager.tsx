@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { request } from "../../api/client";
 import { ErrorBox } from "../../components/ui";
@@ -39,14 +39,131 @@ type Dataset = {
   kind: string;
   path?: string[][];
   columns: {
+    id?: string;
     name: string;
     data_type: string;
     native_type?: string;
     nullable: boolean;
+    universal_type?: unknown;
+    identity?: string;
+    generated?: string;
   }[];
+  unique_keys?: unknown[];
+  constraints?: unknown[];
+  native_metadata?: Record<string, unknown>;
 };
-type Saved = { payload: { objects: Dataset[] } };
+type Saved = {
+  id?: string;
+  source_id?: string;
+  source_revision?: string;
+  format_version?: number;
+  payload: { objects: Dataset[] };
+};
+type DiscoveryItem = {
+  name?: string;
+  key?: string;
+  schema?: string;
+  schema_name?: string;
+  database?: string;
+  database_name?: string;
+  kind?: string;
+  object_type?: string;
+  engine?: string;
+  size?: number;
+};
+type Discovery = {
+  items?: DiscoveryItem[];
+  prefixes?: string[];
+  bucket?: string;
+  prefix?: string;
+  cursor?: string | null;
+};
 const base = "/api/v1";
+
+export function nativeDatasetPath(object: {
+  name?: string;
+  path?: string[][];
+  schema?: string;
+  database?: string;
+}) {
+  return (
+    object.path?.map((part) => part[1]).join(" / ") ||
+    [object.database, object.schema, object.name].filter(Boolean).join(" / ")
+  );
+}
+
+function exportSnapshot(snapshot: string, saved: Saved) {
+  // Only the saved metadata DTO is exported. Connection/form/credential state
+  // never participates, and this action never requests an external system.
+  const blob = new Blob([JSON.stringify(saved, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `dataflow-metadata-${snapshot}.json`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function ForeignKeys({ value }: { value: unknown }) {
+  if (!Array.isArray(value) || !value.length)
+    return (
+      <p className="muted">Сведения о FK не представлены в этом снимке.</p>
+    );
+  return (
+    <div className="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Связь</th>
+            <th>Поля</th>
+            <th>Назначение</th>
+          </tr>
+        </thead>
+        <tbody>
+          {value.map((raw, index) => {
+            const row =
+              raw && typeof raw === "object"
+                ? (raw as Record<string, unknown>)
+                : {};
+            const reference = row.references as
+              Record<string, unknown> | null | undefined;
+            const columns = Array.isArray(row.columns)
+              ? row.columns.join(", ")
+              : String(row.column_name ?? "—");
+            const destination = reference
+              ? [reference.database, reference.schema, reference.table]
+                  .filter(Boolean)
+                  .join(" / ")
+              : [
+                  row.referenced_database,
+                  row.referenced_schema,
+                  row.referenced_table,
+                ]
+                  .filter(Boolean)
+                  .join(" / ");
+            const targetColumns = Array.isArray(reference?.columns)
+              ? reference.columns.join(", ")
+              : row.referenced_column;
+            return (
+              <tr key={index}>
+                <td>{String(row.name ?? row.constraint_name ?? "FK")}</td>
+                <td>{columns}</td>
+                <td>
+                  {destination || "Неизвестно / недоступно"}
+                  {targetColumns ? ` (${String(targetColumns)})` : ""}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function ConnectorManager() {
   const cache = useQueryClient();
@@ -67,9 +184,26 @@ export function ConnectorManager() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
   const [notice, setNotice] = useState("");
-  const [explorer, setExplorer] = useState<unknown>();
+  const generation = useRef(0);
+  useEffect(
+    () => () => {
+      generation.current++;
+    },
+    [],
+  );
+  const [explorer, setExplorer] = useState<Discovery>();
   const [prefix, setPrefix] = useState("");
+  const [objectSearch, setObjectSearch] = useState("");
+  const [datasetName, setDatasetName] = useState("");
+  const [schemaName, setSchemaName] = useState("");
+  const [databaseName, setDatabaseName] = useState("");
   const [snapshot, setSnapshot] = useState("");
+  const [objectIndex, setObjectIndex] = useState(0);
+  const [offlineSearch, setOfflineSearch] = useState("");
+  const [compareSource, setCompareSource] = useState("");
+  const [compareSnapshot, setCompareSnapshot] = useState("");
+  const [compareIndex, setCompareIndex] = useState(0);
+  const [comparison, setComparison] = useState<unknown>();
   const chosen = catalog.data?.find((c) => c.connector_id === type);
   const source = connections.data?.find((c) => c.source_id === active);
   const history = useQuery({
@@ -85,7 +219,55 @@ export function ConnectorManager() {
     enabled: !!snapshot,
     retry: false,
   });
+  const compareHistory = useQuery({
+    queryKey: ["connection-snapshots", compareSource],
+    queryFn: () =>
+      request<Snapshot[]>(`${base}/connections/${compareSource}/snapshots`),
+    enabled: !!compareSource,
+    retry: false,
+  });
+  const compareSaved = useQuery({
+    queryKey: ["connector-snapshot", compareSnapshot],
+    queryFn: () =>
+      request<Saved>(`${base}/connector-snapshots/${compareSnapshot}`),
+    enabled: !!compareSnapshot,
+    retry: false,
+  });
+  const inspected = saved.data?.payload.objects[objectIndex];
+  function selectConnection(value: string) {
+    generation.current++;
+    setBusy(false);
+    setActive(value);
+    setSnapshot("");
+    setObjectIndex(0);
+    setExplorer(undefined);
+    setPrefix("");
+    setDatasetName("");
+    setSchemaName("");
+    setDatabaseName("");
+    setError(undefined);
+    setNotice("");
+    setObjectSearch("");
+    setOfflineSearch("");
+    setComparison(undefined);
+  }
+  function selectDiscovered(item: DiscoveryItem) {
+    setDatasetName(item.name ?? item.key ?? "");
+    setSchemaName(item.schema ?? item.schema_name ?? "");
+    setDatabaseName(item.database ?? item.database_name ?? "");
+    setNotice(
+      "Dataset выбран. Для подключения и сохранения снимка нажмите «Сохранить снимок Dataset».",
+    );
+  }
+  function discoveryBody(cursor?: string | null) {
+    return {
+      limit: 50,
+      ...(cursor ? { cursor } : {}),
+      ...(source?.connector_id !== "clickhouse" && prefix ? { prefix } : {}),
+    };
+  }
   async function action(operation: string, body?: unknown) {
+    const token = ++generation.current;
     setBusy(true);
     setError(undefined);
     setNotice("");
@@ -95,17 +277,43 @@ export function ConnectorManager() {
         "POST",
         body,
       );
+      if (token !== generation.current) return;
       if (operation === "check")
         setNotice(
           result.status === "success"
             ? "Подключение установлено"
             : `Проверка: ${String(result.error_category)}`,
         );
-      else setExplorer(result);
+      else if (result.status === "failed")
+        setNotice(`Обнаружение: ${String(result.error_category)}`);
+      else setExplorer(result as Discovery);
     } catch (e) {
-      setError(e);
+      if (token === generation.current) setError(e);
     } finally {
-      setBusy(false);
+      if (token === generation.current) setBusy(false);
+    }
+  }
+  async function compare() {
+    const token = ++generation.current;
+    setBusy(true);
+    setError(undefined);
+    setComparison(undefined);
+    try {
+      const result = await request<unknown>(
+        `${base}/connector-snapshots/compare`,
+        "POST",
+        {
+          left_snapshot: snapshot,
+          right_snapshot: compareSnapshot,
+          left_index: objectIndex,
+          right_index: compareIndex,
+        },
+      );
+      if (token === generation.current) setComparison(result);
+    } catch (e) {
+      if (token === generation.current) setError(e);
+    } finally {
+      if (token === generation.current) setBusy(false);
     }
   }
   async function create(event: FormEvent<HTMLFormElement>) {
@@ -129,6 +337,7 @@ export function ConnectorManager() {
       const value = String(data.get("auth-" + name) ?? "");
       if (value) credentials[name] = value;
     }
+    let token = ++generation.current;
     setBusy(true);
     setError(undefined);
     try {
@@ -142,16 +351,18 @@ export function ConnectorManager() {
         credentials,
         read_enabled: true,
       });
+      if (token !== generation.current) return;
       form.reset();
       setType("");
-      setActive(result.source_id);
+      selectConnection(result.source_id);
+      token = generation.current;
       setNotice(
         "Подключение сохранено. Запись запрещена до отдельного разрешения назначения.",
       );
       await cache.invalidateQueries({ queryKey: ["connections"] });
       await cache.invalidateQueries({ queryKey: ["sources"] });
     } catch (e) {
-      setError(e);
+      if (token === generation.current) setError(e);
     } finally {
       // Credentials never enter query cache/preferences/output; clear DOM fields.
       form
@@ -162,12 +373,13 @@ export function ConnectorManager() {
       Object.keys(credentials).forEach((key) => {
         credentials[key] = "";
       });
-      setBusy(false);
+      if (token === generation.current) setBusy(false);
     }
   }
   async function collect(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const token = ++generation.current;
     setBusy(true);
     setError(undefined);
     try {
@@ -179,23 +391,29 @@ export function ConnectorManager() {
         columns: columns ? JSON.parse(columns) : null,
         sample_data_read: data.get("sample") === "on",
         manifest_key: String(data.get("manifest") ?? "").trim() || null,
+        schema_name: String(data.get("schema_name") ?? "").trim() || null,
+        database: String(data.get("database_name") ?? "").trim() || null,
       };
       const result = await request<{
         id?: string;
         status?: string;
         error_category?: string;
       }>(`${base}/connections/${active}/metadata`, "POST", body);
+      if (token !== generation.current) return;
       if (result.id) {
         setSnapshot(result.id);
+        setObjectIndex(0);
+        setOfflineSearch("");
+        setComparison(undefined);
         await cache.invalidateQueries({
           queryKey: ["connection-snapshots", active],
         });
         setNotice("Неизменяемый снимок сохранён");
       } else setNotice(`Сбор: ${result.error_category ?? result.status}`);
     } catch (e) {
-      setError(e);
+      if (token === generation.current) setError(e);
     } finally {
-      setBusy(false);
+      if (token === generation.current) setBusy(false);
     }
   }
   return (
@@ -369,11 +587,7 @@ export function ConnectorManager() {
         Активное подключение
         <select
           value={active}
-          onChange={(e) => {
-            setActive(e.target.value);
-            setSnapshot("");
-            setExplorer(undefined);
-          }}
+          onChange={(e) => selectConnection(e.target.value)}
         >
           <option value="">Выберите подключение</option>
           {connections.data?.map((c) => (
@@ -390,7 +604,10 @@ export function ConnectorManager() {
               Проверить подключение
             </button>
             {source.connector_id !== "postgresql" && (
-              <button disabled={busy} onClick={() => void action("discover")}>
+              <button
+                disabled={busy}
+                onClick={() => void action("discover", discoveryBody())}
+              >
                 Обнаружить Dataset
               </button>
             )}
@@ -400,48 +617,173 @@ export function ConnectorManager() {
             {source.read_enabled ? "разрешено" : "запрещено"} · Write
             default-deny
           </p>
-          {source.connector_id === "s3" && (
-            <label>
-              Разрешённый prefix
-              <input
-                value={prefix}
-                onChange={(e) => setPrefix(e.target.value)}
-              />
-              <button
-                disabled={busy}
-                onClick={() =>
-                  void action("discover", { prefix: prefix || undefined })
-                }
-              >
-                Открыть prefix
-              </button>
-            </label>
-          )}
+          {source.connector_id !== "postgresql" &&
+            source.connector_id !== "clickhouse" && (
+              <label>
+                {source.connector_id === "s3"
+                  ? "Разрешённый prefix"
+                  : source.connector_id === "mssql"
+                    ? "Схема для обнаружения (пусто — схема подключения)"
+                    : "Префикс имени Dataset"}
+                <input
+                  value={prefix}
+                  disabled={busy}
+                  aria-label={
+                    source.connector_id === "s3"
+                      ? "Разрешённый prefix"
+                      : source.connector_id === "mssql"
+                        ? "Схема для обнаружения (пусто — схема подключения)"
+                        : "Префикс имени Dataset"
+                  }
+                  onChange={(e) => {
+                    setPrefix(e.target.value);
+                    setExplorer(undefined);
+                  }}
+                />
+                <button
+                  disabled={busy}
+                  onClick={() => void action("discover", discoveryBody())}
+                >
+                  {source.connector_id === "s3"
+                    ? "Открыть prefix"
+                    : "Найти Dataset"}
+                </button>
+              </label>
+            )}
           {explorer !== undefined && (
             <button
-              disabled={busy || !(explorer as { cursor?: string }).cursor}
+              disabled={busy || !explorer.cursor}
               onClick={() =>
-                void action("discover", {
-                  cursor: (explorer as { cursor?: string }).cursor,
-                  ...(source.connector_id === "s3" && prefix ? { prefix } : {}),
-                })
+                void action("discover", discoveryBody(explorer.cursor))
               }
             >
               Следующая страница Dataset
             </button>
           )}
           {explorer !== undefined && (
-            <pre className="connector-json">
-              {JSON.stringify(explorer, null, 2)}
-            </pre>
+            <section aria-label="Обнаруженные Dataset">
+              <p className="muted">
+                Объекты загружаются только по вашему запросу, по 50 на странице.
+                Выбор строки не выполняет сбор метаданных или чтение данных.
+              </p>
+              <label>
+                Фильтр объектов на странице
+                <input
+                  value={objectSearch}
+                  onChange={(e) => setObjectSearch(e.target.value)}
+                />
+              </label>
+              {!!explorer.prefixes?.length && (
+                <div className="actions">
+                  {explorer.prefixes.map((item) => (
+                    <button
+                      key={item}
+                      disabled={busy}
+                      onClick={() => {
+                        setPrefix(item);
+                        setExplorer(undefined);
+                        setDatasetName(item);
+                        setNotice(
+                          "Prefix выбран; нажмите «Открыть prefix» для явного обнаружения объектов.",
+                        );
+                      }}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="pipeline-object-list">
+                {explorer.items
+                  ?.filter((item) =>
+                    [
+                      item.name,
+                      item.key,
+                      item.schema,
+                      item.database,
+                      item.database_name,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")
+                      .toLocaleLowerCase()
+                      .includes(objectSearch.toLocaleLowerCase()),
+                  )
+                  .map((item, index) => {
+                    const path = [
+                      explorer.bucket,
+                      item.database ?? item.database_name,
+                      item.schema ?? item.schema_name,
+                      item.name ?? item.key,
+                    ]
+                      .filter(Boolean)
+                      .join(" / ");
+                    return (
+                      <button
+                        key={path + index}
+                        disabled={busy}
+                        onClick={() => selectDiscovered(item)}
+                      >
+                        {path}
+                        <small>
+                          {item.kind ??
+                            item.object_type ??
+                            item.engine ??
+                            "object"}
+                          {item.size !== undefined
+                            ? ` · ${item.size} bytes`
+                            : ""}
+                        </small>
+                      </button>
+                    );
+                  })}
+              </div>
+              {!explorer.items?.length && !explorer.prefixes?.length && (
+                <p className="muted">В доступной области объекты не найдены.</p>
+              )}
+              <details>
+                <summary>Native результат обнаружения</summary>
+                <pre className="connector-json">
+                  {JSON.stringify(explorer, null, 2)}
+                </pre>
+              </details>
+            </section>
           )}
           {source.connector_id !== "postgresql" && (
             <form className="connector-form" onSubmit={collect}>
               <h3>Явный сбор метаданных</h3>
               <label>
                 Имя таблицы / object key / новый dataset prefix
-                <input name="dataset" required />
+                <input
+                  name="dataset"
+                  required
+                  value={datasetName}
+                  onChange={(e) => setDatasetName(e.target.value)}
+                />
               </label>
+              {["oracle", "mssql"].includes(source.connector_id) && (
+                <label>
+                  Схема (пусто — схема подключения)
+                  <input
+                    name="schema_name"
+                    autoComplete="off"
+                    value={schemaName}
+                    onChange={(e) => setSchemaName(e.target.value)}
+                  />
+                </label>
+              )}
+              {["mssql", "mysql", "mariadb", "clickhouse"].includes(
+                source.connector_id,
+              ) && (
+                <label>
+                  Database (пусто — база подключения)
+                  <input
+                    name="database_name"
+                    autoComplete="off"
+                    value={databaseName}
+                    onChange={(e) => setDatabaseName(e.target.value)}
+                  />
+                </label>
+              )}
               {source.connector_id === "s3" && (
                 <>
                   <label>
@@ -452,7 +794,10 @@ export function ConnectorManager() {
                       <option>jsonl</option>
                     </select>
                   </label>
-                  <label>Manifest key для набора файлов (необязательно)<input name="manifest" /></label>
+                  <label>
+                    Manifest key для набора файлов (необязательно)
+                    <input name="manifest" />
+                  </label>
                   <label>
                     Явная схема полей (JSON)
                     <textarea
@@ -485,7 +830,13 @@ export function ConnectorManager() {
             Offline-снимок
             <select
               value={snapshot}
-              onChange={(e) => setSnapshot(e.target.value)}
+              disabled={busy}
+              onChange={(e) => {
+                setSnapshot(e.target.value);
+                setObjectIndex(0);
+                setOfflineSearch("");
+                setComparison(undefined);
+              }}
             >
               <option value="">Выберите сохранённый снимок</option>
               {history.data?.map((s) => (
@@ -498,34 +849,246 @@ export function ConnectorManager() {
           {(history.error ?? saved.error) && (
             <ErrorBox error={history.error ?? saved.error} />
           )}
-          {saved.data?.payload.objects.map((o, i) => (
-            <article key={i} className="connector-card">
-              <h3>{o.path?.map((p) => p[1]).join(" / ") ?? o.name}</h3>
-              <p>{o.kind} · сохранённые метаданные</p>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Поле</th>
-                      <th>Общий тип</th>
-                      <th>Native type</th>
-                      <th>NULL</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {o.columns.map((c) => (
-                      <tr key={c.name}>
-                        <td>{c.name}</td>
-                        <td>{c.data_type}</td>
-                        <td>{c.native_type ?? c.data_type}</td>
-                        <td>{String(c.nullable)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+          {saved.data && (
+            <>
+              <div className="toolbar">
+                <button onClick={() => exportSnapshot(snapshot, saved.data!)}>
+                  Экспорт сохранённого снимка JSON
+                </button>
               </div>
-            </article>
-          ))}
+              <label>
+                Поиск в сохранённом снимке
+                <input
+                  value={offlineSearch}
+                  onChange={(e) => {
+                    const search = e.target.value;
+                    setOfflineSearch(search);
+                    setObjectIndex(
+                      saved.data!.payload.objects.findIndex((object) =>
+                        nativeDatasetPath(object)
+                          .toLocaleLowerCase()
+                          .includes(search.toLocaleLowerCase()),
+                      ),
+                    );
+                    setComparison(undefined);
+                  }}
+                />
+              </label>
+              <label>
+                Объект сохранённого снимка
+                <select
+                  value={objectIndex}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setObjectIndex(Number(e.target.value));
+                    setComparison(undefined);
+                  }}
+                >
+                  {objectIndex < 0 && (
+                    <option value={-1}>Объекты не найдены</option>
+                  )}
+                  {saved.data.payload.objects
+                    .map((object, index) => ({ object, index }))
+                    .filter(({ object }) =>
+                      nativeDatasetPath(object)
+                        .toLocaleLowerCase()
+                        .includes(offlineSearch.toLocaleLowerCase()),
+                    )
+                    .map(({ object, index }) => (
+                      <option key={index} value={index}>
+                        {nativeDatasetPath(object)} · {object.kind}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <p className="muted">
+                Offline Object Inspector: снимок неизменяемый. Внешнее
+                подключение и чтение записей не выполняются.
+              </p>
+            </>
+          )}
+          {inspected &&
+            ((o: Dataset) => (
+              <article
+                className="connector-card"
+                aria-label="Offline Object Inspector"
+              >
+                <h3>{nativeDatasetPath(o)}</h3>
+                <p>{o.kind} · сохранённые метаданные</p>
+                <div className="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Поле</th>
+                        <th>Общий тип</th>
+                        <th>Native type</th>
+                        <th>NULL</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {o.columns.map((c) => (
+                        <tr key={c.name}>
+                          <td>{c.name}</td>
+                          <td>{c.data_type}</td>
+                          <td>{c.native_type ?? c.data_type}</td>
+                          <td>{String(c.nullable)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <details>
+                  <summary>Ключи и ограничения</summary>
+                  <pre className="connector-json">
+                    {JSON.stringify(
+                      {
+                        unique_keys: (o.unique_keys ?? []).map((raw) => {
+                          const key = raw as { columns?: string[] };
+                          return {
+                            ...key,
+                            columns: key.columns?.map(
+                              (id) =>
+                                o.columns.find((column) => column.id === id)
+                                  ?.name ?? id,
+                            ),
+                          };
+                        }),
+                        constraints: o.constraints ?? [],
+                        checks: o.native_metadata?.checks ?? [],
+                      },
+                      null,
+                      2,
+                    )}
+                  </pre>
+                </details>
+                <details>
+                  <summary>Внешние ключи и связи</summary>
+                  <ForeignKeys
+                    value={
+                      o.native_metadata?.foreign_keys ??
+                      o.constraints?.filter(
+                        (c) => (c as { type?: string }).type === "foreign_key",
+                      )
+                    }
+                  />
+                </details>
+                <details>
+                  <summary>Native metadata и параметры типов</summary>
+                  <pre className="connector-json">
+                    {JSON.stringify(
+                      {
+                        native_metadata: o.native_metadata ?? {},
+                        columns: o.columns.map((c) => ({
+                          name: c.name,
+                          native_type: c.native_type,
+                          universal_type: c.universal_type,
+                          identity: c.identity,
+                          generated: c.generated,
+                        })),
+                      },
+                      null,
+                      2,
+                    )}
+                  </pre>
+                </details>
+              </article>
+            ))(inspected)}
+          {inspected && (
+            <section
+              className="connector-card"
+              aria-label="Offline сравнение Dataset"
+            >
+              <h3>Сравнение сохранённых Dataset</h3>
+              <p className="muted">
+                Сравниваются только снимки Metadata Repository. Неподдерживаемые
+                native свойства остаются неизвестными; внешние системы не
+                запрашиваются.
+              </p>
+              <label>
+                Подключение для сравнения
+                <select
+                  value={compareSource}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setCompareSource(e.target.value);
+                    setCompareSnapshot("");
+                    setCompareIndex(0);
+                    setComparison(undefined);
+                  }}
+                >
+                  <option value="">Выберите подключение</option>
+                  {connections.data?.map((connection) => (
+                    <option
+                      key={connection.source_id}
+                      value={connection.source_id}
+                    >
+                      {connection.name} · {connection.connector_id}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Снимок для сравнения
+                <select
+                  value={compareSnapshot}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setCompareSnapshot(e.target.value);
+                    setCompareIndex(0);
+                    setComparison(undefined);
+                  }}
+                >
+                  <option value="">Выберите сохранённый снимок</option>
+                  {compareHistory.data?.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {new Date(item.collected_at).toLocaleString()} ·{" "}
+                      {item.completeness}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {compareSaved.data && (
+                <label>
+                  Dataset для сравнения
+                  <select
+                    value={compareIndex}
+                    disabled={busy}
+                    onChange={(e) => {
+                      setCompareIndex(Number(e.target.value));
+                      setComparison(undefined);
+                    }}
+                  >
+                    {compareSaved.data.payload.objects.map((object, index) => (
+                      <option key={index} value={index}>
+                        {nativeDatasetPath(object)} · {object.kind}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {(compareHistory.error ?? compareSaved.error) && (
+                <ErrorBox error={compareHistory.error ?? compareSaved.error} />
+              )}
+              <button
+                disabled={
+                  busy ||
+                  !compareSnapshot ||
+                  !compareSaved.data?.payload.objects[compareIndex]
+                }
+                onClick={() => void compare()}
+              >
+                Сравнить Dataset offline
+              </button>
+              {comparison !== undefined && (
+                <pre
+                  className="connector-json"
+                  aria-label="Результат offline сравнения"
+                >
+                  {JSON.stringify(comparison, null, 2)}
+                </pre>
+              )}
+            </section>
+          )}
         </>
       )}
     </section>

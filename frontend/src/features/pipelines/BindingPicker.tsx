@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { request } from "../../api/client";
-import type { Connection } from "../connectors/Manager";
+import { nativeDatasetPath, type Connection } from "../connectors/Manager";
 import { useSources } from "../../api/queries";
 import { metadataApi } from "../metadata/api";
 import { pipelineApi } from "./api";
@@ -39,9 +39,13 @@ export function BindingPicker({
   const [offset, setOffset] = useState(0);
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
+  const selectedConnection = connections.data?.find(
+    (c) => c.source_id === source,
+  );
+  const sourceKnown =
+    !!selectedConnection || !!sources.data?.some((item) => item.id === source);
   const generic =
-    connections.data?.find((c) => c.source_id === source)?.connector_id !==
-      "postgresql" && connections.data?.some((c) => c.source_id === source);
+    !!selectedConnection && selectedConnection.connector_id !== "postgresql";
   const snapshots = useQuery({
     queryKey: ["metadata-history", source],
     queryFn: () =>
@@ -50,7 +54,7 @@ export function BindingPicker({
             `/api/v1/connections/${source}/snapshots`,
           )
         : metadataApi.history(source),
-    enabled: !!source,
+    enabled: !!source && sourceKnown,
     retry: false,
   });
   const objects = useQuery({
@@ -60,17 +64,25 @@ export function BindingPicker({
         return metadataApi.objects(snapshot, { search, offset, limit: 50 });
       const saved = await request<{
         payload: {
-          objects: { name: string; kind: string; path: string[][] }[];
+          objects: {
+            name: string;
+            kind: string;
+            path?: string[][];
+            schema?: string;
+            database?: string;
+          }[];
         };
       }>(`/api/v1/connector-snapshots/${snapshot}`);
       return saved.payload.objects
         .map((o, id) => ({
           id,
-          name: o.path.map((p) => p[1]).join(" / "),
+          name: nativeDatasetPath(o),
           kind: o.kind,
           schema: "",
         }))
-        .filter((o) => o.name.includes(search))
+        .filter((o) =>
+          o.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
+        )
         .slice(offset, offset + 50);
     },
     enabled: !!snapshot,
@@ -96,7 +108,7 @@ export function BindingPicker({
       {binding && (
         <p className="badge neutral">
           {binding.path
-            ? binding.path.map((p) => p[1]).join(" / ")
+            ? nativeDatasetPath(binding)
             : `${binding.schema}.${binding.name}`}{" "}
           · сохранённый снимок {binding.snapshot_id.slice(0, 8)}
         </p>
@@ -111,6 +123,9 @@ export function BindingPicker({
             setBusy(false);
             setSource(e.target.value);
             setSnapshot("");
+            setSearch("");
+            setOffset(0);
+            setError(undefined);
           }}
         >
           <option value="">Выберите подключение</option>
@@ -208,8 +223,20 @@ export function BindingPicker({
           </div>
         </>
       )}
-      {(error || snapshots.error || objects.error) && (
-        <ErrorBox error={error || snapshots.error || objects.error} />
+      {(error ||
+        sources.error ||
+        connections.error ||
+        snapshots.error ||
+        objects.error) && (
+        <ErrorBox
+          error={
+            error ||
+            sources.error ||
+            connections.error ||
+            snapshots.error ||
+            objects.error
+          }
+        />
       )}
       <small>
         Только Metadata Repository. Подключение к внешней БД не выполняется.

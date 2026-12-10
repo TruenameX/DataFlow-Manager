@@ -170,7 +170,7 @@ export function Inspector({
               ) : (
                 <option value="append">Append</option>
               )}
-              {!binding?.connector_id && <option value="upsert">Upsert</option>}
+              {!["clickhouse", "s3"].includes(binding?.connector_id ?? "") && <option value="upsert">Upsert</option>}
             </select>
           </label>
           {c.mode === "upsert" && (

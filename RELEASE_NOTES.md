@@ -1,3 +1,9 @@
+# DataFlow Manager v0.5.2 — Relational Connectors
+
+Семьконнекторов в одном приложении: прежние PostgreSQL/ClickHouse/S3 и новыеOracle/SQLServer/MySQL/MariaDB. Подтверждённые версии/типы/движки иограничения — docs/v0.5.2/individualprofiles иSPECIFICATION.md; установка/preview — RUNBOOK.md; technicalevidence и35AC — tests/v052/REPORT.md иACCEPTANCE.md. НативныеAppend/Upsert используют perTargettransaction иIN_DOUBT безautoretry; CH/S3 гарантиинеослаблены. НетавтоматическогоDDL илиdistributedatomicity. User evaluation остаётся gate дляfinalv052tag; публичнаядоставка этойверсии неразрешена.
+
+---
+
 Локальная фиксация v0.5.1 разрешена владельцем 10.12.2026 по техническим evidence30/30. Пользовательская UI-приёмка не утверждается. Релизные изменения runtime ограничены отображением версии; v0.5.2 начинается после local release commit/tag. Push/publication не разрешены.
 
 # DataFlow Manager v0.5.1 — кандидат для пользовательской оценки

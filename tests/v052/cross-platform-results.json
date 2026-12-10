@@ -1,0 +1,134 @@
+{
+  "results": {
+    "postgresql_to_clickhouse": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "e80cd77b-9344-4c3a-8d44-0af1f3a2e706",
+      "exact_values": "PASS"
+    },
+    "clickhouse_to_postgresql": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "f4e20e64-94ea-46e5-a508-cfd6d2471257",
+      "exact_values": "PASS"
+    },
+    "postgresql_to_minio_parquet": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "f60c17cc-ae90-48bc-91c2-8677311e6346",
+      "exact_values": "PASS",
+      "published_files": 2
+    },
+    "minio_parquet_to_postgresql": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "7709e4e9-34e4-4b3e-99fc-f9275817e86b",
+      "exact_values": "PASS"
+    },
+    "minio_csv_to_clickhouse": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "1350d3cb-5e24-4bc7-8e36-2162fc870605",
+      "exact_values": "PASS"
+    },
+    "postgresql_clickhouse_join_to_minio": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "05b85c3c-bc1d-4b87-814b-4dea00277389",
+      "exact_values": "PASS"
+    },
+    "mysql_to_postgresql": {
+      "status": "PASS",
+      "run_id": "977786ab-344f-4f4d-8ba8-9e2689f9822b",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "postgresql_to_mysql": {
+      "status": "PASS",
+      "run_id": "52a8567a-3d43-497a-a21e-848aa39a1de8",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "mariadb_to_postgresql": {
+      "status": "PASS",
+      "run_id": "eacb23bb-b585-43b6-9f3d-4011f0edba90",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "postgresql_to_mariadb": {
+      "status": "PASS",
+      "run_id": "ff197917-baf7-442a-bca3-ea3898621a18",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "mysql_to_mariadb": {
+      "status": "PASS",
+      "run_id": "3d8ca3dc-2af9-4400-8b2c-23c2f006eea1",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "mariadb_to_mysql": {
+      "status": "PASS",
+      "run_id": "8b69b0e8-5f0f-41b1-8897-5ad6094016ca",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "oracle_to_postgresql": {
+      "status": "PASS",
+      "run_id": "17050b27-25d6-4ebd-b433-bef3076c5e94",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "postgresql_to_oracle": {
+      "status": "PASS",
+      "run_id": "04ad8830-e5a6-4dac-87dd-a3c842c274a8",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "mysql_to_clickhouse": {
+      "status": "PASS",
+      "run_id": "b2e1b668-3fbb-4aa7-a28d-f33a330ca3c6",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "mysql_postgresql_aggregate_to_minio": {
+      "status": "PASS",
+      "run_id": "e549c1a7-ca8c-4c79-bd30-e9054e8132ca",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "minio_parquet_to_oracle": {
+      "status": "PASS",
+      "run_id": "d06810fa-34b1-4ba3-8553-df13d0b70003",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "mssql_to_postgresql": {
+      "status": "PASS",
+      "run_id": "d44b8b3f-9744-47ba-89cd-2799eeb24449",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "postgresql_to_mssql": {
+      "status": "PASS",
+      "run_id": "75495948-fea0-428c-9fbd-00418b55703e",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "oracle_to_mssql": {
+      "status": "PASS",
+      "run_id": "2fbd597a-0651-4d27-88bc-935b2210f2cf",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "oracle_mssql_join_to_clickhouse": {
+      "status": "PASS",
+      "run_id": "278af215-1577-4dcb-8ddb-7ffc61395c77",
+      "exact_destination_values": true,
+      "rows": 3
+    },
+    "minio_parquet_to_mssql": {
+      "status": "PASS",
+      "run_id": "ee5198c8-cee9-4d8d-ba53-c57dd8885f9b",
+      "exact_destination_values": true,
+      "rows": 3
+    }
+  },
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "profile": "managed_relational_profiles"
+}

@@ -61,7 +61,7 @@ def probe(payload,control):
     sources=payload['sources'];objects={}
     by_id={n['id']:n for n in definition['nodes']}
     for source_id in sorted(sources):
-        if sources[source_id].get('connector_id') in ('clickhouse','s3'):
+        if sources[source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):
             from dataflow_manager.connectors.runtime import inspect as inspect_dataset
             for node in definition['nodes']:
                 b=node['config'].get('binding')
@@ -100,7 +100,7 @@ def execute(payload,control):
         db=connection_store(control.directory,limits);control.duck=db
         # All SQL read stages of a registered connection share one Source TX.
         for source_id in plan['source_ids']:
-            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3'):
+            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):
                 from dataflow_manager.connectors.runtime import read_batches,inspect as inspect_dataset
                 for stage in plan['stages']:
                     if stage.get('source_id')!=source_id:continue
@@ -131,7 +131,7 @@ def execute(payload,control):
                     with connection.cursor(name='dfm_execution_extract') as cursor:
                         cursor.execute(stage['sql'],stage['parameters'] or None)
                         def received(number):metrics['rows_read']+=number
-                        for batch,size in _batch_cursor(cursor,limits,control,ascii_text=plan['strategy']=='local',on_read=received):
+                        for batch,size in _batch_cursor(cursor,limits,control,ascii_text=plan['strategy']=='local' and not plan.get('unicode_projection',False),on_read=received):
                             if textnum:
                                 # Pushdown Mapping outputs retain expression
                                 # types. Validate BEFORE Duck typed insertion:

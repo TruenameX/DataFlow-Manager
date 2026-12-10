@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "server_version": "16.0.4335.5",
+  "results": {
+    "dns_once_pinned_socket_original_tls_identity": "PASS",
+    "actual_hostname_mismatch_rejected": "PASS",
+    "empty_string_distinct_from_null": "PASS",
+    "actual_deadlock_victim_rollback_survivor_exact_values_no_retry": "PASS",
+    "actual_blocked_load_cancel_ack_rollback_exact_unchanged": "PASS",
+    "oversized_lob_rejected_by_server_projection_before_materialization": "PASS",
+    "nonunique_ambiguous_upsert_key_rejected": "PASS"
+  },
+  "synthetic_only": true,
+  "owned_fixture_dropped": "extended_b73f17c3a520",
+  "protected_resources_touched": false
+}

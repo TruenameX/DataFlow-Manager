@@ -24,6 +24,54 @@ def runtime_type(data_type,*,text_utf8=False):
 def fingerprint(value):return sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
 
 
+def check_mapping_conversion(source,target):
+    """Enforce native exactness for a direct mapping in a relational plan."""
+    from dataclasses import replace
+    from .datasets import data_type_from_dict,conversion,Conversion
+    from .type_mapping import postgres_type
+    from dataflow_manager.execution.domain import ExecutionError
+    from dataflow_manager.pipelines.types import parse_type
+    def descriptor(column):
+        value=(data_type_from_dict(column['universal_type']) if 'universal_type' in column else postgres_type(column['data_type'],nullable=column['nullable']))
+        # CH String is binary natively. Its tested textual runtime projection
+        # explicitly validates UTF8 on input and encodes UTF8 on output.
+        if value.kind is K.BINARY and parse_type(column['data_type']).base in {'text','character varying'}:
+            value=replace(value,kind=K.STRING)
+        return value
+    try:decision=conversion(descriptor(source),descriptor(target))
+    except (ValueError,TypeError,KeyError):raise ExecutionError('invalid_version') from None
+    if decision in {Conversion.UNSUPPORTED,Conversion.LOSSY}:raise ExecutionError('unsupported_profile')
+
+
+def relational_dataset(binding):
+    path=dict(binding['path'])
+    return {'name':binding['name'],**{k:path[k] for k in ('database','schema') if k in path}}
+
+
+def relational_object(source_id,metadata):
+    """Normalize native catalogs without inventing schemas or losing parameters."""
+    ident=metadata['connector_id'];path=[]
+    if ident!='oracle':path.append(['database',metadata['database']])
+    if ident in {'oracle','mssql'}:path.append(['schema',metadata['schema']])
+    path.append([metadata['kind'],metadata['name']])
+    identity=DatasetIdentity(UUID(str(source_id)),ident,tuple(map(tuple,path)),metadata['kind'])
+    cols=[]
+    for c in metadata['columns']:
+        t=c['universal_type'];cols.append({'id':'f_'+sha256(c['name'].encode()).hexdigest()[:24],
+            'ordinal':c['position'],'name':c['name'],'data_type':runtime_type(t),
+            'native_type':c['native_type'],'universal_type':asdict(t),'nullable':c['nullable'],
+            'has_default':c.get('has_default',False),'identity':c.get('identity',''),'generated':c.get('generated','')})
+    ids={c['name']:c['id'] for c in cols}
+    keys=[{'name':key['name'],'columns':[ids[n] for n in key['columns']],
+        'validated':key['validated'],'deferrable':key['deferrable']} for key in metadata.get('unique_keys',[])]
+    native={**metadata.get('native_metadata',{}),'engine':metadata.get('engine'),
+        'indexes':metadata.get('indexes',[]),'foreign_keys':metadata.get('foreign_keys',[]),'checks':metadata.get('checks',[]),
+        'columns':[{k:v for k,v in c.items() if k!='universal_type'} for c in metadata['columns']]}
+    return {'connector_id':ident,'dataset_id':identity.id,'path':path,'name':metadata['name'],'kind':metadata['kind'],
+        'columns':cols,'unique_keys':keys,'has_checks':bool(metadata.get('checks')),'native_metadata':native,
+        'structure_digest':fingerprint([cols,keys,native])}
+
+
 def ch_object(source_id,metadata):
     path=[['database',metadata['database']],['table',metadata['name']]]
     ident=DatasetIdentity(UUID(str(source_id)),'clickhouse',tuple(map(tuple,path)),metadata['kind'])
@@ -128,6 +176,9 @@ def compare_datasets(left,right):
     from dataflow_manager.pipelines.types import parse_type
     common={k for k in ('name','kind','columns') if k in left and k in right}
     unknown={k for k in ('name','kind','columns') if k not in common}
+    described=[{c.get('name') for c in obj.get('columns',[]) if 'universal_type' in c} for obj in (left,right)]
+    shared_descriptors=described[0]&described[1]
+    unknown.update('columns.'+str(n)+'.universal_type' for n in described[0]^described[1])
     def columns(obj):
         result=[]
         for c in obj.get('columns',[]):
@@ -137,6 +188,12 @@ def compare_datasets(left,right):
             if not parse_type(c.get('data_type')).known:
                 unknown.add('columns.'+str(c.get('name','?'))+'.type')
             else:value['data_type']=c['data_type']
+            if c.get('name') in shared_descriptors:
+                def canonical(t):
+                    if type(t) is dict:return {k:canonical(v) for k,v in t.items() if k!='native'}
+                    if isinstance(t,(list,tuple)):return [canonical(v) for v in t]
+                    return t
+                value['universal_type']=canonical(c['universal_type'])
             result.append(value)
         return result
     changed=[k for k in common if (columns(left)!=columns(right) if k=='columns' else left[k]!=right[k])]

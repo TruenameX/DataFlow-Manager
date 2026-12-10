@@ -63,6 +63,13 @@ class Conversion(StrEnum):
     UNSUPPORTED = "unsupported"
 
 
+def data_type_from_dict(value,depth=0):
+    """Rehydrate a server-owned metadata descriptor without native driver code."""
+    if depth>16 or type(value) is not dict:raise ValueError('invalid type descriptor')
+    return DataType(**{**value,'kind':TypeKind(value['kind']),
+        'children':tuple((name,data_type_from_dict(child,depth+1)) for name,child in value.get('children',()))})
+
+
 def conversion(source: DataType, target: DataType) -> Conversion:
     """No permissive fallback, including for two identical unsupported natives."""
     if TypeKind.UNSUPPORTED in (source.kind, target.kind):
@@ -81,6 +88,10 @@ def conversion(source: DataType, target: DataType) -> Conversion:
                 result = Conversion.VALIDATE
         elif source.kind in (TypeKind.STRING, TypeKind.BINARY):
             if target.length is not None and (source.length is None or source.length > target.length):
+                result = Conversion.VALIDATE
+            if source.kind is TypeKind.STRING and source.native.casefold()!=target.native.casefold():
+                # VARCHAR codepages, fixed padding and Oracle empty-string
+                # semantics cannot be proven from a common STRING label.
                 result = Conversion.VALIDATE
         elif source.kind in (TypeKind.TIME, TypeKind.TIMESTAMP, TypeKind.TIMESTAMPTZ):
             rank = {"s": 0, "ms": 3, "us": 6, "ns": 9}
@@ -124,7 +135,7 @@ class DatasetIdentity:
     kind: str
 
     def __post_init__(self):
-        if not self.path or self.kind not in {"table", "view", "file", "object", "files", "partitioned_dataset"}:
+        if not self.path or self.kind not in {"table", "view", "materialized_view", "file", "object", "files", "partitioned_dataset"}:
             raise ValueError("invalid dataset identity")
         if any(not kind or not name or "\x00" in name for kind, name in self.path):
             raise ValueError("invalid dataset path")

@@ -20,4 +20,13 @@ def open_connector(source,payload):
     if ident=='s3':
         from .s3 import S3Connector
         return S3Connector(config,auth,**kwargs)
+    if ident in ('mysql','mariadb'):
+        from .mysql import MySQLConnector,MariaDBConnector
+        return (MySQLConnector if ident=='mysql' else MariaDBConnector)(config,auth,**kwargs)
+    if ident=='oracle':
+        from .oracle import OracleConnector
+        return OracleConnector(config,auth,**kwargs)
+    if ident=='mssql':
+        from .mssql import SQLServerConnector
+        return SQLServerConnector(config,auth,**kwargs)
     raise ConnectorError('unsupported_operation')

@@ -1,0 +1,76 @@
+{
+  "url": "http://127.0.0.1:51160",
+  "purpose": "v052_synthetic_preview",
+  "api_pid": 44310,
+  "harness_pid": 44243,
+  "pipeline_ids": {
+    "mysql": "2d9e6da6-d2e0-4e31-b43b-82b61a68bd74",
+    "mariadb": "3427a9f1-6c47-4c3d-b9ec-cd77a0548e36",
+    "oracle": "5af8e3bd-12e5-4ead-97d6-760deb51c7a3",
+    "mssql": "3823223b-11f8-4423-8ed5-93f6da8fb7af"
+  },
+  "profile": "all",
+  "selected_relational_connectors": [
+    "mysql",
+    "mariadb",
+    "oracle",
+    "mssql"
+  ],
+  "source_connector_types": [
+    "clickhouse",
+    "mariadb",
+    "mssql",
+    "mysql",
+    "oracle",
+    "postgresql",
+    "s3"
+  ],
+  "sources": {
+    "postgresql": {
+      "id": "38ba27bd-2121-45fe-8132-1c3fa5298c0f",
+      "connector": "postgresql",
+      "dataset": "data",
+      "snapshot": "69651dea-872f-4801-821f-1510dba94788"
+    },
+    "clickhouse": {
+      "id": "d4ae084a-4fff-4ce9-ad5d-f268e3a91c20",
+      "connector": "clickhouse",
+      "dataset": "preview_ref_d6bd6f594b704fb7b004491cfa66c761",
+      "snapshot": "44c9cf00-5b43-4ce6-98e4-031d47c01956"
+    },
+    "s3": {
+      "id": "8cbdd4c1-daee-4f70-b461-ba92ecfe446d",
+      "connector": "s3",
+      "dataset": "reference.parquet",
+      "snapshot": "990c11e5-a2a1-44a0-856b-b835a31bedeb"
+    },
+    "mysql": {
+      "id": "57a95eaf-efc6-49fe-920a-068ec4e7b6ac",
+      "connector": "mysql",
+      "dataset": "upsert_c08a3d4d821e4eba8694",
+      "snapshot": "4469dd00-53a4-4126-bcc4-c974141de5e5"
+    },
+    "mariadb": {
+      "id": "ba2ba3f8-acf2-47bb-ba7b-8171c5295f13",
+      "connector": "mariadb",
+      "dataset": "upsert_0a6a5af0328c47d69940",
+      "snapshot": "65432ca0-76ef-4478-afb9-4c2b5910ca1f"
+    },
+    "oracle": {
+      "id": "01ae9d2b-bed5-41c1-afef-284a0a0836af",
+      "connector": "oracle",
+      "dataset": "UPSERT_BD57BB3E70A74FCF8889",
+      "snapshot": "3f4d7685-953a-4577-a12b-675157abd37c"
+    },
+    "mssql": {
+      "id": "1b7a5ec7-95cd-4894-ae2b-34af3bbf986f",
+      "connector": "mssql",
+      "dataset": "upsert_9337fede8a104ff7ba3c",
+      "snapshot": "4c7f38f2-f104-48d8-9d9a-15bc7e8f92aa"
+    }
+  },
+  "private_registry": "tests/v052/.private/preview_6ecd9a03dca04b4f9ba171ebac2fed1c/fixture.json",
+  "profile_semantics": "selects fixtures and demo pipelines; never stops/restarts servers",
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

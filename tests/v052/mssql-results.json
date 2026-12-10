@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "server_version": "16.0.4335.5",
+  "driver": "python-tds 1.17.1 / pyOpenSSL 26.5.1",
+  "architecture": "linux/amd64 server; macOS x86_64 Python3.12 client",
+  "tls_profile": "TLS1.2+ trustedCA + exact SAN + supplied pinned socket; redirect/no-retry shim isolated",
+  "results": {
+    "tls_connection_check_restricted_user": "PASS",
+    "metadata_composite_pk_fk_check_native_parameters": "PASS",
+    "batch_read_unicode_decimal38_null_timezone_exact": "PASS",
+    "append_exact_values": "PASS",
+    "upsert_composite_key_exact_values": "PASS",
+    "constraint_error_acknowledged_rollback_exact_unchanged": "PASS",
+    "duplicate_incoming_composite_keys_rejected": "PASS",
+    "write_default_deny": "PASS",
+    "ordinary_user_not_dbowner_or_sysadmin": "PASS",
+    "authentication_failure_closed": "PASS",
+    "certificate_trust_failure": "PASS",
+    "quoted_unicode_table_and_escaped_column_identifiers": "PASS",
+    "actual_schema_drift_observed": "PASS",
+    "actual_commit_lost_response_unknown_no_rollback_or_retry": "PASS",
+    "actual_read_cancellation": "PASS"
+  },
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "fixture_objects": [
+    "parent_83ce11b7862d",
+    "data_83ce11b7862d",
+    "target_83ce11b7862d",
+    "Quoted ] \u042f 83ce11b7862d"
+  ],
+  "owned_run": "8488872fb3ff4ee6828dd64a0376ca72"
+}

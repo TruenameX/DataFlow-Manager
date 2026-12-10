@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "python_and_assets_identical_to_installed_browser_build": true,
+  "current_documentation_and_migration_in_sdist": true,
+  "wheel_sha256": "a3f206ae7269591587168619a67aa3a42d07de122b8bf2703a46ce43fdc52211",
+  "sdist_sha256": "e5c30b2ee27188c2bad2909abff498246b820defbe777739be942f6b0ba92138"
+}

@@ -1,3 +1,9 @@
+# [Unreleased 0.5.2.dev0] — Relational Connectors
+
+Добавлены Oracle ThinTCPS, SQLServerTDS/TLS, MySQL иMariaDBInnoDB adapters, strict optionaldriver groups, native type mappings и transaction strategies. SDK/planner/metadata расширены обратно совместимо; migration0008 сохраняет исторические rows/versions. Console поддерживает nativehierarchies, offlineinspector/compare/export иадаптивныеформы. Реальные16crossflows/4Upserts, regression/installedBrowser/security/build/evidence — tests/v052/REPORT.md. IBM Db2 исключён из действующейroadmap. Baselinev051 локальнозафиксирован; finalv052tag/push/publication не выполнялись.
+
+---
+
 # [Unreleased 0.5.1.dev0] — Universal Data Connector Framework
 
 Добавлены trusted Connector SDK/Registry, contextual capabilities, versioned encrypted connections, typed Dataset/Arrow bridge и generic snapshots. PostgreSQL вынесен в adapter без утраты legacy API/plans. Реализованы TLS ClickHouse25.8.33.6 MergeTree batch Append и S3/MinIO Parquet/CSV/JSONL/create-only multipart/manifest с native effects/recovery. Universal planner/runtime и Console поддерживают6реальных межплатформенных потоков. Migration0006/0007, connector UI, exact integration/fault/security/installedbrowser/build/visual evidence и guide добавлены. Ограничения и результаты — tests/v051/REPORT.md; окончательный tagv0.5.1 до owner evaluation не создан.

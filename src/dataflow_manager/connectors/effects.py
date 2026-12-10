@@ -5,7 +5,7 @@ from dataflow_manager.execution.domain import ExecutionError
 def validate_effect(value,binding):
     allowed={'strategy','acknowledged_rows','created_objects','published_objects','partial','unknown','cleanup_confirmed','pending_uploads'}
     if type(value) is not dict or set(value)!=allowed:raise ExecutionError('worker_failed')
-    expected='batch_acknowledgement' if binding.get('connector_id')=='clickhouse' else 'manifest_publication'
+    expected=('batch_acknowledgement' if binding.get('connector_id')=='clickhouse' else 'manifest_publication' if binding.get('connector_id')=='s3' else 'transactional_commit')
     if value['strategy']!=expected:raise ExecutionError('worker_failed')
     count=value['acknowledged_rows']
     if count is not None and (type(count) is not int or count<0):raise ExecutionError('worker_failed')

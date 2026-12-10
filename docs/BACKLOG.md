@@ -1,3 +1,7 @@
+# Текущее развитие v0.5.2
+
+Relational Connectors Oracle/SQL Server/MySQL/MariaDB, R01–R09: [единая спецификация](v0.5.2/SPECIFICATION.md), [fixed35AC](../tests/v052/ACCEPTANCE.md). IBM Db2 исключён из действующей дорожной карты. R01–R09 реализованы; технические результаты — tests/v052/REPORT.md,35AC — ACCEPTANCE.md. Ниже — исторические checkpoints.
+
 # Текущая v0.5.1
 
 Нормативный scope, архитектура, контракты и backlog: [Universal Connector Framework](v0.5.1/SPECIFICATION.md). Статус IMPLEMENTATION IN PROGRESS; baseline v0.5.0/842dffb сохранён. История ниже.

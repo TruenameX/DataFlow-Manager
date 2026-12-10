@@ -68,7 +68,7 @@ def _binding(value):
     generic=type(value) is dict and value.get('format_version')==2
     _keys(value,CROSS_BINDING_KEYS if generic else BINDING_KEYS)
     if generic:
-        if value.get('connector_id') not in ('clickhouse','s3'):_bad()
+        if value.get('connector_id') not in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):_bad()
         if not re.fullmatch(r'ds_[0-9a-f]{64}',value.get('dataset_id','')):_bad()
         if not re.fullmatch(r'[0-9a-f]{64}',value.get('structure_digest','')):_bad()
         path=value.get('path')

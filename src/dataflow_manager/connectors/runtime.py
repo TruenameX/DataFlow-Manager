@@ -9,13 +9,17 @@ from pathlib import Path
 from uuid import uuid4
 from .sdk import ConnectorError,Operation
 from .session import open_connector
-from .metadata import ch_object,s3_object,file_schema
+from .metadata import ch_object,s3_object,file_schema,relational_object,relational_dataset
+from .configuration import RELATIONAL_IDS
 from dataflow_manager.execution.domain import ExecutionError
 
 
 def inspect(source,binding,payload,*,target=False):
     with open_connector(source,payload) as connector:
-        if binding['connector_id']=='clickhouse':
+        if binding['connector_id'] in RELATIONAL_IDS:
+            obj=relational_object(source['id'],connector.metadata(relational_dataset(binding)))
+            if target and obj['kind']!='table':raise ExecutionError('target_forbidden')
+        elif binding['connector_id']=='clickhouse':
             obj=ch_object(source['id'],connector.metadata(binding['name']))
             if target and obj['native_metadata']['engine']!='MergeTree':raise ExecutionError('unsupported_profile')
         else:
@@ -24,7 +28,7 @@ def inspect(source,binding,payload,*,target=False):
             if target and binding['kind']!='files':raise ExecutionError('target_forbidden')
         if obj['structure_digest']!=binding['structure_digest']:raise ExecutionError('schema_drift')
         return {'structure_digest':obj['structure_digest'],'permissions_checked':False,
-            'write_strategy':'batch_acknowledgement' if binding['connector_id']=='clickhouse' else 'manifest_publication'}
+            'write_strategy':('transactional_commit' if binding['connector_id'] in RELATIONAL_IDS else 'batch_acknowledgement' if binding['connector_id']=='clickhouse' else 'manifest_publication')}
 
 
 def read_batches(source,binding,attrs,payload,control,limits):
@@ -32,7 +36,10 @@ def read_batches(source,binding,attrs,payload,control,limits):
     from dataflow_manager.execution.values import bounded,target_value
     fields=tuple(a['name'] for a in attrs)
     with open_connector(source,payload) as connector:
-        if binding['connector_id']=='clickhouse':
+        if binding['connector_id'] in RELATIONAL_IDS:
+            control.register(connector)
+            batches=connector.read_batches(relational_dataset(binding),fields,batch_rows=limits.batch_rows)
+        elif binding['connector_id']=='clickhouse':
             batches=connector.read_batches(binding['name'],fields,batch_rows=limits.batch_rows)
         else:
             from .formats import read_batches as files
@@ -60,13 +67,16 @@ def read_batches(source,binding,attrs,payload,control,limits):
                         try:values[i]=v.decode('utf-8','strict')
                         except UnicodeError:raise ExecutionError('conversion_error') from None
                 checked=tuple(target_value(v,a) for v,a in zip(values,attrs))
-                n=bounded(checked,limits,ascii_text=True)
+                n=bounded(checked,limits,ascii_text=not payload['specification']['physical_plan'].get('unicode_projection',False))
                 if output and size+n>limits.batch_bytes:yield output,size;output=[];size=0
                 output.append(checked);size+=n
             if output:yield output,size
 
 
 def load(source,target,db,plan,payload,control,outcome):
+    if target['binding']['connector_id'] in RELATIONAL_IDS:
+        from .relational_runtime import load_transaction
+        return load_transaction(source,target,db,plan,payload,control,outcome)
     from dataflow_manager.execution.runtime import _batch_cursor,ident
     from dataflow_manager.execution.planner import table
     from dataflow_manager.execution.values import target_value

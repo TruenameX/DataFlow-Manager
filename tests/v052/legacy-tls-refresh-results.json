@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "clickhouse_tls_hot_reload_without_restart": true,
+  "minio_exact_attested_pid_restarted": true,
+  "old_public_reference_unchanged": true,
+  "credentials_unchanged": true,
+  "ports_unchanged": true,
+  "clickhouse_metadata_digest_unchanged": true,
+  "minio_user_object_files_unchanged": true,
+  "minio_user_object_file_count": 95,
+  "minio_user_object_digest": "9fa0876e8f05c6f8187aa301f50b09ae347098a8eb6b0d7a22bdb8d20d98e8c9",
+  "real_authenticated_tls_check_and_discovery": true,
+  "certificate_not_after": "2027-01-09T09:33:47+00:00",
+  "san": [
+    "127.0.0.1",
+    "storage.test",
+    "dfm-synthetic.storage.test"
+  ],
+  "protected_resources_touched": false,
+  "clickhouse_existing_table_schema_verified": true,
+  "minio_existing_parquet_footer_schema_verified": true
+}

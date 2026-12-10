@@ -7,12 +7,14 @@ alternate endpoints and ambient credential discovery are not transport options.
 from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlsplit
-from dataflow_manager.security.network_policy import resolve_destination
+from dataflow_manager.security.network_policy import resolve_destination,NetworkPolicyDenied,DnsResolutionError
 from .sdk import ConnectorError
 
 
 def pinned_destination(policy, host, port):
-    dest = resolve_destination(policy, host, port)
+    try:dest = resolve_destination(policy, host, port)
+    except NetworkPolicyDenied:raise ConnectorError('network_policy_denied') from None
+    except DnsResolutionError:raise ConnectorError('dns_error') from None
     if not ip_address(dest.hostaddr).is_loopback:
         raise ConnectorError("network_policy_denied")
     return dest

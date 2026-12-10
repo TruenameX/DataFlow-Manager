@@ -64,3 +64,6 @@ src/dataflow_manager/static/
 
 # v0.5.1 owned connector fixtures and private diagnostics
 tests/v051/.private/
+
+# v0.5.2 owned relational stands, secrets and raw diagnostics
+tests/v052/.private/

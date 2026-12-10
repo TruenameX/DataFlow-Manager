@@ -75,10 +75,10 @@ def test_catalog_available_without_service_database():
     c=TestClient(app,base_url='http://127.0.0.1')
     result=c.get('/api/v1/connectors')
     assert result.status_code==200
-    rows=result.json();assert {r['connector_id'] for r in rows}=={'postgresql','clickhouse','s3'}
+    rows=result.json();assert {r['connector_id'] for r in rows}>={'postgresql','clickhouse','s3'}
     assert all('configuration_schema' in r and 'capabilities' in r for r in rows)
     assert c.get('/api/v1/connectors/arbitrary.plugin').status_code==404
-    assert all(r['status']=='available' for r in rows)
+    assert all(r['status']=='available' for r in rows if r['connector_id'] in {'postgresql','clickhouse','s3'})
 
 
 @pytest.mark.parametrize('format',['parquet','csv','jsonl'])

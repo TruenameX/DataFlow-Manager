@@ -88,6 +88,7 @@ class MetadataRunner:
                                'authentication_error','connection_error','unknown_error',
                                'scope_unavailable','unsupported_version','result_limit',
                                'insufficient_privilege','operation_unavailable','internal_error'}
+                    allowed=allowed|set(getattr(self,'additional_errors',()))
                     raise CollectionError(value['error'] if value['error'] in allowed else 'internal_error')
                 if set(value)!={'result'} or type(value['result']) is not dict:
                     raise CollectionError('worker_failed')

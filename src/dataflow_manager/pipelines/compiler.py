@@ -75,6 +75,12 @@ def sql_preview(definition,validation,*,mapping_casts=True,local_types=False):
                         # Only this proven projection is compiled. Downstream
                         # transforms remain local; no PG SQL is transplanted.
                         continue
+                    if b['connector_id'] in {'oracle','mssql','mysql','mariadb'} and 1<=len(attrs)<=128:
+                        from dataflow_manager.connectors.dialects import projection
+                        query=projection(b,tuple(a['name'] for a in attrs))
+                        result['fragments'].append({'node_id':ident,'source_ids':sorted(sourceids),'sql':query,'parameters':{},'dialect':b['connector_id']})
+                        sources[ident]=sourceids
+                        continue
                     raise Unsupported('CONNECTOR_DIALECT_REQUIRED')
                 b=cfg['binding'];values=[(a,quote_identifier(a['name'])) for a in attrs];fromsql=' FROM '+quote_identifier(b['schema'])+'.'+quote_identifier(b['name'])
             elif kind=='Filter':suffix=' WHERE '+expression(cfg['condition'])

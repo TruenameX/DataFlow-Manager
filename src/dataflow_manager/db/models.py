@@ -80,7 +80,7 @@ class DataSource(Base):
 
     __tablename__ = "data_sources"
     __table_args__ = (
-        CheckConstraint("connector_id IN ('postgresql','clickhouse','s3')", name="ck_data_sources_connector"),
+        CheckConstraint("connector_id IN ('postgresql','clickhouse','s3','oracle','mssql','mysql','mariadb')", name="ck_data_sources_connector"),
         CheckConstraint("connector_config_version = 1", name="ck_data_sources_connector_version"),
         CheckConstraint("jsonb_typeof(public_config) = 'object'", name="ck_data_sources_public_config"),
         CheckConstraint("connector_id <> 'postgresql' OR (host IS NOT NULL AND port IS NOT NULL AND database_name IS NOT NULL AND username IS NOT NULL)", name="ck_data_sources_pg_required"),

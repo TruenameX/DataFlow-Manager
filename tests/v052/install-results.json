@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "wheel_version": "0.5.2.dev0",
+  "locked_runtime_dependencies": true,
+  "isolated_venv": true,
+  "editable_source_used": false
+}

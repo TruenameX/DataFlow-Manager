@@ -1,0 +1,14 @@
+{
+  "connector": "mssql",
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "fixture_objects": [
+    "metadata_2b7d2cf083b64eae",
+    "sequence_2b7d2cf083b64eae"
+  ],
+  "status": "PASS",
+  "restricted_user_sequence_catalog_visible": true,
+  "native_parameters_exact": true,
+  "server_version": "16.0.4335.5",
+  "owned_fixture_cleanup": "PASS"
+}

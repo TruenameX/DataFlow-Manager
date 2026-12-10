@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "protected_resources_touched": false,
+  "postgresql": [
+    {
+      "run_id": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "port": 63151,
+      "version": "14.17 (Homebrew)",
+      "system_identity": "7715048052709864109",
+      "remaining_harness_databases": 2
+    },
+    {
+      "run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "port": 49676,
+      "version": "18.6 (Debian 18.6-1.pgdg12+2)",
+      "system_identity": "7715040849353732139",
+      "remaining_harness_databases": 9,
+      "service_migration_head": "0008_relational_connectors"
+    }
+  ],
+  "containers": [
+    {
+      "connector": "oracle",
+      "container_id": "ef7a6cd7861ecd462f7dc58dc55d77b08d7f1d636403181d2c2b2352b80a8072",
+      "run_id": "9ac5887241804ae2b15bd54f82c87553",
+      "running": true,
+      "image": "container-registry.oracle.com/database/free@sha256:57ef89afd4d84f24515ddb74dd381edda7bdd85088d03008990ef686caecd998",
+      "memory_limit_bytes": 3221225472,
+      "published_ports": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "64584"
+        }
+      ]
+    },
+    {
+      "connector": "mssql",
+      "container_id": "e42165e8f2bb1788c40d1245b07b5907a51a79b65dfcf2a2a404dfb0be241e27",
+      "run_id": "8488872fb3ff4ee6828dd64a0376ca72",
+      "running": true,
+      "image": "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+      "memory_limit_bytes": 3221225472,
+      "published_ports": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "65171"
+        }
+      ]
+    },
+    {
+      "connector": "mysql",
+      "container_id": "34881f314cb1bd985115eeca1ee87e28ae642baad5bb9f6a89216c67209c3359",
+      "run_id": "5d86a733b7c549b9bf70c625999ecbdf",
+      "running": true,
+      "image": "mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+      "memory_limit_bytes": 1073741824,
+      "published_ports": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "64133"
+        }
+      ]
+    },
+    {
+      "connector": "mariadb",
+      "container_id": "5f076439c18231d29da4fda9aec2f7c9b80db28562bf8b6e07c22598e2d2c2e7",
+      "run_id": "5d86a733b7c549b9bf70c625999ecbdf",
+      "running": true,
+      "image": "mariadb@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "memory_limit_bytes": 1073741824,
+      "published_ports": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "64136"
+        }
+      ]
+    },
+    {
+      "connector": "clickhouse",
+      "container_id": "7e48a489d5e45164fe0b32ca350188e7dbe8a7605ea94e5974cf762b33f30d68",
+      "run_id": "992e89eed11d4f1aaa33d56001b01046",
+      "running": true,
+      "image": "clickhouse/clickhouse-server@sha256:0152dd511befe6a2c2ef53e930726179669b08116da78500b37c51c96ff5ee77",
+      "memory_limit_bytes": 1610612736,
+      "published_ports": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "49891"
+        }
+      ]
+    }
+  ],
+  "minio": {
+    "pid": 38396,
+    "exact_owned_command_checked": true,
+    "loopback_only": true,
+    "port": 49892
+  },
+  "docker_memory_observation": [
+    "e42165e8f2bb 755.4MiB / 3GiB",
+    "ef7a6cd7861e 1.459GiB / 3GiB",
+    "5f076439c182 184.2MiB / 1GiB",
+    "34881f314cb1 376.9MiB / 1GiB",
+    "7e48a489d5e4 287.6MiB / 1.5GiB",
+    "1a447f05b7c1 165.2MiB / 9.708GiB",
+    "f5f6b8f3c2a1 30.32MiB / 1GiB"
+  ],
+  "cleanup_scope": "Completed UUID harness fixtures cleaned by their ledgers; native base stand tables and confirmed synthetic object artifacts retained. No broad deletion."
+}

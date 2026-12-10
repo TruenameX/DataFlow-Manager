@@ -1,0 +1,14 @@
+{
+  "connector": "oracle",
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "fixture_name": "MV_15C566D4CBB94E64",
+  "discovered_kinds": [
+    "materialized_view"
+  ],
+  "status": "PASS",
+  "metadata_native_kind": "materialized_view",
+  "bounded_definition_available": true,
+  "exact_materialized_data_matches_base": true,
+  "owned_fixture_cleanup": "PASS"
+}

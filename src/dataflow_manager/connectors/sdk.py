@@ -11,9 +11,10 @@ from uuid import UUID
 
 class ConnectorError(RuntimeError):
     CODES = frozenset({"unsupported_operation", "invalid_configuration", "driver_unavailable",
-        "network_policy_denied", "tls_error", "authentication_error", "connection_error",
+        "network_policy_denied", "dns_error", "tls_error", "authentication_error", "connection_error",
         "timeout", "cancelled", "schema_drift", "conversion_error", "resource_limit",
-        "write_forbidden", "object_exists", "unknown_write_result", "cleanup_failed"})
+        "write_forbidden", "object_exists", "unknown_write_result", "cleanup_failed",
+        "constraint_error", "deadlock", "rollback_unknown", "duplicate_target_keys"})
 
     def __init__(self, code: str):
         if code not in self.CODES:
@@ -136,6 +137,21 @@ class DataReader(Protocol):
 
 class DataWriter(Protocol):
     def write_batches(self, dataset, batches: Iterable, operation: Operation) -> WriteEffect: ...
+
+
+class TransactionalDataWriter(Protocol):
+    """Optional per-Target writer; the caller owns the durable commit fence.
+
+    File/object and batch-ack adapters do not implement this interface.
+    A batch result is a native affected count, not a commit acknowledgement.
+    """
+    def begin_write(self, dataset, fields: tuple[str, ...], operation: Operation,
+                    *, conflict_keys: tuple[str, ...] = (), update_columns: tuple[str, ...] = ()) -> None: ...
+    def write_batch(self, rows: list[tuple]) -> int | None: ...
+    def commit(self) -> None: ...
+    def rollback(self) -> bool: ...
+    def cancel(self) -> None: ...
+    def close(self) -> None: ...
 
 
 class QueryCompiler(Protocol):

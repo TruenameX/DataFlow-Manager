@@ -1,3 +1,15 @@
+# Доставка v0.5.2 в GitHub — авторизация владельца 10.12.2026
+
+Распоряжение «Внеси измнения в github» разрешает обычные commit/push текущей реализации в origin/develop/v0.5.2 и доставку существующего baseline tag v0.5.1. Это заменяет прежний запрет commit/push для этой доставки. Финальный tag v0.5.2, GitHub Release, публичное развёртывание и destructive Git не разрешены. Технические35AC PASS не являются пользовательской UI-приёмкой. Защищённые ресурсы не менять; v0.5.3 не начинать.
+
+---
+
+# Текущая авторизация v0.5.2 — Relational Connectors
+
+Владелец 10.12.2026 разрешил local release commit/tag v0.5.1 и автономные R01–R09: Oracle, SQL Server, MySQL, MariaDB; зависимости, собственные изолированные стенды, real ETL, frontend/backend, исправления и независимый review; независимые блоки параллельно. Baseline v0.5.1/1f35a6f сохранён. Ветка develop/v0.5.2. Не приписывать владельцу пользовательские испытания без evidence. Никаких push/publication/destructive Git/final tag v0.5.2 до оценки; v0.5.3 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/данные/credentials не изменять. IBM Db2 исключён из действующей roadmap; исторические релизы не переписывать. Scope docs/v0.5.2/SPECIFICATION.md; fixed35AC tests/v052/ACCEPTANCE.md. Старые checkpoints ниже — история.
+
+---
+
 # Текущая авторизация v0.5.1
 
 Владелец 07.12.2026 разрешил localbaseline commit/tagv0.5.0 и автономныеC01–C09 Universal Connector Framework, зависимости/изолированные испытания/независимыйreview. Baseline842dffb/v0.5.0 сохранён; веткаdevelop/v0.5.1. Распоряжение владельца 08.12.2026 «Внеси все изменения в github» разрешает обычные commit/push текущей реализации в origin/develop/v0.5.1 и доставку существующего baseline tag v0.5.0. Это заменяет прежний запрет commit/push для этой доставки. GitHub Release, публичное развёртывание и destructive Git не разрешены; tag v0.5.1 только после пользовательской оценки; v0.5.2 не начинать. ProtectedPG5432/dataflow_pgdata/TASK004/старыеданные/credentials не менять. Нормативныйscope docs/v0.5.1/SPECIFICATION.md,30AC tests/v051/ACCEPTANCE.md; currentstatus вверхуPROJECT_HANDOFF. Исторические ограничения ниже подчинены этому распоряжению.

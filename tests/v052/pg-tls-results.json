@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "resources": [
+    {
+      "version": 14,
+      "run_id": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "port": 63151,
+      "certificate_days": 30
+    },
+    {
+      "version": 18,
+      "run_id": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "port": 49676,
+      "certificate_days": 30
+    }
+  ],
+  "passwords_unchanged": true,
+  "protected_resources_touched": false
+}

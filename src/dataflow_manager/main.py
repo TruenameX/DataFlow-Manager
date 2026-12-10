@@ -144,7 +144,7 @@ async def lifespan(application: FastAPI):
             release_access_filter()
 
 
-app = FastAPI(title="DataFlow Manager", version="0.5.1", lifespan=lifespan)
+app = FastAPI(title="DataFlow Manager", version="0.5.2.dev0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(metadata_router)
 app.include_router(pipelines_router)

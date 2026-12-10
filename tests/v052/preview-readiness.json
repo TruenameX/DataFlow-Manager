@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:51160",
+  "profile": "all",
+  "sources": [
+    {
+      "connector": "postgresql",
+      "id": "38ba27bd-2121-45fe-8132-1c3fa5298c0f",
+      "snapshot": "69651dea-872f-4801-821f-1510dba94788",
+      "offline_metadata": true
+    },
+    {
+      "connector": "clickhouse",
+      "id": "d4ae084a-4fff-4ce9-ad5d-f268e3a91c20",
+      "snapshot": "44c9cf00-5b43-4ce6-98e4-031d47c01956",
+      "offline_metadata": true
+    },
+    {
+      "connector": "s3",
+      "id": "8cbdd4c1-daee-4f70-b461-ba92ecfe446d",
+      "snapshot": "990c11e5-a2a1-44a0-856b-b835a31bedeb",
+      "offline_metadata": true
+    },
+    {
+      "connector": "mysql",
+      "id": "57a95eaf-efc6-49fe-920a-068ec4e7b6ac",
+      "snapshot": "4469dd00-53a4-4126-bcc4-c974141de5e5",
+      "offline_metadata": true
+    },
+    {
+      "connector": "mariadb",
+      "id": "ba2ba3f8-acf2-47bb-ba7b-8171c5295f13",
+      "snapshot": "65432ca0-76ef-4478-afb9-4c2b5910ca1f",
+      "offline_metadata": true
+    },
+    {
+      "connector": "oracle",
+      "id": "01ae9d2b-bed5-41c1-afef-284a0a0836af",
+      "snapshot": "3f4d7685-953a-4577-a12b-675157abd37c",
+      "offline_metadata": true
+    },
+    {
+      "connector": "mssql",
+      "id": "1b7a5ec7-95cd-4894-ae2b-34af3bbf986f",
+      "snapshot": "4c7f38f2-f104-48d8-9d9a-15bc7e8f92aa",
+      "offline_metadata": true
+    }
+  ],
+  "pipelines": [
+    {
+      "connector": "mysql",
+      "id": "2d9e6da6-d2e0-4e31-b43b-82b61a68bd74",
+      "name": "PostgreSQL \u2192 MySQL \u00b7 Upsert",
+      "saved_version": 2
+    },
+    {
+      "connector": "mariadb",
+      "id": "3427a9f1-6c47-4c3d-b9ec-cd77a0548e36",
+      "name": "PostgreSQL \u2192 MariaDB \u00b7 Upsert",
+      "saved_version": 2
+    },
+    {
+      "connector": "oracle",
+      "id": "5af8e3bd-12e5-4ead-97d6-760deb51c7a3",
+      "name": "PostgreSQL \u2192 Oracle \u00b7 Upsert",
+      "saved_version": 2
+    },
+    {
+      "connector": "mssql",
+      "id": "3823223b-11f8-4423-8ed5-93f6da8fb7af",
+      "name": "PostgreSQL \u2192 SQL Server \u00b7 Upsert",
+      "saved_version": 2
+    }
+  ],
+  "health": "ok",
+  "execution_enabled": true,
+  "read_only_http_smoke": true,
+  "synthetic_only": true,
+  "owner_ui_acceptance_claimed": false,
+  "protected_resources_touched": false
+}

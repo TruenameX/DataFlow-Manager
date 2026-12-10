@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "server_version": "16.0.4335.5",
+  "results": {
+    "rowversion_binary_identity_computed_catalog": "PASS",
+    "native_bit_uint_money_float_date_time_timestamp_offset_uuid_binary_xml_nchar_exact": "PASS",
+    "identity_rowversion_implicit_write_rejected": "PASS",
+    "timestamp_precision7_rejected_before_driver_truncation": "PASS"
+  },
+  "synthetic_only": true,
+  "owned_fixture_dropped": "types_3a616596f0bb",
+  "protected_resources_touched": false
+}

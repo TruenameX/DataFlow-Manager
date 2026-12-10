@@ -16,6 +16,7 @@ router=APIRouter(prefix='/api/v1',tags=['connectors'])
 
 class ConnectorRunner(MetadataRunner):
     worker_module='dataflow_manager.connectors.worker'
+    additional_errors=ConnectorError.CODES
 
 
 class DeclaredField(BaseModel):
@@ -32,6 +33,8 @@ class MetadataRequest(BaseModel):
     columns:list[DeclaredField]|None=Field(default=None,max_length=128)
     sample_data_read:bool=False
     manifest_key:str|None=Field(default=None,max_length=1024)
+    database:str|None=Field(default=None,min_length=1,max_length=128)
+    schema_name:str|None=Field(default=None,min_length=1,max_length=128)
 
 
 class DiscoveryRequest(BaseModel):

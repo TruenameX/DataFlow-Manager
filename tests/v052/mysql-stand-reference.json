@@ -1,0 +1,26 @@
+{
+  "purpose": "v052_mysql_mariadb_isolated",
+  "run_id": "5d86a733b7c549b9bf70c625999ecbdf",
+  "registry": "tests/v052/.private/mysql_5d86a733b7c549b9bf70c625999ecbdf/registry.json",
+  "resources": {
+    "mysql": {
+      "container_id": "34881f314cb1bd985115eeca1ee87e28ae642baad5bb9f6a89216c67209c3359",
+      "image": "mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+      "architecture": "linux/amd64",
+      "database": "synthetic",
+      "tls": "required certificate+hostname; TLS>=1.2",
+      "port": 64133,
+      "server_version": "8.4.13"
+    },
+    "mariadb": {
+      "container_id": "5f076439c18231d29da4fda9aec2f7c9b80db28562bf8b6e07c22598e2d2c2e7",
+      "image": "mariadb@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "architecture": "linux/amd64",
+      "database": "synthetic",
+      "tls": "required certificate+hostname; TLS>=1.2",
+      "port": 64136,
+      "server_version": "11.4.14-MariaDB-ubu2404"
+    }
+  },
+  "protected_resources_touched": false
+}

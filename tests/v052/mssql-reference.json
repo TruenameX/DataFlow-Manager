@@ -1,0 +1,11 @@
+{
+  "run_id": "8488872fb3ff4ee6828dd64a0376ca72",
+  "container_id": "e42165e8f2bb1788c40d1245b07b5907a51a79b65dfcf2a2a404dfb0be241e27",
+  "image": "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+  "image_id": "sha256:99b1966006c4502b5646298f4950ad7f4793e91fa3f0d5d8b66f5a168cc27982",
+  "port": 65171,
+  "server_version": "16.0.4335.5",
+  "purpose": "v052_mssql_isolated",
+  "registry": "tests/v052/.private/mssql_8488872fb3ff4ee6828dd64a0376ca72/registry.json",
+  "protected_resources_touched": false
+}

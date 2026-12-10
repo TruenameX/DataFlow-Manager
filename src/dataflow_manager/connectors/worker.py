@@ -17,7 +17,8 @@ def main():
         if len(raw)>65536:raise ValueError
         payload=json.loads(raw);source=payload['source']
         from .session import open_connector
-        from .metadata import ch_object,s3_object
+        from .metadata import ch_object,s3_object,relational_object
+        from .configuration import RELATIONAL_IDS
         with open_connector(source,payload) as connector:
             operation=payload['operation'];params=payload.get('parameters',{})
             if operation=='check':connector.check();result={'status':'success'}
@@ -31,6 +32,13 @@ def main():
                 result={'format_version':2,'server_version':'s3-compatible','scope':[connector.config.bucket],
                     'completeness':'visible_only','objects':[obj],'connector_id':'s3'}
             elif operation=='cleanup' and source['connector_id']=='s3':result=connector.recover_uploads(params['keys'])
+            elif operation=='metadata' and source['connector_id'] in RELATIONAL_IDS:
+                dataset={'name':params['name']}
+                if params.get('database'):dataset['database']=params['database']
+                if params.get('schema_name'):dataset['schema']=params['schema_name']
+                obj=relational_object(source['id'],connector.metadata(dataset))
+                result={'format_version':2,'server_version':connector.server_version,'scope':[dict(obj['path']).get('schema',dict(obj['path']).get('database'))],
+                    'completeness':'visible_only','objects':[obj],'connector_id':source['connector_id']}
             else:raise ValueError
         output={'result':result}
     except Exception as error:

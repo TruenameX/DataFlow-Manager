@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "server_version": "16.0.4335.5",
+  "definition_cap_bytes": 65536,
+  "metadata_payload_cap_bytes": 4194304,
+  "fetch_rows": 1,
+  "actual_definition_sizes": {
+    "view_bytes": 80182,
+    "default_bytes": 80010,
+    "computed_bytes": 80060,
+    "check_bytes": 80020
+  },
+  "object_definition_limited": true,
+  "default_presence_preserved": true,
+  "computed_presence_preserved": true,
+  "check_presence_preserved": true,
+  "explicit_limit_flags_survive_normalization": true,
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "cleanup": "exact owned view/table dropped"
+}

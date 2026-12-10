@@ -1,0 +1,17 @@
+{
+  "run_id": "9ac5887241804ae2b15bd54f82c87553",
+  "registry": "tests/v052/.private/oracle_9ac5887241804ae2b15bd54f82c87553/registry.json",
+  "container_id": "ef7a6cd7861ecd462f7dc58dc55d77b08d7f1d636403181d2c2b2352b80a8072",
+  "image": "container-registry.oracle.com/database/free@sha256:57ef89afd4d84f24515ddb74dd381edda7bdd85088d03008990ef686caecd998",
+  "protected_resources_touched": false,
+  "superseded_containers": [
+    {
+      "container_id": "4644a82ec19750e6eb9fd3c8b49268f9649141317490726aa553bc813205ba6e",
+      "image": "container-registry.oracle.com/database/free@sha256:2b54beb4e3cfd0434918c2e43bc1f88da78ecc5e9c16fc7d8bbeb62ecbb62e11",
+      "state": "stopped",
+      "reason": "lite lacks wallet/TCPS tools; no TLS acceptance claimed"
+    }
+  ],
+  "port": 64584,
+  "tls": "TCPS TLS1.2 custom CA strict hostname"
+}

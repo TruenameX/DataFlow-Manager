@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "baseline": "installed v0.5.1",
+  "legacy_synthetic_etl": "PASS",
+  "legacy_row_digests_unchanged": true,
+  "sources_snapshots_pipelines_versions_history_preserved": true,
+  "exact_target_values_verified": true,
+  "protected_resources_touched": false
+}

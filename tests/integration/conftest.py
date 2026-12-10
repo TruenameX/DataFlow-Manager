@@ -122,6 +122,8 @@ def ledger_path(environment):
     allowed = Path(__file__).parent.resolve()
     if environment.get("DFM_TEST_LEDGER_PROFILE") == "v051":
         allowed = (Path(__file__).parents[1] / "v051").resolve()
+    if environment.get("DFM_TEST_LEDGER_PROFILE") == "v052":
+        allowed = (Path(__file__).parents[1] / "v052").resolve()
     if environment.get("DFM_TEST_LEDGER_PROFILE") == "v02":
         allowed = (Path(__file__).parents[1] / "v02").resolve()
     if (path.parent.resolve() != allowed or not path.name.startswith("task005_ledger_")

@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "project_version": "0.5.2.dev0",
+  "lock_sha256": "3c6d649a187d3f2eac0d2538a0a5de4223c48b512f6382b5103ec6566c1eb87d",
+  "wheel_install_verified": true,
+  "groups": {
+    "oracle": {
+      "modules": {
+        "oracledb": true,
+        "certifi": true,
+        "pytds": false,
+        "OpenSSL": false,
+        "pymysql": false,
+        "clickhouse_connect": false,
+        "boto3": false,
+        "pyarrow": false
+      },
+      "driver_imports": "PASS",
+      "status": "PASS",
+      "locked_hashes_required": true,
+      "requirements_sha256": "b93767c7c365ee6bf3b183026cfff95e62b31078e39a87c2102c2e06489e3722",
+      "isolated_venv": ".release_install_verify/v052-oracle",
+      "application_import": "PASS",
+      "registry_driver_status": {
+        "postgresql": true,
+        "oracle": true,
+        "mssql": false,
+        "mysql": false,
+        "mariadb": false,
+        "clickhouse": false,
+        "s3": false
+      },
+      "editable_source_used": false
+    },
+    "mssql": {
+      "modules": {
+        "oracledb": false,
+        "certifi": false,
+        "pytds": true,
+        "OpenSSL": true,
+        "pymysql": false,
+        "clickhouse_connect": false,
+        "boto3": false,
+        "pyarrow": false
+      },
+      "driver_imports": "PASS",
+      "status": "PASS",
+      "locked_hashes_required": true,
+      "requirements_sha256": "b34f20cd32947c3e717c12b40ce7e8499c1d424e666e6902a238b3fe5a8f7951",
+      "isolated_venv": ".release_install_verify/v052-mssql",
+      "application_import": "PASS",
+      "registry_driver_status": {
+        "postgresql": true,
+        "oracle": false,
+        "mssql": true,
+        "mysql": false,
+        "mariadb": false,
+        "clickhouse": false,
+        "s3": false
+      },
+      "editable_source_used": false
+    },
+    "mysql": {
+      "modules": {
+        "oracledb": false,
+        "certifi": false,
+        "pytds": false,
+        "OpenSSL": false,
+        "pymysql": true,
+        "clickhouse_connect": false,
+        "boto3": false,
+        "pyarrow": false
+      },
+      "driver_imports": "PASS",
+      "status": "PASS",
+      "locked_hashes_required": true,
+      "requirements_sha256": "f0255e036ddfde2c6a8aeafb7f08eb0c8996db6a226bd8c3dc435362b5dbb8bd",
+      "isolated_venv": ".release_install_verify/v052-mysql",
+      "application_import": "PASS",
+      "registry_driver_status": {
+        "postgresql": true,
+        "oracle": false,
+        "mssql": false,
+        "mysql": true,
+        "mariadb": true,
+        "clickhouse": false,
+        "s3": false
+      },
+      "editable_source_used": false
+    },
+    "mariadb": {
+      "modules": {
+        "oracledb": false,
+        "certifi": false,
+        "pytds": false,
+        "OpenSSL": false,
+        "pymysql": true,
+        "clickhouse_connect": false,
+        "boto3": false,
+        "pyarrow": false
+      },
+      "driver_imports": "PASS",
+      "status": "PASS",
+      "locked_hashes_required": true,
+      "requirements_sha256": "6ce2100378ca579fa605266d9871c7dfd9792ee281e990d7bcd7817bbb7cd469",
+      "isolated_venv": ".release_install_verify/v052-mariadb",
+      "application_import": "PASS",
+      "registry_driver_status": {
+        "postgresql": true,
+        "oracle": false,
+        "mssql": false,
+        "mysql": true,
+        "mariadb": true,
+        "clickhouse": false,
+        "s3": false
+      },
+      "editable_source_used": false
+    },
+    "relational": {
+      "modules": {
+        "oracledb": true,
+        "certifi": true,
+        "pytds": true,
+        "OpenSSL": true,
+        "pymysql": true,
+        "clickhouse_connect": false,
+        "boto3": false,
+        "pyarrow": false
+      },
+      "driver_imports": "PASS",
+      "status": "PASS",
+      "locked_hashes_required": true,
+      "requirements_sha256": "cb5f0777006b96ef37f84704992e121af08878ae2c6b2c6f769c723747198e09",
+      "isolated_venv": ".release_install_verify/v052-relational",
+      "application_import": "PASS",
+      "registry_driver_status": {
+        "postgresql": true,
+        "oracle": true,
+        "mssql": true,
+        "mysql": true,
+        "mariadb": true,
+        "clickhouse": false,
+        "s3": false
+      },
+      "editable_source_used": false
+    }
+  },
+  "system_settings_changed": false,
+  "external_database_accessed": false,
+  "wheel_sha256": "a3f206ae7269591587168619a67aa3a42d07de122b8bf2703a46ce43fdc52211",
+  "shared_mysql_mariadb_driver_intentional": true
+}

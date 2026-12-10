@@ -48,7 +48,7 @@ ERRORS=frozenset({'execution_failed','unsupported_profile','invalid_limits','exe
     'authentication_error','connection_error','timeout','cancelled','memory_limit','disk_limit','row_limit',
     'conversion_error','constraint_error','commit_unknown','rollback_unknown','cleanup_failed','resource_limit',
     'recovery_required','worker_failed','invalid_expression','invalid_version','preparation_expired',
-    'duplicate_target_keys','invalid_request','source_missing','service_database_forbidden'})
+    'duplicate_target_keys','deadlock','invalid_request','source_missing','service_database_forbidden'})
 
 
 def event_description(code):

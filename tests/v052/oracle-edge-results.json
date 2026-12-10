@@ -1,0 +1,20 @@
+{
+  "results": {
+    "actual_mid_stream_read_cancel_and_cursor_cleanup": "PASS",
+    "actual_load_cancel_confirmed_rollback": "PASS",
+    "nonzero_offset_and_local_timezone_roundtrip_exact_utc_instant": "PASS",
+    "bounded_clob_nclob_blob_exact_roundtrip": "PASS",
+    "oversized_lob_rejected_before_driver": "PASS",
+    "real_schema_drift_observed_native_metadata": "PASS",
+    "actual_concurrent_writer_causes_nowait_safe_failure_no_retry": "PASS"
+  },
+  "protected_resources_touched": false,
+  "synthetic_only": true,
+  "owned_tables": [
+    "EDGE_431F61474412",
+    "LOB_431F61474412",
+    "LOCK_431F61474412"
+  ],
+  "status": "PASS",
+  "owned_fixture_cleanup": "PASS"
+}

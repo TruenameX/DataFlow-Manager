@@ -1,7 +1,7 @@
 """Explicit built-in registry; capabilities are evaluated per operation."""
 from dataclasses import dataclass
 from importlib.util import find_spec
-from .configuration import CONFIGURATIONS, AUTHENTICATION
+from .configuration import CONFIGURATIONS, AUTHENTICATION,RELATIONAL_IDS
 from .sdk import Capability as C, CapabilityDecision, ConnectorError, Operation
 
 
@@ -76,6 +76,26 @@ class Descriptor:
                     return CapabilityDecision(False, "append_to_verified_mergetree_only")
                 return CapabilityDecision(True, "synchronous_batch_acknowledgement_no_rollback")
             return CapabilityDecision(c in {C.READ, C.BATCH_READ, C.PROJECTION_PUSHDOWN, C.PARTITION_DISCOVERY}, "clickhouse_profile_validation_required")
+        if ident in RELATIONAL_IDS:
+            if o.system_version is not None and o.system_version not in self.supported_versions:
+                return CapabilityDecision(False,'execution_version_not_verified')
+            if c in {C.OBJECT_PUBLICATION,C.JOIN_PUSHDOWN,C.AGGREGATE_PUSHDOWN,C.FILTER_PUSHDOWN}:
+                return CapabilityDecision(False,'not_proven_equivalent_in_relational_v1')
+            if c in {C.SQL_PREVIEW,C.SCHEMA_DISCOVERY}:
+                return CapabilityDecision(c is C.SQL_PREVIEW or ident in {'oracle','mssql'},'native_hierarchy_projection_only')
+            if o.dataset_kind not in {'table','view','materialized_view'}:
+                return CapabilityDecision(False,'dataset_preflight_required')
+            if c in write:
+                if o.dataset_kind!='table' or 'insert' not in o.privileges:
+                    return CapabilityDecision(False,'writable_table_and_insert_privilege_required')
+                if ident in {'mysql','mariadb'} and o.engine!='InnoDB':
+                    return CapabilityDecision(False,'innodb_required')
+                if o.mode not in {'append','upsert'}:
+                    return CapabilityDecision(False,'explicit_append_or_upsert_required')
+                if c is C.UPSERT and 'validated_unique_key' not in o.privileges:
+                    return CapabilityDecision(False,'validated_nonnullable_unique_key_required')
+                return CapabilityDecision(True,'per_target_transaction_actual_catalog_and_native_preflight_required')
+            return CapabilityDecision(c in {C.READ,C.BATCH_READ,C.PROJECTION_PUSHDOWN},'bounded_native_reader')
         if c in {C.SCHEMA_DISCOVERY, C.SQL_PREVIEW, C.FILTER_PUSHDOWN, C.PROJECTION_PUSHDOWN,
                 C.JOIN_PUSHDOWN, C.AGGREGATE_PUSHDOWN, C.UPSERT, C.TRANSACTIONAL_WRITE, C.ROLLBACK}:
             return CapabilityDecision(False, "not_sql_or_transactional_storage")
@@ -94,6 +114,14 @@ BUILTINS = (
         ("Append only; MergeTree requires live verification. No rollback or automatic insert retry.",),status='available'),
     Descriptor("s3", "S3-compatible Object Storage", "object_storage", ("boto3", "pyarrow"), ("access_key", "session_token"), ('MinIO RELEASE.2025-09-07T16-13-09Z',),
         ("New objects/prefixes only; conditional creation required. Amazon S3 compatibility untested.",),status='available'),
+    Descriptor('oracle','Oracle','relational',('oracledb','certifi'),('password',),('23.26.0.0.0',),
+        ('Verified Free TCPS Thin native profile; No arbitrary TNS/SID/failover; bounded scalar/LOB profile.',), status='available'),
+    Descriptor('mssql','Microsoft SQL Server','relational',('pytds','OpenSSL'),('password',),('16.0.4335.5',),
+        ('Verified SQLServer2022 TLS rowstore native profile; No integrated/Entra authentication; numeric/date Upsert keys.',), status='available'),
+    Descriptor('mysql','MySQL','relational',('pymysql',),('password',),('8.4.13',),
+        ('Verified TLS/InnoDB native profile; Upsert requires one nonnullable integral unique key.',), status='available'),
+    Descriptor('mariadb','MariaDB','relational',('pymysql',),('password',),('11.4.14-MariaDB-ubu2404',),
+        ('Independent verified MariaDB TLS/InnoDB native profile; Integral nonnullable Upsert key only.',), status='available'),
 )
 
 

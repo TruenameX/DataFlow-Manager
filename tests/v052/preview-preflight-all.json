@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "profile": "all",
+  "selected_connectors": [
+    "mysql",
+    "mariadb",
+    "oracle",
+    "mssql"
+  ],
+  "results": {
+    "mysql": {
+      "status": "PASS",
+      "run_id": "df8a92b0-a8e6-4366-b6d0-5ef21f86ad36",
+      "updated_and_inserted_values_verified": true,
+      "native_affected_rows": 4,
+      "input_rows": 3
+    },
+    "mariadb": {
+      "status": "PASS",
+      "run_id": "45855610-2eeb-4a0f-912e-293962476067",
+      "updated_and_inserted_values_verified": true,
+      "native_affected_rows": 4,
+      "input_rows": 3
+    },
+    "oracle": {
+      "status": "PASS",
+      "run_id": "37ffc2f0-a430-4405-8fcf-1f988b9ccb31",
+      "updated_and_inserted_values_verified": true,
+      "native_affected_rows": 3,
+      "input_rows": 3
+    },
+    "mssql": {
+      "status": "PASS",
+      "run_id": "f5e8f541-7c85-4f0c-aafd-c8820a40d860",
+      "updated_and_inserted_values_verified": true,
+      "native_affected_rows": 3,
+      "input_rows": 3
+    }
+  },
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

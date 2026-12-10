@@ -1,0 +1,37 @@
+{
+  "results": {
+    "postgresql_to_clickhouse": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "b63ea09f-39fb-4187-94b0-fbc68d6ea9af",
+      "exact_values": "PASS"
+    },
+    "clickhouse_to_postgresql": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "3495149c-26e6-4e37-8fe6-34684dbae116",
+      "exact_values": "PASS"
+    },
+    "postgresql_to_minio_parquet": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "312f87cc-b555-4a89-9f45-cf392eaa1003",
+      "exact_values": "PASS",
+      "published_files": 2
+    },
+    "minio_parquet_to_postgresql": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "30ffb057-5233-40e8-809e-5699daa4780d",
+      "exact_values": "PASS"
+    },
+    "minio_csv_to_clickhouse": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "85551979-3a93-4c16-9405-900cea83a6f9",
+      "exact_values": "PASS"
+    },
+    "postgresql_clickhouse_join_to_minio": {
+      "status": "RUN_SUCCEEDED",
+      "run_id": "ad1f5021-0146-47fb-8a72-dabe57bfa10e",
+      "exact_values": "PASS"
+    }
+  },
+  "protected_resources_touched": false,
+  "synthetic_only": true
+}

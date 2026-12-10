@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "owned_server_run_id": "5d86a733b7c549b9bf70c625999ecbdf",
+  "removed_exact_native_fixture_tables": [
+    {
+      "connector_id": "mysql",
+      "table": "r052_53bd09338c3b4f98_native"
+    }
+  ],
+  "protected_resources_touched": false
+}

@@ -1,3 +1,23 @@
+# Доставка v0.5.2 в GitHub — авторизация владельца 10.12.2026
+
+Распоряжение «Внеси измнения в github» разрешает обычные commit/push текущей реализации в origin/develop/v0.5.2 и доставку существующего baseline tag v0.5.1. Это заменяет прежний запрет commit/push для этой доставки. Финальный tag v0.5.2, GitHub Release, публичное развёртывание и destructive Git не разрешены. Технические35AC PASS не являются пользовательской UI-приёмкой. Защищённые ресурсы не менять; v0.5.3 не начинать.
+
+---
+
+# Текущая авторизация v0.5.2 — Relational Connectors
+
+Владелец 10.12.2026 разрешил local release commit/tag v0.5.1 и автономные R01–R09: Oracle, SQL Server, MySQL, MariaDB; зависимости, собственные изолированные стенды, real ETL, frontend/backend, исправления и независимый review; независимые блоки параллельно. Baseline v0.5.1/1f35a6f сохранён. Ветка develop/v0.5.2. Не приписывать владельцу пользовательские испытания без evidence. Никаких push/publication/destructive Git/final tag v0.5.2 до оценки; v0.5.3 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/данные/credentials не изменять. IBM Db2 исключён из действующей roadmap; исторические релизы не переписывать. Scope docs/v0.5.2/SPECIFICATION.md; fixed35AC tests/v052/ACCEPTANCE.md. Старые checkpoints ниже — история.
+
+## Итоговый checkpoint 10.12.2026
+
+**R01–R09 завершены;35/35 technical AC PASS.** Backend1119PASS/2warnings, frontend65PASS, legacyintegration22PASS,16newcrossflowsexact+6legacyexact,4engineUpserts, installedBrowser5PASS/noskips;86PNG фактическипросмотрены (обетемы100/125/150+Retina2x). Independentproduction/security иfinalartifactreviewAPPROVE, всеlocal linksresolved. Finaldocs/migrationSDIST+unchangedPython/assets/fullbase5extrasinstalled+100knownsecrets0publicmatchesPASS; stabletags/acceptedv01–v051evidenceсохранены. Подробностиtests/v052/REPORT.md,ACCEPTANCE.md иdocs/v0.5.2/RUNBOOK.md. Непроверенные версии/типы/operationsfailclosed, ограничениявindividualcompatibilityprofiles.
+
+Активный установленный preview: http://127.0.0.1:51160/connectors ; pipelines http://127.0.0.1:51160/pipelines . Profileall,7Source types/currentFernet/savedsnapshots+4readyversion2nativeUpsertdemos;GEThealth/readinessPASS. PTYsession66483, harnessPID44243/API44310; текущаяidentity tests/v052/preview-reference.json иpreview-readiness.json. ДляповторногоUIrun явныеPrepare/Start/confirmation. Одновременноодинexecutionharness;CtrlC66483 завершаетownpreview/UUIDfixtures, базовыестендысохраняются. Профилиall/mysql/oracle/mssqlчерезengine_upsert.py --preview --installed --profile ... . СтарыеURL/PIDs ниже — история.
+
+Следующийшаг — пользовательская оценка preview. Owner UI acceptance не заявлена. Develop/v0.5.2 changes локальны/непубликованы, baselinev0.5.1/1f35a6f annotatedtagсохранён. Не создаватьfinalv0.5.2tag/push/publication и не начинатьv0.5.3. Productionпослефинальногоreviewменятьтолькоприконкретномдефекте сзатронутымипроверками. Protected5432/dataflow_pgdata/TASK004/credentialsнетронуты. Реестрсlifecycle/retainedlegacyfixtures — tests/v052/RESOURCES.md.
+
+---
+
 # v0.5.1 — C01–C09 технически завершены
 
 Доставка в GitHub разрешена владельцем 08.12.2026: обычный commit/push всех изменений v0.5.1 в origin/develop/v0.5.1 и существующего baseline tag v0.5.0. Финальный tag v0.5.1, GitHub Release и развёртывание не входят в это разрешение. Фактический commit и remote refs проверяются по Git; результаты испытаний ниже относятся к завершённой технической приёмке 07.12.2026.

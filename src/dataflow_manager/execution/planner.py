@@ -26,6 +26,7 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
     parents={ident:{e['target_port']:e['source'] for e in graph['edges'] if e['target']==ident} for ident in node}
     mappings=sorted({parents[t['id']]['in'] for t in targets})
     universal=any(n['config'].get('binding',{}).get('format_version')==2 for n in graph['nodes'] if n['config'].get('binding'))
+    relational=any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb'} for n in graph['nodes'])
     pg= not universal and len(sources)==1 and len(mappings)==1 and strategy!='local'
     if strategy=='postgres' and not pg:raise ExecutionError('unsupported_profile')
     for ident in v['order']:
@@ -40,6 +41,14 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
                 decision=descriptor.capability(Capability.BATCH_READ,Operation(dataset_kind=binding['kind'],format=binding.get('format')))
                 if not decision.supported:raise ExecutionError('unsupported_profile')
         if n['type']!='Target':check_node(n,{p:v['schemas'][sid] for p,sid in parents[ident].items()},v['schemas'][ident],local=not pg)
+        if relational and n['type']=='Mapping':
+            from dataflow_manager.connectors.metadata import check_mapping_conversion
+            incoming={a['id']:a for a in v['schemas'][parents[ident]['in']]}
+            output={a['id']:a for a in n['config']['binding']['columns']}
+            for field in n['config']['fields']:
+                expression=field['expression']
+                if expression.get('kind')=='attribute':
+                    check_mapping_conversion(incoming[expression['id']],output[field['target']])
     target_values=[]
     for t in targets:
         cfg=t['config'];b=cfg['binding'];mapping=parents[t['id']]['in']
@@ -49,7 +58,7 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
         if b.get('format_version')==2:
             if b['connector_id']=='clickhouse' and cfg['mode']!='append' or b['connector_id']=='s3' and cfg['mode']!='create':
                 raise ExecutionError('unsupported_profile')
-            target_values[-1]['publication_strategy']='batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication'
+            target_values[-1]['publication_strategy']=('batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication' if b['connector_id']=='s3' else 'transactional_commit')
         if cfg['mode']=='upsert':
             matches=sorted(k['name'] for k in b['unique_keys'] if k['validated'] and not k['deferrable'] and set(k['columns'])==set(cfg['conflict_keys']))
             if not matches:raise ExecutionError('unsupported_profile')
@@ -79,12 +88,16 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             else:
                 stages.append({'id':ident,'kind':'duckdb','nodes':[ident],'dependencies':sorted(set(parents[ident].values())),
                     'output_schema':deepcopy(v['schemas'][ident]),'numeric_storage':'decimal','metrics_scope':'physical stage output rows'})
-    return {'format_version':2 if universal else 1,'runtime':'duckdb-2.0.1/connectors-v1' if universal else 'duckdb-2.0.1/pg14-18-v1','strategy':'postgres' if pg else 'local',
+    result={'format_version':2 if universal else 1,'runtime':'duckdb-2.0.1/connectors-v1' if universal else 'duckdb-2.0.1/pg14-18-v1','strategy':'postgres' if pg else 'local',
         'stages':stages,'targets':sorted(target_values,key=lambda t:t['node_id']),'limits':Limits.parse(limits).json(),
         'source_ids':sources,'schemas':deepcopy(v['schemas']),'validation':v,
         'checks':['actual_catalog_and_permissions','exact_mapping_before_coercion','write_grants_and_confirmations','per_target_transaction','no_automatic_retry'],
         'snapshot_scope':('per-connector read consistency; ClickHouse/S3 have no PG snapshot guarantee' if universal else 'repeatable-read per registered Source; no distributed snapshot'),
         'commit_scope':('per-connector transaction / batch acknowledgement / manifest publication; no global atomicity' if universal else 'one transaction per Target; independent outcomes; no distributed atomicity')}
+
+    if any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb'} for n in graph['nodes']):
+        result['unicode_projection']=all(n['type'] in {'Source','Select','Mapping','Target'} and all(f.get('expression',{}).get('kind','attribute')=='attribute' for f in n['config'].get('fields',[])) for n in graph['nodes'])
+    return result
 
 
 def local_query(definition,plan,ident):

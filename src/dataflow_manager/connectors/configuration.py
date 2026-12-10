@@ -91,5 +91,56 @@ class S3Auth(Configuration):
     session_token: SecretStr | None = Field(default=None, max_length=16384)
 
 
-CONFIGURATIONS = {("postgresql", 1): PostgreSQLConfig, ("clickhouse", 1): ClickHouseConfig, ("s3", 1): S3Config}
-AUTHENTICATION = {"postgresql": PasswordAuth, "clickhouse": PasswordAuth, "s3": S3Auth}
+class RelationalConfig(Configuration):
+    host: str
+    port: int = Field(default=3306, ge=1, le=65535)
+    database: str = Field(min_length=1, max_length=128)
+    tls: Literal[True] = True
+
+    @field_validator('host')
+    @classmethod
+    def host_name(cls,value):return _host(value)
+
+    @field_validator('database')
+    @classmethod
+    def database_name(cls,value):
+        if any(ord(c)<32 or ord(c)==127 for c in value):raise ValueError('invalid identifier')
+        return value
+
+
+class MySQLConfig(RelationalConfig):pass
+class MariaDBConfig(RelationalConfig):pass
+
+
+class SQLServerConfig(RelationalConfig):
+    port: int = Field(default=1433,ge=1,le=65535)
+    schema_name: str = Field(default='dbo',min_length=1,max_length=128)
+
+    @field_validator('schema_name')
+    @classmethod
+    def schema_value(cls,value):return cls.database_name(value)
+
+
+class OracleConfig(Configuration):
+    host: str
+    port: int = Field(default=2484,ge=1,le=65535)
+    service_name: str = Field(min_length=1,max_length=128,pattern=r'^[A-Za-z0-9][A-Za-z0-9_.-]*$')
+    schema_name: str | None = Field(default=None,min_length=1,max_length=128)
+    tls: Literal[True] = True
+
+    @field_validator('host')
+    @classmethod
+    def host_name(cls,value):return _host(value)
+
+    @field_validator('schema_name')
+    @classmethod
+    def schema_value(cls,value):
+        if value is not None and any(ord(c)<32 or ord(c)==127 for c in value):raise ValueError('invalid identifier')
+        return value
+
+
+RELATIONAL_IDS=frozenset({'oracle','mssql','mysql','mariadb'})
+CONFIGURATIONS = {("postgresql", 1): PostgreSQLConfig, ("clickhouse", 1): ClickHouseConfig, ("s3", 1): S3Config,
+    ('oracle',1):OracleConfig,('mssql',1):SQLServerConfig,('mysql',1):MySQLConfig,('mariadb',1):MariaDBConfig}
+AUTHENTICATION = {"postgresql": PasswordAuth, "clickhouse": PasswordAuth, "s3": S3Auth,
+    **{ident:PasswordAuth for ident in RELATIONAL_IDS}}

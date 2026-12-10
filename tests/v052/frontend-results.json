@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "test_files": 9,
+  "tests_passed": 65,
+  "production_build": "PASS",
+  "scope": "Vitest full frontend regression and tsc/Vite via build verifier"
+}

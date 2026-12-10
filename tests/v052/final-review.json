@@ -1,0 +1,82 @@
+{
+  "status": "APPROVE",
+  "verdict_scope": "Independent technical code/security and artifact review for the fixed 35AC v0.5.2 profile; not owner UI acceptance or release authorization",
+  "review_date": "2026-12-10",
+  "review_document": "docs/v0.5.2/REVIEW.md",
+  "review_document_context": "Earlier REVIEW artifact-gate notes are chronological; this final JSON closes the subsequently supplied legacy/build/integrity/preview/link artifacts without changing the packaged documentation.",
+  "confirmed_open_p1_p2": [],
+  "production_changed_by_reviewer": false,
+  "owner_ui_acceptance_claimed": false,
+  "release_tag_push_publication_authorized_by_review": false,
+  "acceptance_matrix_finalization": "Root finalized all fixed 35AC as technical PASS after final scan; owner UI acceptance and release authorization remain separate.",
+  "verification": {
+    "local_markdown_files_checked": 16,
+    "missing_local_links": [],
+    "backend_junit": {
+      "tests": 1119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source": "tests/v052/backend.xml"
+    },
+    "new_cross_platform_flows_exact_pass": 16,
+    "legacy_cross_platform_flows_exact_pass": 6,
+    "installed_browser": {
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "exact_native_targets": [
+        "mysql",
+        "mariadb",
+        "oracle",
+        "mssql"
+      ]
+    },
+    "visual_hash_entries_checked": 86,
+    "visual_hash_mismatches": 0,
+    "visual_inspection_attribution": "Root visual-results.json; reviewer checked image hashes, did not repeat all visual inspection",
+    "final_doc_build_status": "PASS",
+    "integrity_status_at_review": "PASS",
+    "preview_readiness_status": "PASS",
+    "preview_sources": 7,
+    "preview_saved_version2_pipelines": 4,
+    "preview_readiness_attribution": "Root read-only HTTP smoke recorded in preview-readiness.json, reviewed as stored evidence",
+    "independent_test_runs": [
+      "193 PASS adapter/SDK/legacy safety before follow-ups",
+      "142 PASS after MSSQL resource fix",
+      "125 PASS final mapping/planner/legacy contracts",
+      "14 PASS frontend connector/pipeline tests",
+      "120 PASS final Oracle MV/SDK/independent follow-up"
+    ],
+    "reviewer_wire_test_limitation": "Own unprivileged noTLS wire run hit EPERM before handshake; root escalated backend XML includes the successful wire test."
+  },
+  "production_sha256": {
+    "src/dataflow_manager/connectors/metadata.py": "556d23d024ec127d95867e45ee82c45e7c84465823d67a3afaa958e5ecb37ef0",
+    "src/dataflow_manager/connectors/sdk.py": "c600046abe2f92942a4cb5f5f519806796819afcb42d2af61bbaf772b16a9f58",
+    "src/dataflow_manager/connectors/mysql.py": "7c1663529f065f29f6075a432528ad980a74acde9fc0e9b7e07d9b0f232031b4",
+    "src/dataflow_manager/connectors/mssql.py": "24847b2d6a6d32974f6ad224f798535ad3b595504eb0dd7da0edc2952354f5bb",
+    "src/dataflow_manager/connectors/oracle.py": "371323f0f3ae968eacbd57456e0e1b712027b661232b0bfb5b445cf7978741a9",
+    "src/dataflow_manager/connectors/registry.py": "f587d9971661830394579c0cc503025b3d5bca1812544455784d8c14c1786346",
+    "src/dataflow_manager/execution/planner.py": "e99d8216e3eeb457ebc976a31d1eb596764ac1355cf18f5699d4ea5bf512142f",
+    "src/dataflow_manager/connectors/relational_runtime.py": "38656401480b5e17fae7e6539a5a7220eaecda4a3ff117515c091f2b89c1f1db",
+    "src/dataflow_manager/execution/controller.py": "bab95d415a8f342df61997c1d155475f19c5eae6d061d3bdba2e2c87f29cf13d",
+    "frontend/src/features/connectors/Manager.tsx": "730625f96ba52ebe0055ff9e0f58ae2c7788517475c40e3f00e28f6d83f8162c",
+    "frontend/src/features/pipelines/BindingPicker.tsx": "f35517acd2d72edae32d03a5245c442bb15b083fce4acc65860b83521457706b",
+    "frontend/src/features/pipelines/Inspector.tsx": "cf57c804065f1a76cbc81ceaed4c4f43498535391f52b4aaa37c153b3149170d"
+  },
+  "artifact_sha256": {
+    "tests/v052/final-doc-build.json": "271ada4cfd3b4c01ebce861ace6056319a516318f6f1045becdbea7b548d6dc9",
+    "tests/v052/integrity-results.json": "38445dadbb87172e26bbb7eb46bd69838e7ed96224c7ea3f2c6e0b7f59a7d4fc",
+    "tests/v052/legacy-cross-platform-results.json": "81b85c4008c7d9ba417dacca913639aded25290d751a9e9cff81bbc1a6fda1f1",
+    "tests/v052/preview-reference.json": "9ac14e6649b34f6a574f95750e1829d166faa36284bd3b1fc3d9e2e85af84dc8",
+    "tests/v052/preview-readiness.json": "1c172fe2e5a8d42239bc8ed8e2ced6383ce35b4c284d6932a456e9ff72c49028",
+    "tests/v052/cross-platform-results.json": "f1c56621a1b60524f6c73984480147c3b90b8365d06437feaaf1e5c541fdb38d",
+    "tests/v052/browser-results.json": "7dfa9ea6c616c9bac70df41b8450f662f623e1a4c20125c0b4bc212e9a26669c",
+    "tests/v052/visual-results.json": "fe1cd112744118b6d85d0d33cbc78dc249cd42679e47183f3bdd75575c10babc"
+  },
+  "distribution_sha256": {
+    "wheel": "a3f206ae7269591587168619a67aa3a42d07de122b8bf2703a46ce43fdc52211",
+    "sdist": "e5c30b2ee27188c2bad2909abff498246b820defbe777739be942f6b0ba92138"
+  },
+  "protected_resources_touched_by_reviewer": false
+}
