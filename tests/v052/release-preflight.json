@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "baseline_commit": "61ee2cda94f84c80856bc8f6bc45153e12d2f323",
+  "accepted_technical_ac": 35,
+  "owner_ui_acceptance_claimed": false,
+  "targeted_backend": 120,
+  "frontend": 65,
+  "runtime_delta": "version metadata only",
+  "python_changed": [
+    "dataflow_manager/main.py"
+  ],
+  "protected_resources_touched": false,
+  "push_or_publication": false
+}

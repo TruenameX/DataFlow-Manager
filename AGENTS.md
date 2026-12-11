@@ -1,3 +1,9 @@
+# Текущая авторизация v0.5.3 — MPP & Analytical Connectors
+
+Владелец 11.12.2026 разрешил local release commit/annotated tag v0.5.2 и автономные A01–A09: исключительно Greenplum, Teradata, Vertica, StarRocks; необходимые зависимости, собственные изолированные стенды, real synthetic ETL, frontend/backend, исправления и independent review; независимые работы параллельно. Это распоряжение заменяет исторический запрет v0.5.3/tagv0.5.2 ниже. Не приписывать владельцу пользовательские испытания без evidence. Новая ветка develop/v0.5.3 после localbaseline. Никаких push/publication/destructive Git/final tagv0.5.3 до оценки; v0.5.4 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/данные/credentials не изменять. IBM Db2/Redshift/Doris исключены из активной roadmap. Новые scope/40AC: docs/v0.5.3/SPECIFICATION.md и tests/v053/ACCEPTANCE.md; пока IMPLEMENTATION IN PROGRESS, без ложногоPASS. Исторические checkpoints ниже подчинены текущей авторизации.
+
+---
+
 # Доставка v0.5.2 в GitHub — авторизация владельца 10.12.2026
 
 Распоряжение «Внеси измнения в github» разрешает обычные commit/push текущей реализации в origin/develop/v0.5.2 и доставку существующего baseline tag v0.5.1. Это заменяет прежний запрет commit/push для этой доставки. Финальный tag v0.5.2, GitHub Release, публичное развёртывание и destructive Git не разрешены. Технические35AC PASS не являются пользовательской UI-приёмкой. Защищённые ресурсы не менять; v0.5.3 не начинать.
