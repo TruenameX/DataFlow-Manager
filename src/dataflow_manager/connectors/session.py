@@ -29,4 +29,16 @@ def open_connector(source,payload):
     if ident=='mssql':
         from .mssql import SQLServerConnector
         return SQLServerConnector(config,auth,**kwargs)
+    if ident=='greenplum':
+        from .greenplum import GreenplumConnector
+        return GreenplumConnector(config,auth,**kwargs)
+    if ident=='teradata':
+        from .teradata import TeradataConnector
+        return TeradataConnector(config,auth,**kwargs)
+    if ident=='vertica':
+        from .vertica import VerticaConnector
+        return VerticaConnector(config,auth,**kwargs)
+    if ident=='starrocks':
+        from .starrocks import StarRocksConnector
+        return StarRocksConnector(config,auth,**kwargs)
     raise ConnectorError('unsupported_operation')

@@ -24,6 +24,16 @@ def _type(value):
 def sql_preview(definition,validation,*,mapping_casts=True,local_types=False):
     graph=parse_definition(definition);result={'format_version':1,'fragments':[],'logical_operations':[],'limitations':['Read-only preview; never executed.','Cross-connection operations remain logical; no FDW or dblink.','Ordering is explicit only in a terminal Sort preview.'],'executed':False}
     if not validation['structural_valid']:result['limitations'].append('Invalid definition has no compiled preview.');return result
+    source_nodes=[n for n in graph['nodes'] if n['type']=='Source']
+    if not local_types and source_nodes and all(n['config']['binding'].get('connector_id')=='greenplum' for n in source_nodes):
+        from dataflow_manager.connectors.greenplum_pushdown import compile_fragment
+        from dataflow_manager.connectors.sdk import ConnectorError
+        by_id={n['id']:n for n in graph['nodes']}
+        for ident in validation['order']:
+            if by_id[ident]['type']=='Target':continue
+            try:result['fragments'].append(compile_fragment(graph,validation,ident,mapping_casts=mapping_casts))
+            except ConnectorError:result['logical_operations'].append({'node_id':ident,'type':by_id[ident]['type'],'reason':'Outside verified Greenplum exact scalar/C-collation profile; local runtime or rejection required.'})
+        return result
     nodes={n['id']:n for n in graph['nodes']};schemas=validation['schemas'];compiled={};sources={};params={};ancestors={};preview_bytes=0
     for ident in validation['order']:
         node=nodes[ident];kind=node['type'];cfg=node['config'];edges=sorted((e for e in graph['edges'] if e['target']==ident),key=lambda e:e['target_port']);parents={e['target_port']:e['source'] for e in edges};counter=[0];localparams={}
@@ -75,7 +85,7 @@ def sql_preview(definition,validation,*,mapping_casts=True,local_types=False):
                         # Only this proven projection is compiled. Downstream
                         # transforms remain local; no PG SQL is transplanted.
                         continue
-                    if b['connector_id'] in {'oracle','mssql','mysql','mariadb'} and 1<=len(attrs)<=128:
+                    if b['connector_id'] in {'oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'} and 1<=len(attrs)<=128:
                         from dataflow_manager.connectors.dialects import projection
                         query=projection(b,tuple(a['name'] for a in attrs))
                         result['fragments'].append({'node_id':ident,'source_ids':sorted(sourceids),'sql':query,'parameters':{},'dialect':b['connector_id']})

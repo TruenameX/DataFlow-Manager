@@ -1,0 +1,125 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {
+    "cross_source_pg14_pg18": {
+      "status": "PASS",
+      "component_types": 13,
+      "expected_rows": 2,
+      "exact_result_verified": true
+    },
+    "pg14_pushdown": {
+      "status": "PASS",
+      "component_types": 13,
+      "expected_rows": 2,
+      "exact_result_verified": true
+    },
+    "pg18_pushdown": {
+      "status": "PASS",
+      "component_types": 13,
+      "expected_rows": 2,
+      "exact_result_verified": true
+    }
+  },
+  "source_ids": [
+    "e4a55599-e2df-450a-9ee1-4d2d0c28d3d0",
+    "53b476a4-a3da-4d3d-9c21-0002db38aa25",
+    "0a66cc14-cea9-4d82-972a-d123711db6cf",
+    "ebdde2ac-dda4-4726-bd47-ff0e47fa190d",
+    "23b45c72-b245-4344-b2c0-d416c40920a8"
+  ],
+  "pipeline_ids": [
+    "5860d4e2-83f1-42be-9b10-fd8fb857f653",
+    "87bb7187-6816-468d-a271-f236abf20a89",
+    "5c94824a-e950-4528-aa9f-389e10b2118a"
+  ],
+  "run_ids": [
+    "9b442b80-9ddd-49b9-905d-34748a54f321",
+    "1c354a74-4740-478d-8d8e-da21f6dd71c5",
+    "26cd3e96-8005-47b0-8023-dc19d83dade7"
+  ],
+  "fixtures": [
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_aae95b0dbda34f3e",
+      "role": "e05_role_aae95b0dbda34f3e",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_83defc4e69d04d2e",
+      "role": "e05_role_83defc4e69d04d2e",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_a03a3a0a9914447d",
+      "role": "e05_role_a03a3a0a9914447d",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_034852db9d09416f",
+      "role": "e05_role_034852db9d09416f",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_08415da2796d4055",
+      "role": "e05_role_08415da2796d4055",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "cross_source_pg14_pg18": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 2,
+      "rows_read": 8,
+      "rows_committed": 2,
+      "peak_batch_rows": 5,
+      "peak_batch_bytes": 78,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg14_pushdown": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 2,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 34,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "pg18_pushdown": {
+    "state": "SUCCEEDED",
+    "error_code": null,
+    "metrics": {
+      "batches": 1,
+      "rows_read": 2,
+      "rows_committed": 2,
+      "peak_batch_rows": 2,
+      "peak_batch_bytes": 34,
+      "rows_transferred": 2,
+      "rows_committed_unknown_targets": 0
+    }
+  },
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

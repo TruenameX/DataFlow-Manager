@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Real native-driver HTTPS/proxy security rejections against synthetic TLS/HTTP peers; NOT a Teradata DB integration test",
+  "server_profile": "NOT VERIFIED",
+  "driver": "teradatasql 20.0.0.76",
+  "client_architecture": "x86_64",
+  "os_version": "15.7.3",
+  "results": {
+    "untrusted_ca": {
+      "tls_established": true,
+      "http_upgrade": false,
+      "forbidden_connections": 0,
+      "tls_version": "TLSv1.3",
+      "application_bytes": 0,
+      "native_connection_rejected": true,
+      "pinned_broker_tunnels": 1,
+      "broker_denied_endpoints": 0,
+      "status": "PASS"
+    },
+    "hostname": {
+      "tls_established": true,
+      "http_upgrade": false,
+      "forbidden_connections": 0,
+      "tls_version": "TLSv1.3",
+      "application_bytes": 0,
+      "native_connection_rejected": true,
+      "pinned_broker_tunnels": 1,
+      "broker_denied_endpoints": 0,
+      "status": "PASS"
+    },
+    "redirect": {
+      "tls_established": true,
+      "http_upgrade": true,
+      "forbidden_connections": 0,
+      "tls_version": "TLSv1.3",
+      "application_bytes": 161,
+      "native_connection_rejected": true,
+      "pinned_broker_tunnels": 1,
+      "broker_denied_endpoints": 0,
+      "status": "PASS"
+    }
+  },
+  "synthetic_only": true,
+  "user_records_saved": false,
+  "protected_resources_touched": false
+}

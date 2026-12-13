@@ -67,3 +67,5 @@ tests/v051/.private/
 
 # v0.5.2 owned relational stands, secrets and raw diagnostics
 tests/v052/.private/
+
+tests/v053/.private/

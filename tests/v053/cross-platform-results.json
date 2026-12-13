@@ -1,0 +1,368 @@
+{
+  "results": {
+    "greenplum_to_postgresql": {
+      "status": "PASS",
+      "run_id": "9352ce91-2cd1-41ed-a656-759e712688c7",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 3.5621,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {}
+        }
+      ],
+      "stage_kinds": [
+        "greenplum_pushdown"
+      ]
+    },
+    "greenplum_engine_filter_pushdown_to_postgresql": {
+      "status": "PASS",
+      "run_id": "4b524fdb-e198-4b17-a708-9549b20c3073",
+      "exact_destination_values": true,
+      "rows": 2,
+      "duration_seconds": 3.9482,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 2,
+          "rows_committed": 2,
+          "effects": {}
+        }
+      ],
+      "stage_kinds": [
+        "greenplum_pushdown"
+      ]
+    },
+    "postgresql_to_greenplum": {
+      "status": "PASS",
+      "run_id": "9819d832-aab9-480a-a280-219fa75c2da1",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 5.069,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "postgres_extract",
+        "duckdb"
+      ]
+    },
+    "postgresql_to_greenplum_upsert": {
+      "status": "PASS",
+      "run_id": "93f4fa9a-e933-4196-974b-2a0b389368c9",
+      "exact_destination_values": true,
+      "rows": 4,
+      "duration_seconds": 6.6036,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 4,
+          "rows_committed": 4,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 4,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "postgres_extract",
+        "duckdb"
+      ]
+    },
+    "vertica_to_postgresql": {
+      "status": "PASS",
+      "run_id": "1e69e2f8-12aa-4296-b48b-cc305dd39102",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 6.2161,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {}
+        }
+      ],
+      "stage_kinds": [
+        "connector_extract",
+        "duckdb"
+      ]
+    },
+    "postgresql_to_vertica": {
+      "status": "PASS",
+      "run_id": "a384dabc-7cf3-4822-90a1-f6ba07cc5865",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 6.8638,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "postgres_extract",
+        "duckdb"
+      ]
+    },
+    "postgresql_to_vertica_upsert": {
+      "status": "PASS",
+      "run_id": "3160d5c9-e7f4-4a77-b53d-136a0e2b7950",
+      "exact_destination_values": true,
+      "rows": 4,
+      "duration_seconds": 7.2669,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 4,
+          "rows_committed": 4,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 4,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "postgres_extract",
+        "duckdb"
+      ]
+    },
+    "greenplum_to_vertica": {
+      "status": "PASS",
+      "run_id": "c83b4af5-5ddc-463c-a8fb-bbdcaea68994",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 8.2347,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "greenplum_pushdown"
+      ]
+    },
+    "minio_parquet_to_vertica": {
+      "status": "PASS",
+      "run_id": "1e86e097-4c6b-4cff-991f-bcde83a6c601",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 7.4792,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "connector_extract",
+        "duckdb"
+      ]
+    },
+    "greenplum_to_minio_parquet": {
+      "status": "PASS",
+      "run_id": "f4543ed1-87e9-42f3-819f-b73f8f36c5f0",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 5.2243,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "PUBLISHED",
+          "rows_transferred": 3,
+          "rows_committed": null,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "manifest_publication",
+            "created_objects": [
+              "runs/ba56c133638d42169477490905e37b78/output/f4543ed1-87e9-42f3-819f-b73f8f36c5f0/target/_conditional_probe",
+              "runs/ba56c133638d42169477490905e37b78/output/f4543ed1-87e9-42f3-819f-b73f8f36c5f0/target/part-00000.parquet",
+              "runs/ba56c133638d42169477490905e37b78/output/f4543ed1-87e9-42f3-819f-b73f8f36c5f0/target/part-00001.parquet",
+              "runs/ba56c133638d42169477490905e37b78/output/f4543ed1-87e9-42f3-819f-b73f8f36c5f0/target/_manifest.json"
+            ],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": [
+              "runs/ba56c133638d42169477490905e37b78/output/f4543ed1-87e9-42f3-819f-b73f8f36c5f0/target/part-00000.parquet",
+              "runs/ba56c133638d42169477490905e37b78/output/f4543ed1-87e9-42f3-819f-b73f8f36c5f0/target/part-00001.parquet"
+            ]
+          }
+        }
+      ],
+      "stage_kinds": [
+        "greenplum_pushdown"
+      ]
+    },
+    "oracle_to_greenplum": {
+      "status": "PASS",
+      "run_id": "f67b914a-9469-49db-8b90-cf7ff54f2394",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 4.4066,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "transactional_commit",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "connector_extract",
+        "duckdb"
+      ]
+    },
+    "vertica_postgresql_aggregate_to_clickhouse": {
+      "status": "PASS",
+      "run_id": "43fe6b62-ff51-485e-860e-876503581d37",
+      "exact_destination_values": true,
+      "rows": 3,
+      "duration_seconds": 5.6477,
+      "batch_rows": 2,
+      "target_outcomes": [
+        {
+          "node_id": "target",
+          "state": "ACKNOWLEDGED",
+          "rows_transferred": 3,
+          "rows_committed": null,
+          "effects": {
+            "partial": false,
+            "unknown": false,
+            "strategy": "batch_acknowledgement",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": null,
+            "published_objects": []
+          }
+        }
+      ],
+      "stage_kinds": [
+        "connector_extract",
+        "postgres_extract",
+        "duckdb",
+        "duckdb",
+        "duckdb"
+      ]
+    }
+  },
+  "status": "PARTIAL_VERIFIED",
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "record_rows_persisted_in_evidence": false,
+  "active_profile": "aggregate",
+  "servers": {
+    "greenplum": {
+      "version": "7.1.0",
+      "run_id": "c892c3156d944c35b0eb8b0847680871"
+    },
+    "vertica": {
+      "version": "25.4.0-0",
+      "run_id": "8c1f8570a1ed4d3caced2a9250a868f0"
+    }
+  },
+  "profile_cleanup": {
+    "gp": "PASS",
+    "vertica": "PASS",
+    "bridge": "PASS",
+    "storage": "PASS",
+    "aggregate": "PASS",
+    "oracle": "PASS"
+  },
+  "aggregate_scope": "MIN and COUNT by decimal ID, projected numeric fields. SUM to constrained decimal and unrestricted text rejected by runtime."
+}

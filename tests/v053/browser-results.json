@@ -1,0 +1,54 @@
+{
+  "profiles": {
+    "starrocks": {
+      "stats": {
+        "startTime": "2026-12-11T07:36:58.026Z",
+        "duration": 20016.319,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "installed_wheel_runtime": true,
+      "synthetic_only": true,
+      "protected_resources_touched": false,
+      "exact_target_values_verified": [
+        "starrocks"
+      ]
+    },
+    "gp": {
+      "stats": {
+        "startTime": "2026-12-12T16:34:41.069Z",
+        "duration": 23106.381,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "installed_wheel_runtime": true,
+      "synthetic_only": true,
+      "protected_resources_touched": false,
+      "exact_target_values_verified": [
+        "greenplum"
+      ]
+    },
+    "vertica": {
+      "stats": {
+        "startTime": "2026-12-12T16:35:37.030Z",
+        "duration": 24531.292,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "installed_wheel_runtime": true,
+      "synthetic_only": true,
+      "protected_resources_touched": false,
+      "exact_target_values_verified": [
+        "vertica"
+      ]
+    }
+  },
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

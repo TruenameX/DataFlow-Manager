@@ -1,0 +1,62 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {},
+  "source_ids": [
+    "feba6519-beee-4354-b155-7da07f676fdf",
+    "47a3ac46-acdd-4047-b4c2-23a431dc268c",
+    "5ce0a0ab-7a6b-42e0-8ff0-123dcdf17fc9",
+    "c07b5e47-ee56-429d-8790-6020c6a677b8",
+    "5468cb07-7da4-401a-844d-7cb761883f15",
+    "c1960b3b-2d93-47f0-9016-7df3e822640b"
+  ],
+  "pipeline_ids": [
+    "8d8c3c6f-8bd9-48e5-b94a-81c66cee2f8f",
+    "61c22cac-2a63-426d-be6b-64622d772bbb",
+    "11979bd6-ef11-41ff-bdb5-f86fbb775558",
+    "c7b8c9ac-f0fd-4c78-875d-f148c9685a53"
+  ],
+  "run_ids": [
+    "1e69e2f8-12aa-4296-b48b-cc305dd39102",
+    "a384dabc-7cf3-4822-90a1-f6ba07cc5865",
+    "3160d5c9-e7f4-4a77-b53d-136a0e2b7950",
+    "17f0a612-fe09-4a54-9fcc-29cffa867b33"
+  ],
+  "fixtures": [
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_5d28038dee1a498e",
+      "role": "e05_role_5d28038dee1a498e",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_d5aec778a6694ab2",
+      "role": "e05_role_d5aec778a6694ab2",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_6bf6f91979de469b",
+      "role": "e05_role_6bf6f91979de469b",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_a6fb3351a76a497b",
+      "role": "e05_role_a6fb3351a76a497b",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

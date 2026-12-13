@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "run_id": "dfd6dfd9fc5f46ec83f2ae9eaa84473c",
+  "checks": {
+    "native_sql_tls_restricted_user": "PASS",
+    "sql_untrusted_fixture_certificate_rejected": "PASS",
+    "sql_hostname_mismatch_rejected": "PASS",
+    "native_be_health_through_fixed_https_ingress": "PASS",
+    "https_untrusted_fixture_certificate_rejected": "PASS",
+    "https_hostname_mismatch_rejected": "PASS"
+  },
+  "server_version": "4.0.18-bebaa45",
+  "sql_tls": "TLSv1.3",
+  "scope": "Read-only native SQL/TLS/HTTPS ingress readiness only; not connector ETL, bulk or publication acceptance"
+}

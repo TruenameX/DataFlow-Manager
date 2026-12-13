@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "command": ".venv/bin/pytest tests/v053/vertica_contracts_test.py -q",
+  "passed": 23,
+  "duration_seconds": 0.27,
+  "scope": "Pure native type, identifier, exact value, bounded wire and failover/GSS guards; native database evidence is separate."
+}

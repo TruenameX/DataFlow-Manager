@@ -1,0 +1,73 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {},
+  "source_ids": [
+    "8f0d491e-6104-4e3a-af7e-bec57c5e8c4a",
+    "7ca0de29-4924-4dfe-bfb1-b73cb6eaa300",
+    "a4cc73e4-c535-4ea5-b730-baef7dfabc1a",
+    "dab28690-a08f-4ecd-803e-b45038161126",
+    "db817625-5003-439c-8453-052735bbba3b",
+    "d09caac1-bf2b-4fc4-9692-fd891ecf2f56",
+    "5ff9188f-99df-4530-8d2e-1bd8ffdea454"
+  ],
+  "pipeline_ids": [
+    "1e0de10a-76d1-4632-94a5-9a39a7b26c45",
+    "2ea0f3a7-d707-4922-b582-19b3b47f27f5",
+    "d60d3951-fa14-4193-a877-f916ede3a410",
+    "001918dc-f1b0-4deb-be23-094c69b04d04",
+    "4df0b85e-5c51-4d96-a03f-4bf176a39dd7"
+  ],
+  "run_ids": [
+    "9352ce91-2cd1-41ed-a656-759e712688c7",
+    "4b524fdb-e198-4b17-a708-9549b20c3073",
+    "9819d832-aab9-480a-a280-219fa75c2da1",
+    "93f4fa9a-e933-4196-974b-2a0b389368c9",
+    "5954758b-6c76-4416-890f-724e18431602"
+  ],
+  "fixtures": [
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_e802787421d0436e",
+      "role": "e05_role_e802787421d0436e",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_45849ea5e1094884",
+      "role": "e05_role_45849ea5e1094884",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_05d1791236604d34",
+      "role": "e05_role_05d1791236604d34",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_189d0fc2ac9e45ce",
+      "role": "e05_role_189d0fc2ac9e45ce",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_7af20136d2e84f24",
+      "role": "e05_role_7af20136d2e84f24",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

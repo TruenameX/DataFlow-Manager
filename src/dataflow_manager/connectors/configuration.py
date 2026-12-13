@@ -139,8 +139,37 @@ class OracleConfig(Configuration):
         return value
 
 
+class GreenplumConfig(RelationalConfig):
+    port: int = Field(default=5432,ge=1,le=65535)
+    schema_name: str = Field(default='public',min_length=1,max_length=128)
+    @field_validator('schema_name')
+    @classmethod
+    def schema_value(cls,value):return cls.database_name(value)
+
+
+class VerticaConfig(GreenplumConfig):
+    port: int = Field(default=5433,ge=1,le=65535)
+
+
+class TeradataConfig(RelationalConfig):
+    port: int = Field(default=443,ge=1,le=65535)
+
+
+class StarRocksConfig(RelationalConfig):
+    port: int = Field(default=9030,ge=1,le=65535)
+    load_host: str
+    load_port: int = Field(default=8443,ge=1,le=65535)
+    catalog: Literal['default_catalog'] = 'default_catalog'
+    @field_validator('load_host')
+    @classmethod
+    def load_host_value(cls,value):return cls.host_name(value)
+
+
+ANALYTICAL_IDS=frozenset({'greenplum','teradata','vertica','starrocks'})
+TRANSACTIONAL_IDS=frozenset({'oracle','mssql','mysql','mariadb','greenplum','teradata','vertica'})
 RELATIONAL_IDS=frozenset({'oracle','mssql','mysql','mariadb'})
 CONFIGURATIONS = {("postgresql", 1): PostgreSQLConfig, ("clickhouse", 1): ClickHouseConfig, ("s3", 1): S3Config,
-    ('oracle',1):OracleConfig,('mssql',1):SQLServerConfig,('mysql',1):MySQLConfig,('mariadb',1):MariaDBConfig}
+    ('oracle',1):OracleConfig,('mssql',1):SQLServerConfig,('mysql',1):MySQLConfig,('mariadb',1):MariaDBConfig,
+    ('greenplum',1):GreenplumConfig,('teradata',1):TeradataConfig,('vertica',1):VerticaConfig,('starrocks',1):StarRocksConfig}
 AUTHENTICATION = {"postgresql": PasswordAuth, "clickhouse": PasswordAuth, "s3": S3Auth,
-    **{ident:PasswordAuth for ident in RELATIONAL_IDS}}
+    **{ident:PasswordAuth for ident in RELATIONAL_IDS|ANALYTICAL_IDS}}

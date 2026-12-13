@@ -17,7 +17,7 @@ def timestamp(value):
 
 def excerpt(source_id, revision, snapshot_id, index, obj):
     """Allowlist only structure. Never include SQL, comments, or credentials."""
-    if obj.get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):
+    if obj.get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
         from dataflow_manager.connectors.metadata import binding
         return binding(source_id,revision,snapshot_id,index,obj)
     columns = [{'id': f"c{c['ordinal']}", 'name': c['name'], 'data_type': c['data_type'],
@@ -45,7 +45,7 @@ def excerpt(source_id, revision, snapshot_id, index, obj):
 
 def structural(binding):
     if binding.get('format_version')==2:
-        return {k:binding.get(k) for k in ('connector_id','dataset_id','path','kind','columns','structure_digest','format')}
+        return {k:binding.get(k) for k in ('connector_id','dataset_id','path','kind','columns','structure_digest','format','storage_model','native_engine')}
     return {k: binding.get(k) for k in ('schema','name','kind','columns','unique_keys','has_checks','constraints_fingerprint')}
 
 

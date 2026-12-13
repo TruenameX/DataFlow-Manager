@@ -1,0 +1,37 @@
+{
+  "packages": {
+    "psycopg": {
+      "version": "3.3.8",
+      "license_expression": "LGPL-3.0-only",
+      "license_classifiers": []
+    },
+    "vertica-python": {
+      "version": "1.4.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ]
+    },
+    "PyMySQL": {
+      "version": "1.2.0",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    "teradatasql": {
+      "version": "20.0.0.76",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ]
+    },
+    "pycryptodome": {
+      "version": "4.7.0",
+      "license_expression": "BSD-2-Clause AND Unlicense AND MIT",
+      "license_classifiers": []
+    }
+  },
+  "proprietary_driver_vendored": false,
+  "server_images_redistributed": false,
+  "paid_license_acquired": false,
+  "scope": "Installed distribution metadata plus native server profile license evidence; not legal advice."
+}

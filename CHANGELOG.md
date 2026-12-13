@@ -1,3 +1,9 @@
+# [Unreleased 0.5.3.dev0] — MPP & Analytical Connectors
+
+Обратно совместимые analytical capabilities/native metadata/load effects, migration0009, отдельные Greenplum/Vertica/StarRocks adapters и NOT VERIFIED Teradata candidate. Bounded COPY/Stream Load, exact-type guards, native publication/IN_DOUBT, adaptive Console и managed synthetic profiles. Реальные испытания и ограничения фиксируются tests/v053; полный40AC PASS не заявлен. Локальный baselinev052 сохранён, публикация/finalv053tag не выполнялись.
+
+---
+
 # [Unreleased 0.5.2.dev0] — Relational Connectors
 
 Добавлены Oracle ThinTCPS, SQLServerTDS/TLS, MySQL иMariaDBInnoDB adapters, strict optionaldriver groups, native type mappings и transaction strategies. SDK/planner/metadata расширены обратно совместимо; migration0008 сохраняет исторические rows/versions. Console поддерживает nativehierarchies, offlineinspector/compare/export иадаптивныеформы. Реальные16crossflows/4Upserts, regression/installedBrowser/security/build/evidence — tests/v052/REPORT.md. IBM Db2 исключён из действующейroadmap. Baselinev051 локальнозафиксирован; finalv052tag/push/publication не выполнялись.

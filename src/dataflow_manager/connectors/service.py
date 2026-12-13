@@ -79,6 +79,7 @@ class ConnectionService(SourceService):
         ident=values['connector_id'];version=values['connector_config_version']
         descriptor=registry.get(ident)
         if not descriptor.driver_available:raise ConnectorError('driver_unavailable')
+        if descriptor.connector_id in {'greenplum','teradata','vertica','starrocks'} and descriptor.status!='available':raise ConnectorError('unsupported_operation')
         try:
             config=CONFIGURATIONS[ident,version].model_validate_json(json.dumps(values['configuration']))
             auth=AUTHENTICATION[ident].model_validate(values['credentials'])

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "server_version": "25.4.0-0",
+  "driver": "vertica-python1.4.0",
+  "license": "Community Edition / Perpetual / 1TB /3nodes",
+  "checks": {
+    "tls_check_limited_user": "PASS",
+    "wrong_authentication_closed": "PASS",
+    "dns_once_pinned_numeric_transport_original_tls_identity": "PASS",
+    "actual_hostname_mismatch": "PASS",
+    "mixed_dns_rejected_before_credentials": "PASS",
+    "metadata_enabled_composite_keys_fk_checks_partition_segmentation_encoding_comments": "PASS",
+    "view_projection_not_logical_target": "PASS",
+    "copy_no_commit_has_no_implicit_publication": "PASS",
+    "copy_exact_decimal38_unicode_null_empty_binary_uuid_temporal": "PASS",
+    "bounded_native_batch_read_exact": "PASS",
+    "locked_merge_composite_upsert_exact": "PASS",
+    "duplicate_input_across_batches_full_rollback": "PASS",
+    "copy_native_constraint_failure_rolls_back_prior_batch": "PASS",
+    "application_target_default_deny": "PASS",
+    "unsupported_view_target_rejected": "PASS",
+    "cell_limit_before_data_transfer": "PASS",
+    "actual_commit_lost_ack_unknown_no_rollback_or_retry": "PASS",
+    "native_readonly_write_denied": "PASS",
+    "declared_disabled_unique_constraint_not_enforced_key": "PASS",
+    "native_tls_query_cancel_acknowledged_rollback": "PASS",
+    "native_blocked_copy_cancel_full_rollback": "PASS",
+    "concurrent_upsert_nowait_safe_failure_no_retry": "PASS",
+    "actual_schema_drift_observed": "PASS",
+    "actual_untrusted_certificate_authority_rejected": "PASS",
+    "ordinary_user_not_superuser_and_native_session_limits": "PASS"
+  },
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "fixture_objects": [
+    "parent_64d937591c6d",
+    "data_64d937591c6d",
+    "view_64d937591c6d",
+    "disabled_64d937591c6d"
+  ],
+  "record_rows_persisted_in_evidence": false,
+  "owned_fixture_cleanup": "PASS"
+}

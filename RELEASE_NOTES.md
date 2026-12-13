@@ -1,3 +1,9 @@
+# v0.5.3.dev0 — кандидат, не готов к финальному релизу
+
+Greenplum7.1.0, Vertica25.4.0-0 и StarRocks4.0.18-bebaa45 проходят реальные native и дальнейшие cross-platform/browser испытания. Teradata20.0.0.76 driver загружается, но реального сервера нет: профиль NOT VERIFIED, создание подключения отклоняется. Пять обязательных потоков с Teradata не могут считаться PASS. Приёмка и известные ограничения: tests/v053/ACCEPTANCE.md; установка/профили: docs/v0.5.3. Предыдущие релизы и evidence сохранены; owner UI acceptance не приписывается.
+
+---
+
 Локальная фиксация v0.5.2 разрешена владельцем 11.12.2026 по техническим evidence35/35. Пользовательская UI-приёмка не утверждается. Runtime release delta ограничен отображением версии; v0.5.3 начинается после release commit/tag. Push/publication не разрешены.
 
 # DataFlow Manager v0.5.2 — Relational Connectors

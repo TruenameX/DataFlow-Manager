@@ -34,6 +34,8 @@ export interface Binding {
   format_version?: number;
   connector_id?: string;
   dataset_id?: string;
+  storage_model?: string;
+  native_engine?: string;
   path?: string[][];
   name: string;
   kind: string;

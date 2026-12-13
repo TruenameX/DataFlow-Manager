@@ -43,6 +43,16 @@ class Capability(StrEnum):
     AGGREGATE_PUSHDOWN = "aggregate_pushdown"
     PARTITION_DISCOVERY = "partition_discovery"
     CANCELLATION = "cancellation"
+    BULK_READ = "bulk_read"
+    BULK_WRITE = "bulk_write"
+    DISTRIBUTION_METADATA = "distribution_metadata"
+    PARTITION_METADATA = "partition_metadata"
+    STORAGE_MODEL_METADATA = "storage_model_metadata"
+    ASYNCHRONOUS_LOAD = "asynchronous_load"
+    LOAD_STATUS = "load_status"
+    TRANSACTION_SUPPORT = "transaction_support"
+    PUBLICATION_CONFIRMATION = "publication_confirmation"
+    QUERY_CANCELLATION = "query_cancellation"
 
 
 @dataclass(frozen=True)
@@ -57,6 +67,9 @@ class Operation:
     write_granted: bool = False
     confirmed: bool = False
     conditional_create_verified: bool = False
+    storage_model: str | None = None
+    load_method: str | None = None
+    pushdown_profile: str | None = None
 
 
 @dataclass(frozen=True)
@@ -78,6 +91,7 @@ class PublicationStrategy(StrEnum):
     BATCH = "batch_acknowledgement"
     OBJECT = "object_publication"
     MANIFEST = "manifest_publication"
+    ASYNCHRONOUS = "asynchronous_load"
 
 
 @dataclass(frozen=True)
@@ -90,6 +104,31 @@ class WriteEffect:
     partial: bool = False
     unknown: bool = False
     cleanup_confirmed: bool | None = None
+    loads: tuple["NativeLoadRecord", ...] = ()
+
+
+@dataclass(frozen=True)
+class NativeLoadRecord:
+    """Closed counters/identities only: never response messages or data rows."""
+    label: str
+    operation_id: str | None
+    submitted_rows: int
+    accepted_rows: int | None
+    rejected_rows: int | None
+    load_status: str
+    publication_status: str
+
+    def __post_init__(self):
+        import re
+        if type(self.label) is not str or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}',self.label):raise ValueError('invalid label')
+        if self.operation_id is not None and (type(self.operation_id) is not str or not re.fullmatch(r'[0-9]{1,32}',self.operation_id)):raise ValueError('invalid operation')
+        for v in (self.submitted_rows,self.accepted_rows,self.rejected_rows):
+            if v is not None and (type(v) is not int or v<0):raise ValueError('invalid load count')
+        if self.submitted_rows is None:raise ValueError('submitted rows required')
+        counts=[v for v in (self.accepted_rows,self.rejected_rows) if v is not None]
+        if any(v>self.submitted_rows for v in counts) or sum(counts)>self.submitted_rows:raise ValueError('inconsistent counts')
+        if self.load_status not in {'SUBMITTED','ACCEPTED','FINISHED','REJECTED','CANCELLED','IN_DOUBT'}:raise ValueError('invalid load state')
+        if self.publication_status not in {'PUBLISHED','PENDING','UNKNOWN','NOT_PUBLISHED'}:raise ValueError('invalid publication')
 
 
 @dataclass(frozen=True)

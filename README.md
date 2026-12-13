@@ -1,4 +1,15 @@
-# DataFlow Manager — Relational Connectors v0.5.2
+# DataFlow Manager — MPP & Analytical Connectors v0.5.3
+
+Разработка в `develop/v0.5.3`, версия `0.5.3.dev0`. Локальный baseline v0.5.2 — `4aef22a`/annotated tag. Новые native профили: Greenplum7.1.0, Vertica25.4.0-0, StarRocks4.0.18-bebaa45. Teradata реализован как закрытый кандидат **NOT VERIFIED**: законно доступный тестовый сервер не получен, рабочие подключения заблокированы. Полный релиз v0.5.3 пока не готов; 40AC не объявляются PASS. Пользовательская UI-приёмка не подразумевается.
+
+[Scope/архитектура/SDK/security/bulk/metadata/publication/development guide](docs/v0.5.3/SPECIFICATION.md) · [capabilities11](docs/v0.5.3/CAPABILITIES.md) · [типы](docs/v0.5.3/TYPES.md) · [установка](docs/v0.5.3/INSTALLATION.md) · [запуск и preview](docs/v0.5.3/RUNBOOK.md) · [приёмка40AC](tests/v053/ACCEPTANCE.md) · [screenshots](tests/v053/index.html).
+
+Базовый PostgreSQL stack сохраняется. Optional extras: `greenplum`, `vertica`, `starrocks`, `teradata`, общий `analytical`; прежние `relational`, `clickhouse`, `s3` доступны отдельно. Только синтетические данные и trusted loopback; защищённый PG5432/volume/TASK004 не используются. Новые тяжёлые preview-профили запускаются последовательно на собственных аттестованных resources. Source create/import/offline metadata не запускают ETL. Запись — explicit Target grant, Prepare/Start/confirmation. Push/publication/final tagv0.5.3 не выполняются, v0.5.4 не начинается.
+
+---
+
+## Историческое описание v0.5.2 (состояние до текущего baseline)
+
 
 Один DataOps Console для PostgreSQL, ClickHouse, S3/MinIO, Oracle, Microsoft SQL Server, MySQL и MariaDB. R01–R09 реализуют native metadata, offline snapshots, типизированный ETL, Append/Upsert и фактические стратегии commit/publication. Ветка `develop/v0.5.2`, кандидат `0.5.2.dev0`; local baseline v0.5.1 — `1f35a6f`/annotatedtag. Финальный tagv0.5.2 ожидает пользовательской оценки; push/public deployment не выполняются.
 

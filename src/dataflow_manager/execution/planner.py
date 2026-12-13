@@ -26,9 +26,15 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
     parents={ident:{e['target_port']:e['source'] for e in graph['edges'] if e['target']==ident} for ident in node}
     mappings=sorted({parents[t['id']]['in'] for t in targets})
     universal=any(n['config'].get('binding',{}).get('format_version')==2 for n in graph['nodes'] if n['config'].get('binding'))
-    relational=any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb'} for n in graph['nodes'])
+    relational=any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'} for n in graph['nodes'])
     pg= not universal and len(sources)==1 and len(mappings)==1 and strategy!='local'
     if strategy=='postgres' and not pg:raise ExecutionError('unsupported_profile')
+    gp_fragment=None
+    if universal and strategy=='auto' and len(sources)==1 and len(mappings)==1 and all(n['config']['binding'].get('connector_id')=='greenplum' for n in graph['nodes'] if n['type']=='Source'):
+        from dataflow_manager.connectors.greenplum_pushdown import compile_fragment
+        from dataflow_manager.connectors.sdk import ConnectorError
+        try:gp_fragment=compile_fragment(graph,v,mappings[0],mapping_casts=False)
+        except ConnectorError:pass
     for ident in v['order']:
         n=node[ident]
         binding=n['config'].get('binding')
@@ -38,7 +44,7 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             descriptor=registry.get(binding['connector_id'])
             if not descriptor.driver_available:raise ExecutionError('unsupported_profile')
             if n['type']=='Source':
-                decision=descriptor.capability(Capability.BATCH_READ,Operation(dataset_kind=binding['kind'],format=binding.get('format')))
+                decision=descriptor.capability(Capability.BATCH_READ,Operation(dataset_kind=binding['kind'],format=binding.get('format'),engine=binding.get('native_engine'),storage_model=binding.get('storage_model')))
                 if not decision.supported:raise ExecutionError('unsupported_profile')
         if n['type']!='Target':check_node(n,{p:v['schemas'][sid] for p,sid in parents[ident].items()},v['schemas'][ident],local=not pg)
         if relational and n['type']=='Mapping':
@@ -55,10 +61,17 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
         target_values.append({'node_id':t['id'],'mapping_node':mapping,'binding':deepcopy(b),'mode':cfg['mode'],
             'conflict_keys':deepcopy(cfg.get('conflict_keys',[])),'update_columns':deepcopy(cfg.get('update_columns',[])),
             'fields':deepcopy(node[mapping]['config']['fields'])})
+        if b.get('connector_id') in {'greenplum','teradata','vertica','starrocks'}:
+            default='copy' if b['connector_id'] in {'greenplum','vertica'} and cfg['mode']=='append' else 'stream_load' if b['connector_id']=='starrocks' else 'batch'
+            method=cfg.get('load_method') or default
+            if method!=default:raise ExecutionError('unsupported_profile')
+            target_values[-1].update(load_method=method,batch_strategy={'rows':Limits.parse(limits).batch_rows,'bytes':Limits.parse(limits).batch_bytes})
+            if b['connector_id']=='starrocks' and (cfg['mode']=='append' and b.get('storage_model')!='DUP_KEYS' or cfg['mode']=='upsert' and b.get('storage_model')!='PRIMARY_KEYS'):raise ExecutionError('unsupported_profile')
+            if b['connector_id']=='starrocks' and cfg['mode']=='upsert' and set(cfg['update_columns'])!={c['id'] for c in b['columns'] if not c.get('generated') and not c.get('identity')}-set(cfg['conflict_keys']):raise ExecutionError('unsupported_profile')
         if b.get('format_version')==2:
             if b['connector_id']=='clickhouse' and cfg['mode']!='append' or b['connector_id']=='s3' and cfg['mode']!='create':
                 raise ExecutionError('unsupported_profile')
-            target_values[-1]['publication_strategy']=('batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication' if b['connector_id']=='s3' else 'transactional_commit')
+            target_values[-1]['publication_strategy']=('batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication' if b['connector_id']=='s3' else 'asynchronous_load' if b['connector_id']=='starrocks' else 'transactional_commit')
         if cfg['mode']=='upsert':
             matches=sorted(k['name'] for k in b['unique_keys'] if k['validated'] and not k['deferrable'] and set(k['columns'])==set(cfg['conflict_keys']))
             if not matches:raise ExecutionError('unsupported_profile')
@@ -72,6 +85,12 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
         stages.append({'id':ident,'kind':'postgres_pushdown','nodes':owned,'dependencies':[],
             'source_id':sources[0],'output_schema':deepcopy(v['schemas'][ident]),'sql':fragment['sql'],
             'parameters':fragment['parameters'],'numeric_storage':'exact_decimal_text','metrics_scope':'physical stage rows returned; source scan counts unknown'})
+    elif gp_fragment is not None:
+        ident=mappings[0];owned=[i for i in v['order'] if node[i]['type']!='Target']
+        stages.append({'id':ident,'kind':'greenplum_pushdown','connector_id':'greenplum','nodes':owned,'dependencies':[],
+            'source_id':sources[0],'output_schema':deepcopy(v['schemas'][ident]),'sql':gp_fragment['sql'],
+            'parameters':gp_fragment['parameters'],'numeric_storage':'decimal','proof_profile':gp_fragment['proof_profile'],
+            'metrics_scope':'physical stage rows returned; remote scan and resource metrics unknown'})
     else:
         for ident in v['order']:
             n=node[ident]
@@ -88,14 +107,14 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             else:
                 stages.append({'id':ident,'kind':'duckdb','nodes':[ident],'dependencies':sorted(set(parents[ident].values())),
                     'output_schema':deepcopy(v['schemas'][ident]),'numeric_storage':'decimal','metrics_scope':'physical stage output rows'})
-    result={'format_version':2 if universal else 1,'runtime':'duckdb-2.0.1/connectors-v1' if universal else 'duckdb-2.0.1/pg14-18-v1','strategy':'postgres' if pg else 'local',
+    result={'format_version':2 if universal else 1,'runtime':'duckdb-2.0.1/connectors-v1' if universal else 'duckdb-2.0.1/pg14-18-v1','strategy':'postgres' if pg else 'greenplum' if gp_fragment is not None else 'local',
         'stages':stages,'targets':sorted(target_values,key=lambda t:t['node_id']),'limits':Limits.parse(limits).json(),
         'source_ids':sources,'schemas':deepcopy(v['schemas']),'validation':v,
         'checks':['actual_catalog_and_permissions','exact_mapping_before_coercion','write_grants_and_confirmations','per_target_transaction','no_automatic_retry'],
         'snapshot_scope':('per-connector read consistency; ClickHouse/S3 have no PG snapshot guarantee' if universal else 'repeatable-read per registered Source; no distributed snapshot'),
         'commit_scope':('per-connector transaction / batch acknowledgement / manifest publication; no global atomicity' if universal else 'one transaction per Target; independent outcomes; no distributed atomicity')}
 
-    if any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb'} for n in graph['nodes']):
+    if any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'} for n in graph['nodes']):
         result['unicode_projection']=all(n['type'] in {'Source','Select','Mapping','Target'} and all(f.get('expression',{}).get('kind','attribute')=='attribute' for f in n['config'].get('fields',[])) for n in graph['nodes'])
     return result
 

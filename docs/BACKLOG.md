@@ -1,3 +1,9 @@
+# Текущее развитие v0.5.3
+
+MPP & Analytical: только Greenplum/Teradata/Vertica/StarRocks, A01–A09. [Единая спецификация](v0.5.3/SPECIFICATION.md), [fixed40AC](../tests/v053/ACCEPTANCE.md). IBM Db2/Redshift/Doris исключены из активной roadmap. Статус IMPLEMENTATION IN PROGRESS; ниже исторические checkpoints.
+
+---
+
 # Текущее развитие v0.5.2
 
 Relational Connectors Oracle/SQL Server/MySQL/MariaDB, R01–R09: [единая спецификация](v0.5.2/SPECIFICATION.md), [fixed35AC](../tests/v052/ACCEPTANCE.md). IBM Db2 исключён из действующей дорожной карты. R01–R09 реализованы; технические результаты — tests/v052/REPORT.md,35AC — ACCEPTANCE.md. Ниже — исторические checkpoints.

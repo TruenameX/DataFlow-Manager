@@ -22,11 +22,58 @@ export function Inspector({
   const c = node.config;
   const binding = (c.binding ?? null) as Binding | null;
   const fields = (c.fields ?? []) as Field[];
+  const analytical = ["greenplum", "teradata", "vertica", "starrocks"].includes(
+    binding?.connector_id ?? "",
+  );
+  const nativeUnique = Boolean(
+    binding?.unique_keys.some((k) => k.validated && !k.deferrable),
+  );
+  const starRocksKey = Boolean(
+    binding?.unique_keys.some(
+      (k) =>
+        k.validated &&
+        !k.deferrable &&
+        k.columns.length > 0 &&
+        k.columns.every((id) => {
+          const column = binding.columns.find((c) => c.id === id);
+          return (
+            column &&
+            !column.nullable &&
+            ["smallint", "integer", "bigint"].includes(column.data_type)
+          );
+        }),
+    ),
+  );
+  const appendSupported =
+    binding?.connector_id !== "starrocks" ||
+    binding.storage_model === "DUP_KEYS";
+  const upsertSupported =
+    !["clickhouse", "s3"].includes(binding?.connector_id ?? "") &&
+    (!analytical || nativeUnique) &&
+    (binding?.connector_id !== "greenplum" ||
+      (binding.native_engine ?? binding.storage_model) === "heap") &&
+    (binding?.connector_id !== "starrocks" ||
+      (binding.storage_model === "PRIMARY_KEYS" && starRocksKey));
+  const loadMethod =
+    binding?.connector_id === "starrocks"
+      ? "stream_load"
+      : binding?.connector_id === "teradata" || c.mode === "upsert"
+        ? "batch"
+        : "copy";
+
   const [search, setSearch] = useState("");
   const [unmapped, setUnmapped] = useState(false);
   const [selected, setSelected] = useState<string>();
-  const config = (patch: Record<string, unknown>) =>
-    onChange({ ...node, config: { ...c, ...patch } });
+  const config = (patch: Record<string, unknown>) => {
+    const next = { ...c, ...patch };
+    if (
+      !["greenplum", "teradata", "vertica", "starrocks"].includes(
+        (next.binding as Binding | null)?.connector_id ?? "",
+      )
+    )
+      delete next.load_method;
+    onChange({ ...node, config: next });
+  };
   const update = (i: number, patch: Field) =>
     config({
       fields: fields.map((f, j) => (i === j ? { ...f, ...patch } : f)),
@@ -112,7 +159,14 @@ export function Inspector({
               binding: b,
               ...(node.type === "Source"
                 ? { columns: b.columns.map((a) => a.id) }
-                : {}),
+                : node.type === "Target"
+                  ? {
+                      mode: null,
+                      conflict_keys: [],
+                      update_columns: [],
+                      load_method: null,
+                    }
+                  : {}),
             })
           }
         />
@@ -162,17 +216,57 @@ export function Inspector({
             <select
               aria-label="Режим загрузки"
               value={String(c.mode ?? "")}
-              onChange={(e) => config({ mode: e.target.value || null })}
+              onChange={(e) =>
+                config(
+                  analytical
+                    ? { mode: e.target.value || null, load_method: null }
+                    : { mode: e.target.value || null },
+                )
+              }
             >
               <option value="">Выберите явно</option>
               {binding?.connector_id === "s3" ? (
                 <option value="create">Создать новые объекты</option>
-              ) : (
+              ) : appendSupported ? (
                 <option value="append">Append</option>
-              )}
-              {!["clickhouse", "s3"].includes(binding?.connector_id ?? "") && <option value="upsert">Upsert</option>}
+              ) : null}
+              {upsertSupported && <option value="upsert">Upsert</option>}
             </select>
           </label>
+          {analytical && (
+            <>
+              <label>
+                Механизм загрузки
+                <select
+                  aria-label="Механизм загрузки"
+                  value={String(c.load_method ?? loadMethod)}
+                  onChange={(e) => config({ load_method: e.target.value })}
+                >
+                  <option value={loadMethod}>
+                    {loadMethod === "copy"
+                      ? "COPY · native transaction"
+                      : loadMethod === "stream_load"
+                        ? "Stream Load · публикация каждой загрузки"
+                        : "Пакетная запись"}
+                  </option>
+                </select>
+              </label>
+              <p className="muted">
+                Размер пакета и лимит байтов задаются в ресурсном профиле
+                запуска. Состояние публикации и отклонённые строки отображаются
+                по ответу сервера.
+              </p>
+            </>
+          )}
+          {binding.connector_id === "starrocks" && (
+            <p className="muted">
+              Append доступен для Duplicate Key; Upsert — для Primary Key с
+              целочисленным ключом до 64 бит без NULL. Upsert заменяет всю
+              строку: требуется передать все записываемые столбцы и выбрать все
+              неключевые столбцы для обновления. Частичное обновление не
+              поддерживается.
+            </p>
+          )}
           {c.mode === "upsert" && (
             <>
               <h3>Атрибуты конфликта</h3>

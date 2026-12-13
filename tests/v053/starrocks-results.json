@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "server_version": "4.0.18-bebaa45",
+  "run_id": "dfd6dfd9fc5f46ec83f2ae9eaa84473c",
+  "synthetic_only": true,
+  "protected_resources_touched": false,
+  "checks": {
+    "native_wrong_password_safe_error": "PASS",
+    "native_connection_check_sql_tls_and_https": "PASS",
+    "native_four_table_models_metadata": "PASS",
+    "native_csv_append_exact_unicode_decimal_null_temporal": "PASS",
+    "native_bounded_typed_read": "PASS",
+    "native_csv_literal_null_sentinel_rejected": "PASS",
+    "native_strict_load_rejection_has_no_published_effect": "PASS",
+    "native_primary_full_row_composite_upsert": "PASS",
+    "native_model_operation_grant_and_duplicate_key_enforcement": "PASS",
+    "native_restricted_ddl_and_oversized_cell_denied": "PASS",
+    "native_inflight_query_cancellation": "PASS",
+    "native_lost_ack_no_retry_in_doubt": "PASS",
+    "native_lost_ack_no_retry_partial": "PASS",
+    "native_cancel_between_batches_preserves_published_effect": "PASS",
+    "native_schema_drift_before_load_no_effect": "PASS",
+    "native_10005_row_six_batch_exact_streaming_digest": "PASS"
+  },
+  "cleanup": {
+    "r053_f7d37e7b373e4b44_benchmark": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_drift": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_cancelled": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_partial": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_unknown": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_aggregate": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_unique": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_pk": "removed_own_fixture",
+    "r053_f7d37e7b373e4b44_dup": "removed_own_fixture"
+  },
+  "driver": {
+    "name": "PyMySQL",
+    "version": "1.2.0"
+  },
+  "benchmark": {
+    "rows": 10005,
+    "batches": 6,
+    "batch_rows_max": 2000,
+    "duration_seconds": 1.066,
+    "independent_expected_digest": "ab3262146fa28441b96c2afb74a76c1d69ad5cdcfba8a8ee1a483e4a5e92d82e",
+    "actual_digest": "ab3262146fa28441b96c2afb74a76c1d69ad5cdcfba8a8ee1a483e4a5e92d82e",
+    "memory_limit_gib": 4,
+    "cpu_limit": 2,
+    "measured_server_memory": "1.144GiB / 4GiB",
+    "measured_server_cpu": "3.89%",
+    "measured_client_peak_rss_bytes": 45727744,
+    "client_rss_platform": "darwin"
+  },
+  "scope": "Native 4.0.18 exact-value synthetic integration; lost ACK injected after real publication; cancellation between batches, not rollback of accepted loads"
+}

@@ -46,7 +46,7 @@ class DataType:
         if self.kind is TypeKind.FLOAT and self.bits not in (32, 64):
             raise ValueError("invalid floating width")
         if self.kind is TypeKind.DECIMAL and (type(self.precision) is not int or
-                not 1 <= self.precision <= 1000 or type(self.scale) is not int or not -1000 <= self.scale <= 1000):
+                not 1 <= self.precision <= 1024 or type(self.scale) is not int or not -1024 <= self.scale <= 1024):
             raise ValueError("invalid decimal")
         if self.length is not None and (type(self.length) is not int or self.length < 1):
             raise ValueError("invalid length")
@@ -135,7 +135,7 @@ class DatasetIdentity:
     kind: str
 
     def __post_init__(self):
-        if not self.path or self.kind not in {"table", "view", "materialized_view", "file", "object", "files", "partitioned_dataset"}:
+        if not self.path or self.kind not in {"table", "view", "materialized_view", "file", "object", "files", "partitioned_dataset", "partitioned_table"}:
             raise ValueError("invalid dataset identity")
         if any(not kind or not name or "\x00" in name for kind, name in self.path):
             raise ValueError("invalid dataset path")

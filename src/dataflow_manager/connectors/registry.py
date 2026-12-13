@@ -1,7 +1,7 @@
 """Explicit built-in registry; capabilities are evaluated per operation."""
 from dataclasses import dataclass
 from importlib.util import find_spec
-from .configuration import CONFIGURATIONS, AUTHENTICATION,RELATIONAL_IDS
+from .configuration import CONFIGURATIONS, AUTHENTICATION,RELATIONAL_IDS,ANALYTICAL_IDS
 from .sdk import Capability as C, CapabilityDecision, ConnectorError, Operation
 
 
@@ -39,6 +39,19 @@ class Descriptor:
         if not self.driver_available:
             return CapabilityDecision(False, "driver_unavailable")
         c, o, ident = capability, operation, self.connector_id
+        if ident in ANALYTICAL_IDS:
+            return self._analytical_capability(c,o)
+        # New contract fields must not fall through the historical PG catch-all.
+        if c is C.QUERY_CANCELLATION:return self.capability(C.CANCELLATION,o)
+        if c is C.TRANSACTION_SUPPORT:return self.capability(C.TRANSACTIONAL_WRITE,o)
+        if c is C.BULK_WRITE:
+            return CapabilityDecision(ident=='postgresql' and o.mode=='append' and self.capability(C.APPEND,o).supported,'native_copy_append_only')
+        if c is C.PUBLICATION_CONFIRMATION:
+            return self.capability(C.WRITE,o)
+        if c is C.STORAGE_MODEL_METADATA:
+            return CapabilityDecision(ident in {'clickhouse','mysql','mariadb','mssql'} and o.dataset_kind=='table','visible_native_catalog_only')
+        if c in {C.BULK_READ,C.DISTRIBUTION_METADATA,C.PARTITION_METADATA,C.ASYNCHRONOUS_LOAD,C.LOAD_STATUS}:
+            return CapabilityDecision(False,'not_in_verified_legacy_profile')
         if c is C.PARTITION_DISCOVERY:
             return CapabilityDecision(False,'typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata')
         write = {C.WRITE, C.APPEND, C.UPSERT, C.TRANSACTIONAL_WRITE, C.ROLLBACK, C.OBJECT_PUBLICATION}
@@ -107,7 +120,47 @@ class Descriptor:
         return CapabilityDecision(c in {C.READ, C.BATCH_READ, C.PARTITION_DISCOVERY}, "explicit_dataset_schema_required")
 
 
+    def _analytical_capability(self,c,o):
+        if self.status!='available' or not self.supported_versions:
+            return CapabilityDecision(False,'native_profile_not_verified')
+        if o.system_version is not None and o.system_version not in self.supported_versions:
+            return CapabilityDecision(False,'execution_version_not_verified')
+        if c in {C.CONNECTION_CHECK,C.METADATA_DISCOVERY,C.DATASET_DISCOVERY,C.CANCELLATION,C.QUERY_CANCELLATION}:
+            return CapabilityDecision(True,'bounded_verified_native_profile')
+        if c is C.SCHEMA_DISCOVERY:return CapabilityDecision(self.connector_id in {'greenplum','vertica'},'native_hierarchy')
+        if c is C.SQL_PREVIEW:return CapabilityDecision(True,'native_projection_only')
+        if o.dataset_kind not in {'table','view','materialized_view','partitioned_table'}:
+            return CapabilityDecision(False,'dataset_preflight_required')
+        if c in {C.DISTRIBUTION_METADATA,C.PARTITION_METADATA,C.STORAGE_MODEL_METADATA}:
+            return CapabilityDecision(o.dataset_kind in {'table','partitioned_table'},'visible_native_catalog_with_unknown_markers')
+        if c in {C.READ,C.BATCH_READ,C.PROJECTION_PUSHDOWN}:return CapabilityDecision(True,'bounded_native_reader')
+        if c in {C.FILTER_PUSHDOWN,C.JOIN_PUSHDOWN,C.AGGREGATE_PUSHDOWN}:
+            return CapabilityDecision(self.connector_id=='greenplum' and o.pushdown_profile=='gp7_exact_scalar_C_collation_v1','trusted_typed_AST_equivalence_proof_required')
+        if c is C.BULK_READ:return CapabilityDecision(False,'native_bulk_extract_not_verified; bounded batch reader available')
+        writes={C.WRITE,C.APPEND,C.UPSERT,C.BULK_WRITE,C.TRANSACTIONAL_WRITE,C.ROLLBACK,C.TRANSACTION_SUPPORT,C.PUBLICATION_CONFIRMATION,C.ASYNCHRONOUS_LOAD,C.LOAD_STATUS}
+        if c not in writes:return CapabilityDecision(False,'unsupported_operation')
+        if not(o.write_granted and o.confirmed and 'insert' in o.privileges and o.dataset_kind in {'table','partitioned_table'}):
+            return CapabilityDecision(False,'explicit_target_grant_confirmation_and_native_privilege_required')
+        if self.connector_id=='starrocks':
+            if o.engine!='OLAP' or o.storage_model not in {'DUP_KEYS','PRIMARY_KEYS'} or o.load_method not in {None,'stream_load'}:
+                return CapabilityDecision(False,'verified_olap_model_and_stream_load_required')
+            if c in {C.TRANSACTIONAL_WRITE,C.ROLLBACK,C.TRANSACTION_SUPPORT}:return CapabilityDecision(False,'stream_load_publication_not_pg_transaction')
+            if c is C.UPSERT:return CapabilityDecision(o.mode=='upsert' and o.storage_model=='PRIMARY_KEYS' and 'validated_unique_key' in o.privileges,'primary_key_table_only')
+            return CapabilityDecision(o.mode=='append' and o.storage_model=='DUP_KEYS' or o.mode=='upsert' and o.storage_model=='PRIMARY_KEYS','per_load_publication_independent_effects')
+        if c in {C.ASYNCHRONOUS_LOAD,C.LOAD_STATUS}:return CapabilityDecision(False,'synchronous_native_transaction')
+        if o.mode not in {'append','upsert'}:return CapabilityDecision(False,'explicit_mode_required')
+        if self.connector_id=='greenplum' and o.engine not in {'heap','ao_row','ao_column'}:return CapabilityDecision(False,'storage_not_verified')
+        if c is C.UPSERT:
+            return CapabilityDecision('validated_unique_key' in o.privileges and (self.connector_id!='greenplum' or o.engine=='heap'),'validated_nonnullable_native_unique_key_required')
+        if c is C.BULK_WRITE:return CapabilityDecision(self.connector_id in {'greenplum','vertica'} and o.mode=='append' and o.load_method in {None,'copy'},'native_copy_append_only; upsert_uses_parameter_batches')
+        return CapabilityDecision(True,'native_transaction_and_catalog_revalidation_required')
+
+
 BUILTINS = (
+    Descriptor('greenplum','Greenplum','mpp',('psycopg',),('password',),('7.1.0',),('Verified native Greenplum 7.1.0: COPY Append; heap-only validated-key Upsert. No PostgreSQL substitution.',),status='available'),
+    Descriptor('teradata','Teradata','mpp',('teradatasql',),('password',),(),('Native profile NOT VERIFIED; official Express distribution requires authenticated download. No FastLoad or implicit retry.',),status='not_verified'),
+    Descriptor('vertica','Vertica','analytical',('vertica_python',),('password',),('25.4.0-0',),('Verified Vertica 25.4.0-0: COPY NO COMMIT; bounded native MERGE. Projections are physical metadata.',),status='available'),
+    Descriptor('starrocks','StarRocks','analytical',('pymysql',),('password',),('4.0.18-bebaa45',),('Verified native SQL TLS / bounded HTTPS Stream Load; DUP_KEYS Append, integer PRIMARY_KEYS full-row Upsert; CSV control characters and literal NULL marker rejected. No rollback or automatic redirect.',),status='available'),
     Descriptor("postgresql", "PostgreSQL", "relational", ("psycopg",), ("password",), ("14.17", "18.6"),
         ("Existing physical profile v1; one transaction per Target.",), status="available"),
     Descriptor("clickhouse", "ClickHouse", "analytical", ("clickhouse_connect",), ("password",), ('25.8.33.6',),

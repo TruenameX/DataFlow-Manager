@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "run_id": "dfd6dfd9fc5f46ec83f2ae9eaa84473c",
+  "container_id": "4a6ccb0dd704fe3b3fc1134f2dbb49a2a74e4accdc01b9abf149a79b5e1166bf",
+  "memory_limit_bytes": 4294967296,
+  "cpus": 2,
+  "pid_limit": 512,
+  "actual_memory_observation": "960.3MiB / 4GiB",
+  "loopback_only_sqltls_and_https_ports": true,
+  "known_fixture_secrets_checked": 3,
+  "known_secret_matches": 0,
+  "native_log_files_checked": 18,
+  "known_secrets_absent_from_arguments_and_docker_environment": true,
+  "native_logs_scope": "Current own native FE/BE/supervisor logs only; private credential/config/TLS files intentionally not public.",
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

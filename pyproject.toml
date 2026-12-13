@@ -1,6 +1,6 @@
 [project]
 name = "dataflow-manager"
-version = "0.5.2"
+version = "0.5.3.dev0"
 description = "Trusted local DataOps Console for PostgreSQL metadata, ETL design and bounded execution"
 readme = "README.md"
 authors = [
@@ -34,6 +34,12 @@ mssql = ["python-tds==1.17.1", "pyOpenSSL==26.5.1"]
 mysql = ["PyMySQL[rsa]==1.2.0"]
 mariadb = ["PyMySQL[rsa]==1.2.0"]
 relational = ["oracledb==26.2.0", "certifi>=2026.1", "python-tds==1.17.1", "pyOpenSSL==26.5.1", "PyMySQL[rsa]==1.2.0"]
+
+greenplum = ["psycopg[binary]==3.3.8"]
+teradata = ["teradatasql==20.0.0.76"]
+vertica = ["vertica-python==1.4.0"]
+starrocks = ["PyMySQL[rsa]==1.2.0"]
+analytical = ["psycopg[binary]==3.3.8", "teradatasql==20.0.0.76", "vertica-python==1.4.0", "PyMySQL[rsa]==1.2.0"]
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

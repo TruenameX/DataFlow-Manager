@@ -1,3 +1,29 @@
+# v0.5.3 · 12 декабря 2026 · релиз заблокирован
+
+Ветка develop/v0.5.3, локальный baseline 4aef22a и аннотированный v0.5.2. Без push и финального тега. [Отчёт](tests/v053/REPORT.md) и [40 критериев](tests/v053/ACCEPTANCE.md) фиксируют 32 PASS, 4 PARTIAL, 4 NOT VERIFIED. Backend 1362 и две последующие адресные проверки, frontend 80, integration 22, Browser 9, просмотрено 96 снимков. Независимый review APPROVE в проверенной области. Временный ключ управления Vertica, попавший в диагностический вывод, заменён вместе с CA. Прежняя цепочка отклонена.
+
+Реально проверены Greenplum, Vertica, StarRocks, регрессия семи прежних коннекторов и 11 из 16 потоков. Для AC07–10 и оставшихся пяти потоков нужен разрешённый локальный Teradata. Не открывать профиль до native испытаний. Не начинать v0.5.4. Пользовательская оценка не подтверждена.
+
+[Preview](tests/v053/preview-reference.json) запущен с профилем bridge и двумя готовыми Upsert. Проверить PID и readiness перед использованием. Не запускать второй execution owner. [Реестр](tests/v053/RESOURCES.md). Предыдущие checkpoints ниже исторические.
+
+---
+
+# v0.5.3 — checkpoint реализации (11.12.2026)
+
+Статус: **IMPLEMENTATION IN PROGRESS**, техническая приёмка 40AC не завершена. Ветка develop/v0.5.3; локальный baseline v0.5.2 — 4aef22a, annotated tag v0.5.2 сохранён, не отправлен. Версии 0.5.3.dev0 / 0.5.3-dev.0. Push/publication/final tag v0.5.3 не разрешены.
+
+SDK расширен обратно совместимо; migration0009 проверена на синтетическом установленном v0.5.2 с сохранением источников, snapshots, pipelines и history. Greenplum7.1.0: 18 native,8 edge,9 pushdown PASS. Vertica25.4.0-0:25 native,23 unit PASS; benchmark10005 строк/21 COPY batches с независимой проверкой всех значений PASS. Их persistent стенды остановлены после native испытаний; следующие cross-platform проверки ещё необходимы. Registry включает только эти точные проверенные версии.
+
+StarRocks4.0.18-bebaa45: реальный стенд готов (SQL TLS54981 / HTTPS54982), check/catalog подтверждены; полная native загрузка ещё проверяется. Teradata: официальный Express download требует авторизации, разрешённого локального дистрибутива нет; профиль **NOT VERIFIED**, создание рабочего подключения заблокировано. TLS wire tests не подменяют испытания БД.
+
+Frontend77/77 PASS, production build PASS. Browser E2E, новые screenshots, installed package, полная regression и все доступные cross-platform потоки ещё не завершены. Независимый review выполняется; найденный дефект SR exact-version read gate исправлен, повторная проверка ожидается. Не приписывать владельцу пользовательскую UI-приёмку.
+
+Evidence и собственные resources: tests/v053; нормативный scope docs/v0.5.3/SPECIFICATION.md. Protected5432/dataflow_pgdata/TASK004 не использовались. Старые Oracle/SQLServer persistent контейнеры временно остановлены для памяти; MySQL/MariaDB/ClickHouse tmpfs не перезапускать. Тяжёлые профили запускать последовательно, только по attested reference. Старые preview URL ниже исторические, не считать действующими.
+
+Продолжение: завершить StarRocks native/benchmark → доступные cross-platform ETL и GP engine pushdown → regression семи прежних адаптеров → wheel/optional install → installed BrowserE2E и фактический просмотр обеих тем100/125/150/Retina → evidence/40AC/review → синтетический preview. Teradata blocker не останавливает независимые блоки; его непроверенные AC не объявлять PASS. v0.5.4 не начинать.
+
+---
+
 # Текущая авторизация v0.5.3 — MPP & Analytical Connectors
 
 Владелец 11.12.2026 разрешил local release commit/annotated tag v0.5.2 и автономные A01–A09: исключительно Greenplum, Teradata, Vertica, StarRocks; необходимые зависимости, собственные изолированные стенды, real synthetic ETL, frontend/backend, исправления и independent review; независимые работы параллельно. Это распоряжение заменяет исторический запрет v0.5.3/tagv0.5.2 ниже. Не приписывать владельцу пользовательские испытания без evidence. Новая ветка develop/v0.5.3 после localbaseline. Никаких push/publication/destructive Git/final tagv0.5.3 до оценки; v0.5.4 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/данные/credentials не изменять. IBM Db2/Redshift/Doris исключены из активной roadmap. Новые scope/40AC: docs/v0.5.3/SPECIFICATION.md и tests/v053/ACCEPTANCE.md; пока IMPLEMENTATION IN PROGRESS, без ложногоPASS. Исторические checkpoints ниже подчинены текущей авторизации.

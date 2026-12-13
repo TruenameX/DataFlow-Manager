@@ -18,9 +18,9 @@ _FORBIDDEN={'password','password_encrypted','ciphertext','fernet_key','dsn','con
 BINDING_KEYS={'source_id','source_revision','snapshot_id','object_index','schema','name','kind','columns','unique_keys','has_checks'}
 BINDING_REQUIRED_KEYS=frozenset(BINDING_KEYS)
 BINDING_KEYS=BINDING_KEYS|{'constraints_fingerprint'}
-CROSS_BINDING_KEYS=(BINDING_KEYS-{'schema'})|{'format_version','connector_id','dataset_id','path','structure_digest','format'}
+CROSS_BINDING_KEYS=(BINDING_KEYS-{'schema'})|{'format_version','connector_id','dataset_id','path','structure_digest','format','storage_model','native_engine'}
 COLUMN_KEYS={'id','name','data_type','nullable','has_default','identity','generated'}
-COLUMN_OPTIONAL_KEYS={'native_type','universal_type','ordinal'}
+COLUMN_OPTIONAL_KEYS={'native_type','universal_type','ordinal','nullability_known'}
 KEY_KEYS={'name','columns','validated','deferrable'}
 
 
@@ -68,7 +68,7 @@ def _binding(value):
     generic=type(value) is dict and value.get('format_version')==2
     _keys(value,CROSS_BINDING_KEYS if generic else BINDING_KEYS)
     if generic:
-        if value.get('connector_id') not in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):_bad()
+        if value.get('connector_id') not in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):_bad()
         if not re.fullmatch(r'ds_[0-9a-f]{64}',value.get('dataset_id','')):_bad()
         if not re.fullmatch(r'[0-9a-f]{64}',value.get('structure_digest','')):_bad()
         path=value.get('path')
@@ -78,6 +78,10 @@ def _binding(value):
             for part in component:_string(part,1024)
         if value['connector_id']=='s3' and any(c[0]=='schema' for c in path):_bad()
         if 'format' in value and value['format'] not in ('parquet','csv','jsonl'):_bad()
+        for native_fact in ('storage_model','native_engine'):
+            if native_fact in value:
+                if value['connector_id'] not in {'greenplum','teradata','vertica','starrocks'}:_bad()
+                if value[native_fact] is not None:_string(value[native_fact],128)
     if 'constraints_fingerprint' in value and (type(value['constraints_fingerprint']) is not str or not re.fullmatch(r'[0-9a-f]{64}',value['constraints_fingerprint'])):_bad()
     for key in ('source_id','snapshot_id'):
         if key in value:_uuid(value[key])
@@ -99,7 +103,7 @@ def _binding(value):
                 if key in col:
                     _string(col[key],512)
                     if key=='id' and not re.fullmatch(r'(?:c[1-9][0-9]{0,4}|f_[0-9a-f]{24})' if generic else r'c[1-9][0-9]{0,4}',col[key]):_bad()
-            for key in ('nullable','has_default'):
+            for key in ('nullable','has_default','nullability_known'):
                 if key in col and type(col[key]) is not bool:_bad()
     if 'unique_keys' in value:
         if type(value['unique_keys']) is not list or len(value['unique_keys'])>MAX_ATTRIBUTES:_bad()
@@ -179,11 +183,14 @@ def parse_definition(raw):
             _keys(node,{'id','type','label','config'})
             if type(node.get('id')) is not str or not _ID.fullmatch(node['id']) or node.get('type') not in REGISTRY:_bad()
             if 'label' in node:_string(node['label'],255)
-            config=node.get('config',{});_keys(config,set(REGISTRY[node['type']]['defaults']))
+            config=node.get('config',{});_keys(config,set(REGISTRY[node['type']]['defaults'])|({'load_method'} if node['type']=='Target' else set()))
             cfg=deepcopy(REGISTRY[node['type']]['defaults']);cfg.update(deepcopy(config))
             for key in ('columns','group_by','conflict_keys','update_columns'):
                 if key in cfg:_strings(cfg[key])
             if 'binding' in cfg:_binding(cfg['binding'])
+            if 'load_method' in cfg:
+                if cfg['load_method'] not in {None,'batch','copy','stream_load'}:_bad()
+                if not cfg.get('binding') or cfg['binding'].get('connector_id') not in {'greenplum','teradata','vertica','starrocks'}:_bad()
             if 'condition' in cfg:_expr(cfg['condition'],counter)
             if 'join_type' in cfg and cfg['join_type'] not in ('inner','left','right','full'):_bad()
             if 'mode' in cfg and cfg['mode'] not in (None,'all','distinct','append','upsert','create'):_bad()

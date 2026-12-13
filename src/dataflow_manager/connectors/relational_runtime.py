@@ -19,7 +19,7 @@ def load_transaction(source,target,db,plan,payload,control,outcome):
         outcome.update(state='LOADING',effects=effect);control.send({'type':'target',**outcome})
         native=connector.metadata(dataset)
         operation=Operation(system_version=connector.server_version,dataset_kind=native['kind'],engine=native.get('engine'),
-            mode=target['mode'],privileges=frozenset({'insert','update'}),write_granted=True,confirmed=True)
+            mode=target['mode'],load_method=target.get('load_method'),privileges=frozenset({'insert','update'}),write_granted=True,confirmed=True)
         connector.begin_write(dataset,fields,operation,
             conflict_keys=tuple(names[k] for k in target['conflict_keys']),update_columns=tuple(names[k] for k in target['update_columns']))
         # Native locks and transactional DML profile are established first.

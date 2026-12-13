@@ -4,8 +4,16 @@ from dataflow_manager.execution.domain import ExecutionError
 
 def validate_effect(value,binding):
     allowed={'strategy','acknowledged_rows','created_objects','published_objects','partial','unknown','cleanup_confirmed','pending_uploads'}
+    if binding.get('connector_id')=='starrocks':
+        from .sdk import NativeLoadRecord
+        allowed=allowed|{'loads'}
+        if type(value) is not dict or type(value.get('loads')) is not list or len(value['loads'])>250:raise ExecutionError('worker_failed')
+        for record in value['loads']:
+            if type(record) is not dict:raise ExecutionError('worker_failed')
+            try:NativeLoadRecord(**record)
+            except (TypeError,ValueError):raise ExecutionError('worker_failed') from None
     if type(value) is not dict or set(value)!=allowed:raise ExecutionError('worker_failed')
-    expected=('batch_acknowledgement' if binding.get('connector_id')=='clickhouse' else 'manifest_publication' if binding.get('connector_id')=='s3' else 'transactional_commit')
+    expected=('batch_acknowledgement' if binding.get('connector_id')=='clickhouse' else 'manifest_publication' if binding.get('connector_id')=='s3' else 'asynchronous_load' if binding.get('connector_id')=='starrocks' else 'transactional_commit')
     if value['strategy']!=expected:raise ExecutionError('worker_failed')
     count=value['acknowledged_rows']
     if count is not None and (type(count) is not int or count<0):raise ExecutionError('worker_failed')

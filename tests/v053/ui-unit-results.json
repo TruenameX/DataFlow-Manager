@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-11T07:31:49.288811+00:00",
+  "frontend_tests": {
+    "command": "npm --prefix frontend test -- --run",
+    "files": 10,
+    "passed": 80,
+    "analytical_new_tests": 15
+  },
+  "production_build": {
+    "command": "npm --prefix frontend run build",
+    "status": "PASS",
+    "warnings": [
+      "Existing chunk-size warning >500 kB",
+      "React compiler module-level directive warning"
+    ]
+  },
+  "diff_check": "PASS",
+  "browser_e2e": "NOT YET VERIFIED",
+  "screenshots": "NOT YET VERIFIED",
+  "coverage": [
+    "NOT VERIFIED profile create gate despite installed driver",
+    "conditional analytical metadata sections",
+    "StarRocks table-model write modes",
+    "Greenplum heap vs AO Upsert UI",
+    "historical PostgreSQL config unchanged on mode edit",
+    "native asynchronous load counters and unknown publication",
+    "offline unknown nullability without network",
+    "StarRocks Upsert excludes LARGEINT128 and text primary keys",
+    "Native Vertica partition expression and projection column encodings"
+  ]
+}

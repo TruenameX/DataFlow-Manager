@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "locked_runtime": true,
+  "optional_drivers_absent": true,
+  "application_imports": true,
+  "editable_source_used": false
+}

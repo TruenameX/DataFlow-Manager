@@ -51,8 +51,9 @@ def relational_dataset(binding):
 def relational_object(source_id,metadata):
     """Normalize native catalogs without inventing schemas or losing parameters."""
     ident=metadata['connector_id'];path=[]
+    if ident=='starrocks':path.append(['catalog',metadata.get('catalog','default_catalog')])
     if ident!='oracle':path.append(['database',metadata['database']])
-    if ident in {'oracle','mssql'}:path.append(['schema',metadata['schema']])
+    if ident in {'oracle','mssql','greenplum','vertica'}:path.append(['schema',metadata['schema']])
     path.append([metadata['kind'],metadata['name']])
     identity=DatasetIdentity(UUID(str(source_id)),ident,tuple(map(tuple,path)),metadata['kind'])
     cols=[]
@@ -61,6 +62,7 @@ def relational_object(source_id,metadata):
             'ordinal':c['position'],'name':c['name'],'data_type':runtime_type(t),
             'native_type':c['native_type'],'universal_type':asdict(t),'nullable':c['nullable'],
             'has_default':c.get('has_default',False),'identity':c.get('identity',''),'generated':c.get('generated','')})
+        if c.get('nullability_known') is False:cols[-1]['nullability_known']=False
     ids={c['name']:c['id'] for c in cols}
     keys=[{'name':key['name'],'columns':[ids[n] for n in key['columns']],
         'validated':key['validated'],'deferrable':key['deferrable']} for key in metadata.get('unique_keys',[])]
@@ -69,7 +71,7 @@ def relational_object(source_id,metadata):
         'columns':[{k:v for k,v in c.items() if k!='universal_type'} for c in metadata['columns']]}
     return {'connector_id':ident,'dataset_id':identity.id,'path':path,'name':metadata['name'],'kind':metadata['kind'],
         'columns':cols,'unique_keys':keys,'has_checks':bool(metadata.get('checks')),'native_metadata':native,
-        'structure_digest':fingerprint([cols,keys,native])}
+        'structure_digest':fingerprint([cols,keys,{k:v for k,v in native.items() if not (ident in {'greenplum','teradata','vertica','starrocks'} and k in {'estimated_rows','statistics','estimates','last_analyzed'})}])}
 
 
 def ch_object(source_id,metadata):
@@ -90,7 +92,8 @@ def binding(source_id,revision,snapshot_id,index,obj):
     from dataflow_manager.pipelines.bindings import timestamp
     return {'format_version':2,'source_id':str(source_id),'source_revision':timestamp(revision),'snapshot_id':str(snapshot_id),
         'object_index':index,**{k:obj[k] for k in ('connector_id','dataset_id','path','name','kind','columns','unique_keys','has_checks','structure_digest')},
-        **({'format':obj['format']} if 'format' in obj else {})}
+        **({'format':obj['format']} if 'format' in obj else {}),
+        **({'storage_model':obj['native_metadata'].get('table_model'),'native_engine':obj['native_metadata'].get('engine')} if obj['connector_id'] in {'greenplum','teradata','vertica','starrocks'} else {})}
 
 
 def arrow_columns(schema):
@@ -178,11 +181,13 @@ def compare_datasets(left,right):
     unknown={k for k in ('name','kind','columns') if k not in common}
     described=[{c.get('name') for c in obj.get('columns',[]) if 'universal_type' in c} for obj in (left,right)]
     shared_descriptors=described[0]&described[1]
+    nullable_unknown={c.get('name') for obj in (left,right) for c in obj.get('columns',[]) if c.get('nullability_known') is False}
+    unknown.update('columns.'+str(n)+'.nullable' for n in nullable_unknown)
     unknown.update('columns.'+str(n)+'.universal_type' for n in described[0]^described[1])
     def columns(obj):
         result=[]
         for c in obj.get('columns',[]):
-            value={k:c[k] for k in ('name','nullable') if k in c}
+            value={k:c[k] for k in ('name','nullable') if k in c and not(k=='nullable' and c.get('name') in nullable_unknown)}
             for key in ('name','nullable','data_type'):
                 if key not in c:unknown.add('columns.'+key)
             if not parse_type(c.get('data_type')).known:
@@ -194,6 +199,7 @@ def compare_datasets(left,right):
                     if isinstance(t,(list,tuple)):return [canonical(v) for v in t]
                     return t
                 value['universal_type']=canonical(c['universal_type'])
+                if c.get('name') in nullable_unknown:value['universal_type'].pop('nullable',None)
             result.append(value)
         return result
     changed=[k for k in common if (columns(left)!=columns(right) if k=='columns' else left[k]!=right[k])]

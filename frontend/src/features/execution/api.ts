@@ -10,7 +10,7 @@ export const states: Record<string, string> = {
   CANCEL_REQUESTED: "Запрошена отмена",
   COMMITTING: "Подтверждение записи / публикация",
   ACKNOWLEDGED: "Пакеты подтверждены",
-  PUBLISHED: "Manifest опубликован",
+  PUBLISHED: "Публикация подтверждена",
   PARTIAL_EFFECTS: "Подтверждены частичные эффекты",
   NO_EFFECT: "Эффекты не подтверждены",
   SUCCEEDED: "Завершён",
@@ -58,7 +58,7 @@ const messages: Record<string, string> = {
   recovery_required:
     "Запуски заблокированы до сверки результатов или подтверждения cleanup",
   schema_drift: "Структура объекта изменилась",
-  insufficient_privilege: "Недостаточно прав PostgreSQL",
+  insufficient_privilege: "Недостаточно прав на внешней системе",
   constraint_error: "Ограничение целевой таблицы отклонило загрузку",
   conversion_error: "Значение не прошло точное преобразование",
   timeout: "Достигнут лимит времени",
@@ -159,9 +159,25 @@ export interface Stage {
   dependencies: string[];
   output_schema: Attribute[];
   metrics_scope: string;
+  data_movement?: string;
+  batch_strategy?: string;
+  load_mechanism?: string;
+  pushdown_profile?: string;
 }
+export interface NativeLoadRecord {
+  label: string;
+  operation_id: string | null;
+  submitted_rows: number;
+  accepted_rows: number | null;
+  rejected_rows: number | null;
+  load_status: string;
+  publication_status: string;
+}
+
 export interface Target {
   publication_strategy?: string;
+  load_method?: string;
+  batch_strategy?: { rows: number; bytes: number };
   effects?: {
     strategy: string;
     acknowledged_rows: number | null;
@@ -170,6 +186,7 @@ export interface Target {
     partial: boolean;
     unknown: boolean;
     cleanup_confirmed: boolean | null;
+    loads?: NativeLoadRecord[];
   };
   node_id: string;
   mapping_node: string;
@@ -208,6 +225,7 @@ export interface Outcome {
     partial: boolean;
     unknown: boolean;
     cleanup_confirmed: boolean | null;
+    loads?: NativeLoadRecord[];
   };
   node_id: string;
   state: string;

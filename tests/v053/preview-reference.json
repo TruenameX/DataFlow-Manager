@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:58099",
+  "purpose": "v053_synthetic_preview",
+  "api_pid": 66459,
+  "harness_pid": 66444,
+  "pipeline_ids": {
+    "greenplum": "2f9e31b8-747e-47d7-8c6d-c3ffe416cbfd",
+    "vertica": "0a26a52a-6b1b-4da9-990d-6c39c7879e58"
+  },
+  "profile": "bridge",
+  "selected_analytical_connectors": [
+    "greenplum",
+    "vertica"
+  ],
+  "source_connector_types": [
+    "greenplum",
+    "vertica"
+  ],
+  "sources": {
+    "greenplum": {
+      "id": "586bdf0c-de74-40d8-9df0-08614a4b1c56",
+      "connector": "greenplum",
+      "dataset": "cross_f810fca83c6045d89661",
+      "snapshot": "1f877cd0-01e8-4b12-b33c-b0d920d99b8c"
+    },
+    "vertica": {
+      "id": "1591e0ba-eb1f-473a-a3e6-9d7af8724837",
+      "connector": "vertica",
+      "dataset": "cross_9dcc1b2d72824fb7b822",
+      "snapshot": "f6616ecc-1f31-4e41-bae0-c0fe20f3ad11"
+    }
+  },
+  "private_registry": "tests/v053/.private/preview_1b0efe1a562941f898e49cd6c7f6de6e/fixture.json",
+  "profile_semantics": "selects fixtures and demo pipelines; never stops/restarts servers",
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

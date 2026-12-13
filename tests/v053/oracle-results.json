@@ -1,0 +1,25 @@
+{
+  "connector": "oracle",
+  "driver_version": "26.2.0",
+  "results": {
+    "connection_check_tcps": "PASS",
+    "metadata_pk_fk_checks_indexes_sequences_comments_definitions_native_types": "PASS",
+    "discovery_pagination": "PASS",
+    "forbidden_target_no_effect": "PASS",
+    "append_batch_read_exact_decimal_unicode_null_binary_date_timezone": "PASS",
+    "composite_upsert_exact_values": "PASS",
+    "constraint_error_confirmed_rollback_exact_unchanged": "PASS",
+    "ambiguous_duplicate_input_rejected": "PASS",
+    "narrowing_rejected_without_effect": "PASS",
+    "actual_commit_lost_ack_unknown_no_retry_no_false_rollback": "PASS",
+    "authentication_failure": "PASS",
+    "actual_tcps_hostname_mismatch_rejected": "PASS",
+    "network_policy_wrong_port_denied": "PASS",
+    "read_cancellation": "PASS"
+  },
+  "protected_resources_touched": false,
+  "synthetic_only": true,
+  "server_version": "23.26.0.0.0",
+  "status": "PASS",
+  "record_rows_persisted_in_evidence": false
+}

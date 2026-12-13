@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-11T07:44:08.497875+00:00",
+  "run_id": "8c1f8570a1ed4d3caced2a9250a868f0",
+  "incident": "An own synthetic NMA inline private key was mistakenly printed during configuration diagnostics; no application or user credential was exposed.",
+  "scope": "Attested isolated Vertica management plane only",
+  "old_leaf_sha256": "0a1dc101bd16e1b629dedaffabd8bc189fe968b935c546a84feb110ece204356",
+  "old_public_key_sha256": "1cb9ef6ca2bd637b8fe32bb0d69acc8e1c683a0f2af9f76c5ef0fc21fd04c5c5",
+  "new_leaf_sha256": "bde1b85019141c3d3b754e29a270320159266299bf8d4698c2a2b2627142ef07",
+  "new_public_key_sha256": "3f879b4441958237618ec93493d421f31b0d36992ec59dc64167ee7e699d75d3",
+  "management_ca_and_server_client_keys_rotated": true,
+  "previous_trust_removed": true,
+  "old_leaf_under_new_trust": "REJECTED_UNKNOWN_ISSUER",
+  "native_start_db_verify_full": "PASS",
+  "sql_tls_unchanged_native_check": "PASS",
+  "application_credentials_unchanged": true,
+  "protected_resources_touched": false,
+  "private_key_persisted_in_public_evidence": false
+}

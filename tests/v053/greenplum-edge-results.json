@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "server_version": "7.1.0",
+  "results": {
+    "real_untrusted_ca_rejected": "PASS",
+    "dns_resolved_once_pinned_peer_original_tls_identity": "PASS",
+    "mixed_dns_metadata_service_denied_before_driver": "PASS",
+    "mapped_ipv6_canonical_pinning_real_tls": "PASS",
+    "oversized_native_cell_rejected_by_server_projection_before_materialization": "PASS",
+    "native_target_privilege_enforced_not_just_ui_grant": "PASS",
+    "actual_copy_load_cancellation_confirmed_rollback_no_partial_rows": "PASS",
+    "own_driver_process_arguments_and_container_stdout_secret_free": "PASS"
+  },
+  "owned_fixture_cleanup": "PASS",
+  "protected_resources_touched": false,
+  "synthetic_only": true
+}

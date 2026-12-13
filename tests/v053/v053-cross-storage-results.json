@@ -1,0 +1,23 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {},
+  "cleanup": "PASS",
+  "cleanup_errors": [],
+  "source_ids": [
+    "51ac24ce-3508-4f95-8887-f08bbf0828ab",
+    "2b339d70-921a-49fb-b8fd-83b94321c2c7",
+    "00ed699b-6a0c-4d14-8a9e-d3240897ccc8",
+    "85ded1c3-8315-46fd-9b1e-7179fd502578"
+  ],
+  "pipeline_ids": [
+    "f44707c0-a5bf-4b8d-bfe5-b66107ea902e",
+    "c948a60d-8ddf-42c2-99c6-84d1604808bc"
+  ],
+  "run_ids": [
+    "1e86e097-4c6b-4cff-991f-bcde83a6c601",
+    "f4543ed1-87e9-42f3-819f-b73f8f36c5f0"
+  ],
+  "fixtures": []
+}

@@ -1,0 +1,30 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {},
+  "source_ids": [
+    "26347a19-fec5-42ca-932b-bab9718ca49b",
+    "fc528db1-9ba2-4218-a3a3-7c82892464a3",
+    "bf843817-b944-44dc-aaf3-a7f4784a4121",
+    "285c6089-7bdc-4617-baac-166846fa047e"
+  ],
+  "pipeline_ids": [
+    "6857ad34-6bf7-4756-b693-fb5aa31133a5"
+  ],
+  "run_ids": [
+    "43fe6b62-ff51-485e-860e-876503581d37"
+  ],
+  "fixtures": [
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_60071e97285b4a35",
+      "role": "e05_role_60071e97285b4a35",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

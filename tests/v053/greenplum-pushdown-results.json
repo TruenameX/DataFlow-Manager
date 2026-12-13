@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "server_version": "7.1.0",
+  "results": {
+    "filter": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": true
+    },
+    "select": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": true
+    },
+    "cast": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": true
+    },
+    "join": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": false
+    },
+    "aggregate": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": false
+    },
+    "sort": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": false
+    },
+    "distinct": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": false
+    },
+    "union": {
+      "status": "PASS",
+      "exact_values": true,
+      "dialect": "greenplum",
+      "profile": "gp7_exact_scalar_C_collation_v1",
+      "bound_parameters": false
+    },
+    "cross_connection_rejected": {
+      "status": "PASS"
+    }
+  },
+  "owned_fixture_cleanup": "PASS",
+  "synthetic_only": true,
+  "protected_resources_touched": false
+}

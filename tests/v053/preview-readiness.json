@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "sources": {
+    "greenplum": {
+      "id": "586bdf0c-de74-40d8-9df0-08614a4b1c56",
+      "public_dto": "PASS"
+    },
+    "vertica": {
+      "id": "1591e0ba-eb1f-473a-a3e6-9d7af8724837",
+      "public_dto": "PASS"
+    }
+  },
+  "pipelines": {
+    "greenplum": {
+      "id": "2f9e31b8-747e-47d7-8c6d-c3ffe416cbfd",
+      "saved_demo": "PASS"
+    },
+    "vertica": {
+      "id": "0a26a52a-6b1b-4da9-990d-6c39c7879e58",
+      "saved_demo": "PASS"
+    }
+  },
+  "synthetic_only": true,
+  "native_refresh_performed": false,
+  "etl_started": false,
+  "protected_resources_touched": false
+}

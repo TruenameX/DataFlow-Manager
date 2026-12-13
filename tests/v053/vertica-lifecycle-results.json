@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "server_version": "25.4.0-0",
+  "run_id": "8c1f8570a1ed4d3caced2a9250a868f0",
+  "container_id": "3d27a52de8b1760eb6109ad749559ff4a367f57c2a9748a2ce56263f7a64ba84",
+  "native_stop_db": "acknowledged",
+  "container_state": "exited",
+  "persistent_volume_preserved": true,
+  "owned_fixture_cleanup": "PASS",
+  "protected_resources_touched": false,
+  "stopped_utc": "2026-12-11T07:23:13.284044+00:00"
+}

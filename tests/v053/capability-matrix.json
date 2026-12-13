@@ -1,0 +1,4769 @@
+{
+  "scope": "SDK contextual decisions; no substitute for native integration. Teradata remains NOT VERIFIED.",
+  "connectors": {
+    "greenplum": {
+      "status": "available",
+      "supported_versions": [
+        "7.1.0"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "7.1.0",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "7.1.0",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": "copy",
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "validated_nonnullable_native_unique_key_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": true,
+              "reason": "native_copy_append_only; upsert_uses_parameter_batches"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "7.1.0",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": "batch",
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "validated_nonnullable_native_unique_key_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only; upsert_uses_parameter_batches"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "proven_pushdown": {
+          "operation": {
+            "system_version": "7.1.0",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": "gp7_exact_scalar_C_collation_v1"
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": true,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": true,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": true,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        }
+      }
+    },
+    "teradata": {
+      "status": "not_verified",
+      "supported_versions": [],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": null,
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "metadata_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "dataset_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "batch_read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "append": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "sql_preview": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "projection_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "cancellation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "query_cancellation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": null,
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "metadata_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "dataset_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "batch_read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "append": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "sql_preview": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "projection_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "cancellation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "query_cancellation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": null,
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "metadata_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "dataset_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "batch_read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "append": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "sql_preview": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "projection_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "cancellation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            },
+            "query_cancellation": {
+              "supported": false,
+              "reason": "native_profile_not_verified"
+            }
+          }
+        }
+      }
+    },
+    "vertica": {
+      "status": "available",
+      "supported_versions": [
+        "25.4.0-0"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "25.4.0-0",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "25.4.0-0",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": "copy",
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "validated_nonnullable_native_unique_key_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": true,
+              "reason": "native_copy_append_only; upsert_uses_parameter_batches"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "25.4.0-0",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": "batch",
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "validated_nonnullable_native_unique_key_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only; upsert_uses_parameter_batches"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "synchronous_native_transaction"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "native_transaction_and_catalog_revalidation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        }
+      }
+    },
+    "starrocks": {
+      "status": "available",
+      "supported_versions": [
+        "4.0.18-bebaa45"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "4.0.18-bebaa45",
+            "dataset_kind": "table",
+            "engine": "OLAP",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_confirmation_and_native_privilege_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "4.0.18-bebaa45",
+            "dataset_kind": "table",
+            "engine": "OLAP",
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": "DUP_KEYS",
+            "load_method": "stream_load",
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "primary_key_table_only"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "stream_load_publication_not_pg_transaction"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "stream_load_publication_not_pg_transaction"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "load_status": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "stream_load_publication_not_pg_transaction"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "4.0.18-bebaa45",
+            "dataset_kind": "table",
+            "engine": "OLAP",
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": "PRIMARY_KEYS",
+            "load_method": "stream_load",
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "primary_key_table_only"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "stream_load_publication_not_pg_transaction"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "stream_load_publication_not_pg_transaction"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "trusted_typed_AST_equivalence_proof_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "unsupported_operation"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "native_bulk_extract_not_verified; bounded batch reader available"
+            },
+            "bulk_write": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "distribution_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "partition_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_with_unknown_markers"
+            },
+            "asynchronous_load": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "load_status": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "stream_load_publication_not_pg_transaction"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_load_publication_independent_effects"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_verified_native_profile"
+            }
+          }
+        }
+      }
+    },
+    "postgresql": {
+      "status": "available",
+      "supported_versions": [
+        "14.17",
+        "18.6"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "14.17",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "postgresql_v1_contract"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "postgresql_v1_contract"
+            },
+            "filter_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "join_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "aggregate_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "14.17",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "postgresql_v1_contract"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "write": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_object_storage"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "postgresql_v1_contract"
+            },
+            "filter_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "join_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "aggregate_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": true,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "14.17",
+            "dataset_kind": "table",
+            "engine": "heap",
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "postgresql_v1_contract"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "write": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_object_storage"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "postgresql_v1_contract"
+            },
+            "filter_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "join_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "aggregate_pushdown": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "physical_profile_and_actual_catalog_validation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    },
+    "clickhouse": {
+      "status": "available",
+      "supported_versions": [
+        "25.8.33.6"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "25.8.33.6",
+            "dataset_kind": "table",
+            "engine": "MergeTree",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "quoted_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "25.8.33.6",
+            "dataset_kind": "table",
+            "engine": "MergeTree",
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "write": {
+              "supported": true,
+              "reason": "synchronous_batch_acknowledgement_no_rollback"
+            },
+            "append": {
+              "supported": true,
+              "reason": "synchronous_batch_acknowledgement_no_rollback"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "quoted_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "synchronous_batch_acknowledgement_no_rollback"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "25.8.33.6",
+            "dataset_kind": "table",
+            "engine": "MergeTree",
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "write": {
+              "supported": false,
+              "reason": "append_to_verified_mergetree_only"
+            },
+            "append": {
+              "supported": false,
+              "reason": "append_to_verified_mergetree_only"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "quoted_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "clickhouse_profile_validation_required"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "unsupported_clickhouse_v1_operation"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "append_to_verified_mergetree_only"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    },
+    "s3": {
+      "status": "available",
+      "supported_versions": [
+        "MinIO RELEASE.2025-09-07T16-13-09Z"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": null,
+            "dataset_kind": "object",
+            "engine": null,
+            "mode": null,
+            "format": "parquet",
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "explicit_dataset_schema_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "explicit_dataset_schema_required"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "projection_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": null,
+            "dataset_kind": "object",
+            "engine": null,
+            "mode": "create",
+            "format": "parquet",
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": true,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "explicit_dataset_schema_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "explicit_dataset_schema_required"
+            },
+            "write": {
+              "supported": true,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "object_publication": {
+              "supported": true,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "sql_preview": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "projection_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": null,
+            "dataset_kind": "object",
+            "engine": null,
+            "mode": "upsert",
+            "format": "parquet",
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": true,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "explicit_dataset_schema_required"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "explicit_dataset_schema_required"
+            },
+            "write": {
+              "supported": false,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "sql_preview": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "projection_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "not_sql_or_transactional_storage"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "verified_conditional_create_and_prefix_grant_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    },
+    "oracle": {
+      "status": "available",
+      "supported_versions": [
+        "23.26.0.0.0"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "23.26.0.0.0",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "23.26.0.0.0",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "23.26.0.0.0",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": false,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    },
+    "mssql": {
+      "status": "available",
+      "supported_versions": [
+        "16.0.4335.5"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "16.0.4335.5",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "16.0.4335.5",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "16.0.4335.5",
+            "dataset_kind": "table",
+            "engine": null,
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    },
+    "mysql": {
+      "status": "available",
+      "supported_versions": [
+        "8.4.13"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "8.4.13",
+            "dataset_kind": "table",
+            "engine": "InnoDB",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "8.4.13",
+            "dataset_kind": "table",
+            "engine": "InnoDB",
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "8.4.13",
+            "dataset_kind": "table",
+            "engine": "InnoDB",
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    },
+    "mariadb": {
+      "status": "available",
+      "supported_versions": [
+        "11.4.14-MariaDB-ubu2404"
+      ],
+      "driver_available": true,
+      "contexts": {
+        "read": {
+          "operation": {
+            "system_version": "11.4.14-MariaDB-ubu2404",
+            "dataset_kind": "table",
+            "engine": "InnoDB",
+            "mode": null,
+            "format": null,
+            "privileges": [],
+            "write_granted": false,
+            "confirmed": false,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "append": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "upsert": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "transactional_write": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "rollback": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "publication_confirmation": {
+              "supported": false,
+              "reason": "explicit_target_grant_and_confirmation_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "append_or_create": {
+          "operation": {
+            "system_version": "11.4.14-MariaDB-ubu2404",
+            "dataset_kind": "table",
+            "engine": "InnoDB",
+            "mode": "append",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        },
+        "upsert": {
+          "operation": {
+            "system_version": "11.4.14-MariaDB-ubu2404",
+            "dataset_kind": "table",
+            "engine": "InnoDB",
+            "mode": "upsert",
+            "format": null,
+            "privileges": [
+              "insert",
+              "put_object",
+              "update",
+              "validated_unique_key"
+            ],
+            "write_granted": true,
+            "confirmed": true,
+            "conditional_create_verified": false,
+            "storage_model": null,
+            "load_method": null,
+            "pushdown_profile": null
+          },
+          "decisions": {
+            "connection_check": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "metadata_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "schema_discovery": {
+              "supported": false,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "dataset_discovery": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "batch_read": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "append": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "upsert": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "transactional_write": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "rollback": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "object_publication": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "sql_preview": {
+              "supported": true,
+              "reason": "native_hierarchy_projection_only"
+            },
+            "filter_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "projection_pushdown": {
+              "supported": true,
+              "reason": "bounded_native_reader"
+            },
+            "join_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "aggregate_pushdown": {
+              "supported": false,
+              "reason": "not_proven_equivalent_in_relational_v1"
+            },
+            "partition_discovery": {
+              "supported": false,
+              "reason": "typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata"
+            },
+            "cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            },
+            "bulk_read": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "bulk_write": {
+              "supported": false,
+              "reason": "native_copy_append_only"
+            },
+            "distribution_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "partition_metadata": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "storage_model_metadata": {
+              "supported": true,
+              "reason": "visible_native_catalog_only"
+            },
+            "asynchronous_load": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "load_status": {
+              "supported": false,
+              "reason": "not_in_verified_legacy_profile"
+            },
+            "transaction_support": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "publication_confirmation": {
+              "supported": true,
+              "reason": "per_target_transaction_actual_catalog_and_native_preflight_required"
+            },
+            "query_cancellation": {
+              "supported": true,
+              "reason": "bounded_operation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

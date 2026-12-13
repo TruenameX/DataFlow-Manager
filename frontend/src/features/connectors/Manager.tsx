@@ -44,6 +44,7 @@ type Dataset = {
     data_type: string;
     native_type?: string;
     nullable: boolean;
+    nullability_known?: boolean;
     universal_type?: unknown;
     identity?: string;
     generated?: string;
@@ -66,6 +67,7 @@ type DiscoveryItem = {
   schema_name?: string;
   database?: string;
   database_name?: string;
+  catalog?: string;
   kind?: string;
   object_type?: string;
   engine?: string;
@@ -85,10 +87,89 @@ export function nativeDatasetPath(object: {
   path?: string[][];
   schema?: string;
   database?: string;
+  catalog?: string;
 }) {
   return (
     object.path?.map((part) => part[1]).join(" / ") ||
-    [object.database, object.schema, object.name].filter(Boolean).join(" / ")
+    [object.catalog, object.database, object.schema, object.name]
+      .filter(Boolean)
+      .join(" / ")
+  );
+}
+
+export function AnalyticalMetadata({
+  value,
+}: {
+  value: Record<string, unknown>;
+}) {
+  const sections: [string, string[]][] = [
+    [
+      "Distribution",
+      [
+        "distribution",
+        "distribution_policy",
+        "distribution_keys",
+        "segmentation",
+        "primary_index",
+        "primary_index_semantics",
+      ],
+    ],
+    [
+      "Partitions",
+      [
+        "partitions",
+        "partitioning",
+        "partition_key",
+        "partition_keys",
+        "partition_definitions",
+        "partition_expression",
+        "partition_group_expression",
+      ],
+    ],
+    [
+      "Storage",
+      [
+        "storage",
+        "storage_model",
+        "storage_mode",
+        "storage_options",
+        "engine",
+        "compression",
+        "orientation",
+        "column_encodings",
+      ],
+    ],
+    ["Projections", ["projections", "projection_columns"]],
+    ["Table Model", ["table_model", "key_columns", "keys_semantics"]],
+  ];
+  return (
+    <>
+      {sections.map(([title, keys]) => {
+        const present = keys.filter(
+          (key) =>
+            Object.prototype.hasOwnProperty.call(value, key) &&
+            value[key] !== undefined &&
+            value[key] !== null &&
+            (!Array.isArray(value[key]) ||
+              (value[key] as unknown[]).length > 0) &&
+            (typeof value[key] !== "object" ||
+              Object.keys(value[key] as object).length > 0),
+        );
+        if (!present.length) return null;
+        return (
+          <details key={title} aria-label={title}>
+            <summary>{title}</summary>
+            <pre className="connector-json">
+              {JSON.stringify(
+                Object.fromEntries(present.map((key) => [key, value[key]])),
+                null,
+                2,
+              )}
+            </pre>
+          </details>
+        );
+      })}
+    </>
   );
 }
 
@@ -462,7 +543,9 @@ export function ConnectorManager() {
               <p className="muted">
                 {c.status === "available"
                   ? "Доступен"
-                  : "Разработка и техническая проверка"}{" "}
+                  : c.status === "not_verified"
+                    ? "NOT VERIFIED — профиль не подтверждён"
+                    : "Разработка и техническая проверка"}{" "}
                 · Версии:{" "}
                 {c.supported_versions.join(", ") || "приёмка продолжается"}
               </p>
@@ -483,7 +566,9 @@ export function ConnectorManager() {
                 ))}
               </details>
               <button
-                disabled={!c.driver_available || busy}
+                disabled={
+                  !c.driver_available || c.status === "not_verified" || busy
+                }
                 onClick={() => {
                   setType(c.connector_id);
                   setAuth(c.authentication_methods[0]);
@@ -494,7 +579,7 @@ export function ConnectorManager() {
             </article>
           ))}
       </div>
-      {chosen && (
+      {chosen && chosen.status !== "not_verified" && (
         <form className="connector-form" onSubmit={create} key={type}>
           <h2>Новое подключение · {chosen.name}</h2>
           <label>
@@ -509,7 +594,9 @@ export function ConnectorManager() {
             ([name, prop]) =>
               prop.const !== undefined ? (
                 <p key={name}>
-                  TLS: проверка сертификата и имени сервера обязательна
+                  {name === "tls"
+                    ? "TLS: проверка сертификата и имени сервера обязательна"
+                    : `${name}: ${String(prop.const)}`}
                 </p>
               ) : (
                 <label key={name}>
@@ -760,7 +847,9 @@ export function ConnectorManager() {
                   onChange={(e) => setDatasetName(e.target.value)}
                 />
               </label>
-              {["oracle", "mssql"].includes(source.connector_id) && (
+              {["oracle", "mssql", "greenplum", "vertica"].includes(
+                source.connector_id,
+              ) && (
                 <label>
                   Схема (пусто — схема подключения)
                   <input
@@ -771,9 +860,16 @@ export function ConnectorManager() {
                   />
                 </label>
               )}
-              {["mssql", "mysql", "mariadb", "clickhouse"].includes(
-                source.connector_id,
-              ) && (
+              {[
+                "mssql",
+                "mysql",
+                "mariadb",
+                "clickhouse",
+                "greenplum",
+                "teradata",
+                "vertica",
+                "starrocks",
+              ].includes(source.connector_id) && (
                 <label>
                   Database (пусто — база подключения)
                   <input
@@ -931,7 +1027,11 @@ export function ConnectorManager() {
                           <td>{c.name}</td>
                           <td>{c.data_type}</td>
                           <td>{c.native_type ?? c.data_type}</td>
-                          <td>{String(c.nullable)}</td>
+                          <td>
+                            {c.nullability_known === false
+                              ? "неизвестно"
+                              : String(c.nullable)}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -972,6 +1072,7 @@ export function ConnectorManager() {
                     }
                   />
                 </details>
+                <AnalyticalMetadata value={o.native_metadata ?? {}} />
                 <details>
                   <summary>Native metadata и параметры типов</summary>
                   <pre className="connector-json">

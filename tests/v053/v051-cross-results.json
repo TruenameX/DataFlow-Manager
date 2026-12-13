@@ -1,0 +1,66 @@
+{
+  "protected_resources_touched": false,
+  "pg18_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+  "pg14_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+  "results": {},
+  "source_ids": [
+    "2f05cfe1-6a8f-4295-b051-8a1c72b87d46",
+    "5c0b23be-eabe-4bc4-bc91-e33361421f7e",
+    "bcc4843a-8731-4ecd-bb5d-02ed42c45f0e",
+    "9d9eceef-df9e-4a5b-8f33-71468fe7e463",
+    "521d4b65-85fb-4cc1-ba1a-eff9de423be6",
+    "8eebf174-3d25-4cb7-bb23-df41f4ba92e7"
+  ],
+  "pipeline_ids": [
+    "2e2d553d-4f76-4af1-8c5e-b78b0ff907b6",
+    "db622ec2-030f-48b0-92fc-b66441fc3790",
+    "075958bc-2fd1-4e72-bf9f-c28a92025fbc",
+    "b824799a-8abe-4cd8-bf7f-eb61be8ed481",
+    "5dd19f10-1873-4a75-b31e-914c3ed4419f",
+    "3af9059c-8727-4e4b-a0c6-14b46724076d"
+  ],
+  "run_ids": [
+    "223e538f-d6c3-43b1-a267-8e1d0f883187",
+    "01995d48-1ea3-4d1c-807d-5d6ca08c9b7a",
+    "2086bdb3-08d5-48f4-835f-524a7b6221bd",
+    "14f255e5-38d2-4f0b-b8fe-db6e498e56d6",
+    "a4e6f04e-9a31-438c-912b-75cf6bfec166",
+    "e7d93193-7c79-48de-8ccb-d7f660bcc93b"
+  ],
+  "fixtures": [
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_db91e81ee47646e2",
+      "role": "e05_role_db91e81ee47646e2",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_5c3232117a614915",
+      "role": "e05_role_5c3232117a614915",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "36ccbf2f60d24ff3b75f1811c5925fdc",
+      "version": 18,
+      "database": "e05_db_4e50b946dc6742d4",
+      "role": "e05_role_4e50b946dc6742d4",
+      "database_exists": false,
+      "role_exists": false
+    },
+    {
+      "server_run": "47a22ab7ce2c43aa99ae58bdb2bb5488",
+      "version": 14,
+      "database": "e05_db_b8c68244755f493d",
+      "role": "e05_role_b8c68244755f493d",
+      "database_exists": false,
+      "role_exists": false
+    }
+  ],
+  "cleanup": "PASS",
+  "cleanup_errors": []
+}

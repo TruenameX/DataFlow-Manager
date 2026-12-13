@@ -55,6 +55,7 @@ def registry_data():
             elif key=='mode':schema={'type':['string','null'],'enum':['append','upsert','create',None] if node['type']=='Target' else ['all','distinct']}
             elif key=='join_type':schema={'type':'string','enum':['inner','left','right','full']}
             properties[key]=schema
+        if node['type']=='Target':properties['load_method']={'type':['string','null'],'enum':['batch','copy','stream_load',None],'description':'Verified native load mechanism; optional, historical defaults unchanged'}
         node['config_schema']={'type':'object','additionalProperties':False,'properties':properties}
     return result
 

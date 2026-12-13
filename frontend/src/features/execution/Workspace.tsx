@@ -10,6 +10,7 @@ import {
   errorText,
   type Run,
   type Plan,
+  type Outcome,
 } from "./api";
 import { useExecutionUI } from "./store";
 import { Destination } from "./Prepare";
@@ -35,7 +36,7 @@ function Badge({ state }: { state: string }) {
     <span
       className={
         "badge " +
-        (state === "SUCCEEDED" || state === "COMMITTED"
+        (["SUCCEEDED", "COMMITTED", "ACKNOWLEDGED", "PUBLISHED"].includes(state)
           ? "success"
           : [
                 "FAILED",
@@ -803,6 +804,7 @@ function Detail({ id }: { id: string }) {
                     <th>Стадия</th>
                     <th>Стратегия</th>
                     <th>Зависимости</th>
+                    <th>Передача / пакеты</th>
                     <th>Структура выхода</th>
                   </tr>
                 </thead>
@@ -812,6 +814,22 @@ function Detail({ id }: { id: string }) {
                       <td>{s.id}</td>
                       <td>{s.kind}</td>
                       <td>{s.dependencies.join(", ") || "—"}</td>
+                      <td>
+                        {[
+                          s.data_movement ??
+                            (s.kind === "duckdb"
+                              ? "Локальная обработка"
+                              : s.kind.includes("pushdown")
+                                ? "Результат pushdown → локальная передача"
+                                : "Source → локальная обработка"),
+                          s.batch_strategy ??
+                            `≤${plan.data.limits.batch_rows} строк / ≤${plan.data.limits.batch_bytes} bytes`,
+                          s.load_mechanism,
+                          s.pushdown_profile,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </td>
                       <td>
                         {s.output_schema
                           .map((a) => a.name + ": " + a.data_type)
@@ -893,6 +911,7 @@ function Detail({ id }: { id: string }) {
                 </tbody>
               </table>
             </div>
+            <LoadPublications targets={targets.data ?? []} />
             {plan.data && <TargetList plan={plan.data} />}
           </>
         ))}
@@ -914,6 +933,48 @@ function Detail({ id }: { id: string }) {
                 <strong>{record.version_number}</strong> pipeline{" "}
                 <strong>{record.pipeline_name}</strong>?
               </p>
+              {targets.data
+                ?.filter((t) => t.effects?.loads?.length)
+                .map((t) => (
+                  <section key={t.node_id} aria-label={"Загрузки " + t.node_id}>
+                    <h3>Загрузки и публикация · {t.node_id}</h3>
+                    <div className="table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Label / операция</th>
+                            <th>Передано</th>
+                            <th>Принято сервером</th>
+                            <th>Отклонено</th>
+                            <th>Load status</th>
+                            <th>Publication status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {t.effects?.loads?.map((load) => (
+                            <tr key={load.label}>
+                              <td>
+                                {load.label}
+                                <br />
+                                {load.operation_id ?? "ID неизвестен"}
+                              </td>
+                              <td>{load.submitted_rows}</td>
+                              <td>{load.accepted_rows ?? "неизвестно"}</td>
+                              <td>{load.rejected_rows ?? "неизвестно"}</td>
+                              <td>{load.load_status}</td>
+                              <td>{load.publication_status}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="muted">
+                      Label идентифицирует загрузку; он не является гарантией
+                      exactly-once. Подтверждение относится к каждой операции
+                      отдельно.
+                    </p>
+                  </section>
+                ))}
               {plan.data && <TargetList plan={plan.data} />}
               <p>
                 Append может создать дубликаты при повторном запуске. Несколько
@@ -950,6 +1011,54 @@ function Detail({ id }: { id: string }) {
     </section>
   );
 }
+export function LoadPublications({ targets }: { targets: Outcome[] }) {
+  return (
+    <>
+      {targets
+        .filter((t) => t.effects?.loads?.length)
+        .map((t) => (
+          <section key={t.node_id} aria-label={"Загрузки " + t.node_id}>
+            <h3>Загрузки и публикация · {t.node_id}</h3>
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Label / операция</th>
+                    <th>Передано</th>
+                    <th>Принято сервером</th>
+                    <th>Отклонено</th>
+                    <th>Load status</th>
+                    <th>Publication status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.effects?.loads?.map((load) => (
+                    <tr key={load.label}>
+                      <td>
+                        {load.label}
+                        <br />
+                        {load.operation_id ?? "ID неизвестен"}
+                      </td>
+                      <td>{load.submitted_rows}</td>
+                      <td>{load.accepted_rows ?? "неизвестно"}</td>
+                      <td>{load.rejected_rows ?? "неизвестно"}</td>
+                      <td>{load.load_status}</td>
+                      <td>{load.publication_status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted">
+              Label идентифицирует загрузку; он не является гарантией
+              exactly-once. Подтверждение относится к каждой операции отдельно.
+            </p>
+          </section>
+        ))}
+    </>
+  );
+}
+
 function TargetList({ plan }: { plan: Plan }) {
   return (
     <div>
@@ -957,9 +1066,21 @@ function TargetList({ plan }: { plan: Plan }) {
       {plan.targets.map((t) => (
         <div className="execution-destination" key={t.node_id}>
           <strong>
-            {t.binding.schema}.{t.binding.name} · {t.mode.toUpperCase()}
+            {t.binding.path?.map((part) => part[1]).join(" / ") ||
+              [t.binding.schema, t.binding.name]
+                .filter(Boolean)
+                .join(" / ")}{" "}
+            · {t.mode.toUpperCase()}
           </strong>
           <Destination binding={t.binding} connections={plan.connections} />
+          {t.load_method && (
+            <span className="muted small">
+              {t.load_method} · {t.publication_strategy}
+              {t.batch_strategy
+                ? ` · ≤${t.batch_strategy.rows} строк / ≤${t.batch_strategy.bytes} bytes на пакет`
+                : ""}
+            </span>
+          )}
           <span className="muted small">
             Target {t.node_id} · ревизия {t.binding.source_revision}
           </span>

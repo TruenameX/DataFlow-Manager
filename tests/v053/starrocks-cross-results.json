@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "server_version": "4.0.18-bebaa45",
+  "results": {
+    "starrocks_to_postgresql": {
+      "status": "PASS",
+      "run_id": "31b67e36-2ada-460e-9f36-3755e1d64575",
+      "rows": 3,
+      "exact_destination_values": true,
+      "duration_seconds": 3.761,
+      "stage_kinds": [
+        "connector_extract",
+        "duckdb"
+      ],
+      "target_outcomes": [
+        {
+          "state": "COMMITTED",
+          "rows_transferred": 3,
+          "rows_committed": 3,
+          "effects": {}
+        }
+      ]
+    },
+    "postgresql_to_starrocks": {
+      "status": "PASS",
+      "run_id": "7b99465d-11c9-4cce-a5db-cba051a953aa",
+      "rows": 3,
+      "exact_destination_values": true,
+      "duration_seconds": 3.996,
+      "stage_kinds": [
+        "postgres_extract",
+        "duckdb"
+      ],
+      "target_outcomes": [
+        {
+          "state": "PUBLISHED",
+          "rows_transferred": 3,
+          "rows_committed": null,
+          "effects": {
+            "loads": [
+              {
+                "label": "dfm_13e90de40e7d48fd8c5be3715ec4b270_0",
+                "load_status": "FINISHED",
+                "operation_id": "142",
+                "accepted_rows": 2,
+                "rejected_rows": 0,
+                "submitted_rows": 2,
+                "publication_status": "PUBLISHED"
+              },
+              {
+                "label": "dfm_13e90de40e7d48fd8c5be3715ec4b270_1",
+                "load_status": "FINISHED",
+                "operation_id": "143",
+                "accepted_rows": 1,
+                "rejected_rows": 0,
+                "submitted_rows": 1,
+                "publication_status": "PUBLISHED"
+              }
+            ],
+            "partial": false,
+            "unknown": false,
+            "strategy": "asynchronous_load",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ]
+    },
+    "postgresql_to_starrocks_full_row_upsert": {
+      "status": "PASS",
+      "run_id": "f1ae2d1f-b6e1-4c3a-a9c4-1c3135ea863b",
+      "rows": 3,
+      "exact_destination_values": true,
+      "duration_seconds": 4.193,
+      "stage_kinds": [
+        "postgres_extract",
+        "duckdb"
+      ],
+      "target_outcomes": [
+        {
+          "state": "PUBLISHED",
+          "rows_transferred": 3,
+          "rows_committed": null,
+          "effects": {
+            "loads": [
+              {
+                "label": "dfm_644480ff2249460bad3543b23178b3e7_0",
+                "load_status": "FINISHED",
+                "operation_id": "146",
+                "accepted_rows": 2,
+                "rejected_rows": 0,
+                "submitted_rows": 2,
+                "publication_status": "PUBLISHED"
+              },
+              {
+                "label": "dfm_644480ff2249460bad3543b23178b3e7_1",
+                "load_status": "FINISHED",
+                "operation_id": "147",
+                "accepted_rows": 1,
+                "rejected_rows": 0,
+                "submitted_rows": 1,
+                "publication_status": "PUBLISHED"
+              }
+            ],
+            "partial": false,
+            "unknown": false,
+            "strategy": "asynchronous_load",
+            "created_objects": [],
+            "pending_uploads": [],
+            "acknowledged_rows": 3,
+            "cleanup_confirmed": true,
+            "published_objects": []
+          }
+        }
+      ]
+    }
+  },
+  "synthetic_only": true,
+  "record_rows_persisted": false,
+  "protected_resources_touched": false,
+  "cleanup": "PASS"
+}

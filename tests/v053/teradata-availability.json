@@ -1,0 +1,40 @@
+{
+  "status": "NOT VERIFIED",
+  "connector": "teradata",
+  "checked_date": "2026-12-11",
+  "driver": "teradatasql20.0.0.76",
+  "driver_loaded_on": "macOS15.7.3 x86_64 Python3.12",
+  "native_database_tested": false,
+  "official_distribution": {
+    "name": "Vantage Express",
+    "listed_version": "20.00.31.88",
+    "release_date": "2026-11-13",
+    "architecture": "x86_64 VM",
+    "source": "https://downloads.teradata.com/download/database/teradata-express/vmware",
+    "access": "Official page explicitly requires login; no authorized download/account supplied"
+  },
+  "alternatives": [
+    {
+      "name": "Existing local Docker image",
+      "observation": "Read-only docker images inventory contains no Teradata/Vantage image"
+    },
+    {
+      "name": "VirtualBox/Fusion/QEMU CLI",
+      "observation": "command -v VBoxManage/vmrun/qemu-system-x86_64 returned no installed CLI"
+    },
+    {
+      "name": "ClearScape free hosted instance",
+      "source": "https://clearscape.teradata.com/",
+      "observation": "External account/endpoint; outside trusted loopback profile; no account provisioned or source connected"
+    }
+  ],
+  "security_transport_tests": "teradata-transport-results.json: real driver negative TLS/proxy evidence only",
+  "native_checks": "NOT VERIFIED",
+  "native_metadata": "NOT VERIFIED",
+  "native_batch_read_write": "NOT VERIFIED",
+  "native_upsert_bulk": "NOT VERIFIED",
+  "native_cross_platform_flows": "NOT VERIFIED",
+  "paid_resources_or_licenses_acquired": false,
+  "corporate_or_protected_sources_accessed": false,
+  "mock_used_as_native_evidence": false
+}

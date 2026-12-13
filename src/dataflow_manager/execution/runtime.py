@@ -61,7 +61,7 @@ def probe(payload,control):
     sources=payload['sources'];objects={}
     by_id={n['id']:n for n in definition['nodes']}
     for source_id in sorted(sources):
-        if sources[source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):
+        if sources[source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
             from dataflow_manager.connectors.runtime import inspect as inspect_dataset
             for node in definition['nodes']:
                 b=node['config'].get('binding')
@@ -100,16 +100,24 @@ def execute(payload,control):
         db=connection_store(control.directory,limits);control.duck=db
         # All SQL read stages of a registered connection share one Source TX.
         for source_id in plan['source_ids']:
-            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb'):
-                from dataflow_manager.connectors.runtime import read_batches,inspect as inspect_dataset
+            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
+                from dataflow_manager.connectors.runtime import read_batches,read_plan,inspect as inspect_dataset
                 for stage in plan['stages']:
                     if stage.get('source_id')!=source_id:continue
-                    binding=next(n for n in definition['nodes'] if n['id']==stage['id'])['config']['binding']
-                    inspect_dataset(payload['sources'][source_id],binding,payload)
+                    native_plan=stage.get('kind')=='greenplum_pushdown'
+                    if native_plan:
+                        for n in definition['nodes']:
+                            if n['type']=='Source' and n['config']['binding']['source_id']==source_id:
+                                inspect_dataset(payload['sources'][source_id],n['config']['binding'],payload)
+                        binding=None
+                    else:
+                        binding=next(n for n in definition['nodes'] if n['id']==stage['id'])['config']['binding']
+                        inspect_dataset(payload['sources'][source_id],binding,payload)
                     control.check();stage_event(stage,'RUNNING');attrs=stage['output_schema'];name=table(stage['id'])
                     db.execute('CREATE TABLE '+ident(name)+' ('+','.join(ident(_alias(a['id']))+' '+local_type(a['data_type']) for a in attrs)+')')
                     count=0
-                    for batch,size in read_batches(payload['sources'][source_id],binding,attrs,payload,control,limits):
+                    batches=read_plan(payload['sources'][source_id],stage,payload,control,limits) if native_plan else read_batches(payload['sources'][source_id],binding,attrs,payload,control,limits)
+                    for batch,size in batches:
                         _insert(db,name,attrs,batch);count+=len(batch);metrics['rows_read']+=len(batch);metrics['batches']+=1
                         metrics['peak_batch_rows']=max(metrics['peak_batch_rows'],len(batch));metrics['peak_batch_bytes']=max(metrics['peak_batch_bytes'],size)
                         control.send({'type':'metrics',**metrics})

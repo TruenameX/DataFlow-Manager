@@ -167,7 +167,7 @@ class ExecutionController:
                     prior=known[supplied['node_id']];state=supplied['state'];count=counter(supplied['rows_committed'],True)
                     target=next(t for t in spec['physical_plan']['targets'] if t['node_id']==supplied['node_id'])
                     generic=target['binding'].get('connector_id')
-                    if generic in ('clickhouse','s3'):
+                    if generic in ('clickhouse','s3','starrocks'):
                         allowed={'ACKNOWLEDGED','NO_EFFECT','PARTIAL_EFFECTS'} if generic=='clickhouse' else {'PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS'}
                         if state not in allowed or count is not None:raise ExecutionError('invalid_request')
                         if prior['state'] in ('ACKNOWLEDGED','PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS'):
@@ -184,7 +184,7 @@ class ExecutionController:
                     else:
                         if state=='NOT_STARTED':raise ExecutionError('invalid_request')
                         values={'state':state,'rows_committed':count,'verification':'operator_attestation','error_code':None}
-                        if generic in {'oracle','mssql','mysql','mariadb'}:
+                        if generic in {'oracle','mssql','mysql','mariadb','greenplum','teradata','vertica'}:
                             values['effects']={**prior['effects'],'unknown':False,
                                 'acknowledged_rows':count if state=='COMMITTED' else 0,'cleanup_confirmed':True}
                         repo.target_update(identifier,supplied['node_id'],values)

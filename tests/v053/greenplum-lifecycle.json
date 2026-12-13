@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "run_id": "c892c3156d944c35b0eb8b0847680871",
+  "container_id": "7a5dce6b827fda548f25946b42aee250a9294522086122e57f287b74de12af6f",
+  "stopped": true,
+  "data_retained": true,
+  "purpose": "Release memory for sequential StarRocks testing after all GP native proofs",
+  "native_fixture_cleanup": "PASS",
+  "protected_resources_touched": false
+}
