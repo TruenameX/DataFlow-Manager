@@ -1,6 +1,12 @@
 # DataFlow Manager — MPP & Analytical Connectors v0.5.3
 
-Разработка в `develop/v0.5.3`, версия `0.5.3.dev0`. Локальный baseline v0.5.2 — `4aef22a`/annotated tag. Новые native профили: Greenplum7.1.0, Vertica25.4.0-0, StarRocks4.0.18-bebaa45. Teradata реализован как закрытый кандидат **NOT VERIFIED**: законно доступный тестовый сервер не получен, рабочие подключения заблокированы. Полный релиз v0.5.3 пока не готов; 40AC не объявляются PASS. Пользовательская UI-приёмка не подразумевается.
+**READY FOR RELEASE WITH DOCUMENTED LIMITATIONS**
+
+**Ограниченный состав v0.5.3 — 10 проверенных коннекторов.** Greenplum, Vertica и StarRocks прошли реальные испытания. Семь ранее принятых профилей прошли регрессию. Teradata **NOT VERIFIED**. Установка драйвера не открывает подключения и ETL.
+
+[Решение по составу](tests/v053/CLOSURE.md) · [32 PASS, 4 PARTIAL, 4 NOT VERIFIED](tests/v053/ACCEPTANCE.md) · [TERADATA-LIVE-ACCEPTANCE](docs/BACKLOG.md#teradata-live-acceptance) · [Инцидент Vertica](tests/v053/SECURITY_INCIDENT.md)
+
+Кандидат `0.5.3.dev0` в `develop/v0.5.3` ожидает пользовательской оценки.
 
 [Scope/архитектура/SDK/security/bulk/metadata/publication/development guide](docs/v0.5.3/SPECIFICATION.md) · [capabilities11](docs/v0.5.3/CAPABILITIES.md) · [типы](docs/v0.5.3/TYPES.md) · [установка](docs/v0.5.3/INSTALLATION.md) · [запуск и preview](docs/v0.5.3/RUNBOOK.md) · [приёмка40AC](tests/v053/ACCEPTANCE.md) · [screenshots](tests/v053/index.html).
 

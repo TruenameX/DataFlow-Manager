@@ -1,6 +1,20 @@
-# Текущее развитие v0.5.3
+# v0.5.3 · ограниченный состав
 
-MPP & Analytical: только Greenplum/Teradata/Vertica/StarRocks, A01–A09. [Единая спецификация](v0.5.3/SPECIFICATION.md), [fixed40AC](../tests/v053/ACCEPTANCE.md). IBM Db2/Redshift/Doris исключены из активной roadmap. Статус IMPLEMENTATION IN PROGRESS; ниже исторические checkpoints.
+Семь прежних профилей и три новых прошли испытания. [Исходные 40 критериев](../tests/v053/ACCEPTANCE.md) сохранены.
+
+## TERADATA-LIVE-ACCEPTANCE
+
+**OPEN · NOT VERIFIED**. Отложенная часть A03, A06–A09. Связанные критерии AC07–10, AC26, AC32 и AC37. AC33 сохраняет отдельную историю инцидента Vertica. Для Teradata дополнительно проверить защиту credentials при реальной сессии.
+
+Предусловие — законно доступный изолированный сервер, синтетические данные, точные версии сервера и драйвера, доверенный CA и проверяемый адрес. [Ограничения драйвера](v0.5.3/TERADATA.md). До отдельной приёмки оставить профиль закрытым, включая установку extra, сохранённые источники, grants и импорт. Платные ресурсы не согласованы.
+
+- [ ] AC07, AC32. Connection Check под ограниченной ролью, неверные credentials, TLS с проверкой имени и цепочки, отрицательные проверки CA, DNS, policy, proxy, redirect, COP, failover и pinning. Проверить отсутствие секретов в IPC, логах, экспортируемых файлах и истории.
+- [ ] AC08. Каталоги и права, tables/views, indexes и ограничения, SET/MULTISET, partitioning, comments, определения, Primary Index отдельно от PK, снимки, offline, сравнение и schema drift.
+- [ ] AC09. Пакетное чтение, quoted identifiers, Unicode, NULL, типы, precision/scale, timezone, переполнение, SQL Preview и допустимый pushdown. Замерить память, объём, время и отмену на синтетической нагрузке.
+- [ ] AC10. Разрешённый и запрещённый Target, Append и Bulk Load, применимость FastLoad, Upsert с составными ключами, дубликаты и отказ несовместимым моделям. Проверить ограничения, rejected rows, cancel, rollback, commit ACK, частичные эффекты, IN_DOUBT без повтора, recovery и cleanup.
+- [ ] AC26. Потоки 3 Teradata → PostgreSQL, 4 PostgreSQL → Teradata, 10 Teradata → StarRocks, 12 SQL Server → Teradata, 15 Greenplum + Teradata → Join → StarRocks. Сверить значения независимым чтением каждого назначения.
+- [ ] AC37. Installed Browser E2E от создания подключения до проверки фактического результата и истории. Проверить обе темы и масштабы 100/125/150%, просмотреть снимки.
+- [ ] Сохранить протоколы, получить независимый review, повторить регрессию и принять отдельное решение о доступности. Исходную матрицу не переписывать.
 
 ---
 

@@ -374,7 +374,7 @@ wheels = [
 
 [[package]]
 name = "dataflow-manager"
-version = "0.5.3.dev0"
+version = "0.5.3"
 source = { editable = "." }
 dependencies = [
     { name = "alembic" },

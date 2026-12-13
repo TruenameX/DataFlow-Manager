@@ -64,6 +64,9 @@ function Preparation({
     queryFn: executionApi.permissions,
     retry: false,
   });
+  const blocked = frozen.data?.definition?.nodes.some(
+    (n) => (n.config.binding as Binding | undefined)?.connector_id === "teradata",
+  );
   const targets = (frozen.data?.definition?.nodes ?? []).filter(
     (n) => n.type === "Target",
   );
@@ -102,7 +105,7 @@ function Preparation({
           <div className="form-actions">
             <button
               className="primary"
-              disabled={busy}
+              disabled={busy || blocked}
               onClick={() =>
                 void (async () => {
                   setBusy(true);
@@ -170,7 +173,8 @@ function Preparation({
               </label>
               {frozen.isError && <ErrorBox error={frozen.error} />}
               <h3>Назначения и разрешения</h3>
-              {targets.map((target) => {
+              {blocked && <p role="alert">Teradata недоступна для ETL.</p>}
+              {!blocked && targets.map((target) => {
                 const b = target.config.binding as Binding;
                 const mode = String(target.config.mode);
                 const allowed = permissions.data?.some(
@@ -230,7 +234,7 @@ function Preparation({
                 <button
                   className="primary"
                   disabled={
-                    busy || !version || frozen.isPending || !targets.length
+                    blocked || busy || !version || frozen.isPending || !targets.length
                   }
                   onClick={() =>
                     void (async () => {

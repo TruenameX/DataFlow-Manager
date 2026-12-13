@@ -42,7 +42,7 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             from dataflow_manager.connectors.registry import registry
             from dataflow_manager.connectors.sdk import Capability,Operation
             descriptor=registry.get(binding['connector_id'])
-            if not descriptor.driver_available:raise ExecutionError('unsupported_profile')
+            if descriptor.status!='available' or not descriptor.driver_available:raise ExecutionError('unsupported_profile')
             if n['type']=='Source':
                 decision=descriptor.capability(Capability.BATCH_READ,Operation(dataset_kind=binding['kind'],format=binding.get('format'),engine=binding.get('native_engine'),storage_model=binding.get('storage_model')))
                 if not decision.supported:raise ExecutionError('unsupported_profile')

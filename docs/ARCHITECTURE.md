@@ -1,6 +1,6 @@
 # Текущее развитие v0.5.3
 
-MPP & Analytical: только Greenplum/Teradata/Vertica/StarRocks, A01–A09. [Единая спецификация](v0.5.3/SPECIFICATION.md), [fixed40AC](../tests/v053/ACCEPTANCE.md). IBM Db2/Redshift/Doris исключены из активной roadmap. Статус IMPLEMENTATION IN PROGRESS; ниже исторические checkpoints.
+MPP & Analytical: только Greenplum/Teradata/Vertica/StarRocks, A01–A09. [Единая спецификация](v0.5.3/SPECIFICATION.md), [fixed40AC](../tests/v053/ACCEPTANCE.md). IBM Db2/Redshift/Doris исключены из активной roadmap. В [ограниченный состав](../tests/v053/CLOSURE.md) вошли 10 проверенных профилей. Teradata закрыта. Ниже исторические checkpoints.
 
 ---
 

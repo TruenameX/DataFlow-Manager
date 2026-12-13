@@ -1,0 +1,19 @@
+{
+  "git_head": "48de9ad5f47b2ce679b4842e4b3faaf79aec622f",
+  "counts": {
+    "blob": 1928,
+    "tree": 282,
+    "commit": 21,
+    "tag": 7,
+    "tests/v053/.private": 66,
+    "frontend/test-results": 2,
+    ".git/logs": 21,
+    ".pytest_cache": 6,
+    ".release_install_verify/v053": 296,
+    "frontend/dist": 7,
+    ".npm-cache/_logs": 10
+  },
+  "known_secrets": 123,
+  "known_matches": 0,
+  "pem_markers": 0
+}

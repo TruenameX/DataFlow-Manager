@@ -86,3 +86,41 @@ def test_eleven_connector_decimal_structural_compatibility(left,right):
     from dataflow_manager.connectors.datasets import conversion,Conversion
     values=eleven_decimal_types()
     assert conversion(values[left],values[right]) is Conversion.EXACT
+
+
+def test_unverified_worker_rejects_before_configuration_and_decryption():
+    from dataflow_manager.connectors.session import open_connector
+    from dataflow_manager.connectors.sdk import ConnectorError
+    with pytest.raises(ConnectorError) as error:
+        open_connector({'connector_id': 'teradata'}, {})
+    assert error.value.code == 'unsupported_operation'
+
+
+@pytest.mark.parametrize('roles', [('Source',), ('Mapping', 'Target')])
+def test_imported_teradata_plan_denied_even_with_driver(roles, monkeypatch):
+    from tests.v05.test_planner import graph
+    from dataflow_manager.execution.planner import physical_plan, ExecutionError
+    definition = graph()
+    monkeypatch.setattr(type(registry.get('teradata')), 'driver_available', property(lambda _: True))
+    for node in definition['nodes']:
+        if node['type'] in roles:
+            binding = node['config']['binding']
+            del binding['schema']
+            binding.update(format_version=2, connector_id='teradata', dataset_id='ds_'+'a'*64,
+                           structure_digest='a'*64, path=[['table', 'Table']])
+    with pytest.raises(ExecutionError) as error:
+        physical_plan(definition)
+    assert error.value.code == 'unsupported_profile'
+
+
+def test_vertica_diagnostics_never_export_inline_key_or_persist_errors(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from tests.v053 import vertica_stand
+    monkeypatch.setattr(vertica_stand, 'PRIVATE', tmp_path)
+    for rc in (0, 1):
+        result = SimpleNamespace(returncode=rc, stdout=b'PRIVATE KEY synthetic', stderr=b'synthetic')
+        monkeypatch.setattr(vertica_stand.subprocess, 'run', lambda *a, **kw: result)
+        with pytest.raises(RuntimeError) as error:
+            vertica_stand.docker('exec')
+        assert 'synthetic' not in str(error.value)
+        assert not list(tmp_path.iterdir())

@@ -1,0 +1,11 @@
+{
+  "peer": "bde1b85019141c3d3b754e29a270320159266299bf8d4698c2a2b2627142ef07",
+  "logs": 227,
+  "key_markers": 0,
+  "credential_matches": 0,
+  "run_id": "8c1f8570a1ed4d3caced2a9250a868f0",
+  "old_chain": "REJECTED_UNKNOWN_ISSUER",
+  "key_pair_changed": true,
+  "management_mtls": "PASS",
+  "readonly_sql_tls": "PASS"
+}

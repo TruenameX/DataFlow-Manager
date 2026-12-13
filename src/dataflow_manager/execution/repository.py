@@ -59,6 +59,7 @@ class ExecutionRepository:
             'definition':deepcopy(row.definition),'logical_plan':deepcopy(row.logical_plan)}
 
     def sources(self,definition,*,secret=False,lock=False):
+        from dataflow_manager.connectors.registry import registry
         bindings=[n['config']['binding'] for n in definition['nodes'] if n['config'].get('binding')]
         ids=sorted({UUID(b['source_id']) for b in bindings},key=str)
         q=select(DataSource).where(DataSource.id.in_(ids)).order_by(DataSource.id)
@@ -68,6 +69,10 @@ class ExecutionRepository:
         for binding in bindings:
             row=by_id.get(binding['source_id'])
             if row is None:raise ExecutionError('source_missing')
+            if row.connector_id != binding.get('connector_id', 'postgresql'):
+                raise ExecutionError('source_changed')
+            if registry.get(row.connector_id).status != 'available':
+                raise ExecutionError('unsupported_profile')
             if timestamp(row.updated_at)!=binding['source_revision']:raise ExecutionError('source_changed')
         results={}
         read_ids={n['config']['binding']['source_id'] for n in definition['nodes'] if n.get('type')=='Source'}

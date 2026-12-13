@@ -1,5 +1,7 @@
 # Capability Matrix — 11 коннекторов
 
+В ограниченный релиз входят **10 проверенных коннекторов**. Одиннадцатый descriptor сохраняется для разработки. [TERADATA-LIVE-ACCEPTANCE](../BACKLOG.md#teradata-live-acceptance) охватывает все отложенные проверки.
+
 Нормативный resolver — `Descriptor.capability(Capability,Operation)`, не эта обзорная таблица. Машиночитаемые contextual decisions и причины: tests/v053/capability-matrix.json; воспроизведение: `uv run --all-extras python tests/v053/capability_matrix.py`. Backend повторно проверяет actual native version/object/storage/keys/grants непосредственно перед операцией. Driver availability отдельно от подтверждённого профиля.
 
 | Коннектор | Read / Preview | Append / bulk | Upsert | Commit / publication |
@@ -12,7 +14,7 @@
 | MySQL8.4.13 | native batch/projection | InnoDB batches | однозначный integral key | InnoDB transaction |
 | MariaDB11.4.14 | отдельный native batch/projection | InnoDB batches | отдельный verified profile | InnoDB transaction |
 | Greenplum7.1.0 | batch; proven AST pushdown | COPY heap/AO/partitioned | heap + validated key/distribution | coordinator transaction |
-| Teradata | **NOT VERIFIED** | candidate ANSI batch; FastLoad disabled | candidate, не заявлен | native не проверено; создание заблокировано |
+| Teradata | **NOT VERIFIED** | запрещено | запрещено | создание, проверка, grants и ETL заблокированы |
 | Vertica25.4.0-0 | batch; quoted projection | COPY NO COMMIT | bounded MERGE | native transaction; no hidden COPY commit |
 | StarRocks4.0.18-bebaa45 | batch; quoted projection | DUP_KEYS Stream Load | PRIMARY_KEYS full-row int≤64 key | per-load publication, no rollback |
 

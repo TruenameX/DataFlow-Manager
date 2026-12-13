@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "baseline_evidence_unchanged": true,
+  "stable_release_commits": {
+    "v0.1.0": "3da93cf9290b9f3a3ea47392a6689b689350d003",
+    "v0.2.0": "3b5dd468c08d012a32ad1695e405a46ccf627b62",
+    "v0.3.0": "8dc9ea31ccb1048805fe4471233c556f6e781c05",
+    "v0.4.0": "c946a4b7d0a92548e68cfd68dd3b32b32d713ad0",
+    "v0.5.0": "842dffb82aa9050ffbd902cf881fdacf1d20b151",
+    "v0.5.1": "1f35a6fc875a281f19a9a2b1d7dc6e9bca0b6af8",
+    "v0.5.2": "4aef22a5f31286fa6cbd04d5db03a7c02a5f51d6"
+  },
+  "known_fixture_secrets_checked": 123,
+  "public_files_checked": 1669,
+  "known_secret_matches": 0,
+  "archives": [
+    {
+      "path": "dist/dataflow_manager-0.5.3.tar.gz",
+      "sha256": "30e546c32f11d635bb7f78ec2644382c5f10de745bb7ccba1466a1ec51dfeb3e"
+    },
+    {
+      "path": "dist/dataflow_manager-0.5.3-py3-none-any.whl",
+      "sha256": "a27f03822af4ac496ca00ecd7a5c72e842c530e0c0b3557190c152dff636a74e"
+    }
+  ],
+  "scope": "Exact known fixture credentials/private keys in Git-visible files, images and unpacked distribution members; not a claim about all conceivable secrets.",
+  "push_publication_or_final_tag_performed": false
+}

@@ -37,7 +37,7 @@ it("disables a native-unverified profile even when its driver is installed", () 
       },
     ],
   );
-  cache.setQueryData(["connections"], []);
+  cache.setQueryData(["connections"], [{ source_id: "saved", connector_id: "teradata", name: "Archived" }]);
   cache.setQueryData(["sources"], []);
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);
@@ -56,6 +56,7 @@ it("disables a native-unverified profile even when its driver is installed", () 
   expect(
     screen.queryByLabelText("Название подключения"),
   ).not.toBeInTheDocument();
+  expect(screen.getByRole("option", { name: /Archived/ })).toBeDisabled();
   expect(fetch).not.toHaveBeenCalled();
   cache.clear();
 });
@@ -326,4 +327,10 @@ it("shows native Vertica partition expressions and physical column encodings", (
   expect(screen.getByLabelText("Partitions")).toHaveTextContent("year(stamp)");
   expect(screen.getByLabelText("Storage")).toHaveTextContent("columnar");
   expect(screen.getByLabelText("Projections")).toHaveTextContent("RLE");
+});
+
+it("keeps an imported Teradata target unavailable even with a validated key", () => {
+  showTarget(binding("teradata"));
+  expect(screen.getByRole("alert")).toHaveTextContent("Teradata");
+  expect(screen.queryByLabelText("Режим загрузки")).toBeNull();
 });

@@ -209,7 +209,10 @@ export function Inspector({
           гарантируется.
         </p>
       )}
-      {node.type === "Target" && binding && (
+      {binding?.connector_id === "teradata" && (
+        <p role="alert">Teradata недоступна для ETL. Выберите другое подключение.</p>
+      )}
+      {node.type === "Target" && binding && binding.connector_id !== "teradata" && (
         <>
           <label>
             Режим загрузки

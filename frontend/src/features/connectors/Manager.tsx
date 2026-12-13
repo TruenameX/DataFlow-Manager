@@ -678,13 +678,13 @@ export function ConnectorManager() {
         >
           <option value="">Выберите подключение</option>
           {connections.data?.map((c) => (
-            <option key={c.source_id} value={c.source_id}>
+            <option key={c.source_id} value={c.source_id} disabled={c.connector_id === "teradata"}>
               {c.name} · {c.connector_id}
             </option>
           ))}
         </select>
       </label>
-      {source && (
+      {source && source.connector_id !== "teradata" && (
         <>
           <div className="toolbar">
             <button disabled={busy} onClick={() => void action("check")}>

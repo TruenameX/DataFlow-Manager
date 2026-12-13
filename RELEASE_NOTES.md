@@ -1,6 +1,14 @@
-# v0.5.3.dev0 — кандидат, не готов к финальному релизу
+# v0.5.3.dev0 · подготовка локального релиза
 
-Greenplum7.1.0, Vertica25.4.0-0 и StarRocks4.0.18-bebaa45 проходят реальные native и дальнейшие cross-platform/browser испытания. Teradata20.0.0.76 driver загружается, но реального сервера нет: профиль NOT VERIFIED, создание подключения отклоняется. Пять обязательных потоков с Teradata не могут считаться PASS. Приёмка и известные ограничения: tests/v053/ACCEPTANCE.md; установка/профили: docs/v0.5.3. Предыдущие релизы и evidence сохранены; owner UI acceptance не приписывается.
+**READY FOR RELEASE WITH DOCUMENTED LIMITATIONS**
+
+**Ограниченный состав v0.5.3 — 10 проверенных коннекторов.** Greenplum, Vertica и StarRocks прошли реальные испытания. Семь ранее принятых профилей прошли регрессию. Teradata **NOT VERIFIED**. Установка драйвера не открывает подключения и ETL.
+
+[Решение по составу](tests/v053/CLOSURE.md) · [32 PASS, 4 PARTIAL, 4 NOT VERIFIED](tests/v053/ACCEPTANCE.md) · [TERADATA-LIVE-ACCEPTANCE](docs/BACKLOG.md#teradata-live-acceptance) · [Инцидент Vertica](tests/v053/SECURITY_INCIDENT.md)
+
+Новые проверенные версии — Greenplum 7.1.0, Vertica 25.4.0-0 и StarRocks 4.0.18-bebaa45. Ограничения моделей таблиц и гарантий записи указаны в [матрице](docs/v0.5.3/CAPABILITIES.md). Из 16 потоков подтверждены 11. Пять требуют Teradata. AC33 остаётся PARTIAL после ротации ключей управления Vertica.
+
+[Установка](docs/v0.5.3/INSTALLATION.md) · [Запуск](docs/v0.5.3/RUNBOOK.md). Финальная фиксация отложена до пользовательской оценки.
 
 ---
 

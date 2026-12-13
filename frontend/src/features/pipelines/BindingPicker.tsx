@@ -33,7 +33,7 @@ export function BindingPicker({
     queryFn: () => request<Connection[]>("/api/v1/connections"),
     retry: false,
   });
-  const [source, setSource] = useState(binding?.source_id ?? "");
+  const [source, setSource] = useState(binding?.connector_id === "teradata" ? "" : binding?.source_id ?? "");
   const [snapshot, setSnapshot] = useState("");
   const [search, setSearch] = useState("");
   const [offset, setOffset] = useState(0);
@@ -132,7 +132,7 @@ export function BindingPicker({
           {[
             ...(sources.data ?? []),
             ...(connections.data ?? [])
-              .filter((c) => c.connector_id !== "postgresql")
+              .filter((c) => c.connector_id !== "postgresql" && c.connector_id !== "teradata")
               .map((c) => ({ id: c.source_id, name: c.name })),
           ].map((s) => (
             <option key={s.id} value={s.id}>

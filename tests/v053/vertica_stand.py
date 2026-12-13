@@ -8,8 +8,10 @@ IMAGE='opentext/vertica-k8s@sha256:dd1383aac8db63c9faaca3c0e524c31a143612e4fed6d
 def docker(*args,input=None,timeout=300):
     p=subprocess.run(['docker',*args],input=input,capture_output=True,timeout=timeout)
     if p.returncode:
-        PRIVATE.mkdir(parents=True,exist_ok=True,mode=0o700);(PRIVATE/'vertica-docker-error.txt').write_bytes(p.stdout+p.stderr)
+        # Docker diagnostics can contain inline TLS keys. Never persist raw output.
         raise RuntimeError('OWNED_VERTICA_DOCKER_OPERATION_FAILED')
+    if b'PRIVATE KEY' in p.stdout:
+        raise RuntimeError('SENSITIVE_VERTICA_OUTPUT_SUPPRESSED')
     return p.stdout.decode().strip()
 def load():
     ref=json.loads(REFERENCE.read_text());path=(ROOT/ref['registry']).resolve()

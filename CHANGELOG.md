@@ -1,6 +1,8 @@
 # [Unreleased 0.5.3.dev0] — MPP & Analytical Connectors
 
-Обратно совместимые analytical capabilities/native metadata/load effects, migration0009, отдельные Greenplum/Vertica/StarRocks adapters и NOT VERIFIED Teradata candidate. Bounded COPY/Stream Load, exact-type guards, native publication/IN_DOUBT, adaptive Console и managed synthetic profiles. Реальные испытания и ограничения фиксируются tests/v053; полный40AC PASS не заявлен. Локальный baselinev052 сохранён, публикация/finalv053tag не выполнялись.
+- Расширены Connector SDK, метаданные, типы и Console. Добавлены миграция 0009, COPY и Stream Load с учётом подтверждённых и неопределённых результатов.
+- Приняты в ограниченный состав Greenplum, Vertica и StarRocks. Teradata остаётся закрытым адаптером. Добавлены отказы для сохранённых подключений, импорта, выдачи разрешений и исполнения.
+- Обновлена диагностика тестового стенда Vertica после ротации ключей NMA. Сохранены [результаты исходной приёмки](tests/v053/ACCEPTANCE.md) и [повторные проверки](tests/v053/CLOSURE.md).
 
 ---
 

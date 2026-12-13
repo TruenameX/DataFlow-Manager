@@ -28,6 +28,8 @@ class ConnectionService(SourceService):
             def action(session):
                 row=session.get(DataSource,identifier)
                 if row is None:return None
+                if registry.get(row.connector_id).status != 'available':
+                    raise ConnectorError('unsupported_operation')
                 return {'id':str(row.id),'connector_id':row.connector_id,'connector_config_version':row.connector_config_version,
                     'configuration':row.public_config,'token':row.password_encrypted,'revision':timestamp(row.updated_at),
                     'read_enabled':row.read_enabled}
@@ -120,7 +122,7 @@ class ConnectionService(SourceService):
         # Connector identity is immutable; changing systems requires a new
         # connection. A revision change invalidates all existing write grants.
         current=self.get_connection(identifier);ident=current['connector_id']
-        if ident=='postgresql':raise ConnectorError('unsupported_operation')
+        if ident=='postgresql' or registry.get(ident).status!='available':raise ConnectorError('unsupported_operation')
         try:
             config=CONFIGURATIONS[ident,1].model_validate_json(json.dumps(values['configuration']))
             auth=AUTHENTICATION[ident].model_validate(values['credentials']) if values['credentials'] is not None else None

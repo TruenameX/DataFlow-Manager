@@ -1,10 +1,16 @@
-# v0.5.3 · 12 декабря 2026 · релиз заблокирован
+# v0.5.3 · 13 декабря 2026 · условная готовность
 
-Ветка develop/v0.5.3, локальный baseline 4aef22a и аннотированный v0.5.2. Без push и финального тега. [Отчёт](tests/v053/REPORT.md) и [40 критериев](tests/v053/ACCEPTANCE.md) фиксируют 32 PASS, 4 PARTIAL, 4 NOT VERIFIED. Backend 1362 и две последующие адресные проверки, frontend 80, integration 22, Browser 9, просмотрено 96 снимков. Независимый review APPROVE в проверенной области. Временный ключ управления Vertica, попавший в диагностический вывод, заменён вместе с CA. Прежняя цепочка отклонена.
+**READY FOR RELEASE WITH DOCUMENTED LIMITATIONS**
 
-Реально проверены Greenplum, Vertica, StarRocks, регрессия семи прежних коннекторов и 11 из 16 потоков. Для AC07–10 и оставшихся пяти потоков нужен разрешённый локальный Teradata. Не открывать профиль до native испытаний. Не начинать v0.5.4. Пользовательская оценка не подтверждена.
+**Ограниченный состав v0.5.3 — 10 проверенных коннекторов.** Greenplum, Vertica и StarRocks прошли реальные испытания. Семь ранее принятых профилей прошли регрессию. Teradata **NOT VERIFIED**. Установка драйвера не открывает подключения и ETL.
 
-[Preview](tests/v053/preview-reference.json) запущен с профилем bridge и двумя готовыми Upsert. Проверить PID и readiness перед использованием. Не запускать второй execution owner. [Реестр](tests/v053/RESOURCES.md). Предыдущие checkpoints ниже исторические.
+[Решение по составу](tests/v053/CLOSURE.md) · [32 PASS, 4 PARTIAL, 4 NOT VERIFIED](tests/v053/ACCEPTANCE.md) · [TERADATA-LIVE-ACCEPTANCE](docs/BACKLOG.md#teradata-live-acceptance) · [Инцидент Vertica](tests/v053/SECURITY_INCIDENT.md)
+
+Контрольная точка — локальные изменения поверх `48de9ad` в `develop/v0.5.3`. Предыдущая доставка в master не включает эти исправления. Сохранить 0.5.3.dev0 до пользовательской оценки. Не создавать тег, не выполнять push или публикацию, не начинать v0.5.4. Не открывать Teradata без отдельной приёмки.
+
+Исходные результаты — backend 1362, frontend 80, legacy 22, Browser 9/9, ETL 11/16, independent review APPROVE. Повторные проверки после усиления блокировок — backend 1368 и frontend 81. При подготовке локальной фиксации сверить версии, сборку и состав согласно [протоколу](tests/v053/CLOSURE.md). Не менять исторические evidence. Для preview проверить [реестр ресурсов](tests/v053/RESOURCES.md) и readiness перед запуском. Не запускать второй execution owner.
+
+Ниже сохранены исторические контрольные точки.
 
 ---
 

@@ -5,10 +5,13 @@ from dataflow_manager.security.crypto import CryptoService
 from dataflow_manager.security.network_policy import NetworkPolicy,NetworkTarget
 from .configuration import CONFIGURATIONS,AUTHENTICATION
 from .sdk import ConnectorError
+from .registry import registry
 
 
 def open_connector(source,payload):
     ident=source['connector_id']
+    if registry.get(ident).status != 'available':
+        raise ConnectorError('unsupported_operation')
     config=CONFIGURATIONS[ident,source['connector_config_version']].model_validate_json(json.dumps(source['configuration']))
     secret=CryptoService(payload['fernet_key']).decrypt(source['token'])
     auth=AUTHENTICATION[ident].model_validate_json(secret)

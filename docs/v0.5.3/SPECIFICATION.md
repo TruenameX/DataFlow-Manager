@@ -1,6 +1,6 @@
 # DataFlow Manager v0.5.3 — MPP & Analytical Connectors
 
-IMPLEMENTATION IN PROGRESS. Единственная fixed40AC: tests/v053/ACCEPTANCE.md; PENDING/NOT VERIFIED не означают PASS. Baseline v0.5.2 release4aef22a/annotatedtag сохранён локально по распоряжению владельца11.12.2026 и техническим35AC evidence, без утверждения owner UI acceptance. Ветка develop/v0.5.3; no push/publication/destructive Git/finalv053tag до пользовательской оценки; v0.5.4 не начинать.
+[Ограниченный состав](../../tests/v053/CLOSURE.md) включает 10 проверенных профилей. Teradata закрыта. Единственная fixed40AC: tests/v053/ACCEPTANCE.md; PENDING/NOT VERIFIED не означают PASS. Baseline v0.5.2 release4aef22a/annotatedtag сохранён локально по распоряжению владельца11.12.2026 и техническим35AC evidence, без утверждения owner UI acceptance. Ветка develop/v0.5.3; no push/publication/destructive Git/finalv053tag до пользовательской оценки; v0.5.4 не начинать.
 
 ## PRD и scope
 

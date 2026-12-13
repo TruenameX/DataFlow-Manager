@@ -27,9 +27,9 @@ su dbadmin -c 'nohup /opt/vertica/bin/node_management_agent >/opt/vertica/log/nm
  info=attest(s);network=info['NetworkSettings']['Networks'][s['network']];address=network['IPAddress']
  # Initial empty password is native default only inside this newly owned
  # bootstrap. Auth/TLS are configured before application credentials are used.
- result=docker('exec','--user','dbadmin',s['container_id'],'/opt/vertica/bin/vcluster','create_db','--db-name',s['database'],'--hosts',address,
+ docker('exec','--user','dbadmin',s['container_id'],'/opt/vertica/bin/vcluster','create_db','--db-name',s['database'],'--hosts',address,
   '--catalog-path','/data','--data-path','/data','--password-file','/dev/null','--skip-package-install','--config-param','HttpServerConf=/opt/vertica/config/https_certs/httpstls.json',timeout=300)
- (private/'bootstrap.log').write_text(result)
+ (private/'bootstrap.log').write_text('CREATE_DB_ACKNOWLEDGED\n')
  version=sql(s,'SELECT version();');license=sql(s,'SELECT display_license();')
  if 'Community Edition' not in license or 'Perpetual' not in license:raise RuntimeError('VERTICA_LICENSE_NOT_CONFIRMED')
  s['server_version']=version.removeprefix('Vertica Analytic Database v').strip();s['license_profile']='Community Edition / Perpetual / 1TB /3nodes';save(s,path)
