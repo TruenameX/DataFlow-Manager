@@ -33,6 +33,7 @@ export interface Binding {
   schema?: string;
   format_version?: number;
   connector_id?: string;
+  format?: string;
   dataset_id?: string;
   storage_model?: string;
   native_engine?: string;

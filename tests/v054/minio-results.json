@@ -1,0 +1,88 @@
+{
+  "version": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+  "binary_sha256": "4759080aeef7385aaceaac1131c30aaeb99605921553967dc6d3ef4e16ac64f9",
+  "boto3": "1.44.19",
+  "transport": "pinned loopback HTTPS, synthetic IP SAN, scoped STS AssumeRole (3600 s)",
+  "formats": {
+    "csv": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 45,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    },
+    "jsonl": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 71,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    },
+    "json": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 72,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    },
+    "parquet": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 753,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    },
+    "orc": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 394,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    },
+    "avro": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 230,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    },
+    "xlsx": {
+      "write": "PASS",
+      "read": "PASS",
+      "bytes": 4904,
+      "exact_rows": 3,
+      "version_id": true,
+      "range": true,
+      "stale_version_denied": true,
+      "manifest": true
+    }
+  },
+  "versioning": "Enabled",
+  "cancel_outcome": "unknown_write_result",
+  "recovery_requires_upload_id_preserves_other_session": "PASS",
+  "concurrent_conditional_put": "PASS",
+  "concurrent_conditional_multipart": "PASS",
+  "cancel_after_part_and_abort_verified": "PASS",
+  "prefix_pagination": "PASS",
+  "scoped_credential_denial": "PASS",
+  "sample_range_and_parquet_footer": "PASS",
+  "lifecycle": "terminated and removed unique disposable tree"
+}

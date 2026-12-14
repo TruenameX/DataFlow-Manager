@@ -1,3 +1,4 @@
+import { isStorage, storageReady, type Profile } from "../connectors/storage";
 import { request } from "../../api/client";
 import type { Connection } from "../connectors/Manager";
 import { useState, useRef, useEffect } from "react";
@@ -64,9 +65,37 @@ function Preparation({
     queryFn: executionApi.permissions,
     retry: false,
   });
-  const blocked = frozen.data?.definition?.nodes.some(
-    (n) => (n.config.binding as Binding | undefined)?.connector_id === "teradata",
-  );
+  const ids = (frozen.data?.definition?.nodes ?? [])
+    .map((n) => (n.config.binding as Binding | undefined)?.connector_id ?? "")
+    .filter(isStorage);
+  const profiles = useQuery({
+    queryKey: ["connectors"],
+    queryFn: () => request<Profile[]>("/api/v1/connectors"),
+    enabled: !!ids.length,
+    retry: false,
+  });
+  const generic = useQuery({
+    queryKey: ["connections"],
+    queryFn: () => request<Connection[]>("/api/v1/connections"),
+    enabled: !!frozen.data?.definition?.nodes.some(
+      (n) => (n.config.binding as Binding | undefined)?.format_version === 2,
+    ),
+    retry: false,
+  });
+  function current(binding: Binding) {
+    const revision =
+      binding.format_version === 2
+        ? matchingConnection(binding, generic.data)?.revision
+        : sources.data?.find((s) => s.id === binding.source_id)?.updated_at;
+    return !!revision && sameRevision(revision, binding.source_revision);
+  }
+  const storageBlocked = ids.some((id) => !storageReady(id, profiles.data));
+  const blocked =
+    storageBlocked ||
+    frozen.data?.definition?.nodes.some(
+      (n) =>
+        (n.config.binding as Binding | undefined)?.connector_id === "teradata",
+    );
   const targets = (frozen.data?.definition?.nodes ?? []).filter(
     (n) => n.type === "Target",
   );
@@ -105,7 +134,7 @@ function Preparation({
           <div className="form-actions">
             <button
               className="primary"
-              disabled={busy || blocked}
+              disabled={busy || blocked || !current(grant.binding)}
               onClick={() =>
                 void (async () => {
                   setBusy(true);
@@ -127,7 +156,9 @@ function Preparation({
                 })()
               }
             >
-              Разрешить запись в эту таблицу
+              {isStorage(grant.binding.connector_id)
+                ? "Разрешить создание файлов"
+                : "Разрешить запись в эту таблицу"}
             </button>
             <button disabled={busy} onClick={() => setGrant(undefined)}>
               Отмена
@@ -173,68 +204,76 @@ function Preparation({
               </label>
               {frozen.isError && <ErrorBox error={frozen.error} />}
               <h3>Назначения и разрешения</h3>
-              {blocked && <p role="alert">Teradata недоступна для ETL.</p>}
-              {!blocked && targets.map((target) => {
-                const b = target.config.binding as Binding;
-                const mode = String(target.config.mode);
-                const allowed = permissions.data?.some(
-                  (p) =>
-                    p.source_id === b.source_id &&
-                    p.source_revision === b.source_revision &&
-                    p.schema === (b.dataset_id ? "" : b.schema) &&
-                    p.name === (b.dataset_id ?? b.name) &&
-                    p.modes.includes(mode),
-                );
-                const source = sources.data?.find((s) => s.id === b.source_id);
-                return (
-                  <div key={target.id} className="execution-destination">
-                    <strong>
-                      {b.path?.map((p) => p[1]).join(" / ") ??
-                        `${b.schema}.${b.name}`}{" "}
-                      · {mode.toUpperCase()}
-                    </strong>
-                    <Destination binding={b} />
-                    {allowed ? (
-                      <span className="badge success">Запись разрешена</span>
-                    ) : (
-                      <button
-                        disabled={
-                          busy ||
-                          !source ||
-                          !sameRevision(source.updated_at, b.source_revision)
-                        }
-                        onClick={() =>
-                          setGrant({
-                            binding: b,
-                            mode,
-                            modes: [
-                              ...new Set([
-                                ...(permissions.data?.find(
-                                  (p) =>
-                                    p.source_id === b.source_id &&
-                                    p.source_revision === b.source_revision &&
-                                    p.schema ===
-                                      (b.dataset_id ? "" : b.schema) &&
-                                    p.name === (b.dataset_id ?? b.name),
-                                )?.modes ?? []),
-                                mode,
-                              ]),
-                            ],
-                          })
-                        }
-                      >
-                        Разрешить назначение…
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
+              {blocked && (
+                <p role="alert">
+                  {storageBlocked
+                    ? "Профиль хранилища недоступен для ETL."
+                    : "Teradata недоступна для ETL."}
+                </p>
+              )}
+              {!blocked &&
+                targets.map((target) => {
+                  const b = target.config.binding as Binding;
+                  const mode = String(target.config.mode);
+                  const allowed =
+                    current(b) &&
+                    permissions.data?.some(
+                      (p) =>
+                        p.source_id === b.source_id &&
+                        p.source_revision === b.source_revision &&
+                        p.schema === (b.dataset_id ? "" : b.schema) &&
+                        p.name === (b.dataset_id ?? b.name) &&
+                        p.modes.includes(mode),
+                    );
+                  return (
+                    <div key={target.id} className="execution-destination">
+                      <strong>
+                        {b.path?.map((p) => p[1]).join(" / ") ??
+                          `${b.schema}.${b.name}`}{" "}
+                        · {mode.toUpperCase()}
+                      </strong>
+                      <Destination binding={b} />
+                      {allowed ? (
+                        <span className="badge success">Запись разрешена</span>
+                      ) : (
+                        <button
+                          disabled={busy || !current(b)}
+                          onClick={() =>
+                            setGrant({
+                              binding: b,
+                              mode,
+                              modes: [
+                                ...new Set([
+                                  ...(permissions.data?.find(
+                                    (p) =>
+                                      p.source_id === b.source_id &&
+                                      p.source_revision === b.source_revision &&
+                                      p.schema ===
+                                        (b.dataset_id ? "" : b.schema) &&
+                                      p.name === (b.dataset_id ?? b.name),
+                                  )?.modes ?? []),
+                                  mode,
+                                ]),
+                              ],
+                            })
+                          }
+                        >
+                          Разрешить назначение…
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               {permissions.isError && <ErrorBox error={permissions.error} />}
               <div className="form-actions">
                 <button
                   className="primary"
                   disabled={
-                    blocked || busy || !version || frozen.isPending || !targets.length
+                    blocked ||
+                    busy ||
+                    !version ||
+                    frozen.isPending ||
+                    !targets.length
                   }
                   onClick={() =>
                     void (async () => {
@@ -282,16 +321,21 @@ export function Destination({
   connections?: Record<string, ConnectionDescriptor>;
 }) {
   const sources = useSources();
-  const source = sources.data?.find((s) => s.id === binding.source_id);
+  const source =
+    binding.format_version === 2
+      ? undefined
+      : sources.data?.find((s) => s.id === binding.source_id);
   const generic = useQuery({
     queryKey: ["connections"],
     queryFn: () => request<Connection[]>("/api/v1/connections"),
     enabled: binding.format_version === 2,
     retry: false,
   });
-  const currentGeneric = generic.data?.find(
-    (c) => c.source_id === binding.source_id,
-  );
+  const currentGeneric =
+    binding.format_version === 2
+      ? matchingConnection(binding, generic.data)
+      : undefined;
+  const revision = currentGeneric?.revision ?? source?.updated_at;
   const descriptor = connections?.[binding.source_id] ?? source;
   return (
     <p className="mono small execution-path">
@@ -302,10 +346,17 @@ export function Destination({
         : currentGeneric
           ? `${currentGeneric.name} · ${currentGeneric.connector_id} · ${JSON.stringify(currentGeneric.configuration)}`
           : "Подключение недоступно"}
-      {source && !sameRevision(source.updated_at, binding.source_revision) && (
+      {revision && !sameRevision(revision, binding.source_revision) && (
         <strong className="error-text"> · Ревизия изменилась</strong>
       )}
     </p>
+  );
+}
+function matchingConnection(binding: Binding, connections?: Connection[]) {
+  return connections?.find(
+    (c) =>
+      c.source_id === binding.source_id &&
+      c.connector_id === binding.connector_id,
   );
 }
 function sameRevision(a: string, b: string) {

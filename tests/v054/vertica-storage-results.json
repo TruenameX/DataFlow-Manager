@@ -1,0 +1,26 @@
+{
+  "stand": "93942b16719d",
+  "run": "ddc4dd136ce9",
+  "results": {
+    "12": {
+      "status": "PASS",
+      "destination": "Vertica native SELECT ORDER BY id",
+      "rows": 3,
+      "exact": true
+    },
+    "13": {
+      "status": "PASS",
+      "destination": "MinIO fastavro.reader direct",
+      "rows": 3,
+      "exact": true
+    }
+  },
+  "hdfs": "33d9012986af",
+  "vertica": "0b679d2aabf14c9c8e15f750eb4a6bde",
+  "server": "25.4.0-0",
+  "minio": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+  "execution_ids": [
+    "20956e9a-c199-499e-8283-feba56ca2a55",
+    "b52a857d-ffac-4bf3-9f9d-13398cab1459"
+  ]
+}

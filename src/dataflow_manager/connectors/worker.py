@@ -22,6 +22,16 @@ def main():
         with open_connector(source,payload) as connector:
             operation=payload['operation'];params=payload.get('parameters',{})
             if operation=='check':connector.check();result={'status':'success'}
+            elif source['connector_id'] in ('local_fs','sftp','hdfs','s3') and operation in ('metadata','preview','sheets','discover') and (
+                source['connector_id']!='s3' or operation!='metadata' or params.get('files') or params.get('options')
+                or params.get('pattern') or params.get('max_rows_per_file') is not None or params.get('partition_columns') or params.get('format') not in ('csv','jsonl','parquet')):
+                from .file_dataset import file_object,listing
+                if operation=='discover':result=listing(connector,source['connector_id'],params.get('prefix'),params.get('limit',100),params.get('cursor'))
+                else:
+                    result=file_object(source,connector,params,operation)
+                    if operation=='metadata':
+                        result={'format_version':2,'server_version':source['connector_id'],'scope':[source['configuration'].get('bucket',source['configuration'].get('root'))],
+                            'completeness':'visible_only','objects':[result],'connector_id':source['connector_id']}
             elif operation=='discover':result=connector.discover(**params)
             elif operation=='metadata' and source['connector_id']=='clickhouse':
                 obj=ch_object(source['id'],connector.metadata(params['name']))
@@ -31,7 +41,7 @@ def main():
                 obj=s3_object(source['id'],connector,params)
                 result={'format_version':2,'server_version':'s3-compatible','scope':[connector.config.bucket],
                     'completeness':'visible_only','objects':[obj],'connector_id':'s3'}
-            elif operation=='cleanup' and source['connector_id']=='s3':result=connector.recover_uploads(params['keys'])
+            elif operation=='cleanup' and source['connector_id']=='s3':result=connector.recover_uploads(params['keys'],params.get('upload_id'))
             elif operation=='metadata' and source['connector_id'] in RELATIONAL_IDS|ANALYTICAL_IDS:
                 dataset={'name':params['name']}
                 if params.get('database'):dataset['database']=params['database']

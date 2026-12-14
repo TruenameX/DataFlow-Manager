@@ -165,7 +165,7 @@ it("untrusted server diagnostics and parameter strings never become error text",
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-function preparation(mode = "upsert") {
+function preparation(mode = "upsert", target = binding) {
   vi.mocked(api.list).mockResolvedValue([
     {
       id: "source",
@@ -191,7 +191,7 @@ function preparation(mode = "upsert") {
           id: "target",
           type: "Target",
           label: "Target",
-          config: { binding, mode },
+          config: { binding: target, mode },
         },
       ],
       edges: [],
@@ -284,3 +284,70 @@ it("late preparation reply does not navigate away from subsequent work", async (
   expect(screen.getByRole("heading", { name: "Other work" })).toBeVisible();
   expect(router.state.location.pathname).toBe("/elsewhere");
 });
+it.each([
+  "oracle",
+  "clickhouse",
+  "greenplum",
+  "vertica",
+  "starrocks",
+  "teradata",
+  "outdated",
+])(
+  "uses the matching v2 connection for %s grant admission",
+  async (connector) => {
+    const connector_id = connector === "outdated" ? "oracle" : connector;
+    const target = {
+      ...binding,
+      format_version: 2,
+      connector_id,
+      source_id: "generic",
+      dataset_id: "dataset",
+    };
+    const fetch = vi.fn(async () =>
+      Response.json([
+        {
+          source_id: target.source_id,
+          connector_id,
+          name: "Data warehouse",
+          revision:
+            connector === "outdated" ? "changed" : target.source_revision,
+          configuration: {},
+        },
+      ]),
+    );
+    vi.stubGlobal("fetch", fetch);
+    try {
+      const { permission } = preparation("append", target);
+      const grant = vi
+        .spyOn(executionApi, "grant")
+        .mockResolvedValue(permission);
+      await userEvent.click(
+        screen.getByRole("button", { name: "Подготовить запуск" }),
+      );
+      if (connector === "teradata") {
+        expect(
+          await screen.findByText("Teradata недоступна для ETL."),
+        ).toBeVisible();
+        expect(screen.queryByText("Разрешить назначение…")).toBeNull();
+        expect(screen.getByText("Проверить готовность")).toBeDisabled();
+        return;
+      }
+      await screen.findByText(/Data warehouse/);
+      const authorize = screen.getByText("Разрешить назначение…");
+      if (connector === "outdated") {
+        expect(screen.getByText(/Ревизия изменилась/)).toBeVisible();
+        expect(authorize).toBeDisabled();
+      } else {
+        await waitFor(() => expect(authorize).toBeEnabled());
+        await userEvent.click(authorize);
+        expect(grant).not.toHaveBeenCalled();
+        await userEvent.click(
+          screen.getByText("Разрешить запись в эту таблицу"),
+        );
+        expect(grant).toHaveBeenCalledWith(target, ["append"]);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);

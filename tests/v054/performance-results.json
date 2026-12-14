@@ -1,0 +1,31 @@
+{
+  "platform": "Darwin x86_64",
+  "pyarrow": "26.0.1",
+  "duckdb": "2.0.1",
+  "limits": {
+    "batch_rows": 2000,
+    "batch_bytes": 8388608,
+    "row_bytes": 262144,
+    "memory_mb": 32,
+    "rss_mb": 256,
+    "disk_mb": 128,
+    "deadline_seconds": 180,
+    "threads": 1
+  },
+  "write_batches": 51,
+  "read_batches": 404,
+  "duckdb_effective_limit": "32.0 MiB",
+  "write_seconds": 7.504,
+  "files": 204,
+  "bytes": 309609475,
+  "partitions": 4,
+  "stdlib_csv_exact_rows": 100005,
+  "independent_seconds": 3.049,
+  "read_seconds": 4.929,
+  "sdk_exact_rows": 100005,
+  "filtered_exact_rows": 25001,
+  "peak_rss_bytes": 197812224,
+  "total_seconds": 16.943,
+  "scope": "LocalStorage + publish + file_dataset.batches, standalone process. DuckDB memory limit applies to generator only. Peak RSS measured, no OS memory cap.",
+  "cleanup": "verified removal of isolated root and staging directory"
+}

@@ -173,3 +173,18 @@ CONFIGURATIONS = {("postgresql", 1): PostgreSQLConfig, ("clickhouse", 1): ClickH
     ('greenplum',1):GreenplumConfig,('teradata',1):TeradataConfig,('vertica',1):VerticaConfig,('starrocks',1):StarRocksConfig}
 AUTHENTICATION = {"postgresql": PasswordAuth, "clickhouse": PasswordAuth, "s3": S3Auth,
     **{ident:PasswordAuth for ident in RELATIONAL_IDS|ANALYTICAL_IDS}}
+
+
+class LocalConfig(Configuration):
+    root: str = Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,47}$')
+
+
+class LocalAuth(Configuration):
+    pass
+
+
+from .hdfs import HDFSConfig, HDFSAuth
+from .sftp import SFTPConfig, SFTPAuth
+
+CONFIGURATIONS.update({('local_fs',1):LocalConfig, ('sftp',1):SFTPConfig, ('hdfs',1):HDFSConfig})
+AUTHENTICATION.update(local_fs=LocalAuth, sftp=SFTPAuth, hdfs=HDFSAuth)

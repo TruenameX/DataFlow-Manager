@@ -1,3 +1,9 @@
+# v0.5.4 · Файловые Dataset
+
+[Universal Connector Architecture, SDK, безопасность, планирование и публикация](v0.5.4/SPECIFICATION.md) расширяют binding v2. Контракт типов и ограничения декодирования описаны в [Format Engine](v0.5.4/FORMATS.md). Служебный PostgreSQL и локальный DuckDB сохранены. [Миграция 0010](../tests/v054/migration-results.json) не переписывает исторические версии.
+
+---
+
 # Текущее развитие v0.5.3
 
 MPP & Analytical: только Greenplum/Teradata/Vertica/StarRocks, A01–A09. [Единая спецификация](v0.5.3/SPECIFICATION.md), [fixed40AC](../tests/v053/ACCEPTANCE.md). IBM Db2/Redshift/Doris исключены из активной roadmap. В [ограниченный состав](../tests/v053/CLOSURE.md) вошли 10 проверенных профилей. Teradata закрыта. Ниже исторические checkpoints.

@@ -1,3 +1,5 @@
+import { request } from "../../api/client";
+import type { Connection } from "../connectors/Manager";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -56,6 +58,11 @@ export function PipelineExplorer() {
 }
 export function PipelineCatalog() {
   const sources = useSources();
+  const connections = useQuery({
+    queryKey: ["connections"],
+    queryFn: () => request<Connection[]>("/api/v1/connections"),
+    retry: false,
+  });
   const q = useQuery({
     queryKey: ["pipelines"],
     queryFn: pipelineApi.list,
@@ -231,6 +238,9 @@ export function PipelineCatalog() {
                               {sources.data?.find(
                                 (source) => source.id === sourceId,
                               )?.name ??
+                                connections.data?.find(
+                                  (connection) => connection.source_id === sourceId,
+                                )?.name ??
                                 `Недоступное подключение (${sourceId})`}
                             </div>
                           ))

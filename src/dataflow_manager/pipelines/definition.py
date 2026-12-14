@@ -18,7 +18,7 @@ _FORBIDDEN={'password','password_encrypted','ciphertext','fernet_key','dsn','con
 BINDING_KEYS={'source_id','source_revision','snapshot_id','object_index','schema','name','kind','columns','unique_keys','has_checks'}
 BINDING_REQUIRED_KEYS=frozenset(BINDING_KEYS)
 BINDING_KEYS=BINDING_KEYS|{'constraints_fingerprint'}
-CROSS_BINDING_KEYS=(BINDING_KEYS-{'schema'})|{'format_version','connector_id','dataset_id','path','structure_digest','format','storage_model','native_engine'}
+CROSS_BINDING_KEYS=(BINDING_KEYS-{'schema'})|{'format_version','connector_id','dataset_id','path','file_spec','structure_digest','format','storage_model','native_engine'}
 COLUMN_KEYS={'id','name','data_type','nullable','has_default','identity','generated'}
 COLUMN_OPTIONAL_KEYS={'native_type','universal_type','ordinal','nullability_known'}
 KEY_KEYS={'name','columns','validated','deferrable'}
@@ -68,7 +68,7 @@ def _binding(value):
     generic=type(value) is dict and value.get('format_version')==2
     _keys(value,CROSS_BINDING_KEYS if generic else BINDING_KEYS)
     if generic:
-        if value.get('connector_id') not in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):_bad()
+        if value.get('connector_id') not in ('clickhouse','s3','local_fs','sftp','hdfs','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):_bad()
         if not re.fullmatch(r'ds_[0-9a-f]{64}',value.get('dataset_id','')):_bad()
         if not re.fullmatch(r'[0-9a-f]{64}',value.get('structure_digest','')):_bad()
         path=value.get('path')
@@ -76,8 +76,12 @@ def _binding(value):
         for component in path:
             if type(component) is not list or len(component)!=2:_bad()
             for part in component:_string(part,1024)
-        if value['connector_id']=='s3' and any(c[0]=='schema' for c in path):_bad()
-        if 'format' in value and value['format'] not in ('parquet','csv','jsonl'):_bad()
+        if value['connector_id'] in ('s3','local_fs','sftp','hdfs') and any(c[0]=='schema' for c in path):_bad()
+        if 'format' in value and value['format'] not in ('parquet','csv','jsonl','avro','orc','xlsx','json'):_bad()
+        if 'file_spec' in value:
+            from dataflow_manager.connectors.file_dataset import validate_spec
+            try:validate_spec(value['file_spec'],value['format'],value['connector_id'])
+            except Exception:_bad()
         for native_fact in ('storage_model','native_engine'):
             if native_fact in value:
                 if value['connector_id'] not in {'greenplum','teradata','vertica','starrocks'}:_bad()

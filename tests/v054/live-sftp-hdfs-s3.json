@@ -1,0 +1,42 @@
+{
+  "stand": "dc168a8f387f",
+  "run": "47d1dbfceafc",
+  "results": {
+    "1": {
+      "status": "PASS",
+      "destination": "PostgreSQL ORDER BY id",
+      "rows": 3,
+      "exact": true
+    },
+    "2": {
+      "status": "PASS",
+      "destination": "DuckDB read_parquet",
+      "rows": 3,
+      "exact": true
+    },
+    "8": {
+      "status": "PASS",
+      "destination": "SFTP + json.loads",
+      "rows": 3,
+      "exact": true
+    },
+    "16": {
+      "status": "PASS",
+      "destination": "MinIO partitions + DuckDB",
+      "rows": 3,
+      "exact": true
+    },
+    "17": {
+      "status": "PASS",
+      "destination": "HDFS partitions + DuckDB",
+      "rows": 3,
+      "exact": true
+    },
+    "18": {
+      "status": "PASS",
+      "destination": "SFTP + DuckDB",
+      "rows": 3,
+      "exact": true
+    }
+  }
+}

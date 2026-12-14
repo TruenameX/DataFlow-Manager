@@ -1,0 +1,11 @@
+{
+  "run_id": "18346387956a4465939c0a3af0e1d343",
+  "registry": "tests/v054/.private/oracle/oracle_18346387956a4465939c0a3af0e1d343/registry.json",
+  "container_id": "5e02550ca221006f106c37593b7442de37c1778476621fa4852253839aea5858",
+  "image": "container-registry.oracle.com/database/free@sha256:57ef89afd4d84f24515ddb74dd381edda7bdd85088d03008990ef686caecd998",
+  "protected_resources_touched": false,
+  "port": 64423,
+  "tls": "TCPS TLS1.2 custom CA strict hostname",
+  "purpose": "v054_oracle_isolated",
+  "stopped": true
+}

@@ -22,6 +22,10 @@ def inspect(source,binding,payload,*,target=False):
         elif binding['connector_id']=='clickhouse':
             obj=ch_object(source['id'],connector.metadata(binding['name']))
             if target and obj['native_metadata']['engine']!='MergeTree':raise ExecutionError('unsupported_profile')
+        elif 'file_spec' in binding:
+            from .file_dataset import verify
+            verify(connector,binding,target)
+            obj=binding
         else:
             path=dict(binding['path']);key=path.get('object',path.get('prefix'))
             obj=s3_object(source['id'],connector,{'name':key,'format':binding['format'],'columns':binding['columns'],'manifest_key':path.get('manifest')})
@@ -41,6 +45,9 @@ def read_batches(source,binding,attrs,payload,control,limits):
             batches=connector.read_batches(relational_dataset(binding),fields,batch_rows=limits.batch_rows)
         elif binding['connector_id']=='clickhouse':
             batches=connector.read_batches(binding['name'],fields,batch_rows=limits.batch_rows)
+        elif 'file_spec' in binding:
+            from .file_dataset import batches as file_batches
+            batches=file_batches(connector,binding,control,limits,fields)
         else:
             from .formats import read_batches as files
             path=dict(binding['path'])
@@ -87,6 +94,8 @@ def load(source,target,db,plan,payload,control,outcome):
     limits=Limits.parse(plan['limits']);binding=target['binding'];node=target['node_id'];attrs=plan['schemas'][target['mapping_node']]
     effect={'strategy':target['publication_strategy'],'acknowledged_rows':0,'created_objects':[],
         'published_objects':[],'partial':False,'unknown':False,'cleanup_confirmed':None,'pending_uploads':[]}
+    if 'file_spec' in binding:
+        effect['file_metrics']={'dataset_id':binding['dataset_id'],'format':binding['format'],'files':0,'bytes_written':0}
     outcome.update(state='LOADING',effects=effect);control.send({'type':'target',**outcome})
     outcome['state']='COMMITTING';control.send({'type':'target',**outcome})
     control.permission('commit_intent',node)
@@ -126,66 +135,49 @@ def load(source,target,db,plan,payload,control,outcome):
             outcome['rows_transferred']=actual.submitted_rows
             outcome['state']='IN_DOUBT' if actual.unknown else 'ACKNOWLEDGED'
         else:
-            from .formats import write_batch
-            import pyarrow as pa
+            from .publication import publish
             prefix=dict(binding['path'])['prefix']+payload['run_id']+'/'+node+'/'
-            def journal(key,upload,phase):
-                effect['pending_uploads']=[u for u in effect['pending_uploads'] if u['key']!=key]
-                if phase in ('intent','created'):effect['pending_uploads'].append({'key':key,'upload_id':upload})
-                effect['cleanup_confirmed']=not effect['pending_uploads'];progress()
-                # The intent precedes CreateMultipartUpload. A lost create
-                # response is recoverable by listing this exact owned key.
-                control.permission('checkpoint',node)
-            connector.upload_journal=journal
-            # Verify conditional create on a unique owned canary after explicit
-            # run permission. Never probe overwrite behavior on user objects.
-            canary=prefix+'_conditional_probe';connector._key(canary)
-            try:connector._call('put_object',Key=canary,Body=b'v1',IfNoneMatch='*')
-            except ConnectorError:raise ConnectorError('unknown_write_result') from None
-            effect['created_objects'].append(canary);progress(True)
-            try:connector._call('put_object',Key=canary,Body=b'v2',IfNoneMatch='*')
-            except ConnectorError as error:
-                if error.code!='object_exists':raise
-            else:raise ExecutionError('unsupported_profile')
-            operation=Operation(write_granted=True,confirmed=True,mode='create',format=binding['format'],
-                privileges=frozenset({'put_object'}),conditional_create_verified=True)
-            # PutObject support does not prove conditional multipart completion.
-            # Probe that independently on the same unique owned canary, never
-            # on a user object, before publishing any result part.
-            probe_file=control.directory/('conditional_'+uuid4().hex)
-            with open(probe_file,'xb') as stream:stream.write(b'v2')
-            try:
-                try:connector.put_new(canary,probe_file,operation,multipart_threshold=1,cancel=control.check)
+            operation=None
+            if binding['connector_id']=='s3':
+                def journal(key,upload,phase):
+                    effect['pending_uploads']=[u for u in effect['pending_uploads'] if u['key']!=key]
+                    if phase in ('intent','created'):effect['pending_uploads'].append({'key':key,'upload_id':upload})
+                    effect['cleanup_confirmed']=not effect['pending_uploads'];progress()
+                    # The intent precedes CreateMultipartUpload. A lost create
+                    # response is recoverable by listing this exact owned key.
+                    control.permission('checkpoint',node)
+                connector.upload_journal=journal
+                # Verify conditional create on a unique owned canary after explicit
+                # run permission. Never probe overwrite behavior on user objects.
+                canary=prefix+'_conditional_probe';connector._key(canary)
+                try:connector._call('put_object',Key=canary,Body=b'v1',IfNoneMatch='*')
+                except ConnectorError:raise ConnectorError('unknown_write_result') from None
+                effect['created_objects'].append(canary);progress(True)
+                try:connector._call('put_object',Key=canary,Body=b'v2',IfNoneMatch='*')
                 except ConnectorError as error:
                     if error.code!='object_exists':raise
                 else:raise ExecutionError('unsupported_profile')
-            finally:probe_file.unlink()
-            objects=[];schema=file_schema(binding['columns'])
-            for i,rows in enumerate(batches()):
-                if i>=250:raise ExecutionError('resource_limit')
-                local=control.directory/('publish_'+uuid4().hex)
-                # Schema mapping follows explicit target field order.
-                dictionaries=[dict(zip((a['name'] for a in attrs),row)) for row in rows]
-                batch=pa.RecordBatch.from_pylist(dictionaries,schema=schema)
-                write_batch(local,batch,binding['format']);control.check()
-                obj=connector.put_new(prefix+f'part-{i:05d}.'+binding['format'],local,operation,cancel=control.check)
-                objects.append(obj);effect['created_objects'].append(obj['key'])
-                outcome['rows_transferred']+=len(rows);effect['acknowledged_rows']+=len(rows);progress(True);local.unlink()
-            if not objects:
-                # Empty results still have an explicit schema-bearing data file.
-                local=control.directory/('publish_'+uuid4().hex);write_batch(local,pa.RecordBatch.from_pylist([],schema=schema),binding['format'])
-                objects.append(connector.put_new(prefix+'part-00000.'+binding['format'],local,operation,cancel=control.check))
-                effect['created_objects'].append(objects[-1]['key']);local.unlink()
-            published=connector.publish(prefix,objects,control.directory/('manifest_'+uuid4().hex),operation)
-            effect['created_objects'].append(prefix+'_manifest.json');effect['published_objects']=list(published.published_objects)
-            effect['cleanup_confirmed']=published.cleanup_confirmed;outcome['state']='PUBLISHED'
+                operation=Operation(write_granted=True,confirmed=True,mode='create',format=binding['format'],
+                    privileges=frozenset({'put_object'}),conditional_create_verified=True)
+                # PutObject support does not prove conditional multipart completion.
+                # Probe that independently on the same unique owned canary, never
+                # on a user object, before publishing any result part.
+                probe_file=control.directory/('conditional_'+uuid4().hex)
+                with open(probe_file,'xb') as stream:stream.write(b'v2')
+                try:
+                    try:connector.put_new(canary,probe_file,operation,multipart_threshold=1,cancel=control.check)
+                    except ConnectorError as error:
+                        if error.code!='object_exists':raise
+                    else:raise ExecutionError('unsupported_profile')
+                finally:probe_file.unlink()
+            publish(connector,binding,prefix,batches(),attrs,control,effect,outcome,progress,operation)
         control.send({'type':'target',**outcome})
         if outcome['state'] in ('ACKNOWLEDGED','PUBLISHED'):control.permission('outcome',node)
         else:raise ExecutionError('commit_unknown')
     except BaseException as error:
         if outcome['state'] not in ('ACKNOWLEDGED','PUBLISHED','IN_DOUBT'):
-            effect['partial']=bool(effect['acknowledged_rows'] or effect['created_objects'])
-            effect['unknown']=isinstance(error,ConnectorError) and error.code=='unknown_write_result'
+            effect['partial']=bool(effect['partial'] or effect['acknowledged_rows'] or effect['created_objects'])
+            effect['unknown']=isinstance(error,ConnectorError) and error.code in ('unknown_write_result','cleanup_failed')
             outcome['state']='IN_DOUBT' if effect['unknown'] else 'PARTIAL_EFFECTS' if effect['partial'] else 'NO_EFFECT'
             control.send({'type':'target',**outcome})
         raise

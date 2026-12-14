@@ -212,7 +212,7 @@ async def object_cleanup(run_id:str,request:Request):
                 source=await run_in_threadpool(service.worker_snapshot,UUID(binding['source_id']))
                 if source['revision']!=binding['source_revision']:raise ApiProblem('metadata_conflict')
                 result=await runner.run(identifier_value,{'source':source,'fernet_key':owner.key,'ca_file':owner.ca_file,
-                    'policy':owner.policy,'operation':'cleanup','parameters':{'keys':keys}})
+                    'policy':owner.policy,'operation':'cleanup','parameters':{'keys':keys,'upload_id':pending[0]['upload_id']}})
                 if result.get('cleanup_confirmed') is not True:raise ApiProblem('operation_unavailable')
                 effect={**outcome['effects'],'pending_uploads':[],'cleanup_confirmed':True}
                 await owner.db('target_update',identifier_value,target['node_id'],{'effects':effect},write=True)

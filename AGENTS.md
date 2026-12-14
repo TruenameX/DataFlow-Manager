@@ -1,3 +1,9 @@
+# Текущая авторизация v0.5.4 — Object & File Storage
+
+13.12.2026 владелец разрешил локальную фиксацию ограниченного v0.5.3 и автономные F01–F09 в develop/v0.5.4, изолированные стенды, параллельную реализацию и независимую проверку. Аннотированный v0.5.3 на ecc4892 сохранён. Действуют [спецификация](docs/v0.5.4/SPECIFICATION.md), [40 критериев](tests/v054/ACCEPTANCE.md) и [реестр](tests/v054/RESOURCES.md). Без push, публикации, destructive Git, изменения стабильных тегов и защищённых 127.0.0.1:5432, dataflow_pgdata, TASK-004, пользовательских данных и действующих credentials. Никакого тега v0.5.4 до оценки владельца и разработки v0.5.5. Teradata заблокирована. AC33 v0.5.3 остаётся PARTIAL. Старые ограничения ниже относятся к историческим срезам.
+
+---
+
 # Текущая авторизация v0.5.3 — MPP & Analytical Connectors
 
 Владелец 11.12.2026 разрешил local release commit/annotated tag v0.5.2 и автономные A01–A09: исключительно Greenplum, Teradata, Vertica, StarRocks; необходимые зависимости, собственные изолированные стенды, real synthetic ETL, frontend/backend, исправления и independent review; независимые работы параллельно. Это распоряжение заменяет исторический запрет v0.5.3/tagv0.5.2 ниже. Не приписывать владельцу пользовательские испытания без evidence. Новая ветка develop/v0.5.3 после localbaseline. Никаких push/publication/destructive Git/final tagv0.5.3 до оценки; v0.5.4 не начинать. Protected127.0.0.1:5432/dataflow_pgdata/TASK004/данные/credentials не изменять. IBM Db2/Redshift/Doris исключены из активной roadmap. Новые scope/40AC: docs/v0.5.3/SPECIFICATION.md и tests/v053/ACCEPTANCE.md; пока IMPLEMENTATION IN PROGRESS, без ложногоPASS. Исторические checkpoints ниже подчинены текущей авторизации.

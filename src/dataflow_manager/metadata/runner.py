@@ -1,5 +1,6 @@
 """Bounded one-shot subprocess runner, separate from no-SQL checks."""
 import asyncio
+from dataflow_manager.connectors.storage import worker_environment
 import json
 import os
 import signal
@@ -41,6 +42,9 @@ class MetadataRunner:
         self.reapers = set()
         self.closing = False
 
+    async def read_output(self,process):
+        return await process.stdout.read(65536)
+
     async def run(self, source_id, payload):
         if self.closing or source_id in self.active or len(self.active)>=self.limit:
             raise CollectionError('collection_busy')
@@ -56,7 +60,7 @@ class MetadataRunner:
                     sys.executable, '-B', '-m', self.worker_module,
                     stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.DEVNULL, close_fds=True,
-                    env={'PATH':os.defpath,'PYTHONUTF8':'1'}, limit=65536,
+                    env=worker_environment(), limit=65536,
                 ))
                 process = await asyncio.shield(spawn)
                 data = json.dumps(payload, ensure_ascii=True).encode()
@@ -70,7 +74,7 @@ class MetadataRunner:
                 chunks = []
                 size = 0
                 while True:
-                    chunk = await process.stdout.read(65536)
+                    chunk = await self.read_output(process)
                     if not chunk:
                         break
                     size += len(chunk)

@@ -1,0 +1,58 @@
+{
+  "id": "33d9012986af",
+  "backend": "hdfs",
+  "image": "apache/hadoop@sha256:69ffa97339aff768c4e6120c3fb27aa04c121402b1c8158408a5fb5be586a30e",
+  "port": 62988,
+  "formats": {
+    "csv": {
+      "bytes": 48,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "jsonl": {
+      "bytes": 64,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "json": {
+      "bytes": 65,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "parquet": {
+      "bytes": 691,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "orc": {
+      "bytes": 436,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "avro": {
+      "bytes": 241,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "xlsx": {
+      "bytes": 4890,
+      "write": true,
+      "read": true,
+      "range": true
+    }
+  },
+  "bad_password": "rejected",
+  "folder": "trial-5ea3fd542732",
+  "listing": "ok",
+  "concurrent_creation": "one winner",
+  "cancel_before_publish": "confirmed cleanup",
+  "stale_version_and_size_limit": "rejected",
+  "lost_ack_injected_after_real_rename": "unknown_write_result, verified bytes, no retry",
+  "hive_path": "mkdir, publish, list, download"
+}

@@ -61,7 +61,7 @@ def probe(payload,control):
     sources=payload['sources'];objects={}
     by_id={n['id']:n for n in definition['nodes']}
     for source_id in sorted(sources):
-        if sources[source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
+        if sources[source_id].get('connector_id') in ('clickhouse','s3','local_fs','sftp','hdfs','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
             from dataflow_manager.connectors.runtime import inspect as inspect_dataset
             for node in definition['nodes']:
                 b=node['config'].get('binding')
@@ -100,7 +100,7 @@ def execute(payload,control):
         db=connection_store(control.directory,limits);control.duck=db
         # All SQL read stages of a registered connection share one Source TX.
         for source_id in plan['source_ids']:
-            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
+            if payload['sources'][source_id].get('connector_id') in ('clickhouse','s3','local_fs','sftp','hdfs','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'):
                 from dataflow_manager.connectors.runtime import read_batches,read_plan,inspect as inspect_dataset
                 for stage in plan['stages']:
                     if stage.get('source_id')!=source_id:continue
@@ -116,11 +116,22 @@ def execute(payload,control):
                     control.check();stage_event(stage,'RUNNING');attrs=stage['output_schema'];name=table(stage['id'])
                     db.execute('CREATE TABLE '+ident(name)+' ('+','.join(ident(_alias(a['id']))+' '+local_type(a['data_type']) for a in attrs)+')')
                     count=0
+                    if stage.get('file_plan'):
+                        control.file_stats={'files_read':0,'bytes_read':0}
                     batches=read_plan(payload['sources'][source_id],stage,payload,control,limits) if native_plan else read_batches(payload['sources'][source_id],binding,attrs,payload,control,limits)
                     for batch,size in batches:
+                        if stage.get('file_plan'):
+                            for key,number in control.file_stats.items():
+                                metrics[key]=metrics.get(key,0)+number
+                                control.file_stats[key]=0
                         _insert(db,name,attrs,batch);count+=len(batch);metrics['rows_read']+=len(batch);metrics['batches']+=1
                         metrics['peak_batch_rows']=max(metrics['peak_batch_rows'],len(batch));metrics['peak_batch_bytes']=max(metrics['peak_batch_bytes'],size)
                         control.send({'type':'metrics',**metrics})
+                    if stage.get('file_plan'):
+                        # Schema-only files may return no row batch.
+                        for key,number in control.file_stats.items():
+                            metrics[key]=metrics.get(key,0)+number
+                        del control.file_stats
                     stage_rows[stage['id']]=count;stage_event(stage,'SUCCEEDED',count)
                 continue
             connection=connect(payload['sources'][source_id],payload,control)

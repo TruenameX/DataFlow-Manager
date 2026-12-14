@@ -21,6 +21,7 @@ class TypeKind(StrEnum):
     UUID = "uuid"
     JSON = "json"
     ARRAY = "array"
+    MAP = "map"
     STRUCT = "struct"
     UNSUPPORTED = "unsupported"
 
@@ -52,6 +53,10 @@ class DataType:
             raise ValueError("invalid length")
         if self.kind is TypeKind.ARRAY and len(self.children) != 1:
             raise ValueError("invalid array")
+        if self.kind is TypeKind.MAP and (
+                tuple(n for n, _ in self.children) != ("key", "value")
+                or self.children[0][1].nullable or self.children[0][1].kind is not TypeKind.STRING):
+            raise ValueError("invalid map key")
         if len({n for n, _ in self.children}) != len(self.children):
             raise ValueError("duplicate nested field")
 
@@ -103,7 +108,7 @@ def conversion(source: DataType, target: DataType) -> Conversion:
                 result = Conversion.LOSSY
             if source.timezone != target.timezone:
                 result = Conversion.UNSUPPORTED
-        elif source.kind in (TypeKind.ARRAY, TypeKind.STRUCT):
+        elif source.kind in (TypeKind.ARRAY, TypeKind.STRUCT, TypeKind.MAP):
             if [n for n, _ in source.children] != [n for n, _ in target.children]:
                 return Conversion.UNSUPPORTED
             kinds = {conversion(a, b) for (_, a), (_, b) in zip(source.children, target.children)}
@@ -186,6 +191,9 @@ def arrow_type(value: DataType):
         return pa.timestamp(value.unit, tz=value.timezone if k is TypeKind.TIMESTAMPTZ else None)
     if k is TypeKind.UUID: return pa.uuid()
     if k is TypeKind.JSON: return pa.json_()
+    if k is TypeKind.MAP:
+        item = value.children[1][1]
+        return pa.map_(pa.string(), pa.field("value", arrow_type(item), nullable=item.nullable))
     if k is TypeKind.ARRAY:
         name, child = value.children[0]
         return pa.list_(pa.field(name, arrow_type(child), nullable=child.nullable))

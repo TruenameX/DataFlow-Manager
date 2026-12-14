@@ -43,6 +43,10 @@ def arrow_data_type(t,*,nullable=True,_depth=0):
     if pa.types.is_timestamp(t):return DataType(K.TIMESTAMPTZ if t.tz else K.TIMESTAMP,timezone=t.tz,unit=t.unit,precision={'s':0,'ms':3,'us':6,'ns':9}[t.unit],**kw)
     if pa.types.is_list(t) or pa.types.is_large_list(t):
         return DataType(K.ARRAY,children=((t.value_field.name,arrow_data_type(t.value_type,nullable=t.value_field.nullable,_depth=_depth+1)),),**kw)
+    if pa.types.is_map(t) and pa.types.is_string(t.key_type) and not t.keys_sorted:
+        key=arrow_data_type(t.key_type,nullable=False,_depth=_depth+1)
+        item=arrow_data_type(t.item_type,nullable=t.item_field.nullable,_depth=_depth+1)
+        return DataType(K.MAP,children=(("key",key),("value",item)),**kw)
     if pa.types.is_struct(t):
         return DataType(K.STRUCT,children=tuple((f.name,arrow_data_type(f.type,nullable=f.nullable,_depth=_depth+1)) for f in t),**kw)
     if t==pa.uuid():return DataType(K.UUID,**kw)

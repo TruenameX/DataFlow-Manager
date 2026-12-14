@@ -944,7 +944,7 @@ export function App() {
           Результаты{" "}
           {p.output ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
         </button>
-        <span>v0.5.3</span>
+        <span>v0.5.4.dev0</span>
       </footer>
       {(pending || blocker.state === "blocked") && (
         <Dialog

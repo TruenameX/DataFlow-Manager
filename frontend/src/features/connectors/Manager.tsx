@@ -1,3 +1,5 @@
+import { StorageExplorer } from "./StorageExplorer";
+import { isStorage, storageReady } from "./storage";
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { request } from "../../api/client";
@@ -18,11 +20,13 @@ type Descriptor = {
   category: string;
   status: string;
   driver_available: boolean;
+  available_formats?: string[];
   supported_versions: string[];
   authentication_methods: string[];
   configuration_schema: Schema;
   authentication_schema: Schema;
   capabilities: Record<string, { supported: boolean; reason: string }>;
+  storage_capabilities?: Record<string, boolean>;
   limitations: string[];
 };
 export type Connection = {
@@ -52,6 +56,8 @@ type Dataset = {
   unique_keys?: unknown[];
   constraints?: unknown[];
   native_metadata?: Record<string, unknown>;
+  format?: string;
+  file_spec?: Record<string, unknown>;
 };
 type Saved = {
   id?: string;
@@ -287,6 +293,10 @@ export function ConnectorManager() {
   const [comparison, setComparison] = useState<unknown>();
   const chosen = catalog.data?.find((c) => c.connector_id === type);
   const source = connections.data?.find((c) => c.source_id === active);
+  const isFile = isStorage(source?.connector_id);
+  const legacyDiscovery = !isFile || source?.connector_id === "s3";
+  const live =
+    !isFile || (source && storageReady(source.connector_id, catalog.data));
   const history = useQuery({
     queryKey: ["connection-snapshots", active],
     queryFn: () =>
@@ -408,20 +418,28 @@ export function ConnectorManager() {
     )) {
       const raw = String(data.get("config-" + name) ?? "");
       if (prop.const !== undefined) configuration[name] = prop.const;
-      else if (prop.type === "integer") configuration[name] = Number(raw);
+      else if (prop.type === "integer" || prop.type === "number")
+        configuration[name] = Number(raw);
+      else if (prop.type === "boolean") configuration[name] = raw === "on";
       else if (prop.type === "array")
         configuration[name] = raw.split("\n").map((p) => p.trim());
       else if (raw !== "") configuration[name] = raw;
     }
     const credentials: Record<string, string> = {};
     for (const name of Object.keys(chosen.authentication_schema.properties)) {
-      const value = String(data.get("auth-" + name) ?? "");
-      if (value) credentials[name] = value;
+      const value = data.get("auth-" + name);
+      if (typeof value === "string" && value) credentials[name] = value;
     }
     let token = ++generation.current;
     setBusy(true);
     setError(undefined);
     try {
+      const key = data.get("auth-private_key");
+      if (key instanceof File && key.size) {
+        if (key.size > 32768) throw new Error("key_size");
+        credentials.private_key = await key.text();
+        if (token !== generation.current) return;
+      }
       const result = await request<Connection>(base + "/connections", "POST", {
         connector_id: type,
         connector_config_version: 1,
@@ -447,7 +465,9 @@ export function ConnectorManager() {
     } finally {
       // Credentials never enter query cache/preferences/output; clear DOM fields.
       form
-        .querySelectorAll<HTMLInputElement>('input[type="password"]')
+        .querySelectorAll<HTMLInputElement>(
+          'input[type="password"],input[type="file"]',
+        )
         .forEach((input) => {
           input.value = "";
         });
@@ -561,13 +581,28 @@ export function ConnectorManager() {
                     </li>
                   ))}
                 </ul>
+                {c.storage_capabilities && (
+                  <section>
+                    <h3>Хранилище до разрешения записи</h3>
+                    <ul>
+                      {Object.entries(c.storage_capabilities).map(
+                        ([key, enabled]) => (
+                          <li key={key}>
+                            {key} ·{" "}
+                            {enabled ? "доступно" : "недоступно в этом профиле"}
+                          </li>
+                        ),
+                      )}
+                    </ul>
+                  </section>
+                )}
                 {c.limitations.map((l) => (
                   <p key={l}>{l}</p>
                 ))}
               </details>
               <button
                 disabled={
-                  !c.driver_available || c.status === "not_verified" || busy
+                  !c.driver_available || c.status !== "available" || busy
                 }
                 onClick={() => {
                   setType(c.connector_id);
@@ -579,7 +614,7 @@ export function ConnectorManager() {
             </article>
           ))}
       </div>
-      {chosen && chosen.status !== "not_verified" && (
+      {chosen && chosen.status === "available" && chosen.driver_available && (
         <form className="connector-form" onSubmit={create} key={type}>
           <h2>Новое подключение · {chosen.name}</h2>
           <label>
@@ -600,8 +635,16 @@ export function ConnectorManager() {
                 </p>
               ) : (
                 <label key={name}>
-                  {name}
-                  {prop.enum ? (
+                  {type === "local_fs" && name === "root"
+                    ? "Зарегистрированный корень (псевдоним)"
+                    : name}
+                  {prop.type === "boolean" ? (
+                    <input
+                      name={"config-" + name}
+                      type="checkbox"
+                      defaultChecked={prop.default === true}
+                    />
+                  ) : prop.enum ? (
                     <select
                       name={"config-" + name}
                       defaultValue={String(prop.default ?? prop.enum[0])}
@@ -623,7 +666,12 @@ export function ConnectorManager() {
                   ) : (
                     <input
                       name={"config-" + name}
-                      type={prop.type === "integer" ? "number" : "text"}
+                      type={
+                        ["integer", "number"].includes(prop.type ?? "")
+                          ? "number"
+                          : "text"
+                      }
+                      step={prop.type === "number" ? "any" : undefined}
                       defaultValue={String(prop.default ?? "")}
                       required={chosen.configuration_schema.required?.includes(
                         name,
@@ -634,6 +682,17 @@ export function ConnectorManager() {
                 </label>
               ),
           )}
+          {type === "sftp" && (
+            <p className="muted">
+              Укажите заранее проверенный отпечаток SHA256 SSH-сервера. Для
+              ключевой аутентификации выберите файл приватного ключа до 32 КиБ.
+            </p>
+          )}
+          {type === "hdfs" && (
+            <p className="muted">
+              Доступен только утверждённый серверный профиль с проверкой TLS.
+            </p>
+          )}
           <label>
             Аутентификация
             <select value={auth} onChange={(e) => setAuth(e.target.value)}>
@@ -643,18 +702,26 @@ export function ConnectorManager() {
             </select>
           </label>
           {Object.keys(chosen.authentication_schema.properties)
-            .filter(
-              (name) => name !== "session_token" || auth === "session_token",
-            )
+            .filter((name) => {
+              if (type === "sftp")
+                return (
+                  name === "username" ||
+                  (auth === "private_key"
+                    ? ["private_key", "passphrase"].includes(name)
+                    : name === "password")
+                );
+              return name !== "session_token" || auth === "session_token";
+            })
             .map((name) => (
               <label key={name}>
                 {name}
                 <input
                   name={"auth-" + name}
-                  type="password"
-                  required={chosen.authentication_schema.required?.includes(
-                    name,
-                  )}
+                  type={name === "private_key" ? "file" : "password"}
+                  required={
+                    chosen.authentication_schema.required?.includes(name) ||
+                    (type === "sftp" && name !== "passphrase")
+                  }
                   autoComplete="new-password"
                 />
               </label>
@@ -678,7 +745,11 @@ export function ConnectorManager() {
         >
           <option value="">Выберите подключение</option>
           {connections.data?.map((c) => (
-            <option key={c.source_id} value={c.source_id} disabled={c.connector_id === "teradata"}>
+            <option
+              key={c.source_id}
+              value={c.source_id}
+              disabled={c.connector_id === "teradata"}
+            >
               {c.name} · {c.connector_id}
             </option>
           ))}
@@ -687,24 +758,54 @@ export function ConnectorManager() {
       {source && source.connector_id !== "teradata" && (
         <>
           <div className="toolbar">
-            <button disabled={busy} onClick={() => void action("check")}>
+            <button
+              disabled={busy || !live}
+              onClick={() => void action("check")}
+            >
               Проверить подключение
             </button>
-            {source.connector_id !== "postgresql" && (
-              <button
-                disabled={busy}
-                onClick={() => void action("discover", discoveryBody())}
-              >
-                Обнаружить Dataset
-              </button>
-            )}
+            {legacyDiscovery &&
+              live &&
+              source.connector_id !== "postgresql" && (
+                <button
+                  disabled={busy}
+                  onClick={() => void action("discover", discoveryBody())}
+                >
+                  Обнаружить Dataset
+                </button>
+              )}
           </div>
           <p className="muted">
             Ревизия {source.revision} · Чтение{" "}
             {source.read_enabled ? "разрешено" : "запрещено"} · Write
             default-deny
           </p>
-          {source.connector_id !== "postgresql" &&
+          {isFile &&
+            (live && source.read_enabled ? (
+              <StorageExplorer
+                key={source.source_id + source.revision}
+                source={source}
+                availableFormats={
+                  catalog.data?.find(
+                    (p) => p.connector_id === source.connector_id,
+                  )?.available_formats
+                }
+                onSaved={(id) => {
+                  setSnapshot(id);
+                  setObjectIndex(0);
+                  setOfflineSearch("");
+                  setComparison(undefined);
+                  setNotice("");
+                }}
+              />
+            ) : (
+              <p role="alert">
+                Активные операции недоступны. Откройте сохранённый снимок.
+              </p>
+            ))}
+          {legacyDiscovery &&
+            live &&
+            source.connector_id !== "postgresql" &&
             source.connector_id !== "clickhouse" && (
               <label>
                 {source.connector_id === "s3"
@@ -835,9 +936,13 @@ export function ConnectorManager() {
               </details>
             </section>
           )}
-          {source.connector_id !== "postgresql" && (
+          {legacyDiscovery && live && source.connector_id !== "postgresql" && (
             <form className="connector-form" onSubmit={collect}>
-              <h3>Явный сбор метаданных</h3>
+              <h3>
+                {isFile
+                  ? "Совместимость S3 · отдельный объект или manifest v1"
+                  : "Явный сбор метаданных"}
+              </h3>
               <label>
                 Имя таблицы / object key / новый dataset prefix
                 <input
@@ -1010,7 +1115,14 @@ export function ConnectorManager() {
                 aria-label="Offline Object Inspector"
               >
                 <h3>{nativeDatasetPath(o)}</h3>
-                <p>{o.kind} · сохранённые метаданные</p>
+                <p>
+                  {o.kind} · {o.format?.toUpperCase()} сохранённые метаданные
+                </p>
+                {isFile && o.native_metadata && (
+                  <FileSummary
+                    value={{ ...o.file_spec, ...o.native_metadata }}
+                  />
+                )}
                 <div className="table-scroll">
                   <table>
                     <thead>
@@ -1193,5 +1305,40 @@ export function ConnectorManager() {
         </>
       )}
     </section>
+  );
+}
+
+function FileSummary({ value }: { value: Record<string, unknown> }) {
+  const paths = Array.isArray(value.objects)
+    ? value.objects
+    : Array.isArray(value.files)
+      ? value.files
+      : [];
+  return (
+    <div>
+      <p>
+        Источник схемы · {String(value.schema_origin ?? "не указан")} · Файлов в
+        снимке · {paths.length}
+      </p>
+      <details>
+        <summary>Партиции и файлы</summary>
+        <pre className="connector-json">
+          {JSON.stringify(
+            {
+              options: value.options,
+              pattern: value.pattern,
+              selected_files: value.selected_files,
+              max_rows_per_file: value.max_rows_per_file,
+              partition_columns: value.partition_columns,
+              partition_filters: value.partition_filters,
+              partitions: value.partitions,
+              files: paths,
+            },
+            null,
+            2,
+          )}
+        </pre>
+      </details>
+    </div>
   );
 }

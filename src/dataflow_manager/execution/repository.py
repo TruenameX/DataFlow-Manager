@@ -102,7 +102,8 @@ class ExecutionRepository:
     def grant(self,reference,modes):
         if type(modes) is not list or not modes or set(modes)-{'append','upsert','create'}:raise ExecutionError('invalid_request')
         b=BindingRepository(self.source).resolve(UUID(reference['source_id']),UUID(reference['snapshot_id']),reference['object_index'])
-        allowed={'create'} if b.get('connector_id')=='s3' else {'append'} if b.get('connector_id')=='clickhouse' else {'append','upsert'}
+        if 'file_spec' in b and b['kind']!='files':raise ExecutionError('target_forbidden')
+        allowed={'create'} if b.get('connector_id') in ('s3','local_fs','sftp','hdfs') else {'append'} if b.get('connector_id')=='clickhouse' else {'append','upsert'}
         if set(modes)-allowed or b['kind'] not in ('table','partitioned_table','files','partitioned_dataset'):raise ExecutionError('target_forbidden')
         rows=self.sources({'nodes':[{'config':{'binding':b}}]},lock=True)
         namespace,name=grant_identity(b)

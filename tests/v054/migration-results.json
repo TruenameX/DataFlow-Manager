@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "baseline": "0009_analytical_connectors",
+  "revision": "0010_storage",
+  "server_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "stand": "6a3fdc13ae08",
+  "port": 63311,
+  "run": "9b444ea45675",
+  "runtime": "v054 harness, synthetic PG and MinIO ETL on schema 0009",
+  "legacy_s3_dataset": "v0.5.3 release wheel, SHA-256 verified",
+  "unchanged_tables": {
+    "data_sources": 2,
+    "metadata_snapshots": 2,
+    "pipelines": 2,
+    "pipeline_versions": 2,
+    "execution_target_grants": 2,
+    "execution_runs": 2,
+    "execution_nodes": 4,
+    "execution_target_outcomes": 2,
+    "execution_events": 32
+  },
+  "credentials_decrypted_and_compared": true,
+  "post_migration_exact_pg_rows": true,
+  "post_migration_exact_minio_parquet_rows": true,
+  "legacy_binding_unchanged": true,
+  "minio": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+  "protected_resources_touched": false,
+  "disposable_minio_closed": true,
+  "migration_stand_stopped": true
+}

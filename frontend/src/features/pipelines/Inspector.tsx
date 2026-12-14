@@ -1,3 +1,4 @@
+import { isStorage } from "../connectors/storage";
 import { useState } from "react";
 import type { Attribute, Binding, Expr, GraphNode } from "./types";
 import { id } from "./types";
@@ -48,7 +49,8 @@ export function Inspector({
     binding?.connector_id !== "starrocks" ||
     binding.storage_model === "DUP_KEYS";
   const upsertSupported =
-    !["clickhouse", "s3"].includes(binding?.connector_id ?? "") &&
+    binding?.connector_id !== "clickhouse" &&
+    !isStorage(binding?.connector_id) &&
     (!analytical || nativeUnique) &&
     (binding?.connector_id !== "greenplum" ||
       (binding.native_engine ?? binding.storage_model) === "heap") &&
@@ -210,85 +212,96 @@ export function Inspector({
         </p>
       )}
       {binding?.connector_id === "teradata" && (
-        <p role="alert">Teradata недоступна для ETL. Выберите другое подключение.</p>
+        <p role="alert">
+          Teradata недоступна для ETL. Выберите другое подключение.
+        </p>
       )}
-      {node.type === "Target" && binding && binding.connector_id !== "teradata" && (
-        <>
-          <label>
-            Режим загрузки
-            <select
-              aria-label="Режим загрузки"
-              value={String(c.mode ?? "")}
-              onChange={(e) =>
-                config(
-                  analytical
-                    ? { mode: e.target.value || null, load_method: null }
-                    : { mode: e.target.value || null },
-                )
-              }
-            >
-              <option value="">Выберите явно</option>
-              {binding?.connector_id === "s3" ? (
-                <option value="create">Создать новые объекты</option>
-              ) : appendSupported ? (
-                <option value="append">Append</option>
-              ) : null}
-              {upsertSupported && <option value="upsert">Upsert</option>}
-            </select>
-          </label>
-          {analytical && (
-            <>
-              <label>
-                Механизм загрузки
-                <select
-                  aria-label="Механизм загрузки"
-                  value={String(c.load_method ?? loadMethod)}
-                  onChange={(e) => config({ load_method: e.target.value })}
-                >
-                  <option value={loadMethod}>
-                    {loadMethod === "copy"
-                      ? "COPY · native transaction"
-                      : loadMethod === "stream_load"
-                        ? "Stream Load · публикация каждой загрузки"
-                        : "Пакетная запись"}
-                  </option>
-                </select>
-              </label>
+      {node.type === "Target" &&
+        binding &&
+        binding.connector_id !== "teradata" && (
+          <>
+            <label>
+              Режим загрузки
+              <select
+                aria-label="Режим загрузки"
+                value={String(c.mode ?? "")}
+                onChange={(e) =>
+                  config(
+                    analytical
+                      ? { mode: e.target.value || null, load_method: null }
+                      : { mode: e.target.value || null },
+                  )
+                }
+              >
+                <option value="">Выберите явно</option>
+                {isStorage(binding?.connector_id) ? (
+                  <option value="create">Создать новые объекты</option>
+                ) : appendSupported ? (
+                  <option value="append">Append</option>
+                ) : null}
+                {upsertSupported && <option value="upsert">Upsert</option>}
+              </select>
+            </label>
+            {isStorage(binding.connector_id) && (
               <p className="muted">
-                Размер пакета и лимит байтов задаются в ресурсном профиле
-                запуска. Состояние публикации и отклонённые строки отображаются
-                по ответу сервера.
+                Назначение · {binding.format?.toUpperCase()} · только создание.
+                Размер пакета ограничен профилем запуска. Параметры публикации
+                закреплены в снимке.
               </p>
-            </>
-          )}
-          {binding.connector_id === "starrocks" && (
-            <p className="muted">
-              Append доступен для Duplicate Key; Upsert — для Primary Key с
-              целочисленным ключом до 64 бит без NULL. Upsert заменяет всю
-              строку: требуется передать все записываемые столбцы и выбрать все
-              неключевые столбцы для обновления. Частичное обновление не
-              поддерживается.
-            </p>
-          )}
-          {c.mode === "upsert" && (
-            <>
-              <h3>Атрибуты конфликта</h3>
-              {checkList(
-                (c.conflict_keys ?? []) as string[],
-                (v) => config({ conflict_keys: v }),
-                binding.columns,
-              )}
-              <h3>Обновляемые атрибуты</h3>
-              {checkList(
-                (c.update_columns ?? []) as string[],
-                (v) => config({ update_columns: v }),
-                binding.columns,
-              )}
-            </>
-          )}
-          <p>Декларативная спецификация. Данные не записываются.</p>
-        </>
-      )}
+            )}
+            {analytical && (
+              <>
+                <label>
+                  Механизм загрузки
+                  <select
+                    aria-label="Механизм загрузки"
+                    value={String(c.load_method ?? loadMethod)}
+                    onChange={(e) => config({ load_method: e.target.value })}
+                  >
+                    <option value={loadMethod}>
+                      {loadMethod === "copy"
+                        ? "COPY · native transaction"
+                        : loadMethod === "stream_load"
+                          ? "Stream Load · публикация каждой загрузки"
+                          : "Пакетная запись"}
+                    </option>
+                  </select>
+                </label>
+                <p className="muted">
+                  Размер пакета и лимит байтов задаются в ресурсном профиле
+                  запуска. Состояние публикации и отклонённые строки
+                  отображаются по ответу сервера.
+                </p>
+              </>
+            )}
+            {binding.connector_id === "starrocks" && (
+              <p className="muted">
+                Append доступен для Duplicate Key; Upsert — для Primary Key с
+                целочисленным ключом до 64 бит без NULL. Upsert заменяет всю
+                строку: требуется передать все записываемые столбцы и выбрать
+                все неключевые столбцы для обновления. Частичное обновление не
+                поддерживается.
+              </p>
+            )}
+            {c.mode === "upsert" && (
+              <>
+                <h3>Атрибуты конфликта</h3>
+                {checkList(
+                  (c.conflict_keys ?? []) as string[],
+                  (v) => config({ conflict_keys: v }),
+                  binding.columns,
+                )}
+                <h3>Обновляемые атрибуты</h3>
+                {checkList(
+                  (c.update_columns ?? []) as string[],
+                  (v) => config({ update_columns: v }),
+                  binding.columns,
+                )}
+              </>
+            )}
+            <p>Декларативная спецификация. Данные не записываются.</p>
+          </>
+        )}
       {node.type === "Aggregate" && (
         <>
           <h3>GROUP BY</h3>

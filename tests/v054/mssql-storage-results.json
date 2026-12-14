@@ -1,0 +1,16 @@
+{
+  "4": {
+    "version": "16.0.4335.5",
+    "image": "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+    "sql_run_id": "8adf0e44d3be",
+    "port": 65275,
+    "execution_id": "5494e538-179f-494a-bdc2-7e96749813fb",
+    "duration": 6.396,
+    "rows": 4,
+    "exact": true,
+    "verification": "Independent XML and ZIP, no formula nodes",
+    "pg": "b8fc69074a77",
+    "status": "PASS",
+    "sql_container_removed": true
+  }
+}

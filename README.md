@@ -1,3 +1,11 @@
+# DataFlow Manager · 0.5.4.dev0
+
+Object & File Storage для DataOps Console. 13 проверенных профилей в документированных границах, Teradata закрыта. Локальный релиз v0.5.3 зафиксирован в ecc4892 с прежними ограничениями. Финальный тег 0.5.4 не создавался.
+
+[Установка и синтетический preview](docs/v0.5.4/RUNBOOK.md) · [Возможности](docs/v0.5.4/SPECIFICATION.md) · [Результаты](tests/v054/REPORT.md) · [Приёмка](tests/v054/ACCEPTANCE.md)
+
+---
+
 # DataFlow Manager — MPP & Analytical Connectors v0.5.3
 
 **READY FOR RELEASE WITH DOCUMENTED LIMITATIONS**

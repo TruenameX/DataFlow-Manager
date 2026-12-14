@@ -2302,3 +2302,40 @@ th:last-child {
 
 .connector-card button { max-width:100%;height:auto;min-height:var(--button-height);white-space:normal;overflow-wrap:anywhere; }
 .connector-form textarea { background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:.35rem;padding:.65rem; }
+
+/* Shared by the connector workspace and the resizable pipeline inspector. */
+.connector-manager.page:has(.table-scroll) { display:block;height:auto;min-height:100%; }
+.storage-explorer { margin-block:1rem;background:var(--workspace);container-type:inline-size; }
+.storage-explorer fieldset { margin:0;border:0;padding:0;min-width:0; }
+.storage-explorer :is(input,textarea,select,label,form) { max-width:100%;min-width:0; }
+.storage-explorer .connector-form label { display:grid;gap:.4rem; }
+.storage-explorer .connector-form .storage-check { display:flex;flex-direction:row;align-items:center;gap:.5rem; }
+.storage-explorer .connector-form button { align-self:end; }
+.storage-explorer .actions { display:flex;flex-wrap:wrap;gap:.5rem; }
+.storage-heading,.storage-crumbs,.storage-heading h3,.storage-item,.storage-item label { display:flex;flex-wrap:wrap;align-items:center;gap:.55rem; }
+.storage-heading { justify-content:space-between;margin-bottom:.7rem; }
+.storage-heading h3 { margin:0; }
+.storage-explorer button,.storage-explorer select { min-width:0;max-width:100%; }
+.storage-explorer :is(svg,input[type="checkbox"]) { flex-shrink:0; }
+.storage-crumbs button:not(:last-child),.storage-folder { background:transparent;border-color:transparent;color:var(--accent);text-align:left; }
+.storage-crumbs button:hover,.storage-folder:hover { background:var(--accent-soft); }
+.storage-crumbs button:last-child { margin-inline-start:auto; }
+.storage-tools { display:grid;grid-template-columns:2fr 1fr 1fr;gap:.5rem;margin-block:.9rem; }
+.storage-files { max-height:21rem;overflow:auto;border:1px solid var(--border);border-radius:.45rem; }
+.storage-files .storage-folder { width:100%;justify-content:flex-start; }
+.storage-files > *+* { border-top:1px solid var(--border); }
+.storage-item { padding:.3rem .85rem; }
+.storage-files .storage-item label { display:flex;flex-direction:row;flex:1 1 12rem;cursor:pointer;margin:.2rem 0; }
+.storage-item label bdi { flex:1; }
+.storage-item small { color:var(--muted); }
+.storage-item details[open] { flex-basis:100%; }
+.storage-item:has(:checked) { background:var(--accent-soft); }
+.storage-selection { margin-top:.75rem; }
+.storage-selection button { margin:.25rem; }
+.storage-explorer summary { color:var(--accent);cursor:pointer; }
+@container (max-width:34rem) {
+  .storage-tools { grid-template-columns:1fr; }
+  .storage-crumbs button:last-child { margin-inline-start:0; }
+  .storage-item { display:grid;gap:.1rem;grid-template-columns:minmax(0,1fr); }
+  .storage-explorer .connector-form { grid-template-columns:minmax(0,1fr); }
+}

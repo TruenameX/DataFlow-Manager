@@ -1,0 +1,25 @@
+{
+  "stand": "74e74db474e6",
+  "run": "06525c107bcf",
+  "results": {
+    "9": {
+      "status": "PASS",
+      "destination": "Greenplum admin SELECT ORDER BY id",
+      "rows": 3,
+      "exact": true
+    },
+    "10": {
+      "status": "PASS",
+      "destination": "HDFS PyArrow ORCFile.read direct",
+      "rows": 3,
+      "exact": true
+    }
+  },
+  "hdfs": "33d9012986af",
+  "greenplum": "6eb21241221144939e4693e9bb43cb2e",
+  "server": "7.1.0",
+  "execution_ids": [
+    "27d465ed-2430-43f2-b85e-d72ccd3a845b",
+    "0a984cc8-dea3-4fd4-9300-c3c849240643"
+  ]
+}

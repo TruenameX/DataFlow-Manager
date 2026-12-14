@@ -92,6 +92,7 @@ def binding(source_id,revision,snapshot_id,index,obj):
     from dataflow_manager.pipelines.bindings import timestamp
     return {'format_version':2,'source_id':str(source_id),'source_revision':timestamp(revision),'snapshot_id':str(snapshot_id),
         'object_index':index,**{k:obj[k] for k in ('connector_id','dataset_id','path','name','kind','columns','unique_keys','has_checks','structure_digest')},
+        **({'file_spec':obj['file_spec']} if 'file_spec' in obj else {}),
         **({'format':obj['format']} if 'format' in obj else {}),
         **({'storage_model':obj['native_metadata'].get('table_model'),'native_engine':obj['native_metadata'].get('engine')} if obj['connector_id'] in {'greenplum','teradata','vertica','starrocks'} else {})}
 

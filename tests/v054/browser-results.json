@@ -1,0 +1,26 @@
+{
+  "profile": "synthetic live HTTP",
+  "screenshots": [
+    "light-100-retina.png",
+    "light-125-retina.png",
+    "light-150-retina.png",
+    "dark-100-retina.png",
+    "dark-125-retina.png",
+    "dark-150-retina.png"
+  ],
+  "checks": [
+    "Local FS create and check",
+    "CSV preview and offline snapshot",
+    "multiple files and workbook sheet",
+    "partition filter preview and target snapshot",
+    "invalid path denied by API",
+    "sftp create, check, listing, CSV preview, snapshot",
+    "hdfs create, check, listing, CSV preview, snapshot",
+    "s3 create, check, listing, CSV preview, snapshot",
+    "new pipeline by duplicate, configure file target and save version in Designer",
+    "explicit start, publication, target history"
+  ],
+  "run": "1dbb150e-b2cb-4bec-9e97-6da29e6d685e",
+  "deviceScaleFactor": 2,
+  "browser": "159.0.8154.6"
+}

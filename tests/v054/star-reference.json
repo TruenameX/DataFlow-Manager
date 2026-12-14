@@ -1,0 +1,18 @@
+{
+  "purpose": "v054_starrocks_isolated",
+  "run_id": "34b966c206954e08943e9179c6e0dd04",
+  "container_id": "487ba9f7d536885fe919eb76e02aff30862da7e5acdb3a568b80c283e08cc3c2",
+  "image": "starrocks/allin1-ubuntu@sha256:f9a3195ac5dea99e7017e8bb8f51583783d7432f878df2018225e64e0ff697ba",
+  "network": "dfm_v053_starrocks_34b966c206954e08943e9179c6e0dd04",
+  "architecture": "linux/amd64",
+  "database": "synthetic",
+  "port": 49343,
+  "load_port": 49342,
+  "server_version": "4.0.18-bebaa45",
+  "state": "stopped",
+  "registry": "tests/v053/.private/starrocks_34b966c206954e08943e9179c6e0dd04/registry.json",
+  "tls": "native FE MySQL VERIFY-FULL + co-located fixed-upstream HTTPS load gateway; TLS>=1.2",
+  "memory_limit_gib": 4,
+  "cpus": 2,
+  "protected_resources_touched": false
+}

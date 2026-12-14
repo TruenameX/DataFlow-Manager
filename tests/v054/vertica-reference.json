@@ -1,0 +1,11 @@
+{
+  "purpose": "v053_vertica_isolated",
+  "run_id": "0b679d2aabf14c9c8e15f750eb4a6bde",
+  "container_id": "79d11ee9c6aec14fa98f14e036974188bf1ff0f3995c889acc5ac559f5687259",
+  "image": "opentext/vertica-k8s@sha256:dd1383aac8db63c9faaca3c0e524c31a143612e4fed6d5ed3708efd277225360",
+  "port": 65360,
+  "server_version": "25.4.0-0",
+  "database": "dfm_v054",
+  "registry": "tests/v054/.private/vertica/vertica_0b679d2aabf14c9c8e15f750eb4a6bde/registry.json",
+  "protected_resources_touched": false
+}

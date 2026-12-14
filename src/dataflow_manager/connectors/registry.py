@@ -24,7 +24,16 @@ class Descriptor:
         return all(find_spec(name) is not None for name in self.drivers)
 
     def public(self):
-        return {"connector_id": self.connector_id, "name": self.name, "category": self.category,
+        from .storage import STORES,capabilities
+        files={}
+        if self.connector_id in STORES:
+            from .formats import REGISTRY
+            enabled=self.driver_available and self.status=='available'
+            files['storage_capabilities']=vars(capabilities(self.connector_id,readable=enabled))
+            files['available_formats']=[name for name,spec in REGISTRY.items()
+                if enabled and all(find_spec(dep) is not None for dep in spec.dependencies)]
+        return {**files,
+            "connector_id": self.connector_id, "name": self.name, "category": self.category,
             "contract_version": self.contract_version, "connector_config_version": self.config_version,
             "authentication_methods": self.authentication, "supported_versions": self.supported_versions,
             "driver_available": self.driver_available, "status": self.status,
@@ -39,6 +48,20 @@ class Descriptor:
         if not self.driver_available:
             return CapabilityDecision(False, "driver_unavailable")
         c, o, ident = capability, operation, self.connector_id
+        if ident in ('local_fs','sftp','hdfs','s3') and o.format:
+            from .formats import validate_options
+            try:validate_options(o.format)
+            except ConnectorError as error:return CapabilityDecision(False,error.code)
+        if ident in ('local_fs','sftp','hdfs'):
+            from .storage import FORMATS,capabilities
+            if self.status!='available':return CapabilityDecision(False,'unverified_storage')
+            profile=capabilities(ident,readable=True,granted=o.write_granted,confirmed=o.confirmed)
+            if c in {C.CONNECTION_CHECK,C.METADATA_DISCOVERY,C.DATASET_DISCOVERY,C.CANCELLATION,C.PARTITION_DISCOVERY}:
+                return CapabilityDecision(True,'registered_root_only')
+            if c in {C.READ,C.BATCH_READ}:return CapabilityDecision(o.format in FORMATS and o.dataset_kind in ('object','partitioned_dataset'),'fixed_file_set')
+            if c in {C.WRITE,C.OBJECT_PUBLICATION,C.PUBLICATION_CONFIRMATION}:
+                return CapabilityDecision(profile.write_file and o.mode=='create' and o.format in FORMATS and o.dataset_kind=='files','create_manifest_only')
+            return CapabilityDecision(False,'unsupported_operation')
         if ident in ANALYTICAL_IDS:
             return self._analytical_capability(c,o)
         # New contract fields must not fall through the historical PG catch-all.
@@ -52,6 +75,7 @@ class Descriptor:
             return CapabilityDecision(ident in {'clickhouse','mysql','mariadb','mssql'} and o.dataset_kind=='table','visible_native_catalog_only')
         if c in {C.BULK_READ,C.DISTRIBUTION_METADATA,C.PARTITION_METADATA,C.ASYNCHRONOUS_LOAD,C.LOAD_STATUS}:
             return CapabilityDecision(False,'not_in_verified_legacy_profile')
+        if c is C.PARTITION_DISCOVERY and ident=='s3':return CapabilityDecision(True,'bounded_hive_path_only')
         if c is C.PARTITION_DISCOVERY:
             return CapabilityDecision(False,'typed_partition_discovery_not_in_v1; native partition keys and prefixes are metadata')
         write = {C.WRITE, C.APPEND, C.UPSERT, C.TRANSACTIONAL_WRITE, C.ROLLBACK, C.OBJECT_PUBLICATION}
@@ -112,7 +136,7 @@ class Descriptor:
         if c in {C.SCHEMA_DISCOVERY, C.SQL_PREVIEW, C.FILTER_PUSHDOWN, C.PROJECTION_PUSHDOWN,
                 C.JOIN_PUSHDOWN, C.AGGREGATE_PUSHDOWN, C.UPSERT, C.TRANSACTIONAL_WRITE, C.ROLLBACK}:
             return CapabilityDecision(False, "not_sql_or_transactional_storage")
-        if o.format not in {"parquet", "csv", "jsonl"}:
+        if o.format not in {"parquet", "csv", "jsonl","json","avro","orc","xlsx"}:
             return CapabilityDecision(False, "explicit_supported_format_required")
         if c in write:
             ok = o.mode == "create" and o.conditional_create_verified and "put_object" in o.privileges
@@ -157,6 +181,12 @@ class Descriptor:
 
 
 BUILTINS = (
+    Descriptor('local_fs','Local File System','file_storage',('pyarrow',),('none',),('private POSIX root',),
+        ('Server-registered private directory, create only, no symlinks.',),status='available'),
+    Descriptor('sftp','SFTP','file_storage',('paramiko','pyarrow'),('password','private_key'),('OpenSSH 10.6p2 internal-sftp',),
+        ('Requires verified confined server and pinned SSH host key.',),status='available'),
+    Descriptor('hdfs','Hadoop HDFS','file_storage',('urllib3','pyarrow'),('password',),('Hadoop 3.4.1 WebHDFS via HTTPS gateway',),
+        ('Requires verified TLS gateway. Kerberos unavailable.',),status='available'),
     Descriptor('greenplum','Greenplum','mpp',('psycopg',),('password',),('7.1.0',),('Verified native Greenplum 7.1.0: COPY Append; heap-only validated-key Upsert. No PostgreSQL substitution.',),status='available'),
     Descriptor('teradata','Teradata','mpp',('teradatasql',),('password',),(),('Native profile NOT VERIFIED; official Express distribution requires authenticated download. No FastLoad or implicit retry.',),status='not_verified'),
     Descriptor('vertica','Vertica','analytical',('vertica_python',),('password',),('25.4.0-0',),('Verified Vertica 25.4.0-0: COPY NO COMMIT; bounded native MERGE. Projections are physical metadata.',),status='available'),

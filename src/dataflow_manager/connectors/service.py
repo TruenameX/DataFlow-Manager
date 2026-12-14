@@ -81,11 +81,15 @@ class ConnectionService(SourceService):
         ident=values['connector_id'];version=values['connector_config_version']
         descriptor=registry.get(ident)
         if not descriptor.driver_available:raise ConnectorError('driver_unavailable')
-        if descriptor.connector_id in {'greenplum','teradata','vertica','starrocks'} and descriptor.status!='available':raise ConnectorError('unsupported_operation')
+        if descriptor.status!='available':raise ConnectorError('unsupported_operation')
         try:
             config=CONFIGURATIONS[ident,version].model_validate_json(json.dumps(values['configuration']))
             auth=AUTHENTICATION[ident].model_validate(values['credentials'])
             if values['authentication_method'] not in descriptor.authentication:raise ValueError
+            if ident=='local_fs':
+                from .local_fs import LocalStorage
+                with LocalStorage(config) as storage:storage.check()
+            if ident=='sftp' and (auth.private_key is not None)!=(values['authentication_method']=='private_key'):raise ValueError
             if ident=='s3' and ((auth.session_token is not None)!=(values['authentication_method']=='session_token')):raise ValueError
         except (ValidationError,ValueError,KeyError):raise ConnectorError('invalid_configuration') from None
         if ident=='postgresql':
@@ -128,6 +132,11 @@ class ConnectionService(SourceService):
             auth=AUTHENTICATION[ident].model_validate(values['credentials']) if values['credentials'] is not None else None
             method=values['authentication_method']
             if method not in registry.get(ident).authentication:raise ValueError
+            if ident=='local_fs':
+                from .local_fs import LocalStorage
+                with LocalStorage(config) as storage:storage.check()
+            if ident in ('sftp','hdfs','s3') and auth is None and config.model_dump(mode='json')!=current['configuration']:raise ValueError
+            if ident=='sftp' and auth is not None and (auth.private_key is not None)!=(method=='private_key'):raise ValueError
             if method!=current['authentication_method'] and auth is None:raise ValueError
             if ident=='s3' and auth is not None and (auth.session_token is not None)!=(method=='session_token'):raise ValueError
         except (ValidationError,ValueError,KeyError):raise ConnectorError('invalid_configuration') from None

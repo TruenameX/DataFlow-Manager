@@ -10,8 +10,8 @@ from dataflow_manager.connectors.datasets import DataType as T,TypeKind as K
 from dataflow_manager.connectors.metadata import relational_object
 
 
-def test_exactly_eleven_trusted_connector_ids_no_excluded_products():
-    assert {x.connector_id for x in registry.list()}=={'postgresql','clickhouse','s3','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'}
+def test_exactly_fourteen_trusted_connector_ids_no_excluded_products():
+    assert {x.connector_id for x in registry.list()}=={'postgresql','clickhouse','s3','hdfs','local_fs','sftp','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'}
 
 
 @pytest.mark.parametrize('cls,extra',[(GreenplumConfig,{}),(VerticaConfig,{}),(TeradataConfig,{}),(StarRocksConfig,{'load_host':'127.0.0.1'})])

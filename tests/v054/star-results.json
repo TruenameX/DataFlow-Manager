@@ -1,0 +1,56 @@
+{
+  "stand": "dc168a8f387f",
+  "run": "6a09913f3fcc",
+  "results": {
+    "14": {
+      "status": "PASS",
+      "destination": "StarRocks independent SELECT ORDER BY id",
+      "rows": 3,
+      "exact": true
+    },
+    "15": {
+      "status": "PASS",
+      "destination": "StarRocks independent SELECT ORDER BY id",
+      "rows": 3,
+      "exact": true
+    }
+  },
+  "server": "4.0.18-bebaa45",
+  "starrocks": "34b966c206954e08943e9179c6e0dd04",
+  "runs": {
+    "14": "6b962f2f-f330-4318-a12e-85e0d4b9da32",
+    "15": "fd7b7751-74e5-424a-b1e6-04768e869dcc"
+  },
+  "executions": {
+    "14": {
+      "id": "6b962f2f-f330-4318-a12e-85e0d4b9da32",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 1,
+        "rows_read": 3,
+        "bytes_read": 378,
+        "files_read": 1,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "15": {
+      "id": "fd7b7751-74e5-424a-b1e6-04768e869dcc",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 2,
+        "rows_read": 6,
+        "bytes_read": 1125,
+        "files_read": 2,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    }
+  }
+}

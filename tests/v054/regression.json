@@ -1,0 +1,21 @@
+{
+  "backend": {
+    "command": ".venv/bin/python -m pytest -q --ignore=tests/integration --tb=short",
+    "passed": 1519,
+    "warnings": 2,
+    "seconds": 94.06
+  },
+  "frontend": {
+    "command": "npm test",
+    "passed": 100,
+    "suites": 11,
+    "seconds": 8.43
+  },
+  "concurrent_with_browser": {
+    "passed": 1518,
+    "failed": 1,
+    "test": "test_ipc_loss_revokes_admission_and_external_restart_recovers",
+    "error": "SupervisorCleanupFailure"
+  },
+  "legacy": "integration-results.json"
+}

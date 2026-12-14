@@ -1,5 +1,6 @@
 """One owned subprocess, bounded safe IPC, resource checks and confirmed cleanup."""
 import asyncio
+from dataflow_manager.connectors.storage import worker_environment
 import json
 import os
 from pathlib import Path
@@ -90,7 +91,7 @@ class ExecutionRunner:
             spawn=asyncio.create_task(asyncio.create_subprocess_exec(sys.executable,'-B','-m','dataflow_manager.execution.worker',
                 '--run',run_id,'--nonce',nonce,stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.DEVNULL,close_fds=True,start_new_session=True,cwd=directory,
-                env={'PATH':os.defpath,'PYTHONUTF8':'1'},limit=65536))
+                env=worker_environment(),limit=65536))
             process=await asyncio.shield(spawn);self.process=process
             await callback({'type':'spawned','pid':process.pid,'nonce':nonce})
             data=json.dumps(payload,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()+b'\n'

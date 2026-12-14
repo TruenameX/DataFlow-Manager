@@ -1,3 +1,5 @@
+import { StorageExplorer } from "../connectors/StorageExplorer";
+import { isStorage, storageReady, type Profile } from "../connectors/storage";
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { request } from "../../api/client";
@@ -33,7 +35,15 @@ export function BindingPicker({
     queryFn: () => request<Connection[]>("/api/v1/connections"),
     retry: false,
   });
-  const [source, setSource] = useState(binding?.connector_id === "teradata" ? "" : binding?.source_id ?? "");
+  const profiles = useQuery({
+    queryKey: ["connectors"],
+    queryFn: () => request<Profile[]>("/api/v1/connectors"),
+    enabled: connections.data?.some((c) => isStorage(c.connector_id)) ?? false,
+    retry: false,
+  });
+  const [source, setSource] = useState(
+    binding?.connector_id === "teradata" ? "" : (binding?.source_id ?? ""),
+  );
   const [snapshot, setSnapshot] = useState("");
   const [search, setSearch] = useState("");
   const [offset, setOffset] = useState(0);
@@ -42,6 +52,12 @@ export function BindingPicker({
   const selectedConnection = connections.data?.find(
     (c) => c.source_id === source,
   );
+  const fileSource =
+    selectedConnection && isStorage(selectedConnection.connector_id);
+  const allowed =
+    !fileSource ||
+    (selectedConnection.read_enabled &&
+      storageReady(selectedConnection.connector_id, profiles.data));
   const sourceKnown =
     !!selectedConnection || !!sources.data?.some((item) => item.id === source);
   const generic =
@@ -68,6 +84,7 @@ export function BindingPicker({
             name: string;
             kind: string;
             path?: string[][];
+            file_spec?: unknown;
             schema?: string;
             database?: string;
           }[];
@@ -78,6 +95,9 @@ export function BindingPicker({
           id,
           name: nativeDatasetPath(o),
           kind: o.kind,
+          legacyManifest:
+            !o.file_spec &&
+            o.path?.some(([key, value]) => key === "manifest" && !!value),
           schema: "",
         }))
         .filter((o) =>
@@ -110,7 +130,8 @@ export function BindingPicker({
           {binding.path
             ? nativeDatasetPath(binding)
             : `${binding.schema}.${binding.name}`}{" "}
-          · сохранённый снимок {binding.snapshot_id.slice(0, 8)}
+          {binding.format && " · " + binding.format.toUpperCase()} · сохранённый
+          снимок {binding.snapshot_id.slice(0, 8)}
         </p>
       )}
       <label>
@@ -132,7 +153,13 @@ export function BindingPicker({
           {[
             ...(sources.data ?? []),
             ...(connections.data ?? [])
-              .filter((c) => c.connector_id !== "postgresql" && c.connector_id !== "teradata")
+              .filter(
+                (c) =>
+                  c.connector_id !== "postgresql" &&
+                  c.connector_id !== "teradata" &&
+                  (!isStorage(c.connector_id) ||
+                    storageReady(c.connector_id, profiles.data)),
+              )
               .map((c) => ({ id: c.source_id, name: c.name })),
           ].map((s) => (
             <option key={s.id} value={s.id}>
@@ -141,6 +168,32 @@ export function BindingPicker({
           ))}
         </select>
       </label>
+      {fileSource && allowed && (
+        <details key={source}>
+          <summary>
+            {target
+              ? "Новое файловое назначение"
+              : "Выбрать файлы и настроить схему"}
+          </summary>
+          <StorageExplorer
+            source={selectedConnection}
+            availableFormats={
+              profiles.data?.find(
+                (p) => p.connector_id === selectedConnection.connector_id,
+              )?.available_formats
+            }
+            target={target}
+            onSaved={(id) => {
+              generation.current++;
+              setBusy(false);
+              setSearch("");
+              setOffset(0);
+              setSnapshot(id);
+            }}
+          />
+        </details>
+      )}
+      {!allowed && <p role="alert">Профиль хранилища недоступен.</p>}
       <label>
         Снимок
         <select
@@ -180,26 +233,25 @@ export function BindingPicker({
               : objects.data
                   ?.filter((o) =>
                     target
-                      ? [
-                          "table",
-                          "partitioned_table",
-                          "files",
-                          "partitioned_dataset",
-                        ].includes(o.kind)
+                      ? ["table", "partitioned_table", "files"].includes(o.kind)
                       : [
                           "table",
                           "partitioned_table",
                           "view",
                           "materialized_view",
                           "object",
-                          "files",
+                          ...(selectedConnection?.connector_id === "s3" &&
+                          "legacyManifest" in o &&
+                          o.legacyManifest
+                            ? ["files"]
+                            : []),
                           "partitioned_dataset",
                         ].includes(o.kind),
                   )
                   .map((o) => (
                     <button
                       key={o.id}
-                      disabled={busy}
+                      disabled={busy || !allowed}
                       onClick={() => void choose(o.id)}
                     >
                       {o.schema ? `${o.schema}.${o.name}` : o.name}

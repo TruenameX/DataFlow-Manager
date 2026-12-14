@@ -1,0 +1,18 @@
+{
+  "stand": "dc168a8f387f",
+  "run": "ea5a9d42a218",
+  "results": {
+    "1": {
+      "status": "PASS",
+      "destination": "PostgreSQL ORDER BY id",
+      "rows": 3,
+      "exact": true
+    },
+    "2": {
+      "status": "PASS",
+      "destination": "DuckDB read_parquet",
+      "rows": 3,
+      "exact": true
+    }
+  }
+}

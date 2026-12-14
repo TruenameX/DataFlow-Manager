@@ -1,0 +1,18 @@
+{
+  "profile": "static UI fixture",
+  "screenshots": [
+    "light-100-retina.png",
+    "light-125-retina.png",
+    "light-150-retina.png",
+    "dark-100-retina.png",
+    "dark-125-retina.png",
+    "dark-150-retina.png"
+  ],
+  "checks": [
+    "Local FS create and check",
+    "CSV preview and offline snapshot",
+    "multiple files and workbook sheet"
+  ],
+  "deviceScaleFactor": 2,
+  "browser": "159.0.8154.6"
+}

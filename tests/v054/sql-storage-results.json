@@ -1,0 +1,53 @@
+{
+  "5": {
+    "version": "25.8.33.6",
+    "image": "sha256:7eab9ba1be84f152e812ce8f92276154906c89fa3eb347805c110ed2354f8e9c",
+    "run_id": "e2ebd4618e4f",
+    "port": 63486,
+    "execution_id": "da01aeb1-bd42-4d70-a788-dbf20d52f40f",
+    "duration": 12.572,
+    "verification": "Native SELECT ORDER BY id outside ETL reader",
+    "rows": 3,
+    "exact": true,
+    "status": "PASS",
+    "sql_container_removed": true,
+    "sql": "clickhouse",
+    "pg": "b8fc69074a77",
+    "sftp": "4f8ed7ae8fb1",
+    "folder": "636aa742e984"
+  },
+  "6": {
+    "version": "11.4.14-MariaDB-ubu2404",
+    "image": "sha256:5ffa632eb4ea1a5619f9a8d31afdc7e1c7a256f9d02fc23972bd8030a923956d",
+    "run_id": "4119d5bfca9d",
+    "port": 63665,
+    "execution_id": "eb1e9be1-5c56-4e7e-9e1e-6572461d8990",
+    "duration": 11.905,
+    "verification": "SFTP download and independent fastavro OCF reader",
+    "rows": 3,
+    "exact": true,
+    "status": "PASS",
+    "sql_container_removed": true,
+    "sql": "mariadb",
+    "pg": "b8fc69074a77",
+    "sftp": "4f8ed7ae8fb1",
+    "folder": "636aa742e984"
+  },
+  "7": {
+    "version": "8.4.13",
+    "image": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+    "run_id": "bb4d748f44a8",
+    "port": 63742,
+    "execution_id": "7a98210b-d5ea-4991-bc78-bfa912261c5a",
+    "duration": 11.605,
+    "verification": "Native SELECT ORDER BY id outside ETL reader",
+    "rows": 3,
+    "exact": true,
+    "status": "PASS",
+    "sql_container_removed": true,
+    "sql": "mysql",
+    "pg": "b8fc69074a77",
+    "sftp": "4f8ed7ae8fb1",
+    "folder": "636aa742e984"
+  }
+}

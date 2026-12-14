@@ -1,0 +1,61 @@
+{
+  "id": "4f8ed7ae8fb1",
+  "backend": "sftp",
+  "image": "atmoz/sftp@sha256:a4d5c4c5d7e43148f42ff049af68258f6b0a9dadacccd279bc6ef66de5ab680d",
+  "port": 62802,
+  "formats": {
+    "csv": {
+      "bytes": 48,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "jsonl": {
+      "bytes": 64,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "json": {
+      "bytes": 65,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "parquet": {
+      "bytes": 691,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "orc": {
+      "bytes": 436,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "avro": {
+      "bytes": 241,
+      "write": true,
+      "read": true,
+      "range": true
+    },
+    "xlsx": {
+      "bytes": 4890,
+      "write": true,
+      "read": true,
+      "range": true
+    }
+  },
+  "host_key_mismatch": "rejected",
+  "ed25519_encrypted": "ok",
+  "bad_password": "rejected",
+  "folder": "trial-3016516b854a",
+  "listing": "ok",
+  "concurrent_creation": "one winner",
+  "cancel_before_publish": "confirmed cleanup",
+  "stale_version_and_size_limit": "rejected",
+  "lost_ack_injected_after_real_rename": "unknown_write_result, verified bytes, no retry",
+  "symlink": "rejected",
+  "chroot": "verified"
+}

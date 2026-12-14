@@ -16,6 +16,23 @@ router=APIRouter(prefix='/api/v1',tags=['connectors'])
 
 class ConnectorRunner(MetadataRunner):
     worker_module='dataflow_manager.connectors.worker'
+
+    async def read_output(self,process):
+        import asyncio
+        import subprocess
+        # Keep the existing worker deadline. Bound RSS even during native decoding.
+        while True:
+            try:return await asyncio.wait_for(process.stdout.read(65536),timeout=.25)
+            except TimeoutError:
+                try:
+                    result=await asyncio.to_thread(subprocess.run,
+                        ['/bin/ps','-p',str(process.pid),'-o','rss='],capture_output=True,timeout=2)
+                    if not result.returncode and int(result.stdout.strip() or b'0')>512*1024:
+                        raise CollectionError('resource_limit')
+                    if result.returncode and process.returncode is None:raise CollectionError('worker_failed')
+                except (OSError,ValueError,subprocess.TimeoutExpired):
+                    raise CollectionError('worker_failed') from None
+
     additional_errors=ConnectorError.CODES
 
 
@@ -32,6 +49,12 @@ class MetadataRequest(BaseModel):
     format:str|None=None
     columns:list[DeclaredField]|None=Field(default=None,max_length=128)
     sample_data_read:bool=False
+    files:list[str]|None=Field(default=None,min_length=1,max_length=250)
+    options:dict=Field(default_factory=dict)
+    max_rows_per_file:int|None=Field(default=None,ge=1,le=10000)
+    partition_columns:list[str]=Field(default_factory=list,max_length=8)
+    partition_filters:dict[str,str|None]=Field(default_factory=dict)
+    pattern:str|None=Field(default=None,max_length=128)
     manifest_key:str|None=Field(default=None,max_length=1024)
     database:str|None=Field(default=None,min_length=1,max_length=128)
     schema_name:str|None=Field(default=None,min_length=1,max_length=128)
@@ -61,11 +84,11 @@ async def remote(request,identifier,operation,parameters=None):
     if source['connector_id']=='postgresql':raise ApiProblem('validation_error',('request',))
     runner=getattr(state,'_dfm_connector_runner',None)
     if runner is None:state._dfm_connector_runner=runner=ConnectorRunner()
-    endpoint_host=source['configuration']['host']
+    endpoint_host=source['configuration'].get('host')
     if source['connector_id']=='s3' and source['configuration'].get('addressing')=='virtual':
         endpoint_host=source['configuration']['bucket']+'.'+endpoint_host
     payload={'source':source,'fernet_key':state._dfm_check_key,'ca_file':state._dfm_check_ca,
-        'policy':_policy_snapshot(state._dfm_check_policy,endpoint_host),
+        'policy':_policy_snapshot(state._dfm_check_policy,endpoint_host) if endpoint_host else [],
         'operation':operation,'parameters':parameters or {}}
     try:result=await runner.run(identifier,payload)
     except CollectionError as error:
@@ -212,3 +235,11 @@ async def compare(request:Request):
     a=await execute(request,'snapshot',left);b=await execute(request,'snapshot',right)
     try:return compare_datasets(a['payload']['objects'][body.left_index],b['payload']['objects'][body.right_index])
     except (IndexError,KeyError):raise ApiProblem('snapshot_not_found') from None
+
+
+@router.post('/connections/{source_id}/preview')
+@router.post('/connections/{source_id}/sheets')
+async def preview(source_id:str,request:Request,response:Response):
+    identifier,body=await _inputs(request,MetadataRequest,source_id)
+    response.headers['Cache-Control']='no-store'
+    return await remote(request,identifier,request.url.path.rsplit('/',1)[1],body.model_dump())

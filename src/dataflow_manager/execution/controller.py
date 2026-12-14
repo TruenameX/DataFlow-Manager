@@ -23,7 +23,7 @@ def counter(value,nullable=False):
 
 
 def metrics(values):
-    keys={'rows_read','rows_transferred','rows_committed','rows_committed_unknown_targets','batches','peak_batch_rows','peak_batch_bytes'}
+    keys={'files_read','bytes_read','rows_read','rows_transferred','rows_committed','rows_committed_unknown_targets','batches','peak_batch_rows','peak_batch_bytes'}
     if type(values) is not dict or set(values)-keys:raise ExecutionError('worker_failed')
     return {key:counter(value) for key,value in values.items()}
 
@@ -167,7 +167,7 @@ class ExecutionController:
                     prior=known[supplied['node_id']];state=supplied['state'];count=counter(supplied['rows_committed'],True)
                     target=next(t for t in spec['physical_plan']['targets'] if t['node_id']==supplied['node_id'])
                     generic=target['binding'].get('connector_id')
-                    if generic in ('clickhouse','s3','starrocks'):
+                    if generic in ('clickhouse','s3','local_fs','sftp','hdfs','starrocks'):
                         allowed={'ACKNOWLEDGED','NO_EFFECT','PARTIAL_EFFECTS'} if generic=='clickhouse' else {'PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS'}
                         if state not in allowed or count is not None:raise ExecutionError('invalid_request')
                         if prior['state'] in ('ACKNOWLEDGED','PUBLISHED','NO_EFFECT','PARTIAL_EFFECTS'):

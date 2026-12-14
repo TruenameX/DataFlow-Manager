@@ -1,3 +1,9 @@
+# v0.5.4 · Object & File Storage
+
+Data Engineer регистрирует разрешённый профиль, собирает один или несколько файлов в Dataset, сохраняет схему и настраивает ETL в прежней Console. Модель и проверяемые границы определены в [PRD и контрактах](v0.5.4/SPECIFICATION.md), [UX/UI](v0.5.4/UI.md) и [фиксированной приёмке](../tests/v054/ACCEPTANCE.md).
+
+---
+
 # Текущее развитие v0.5.3
 
 MPP & Analytical: только Greenplum/Teradata/Vertica/StarRocks, A01–A09. [Единая спецификация](v0.5.3/SPECIFICATION.md), [fixed40AC](../tests/v053/ACCEPTANCE.md). IBM Db2/Redshift/Doris исключены из активной roadmap. В [ограниченный состав](../tests/v053/CLOSURE.md) вошли 10 проверенных профилей. Teradata закрыта. Ниже исторические checkpoints.

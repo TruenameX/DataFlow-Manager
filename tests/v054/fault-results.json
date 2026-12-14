@@ -1,0 +1,17 @@
+{
+  "stand": "dc168a8f387f",
+  "service_db": "fault_e1b3abbdf2834a46",
+  "fixture": "2350c116f84d",
+  "denied_without_grant": true,
+  "denied_without_confirmation": true,
+  "cancelled_before_launch": true,
+  "changed_after_prepare": "rejected",
+  "interrupted_at": "first_part_checkpoint",
+  "run": "9558c022-26ab-4757-b8e3-b536da462c5e",
+  "outcome": "IN_DOUBT",
+  "local_reaped": true,
+  "after_restart": "admission blocked",
+  "confirmed_parts": 1,
+  "manifest": false,
+  "replay": false
+}

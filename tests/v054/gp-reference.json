@@ -1,0 +1,12 @@
+{
+  "purpose": "v053_greenplum_isolated",
+  "run_id": "6eb21241221144939e4693e9bb43cb2e",
+  "container_id": "000e8fd726e95f5b503121fd76e21f76a447361d83e234f6de166c08b6a7c85a",
+  "image": "woblerr/greenplum@sha256:48039697ee35216a7e3685072bf949379506da4b06a398c55ee2da97a9a8eae5",
+  "port": 63390,
+  "server_version": "7.1.0",
+  "architecture": "linux/amd64",
+  "tls": "TLS1.2+ CA + original hostname, SCRAM-SHA-256; one coordinator",
+  "registry": "tests/v054/.private/gp/greenplum_6eb21241221144939e4693e9bb43cb2e/registry.json",
+  "protected_resources_touched": false
+}

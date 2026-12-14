@@ -1,6 +1,6 @@
 [project]
 name = "dataflow-manager"
-version = "0.5.3"
+version = "0.5.4.dev0"
 description = "Trusted local DataOps Console for PostgreSQL metadata, ETL design and bounded execution"
 readme = "README.md"
 authors = [
@@ -21,6 +21,11 @@ dependencies = [
 dataflow-manager = "dataflow_manager:main"
 
 [project.optional-dependencies]
+local-fs = ["pyarrow==26.0.1"]
+hdfs = ["pyarrow==26.0.1","urllib3>=2.6.3"]
+sftp = ["pyarrow==26.0.1","paramiko>=4","bcrypt==4.3.0"]
+file-formats = ["pyarrow==26.0.1","openpyxl>=3.1.5","fastavro>=1.12","defusedxml>=0.7.1"]
+storage = ["dataflow-manager[hdfs,sftp,s3,file-formats]"]
 clickhouse = [
     "clickhouse-connect==1.14.0",
 ]

@@ -17,6 +17,15 @@ def open_connector(source,payload):
     auth=AUTHENTICATION[ident].model_validate_json(secret)
     policy=NetworkPolicy(tuple(NetworkTarget(p['host'],frozenset(p['ports']),tuple(ip_network(n,strict=True) for n in p['cidrs'])) for p in payload['policy']))
     kwargs={'policy':policy,'ca_file':payload['ca_file']}
+    if ident=='local_fs':
+        from .local_fs import LocalStorage
+        return LocalStorage(config)
+    if ident=='sftp':
+        from .sftp import SFTPStorage
+        return SFTPStorage(config,auth,**kwargs)
+    if ident=='hdfs':
+        from .hdfs import HDFSStorage
+        return HDFSStorage(config,auth,**kwargs)
     if ident=='clickhouse':
         from .clickhouse import ClickHouseConnector
         return ClickHouseConnector(config,auth,**kwargs)

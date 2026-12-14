@@ -1,176 +1,625 @@
-"""Bounded explicit-schema Parquet, CSV and JSONL files; UTF-8 only.
-
-CSV: RFC4180 comma delimiter, quote/double-quote escaping, header required,
-unquoted \\N is NULL, quoted \\N stays a string. JSONL dates/times are ISO8601,
-decimals/UInt64 are strings to preserve exactness for external JSON consumers.
-Incompatible rows fail the whole file. No sampled values enter metadata.
-"""
+"""Registry for staged private files. Storage, publication and grants live outside parsers."""
+from dataclasses import dataclass
 from datetime import date, datetime, time
 from decimal import Decimal
+from io import BytesIO
 import json
-from pathlib import Path
+from importlib.util import find_spec
+import math
+import os
+import re
+import struct
+from time import monotonic
+from types import MappingProxyType
 from uuid import UUID
+
 from .sdk import ConnectorError
 
+MiB = 1 << 20
+MAX_BATCH = 8 * MiB
+MAX_RECORD = 256 << 10
+SAMPLE_WARNING = "sampled_schema_may_not_describe_entire_dataset"
 
-def _validate_batch(batch,format):
+
+@dataclass(frozen=True)
+class Format:
+    max_bytes: int
+    codecs: tuple[str, ...] = ()
+    options: tuple[str, ...] = ()
+    embedded: bool = False
+    dependencies: tuple[str, ...] = ()
+
+
+REGISTRY = MappingProxyType({
+    "csv": Format(256 * MiB, options=("delimiter", "spreadsheet_safe")),
+    "jsonl": Format(256 * MiB),
+    "json": Format(4 * MiB),
+    "parquet": Format(256 * MiB, ("snappy", "zstd", "none"), embedded=True),
+    "orc": Format(16 * MiB, ("zstd", "snappy", "uncompressed"), embedded=True),
+    "avro": Format(32 * MiB, ("null",), embedded=True, dependencies=("fastavro",)),
+    "xlsx": Format(8 * MiB, options=("sheet", "header_row", "min_column", "max_column", "max_row"),
+                   dependencies=("openpyxl", "defusedxml")),
+})
+
+
+def validate_options(format, options=None):
+    if type(format) is not str or format not in REGISTRY:
+        raise ConnectorError("unsupported_operation")
+    spec = REGISTRY[format]
+    if any(find_spec(name) is None for name in ("pyarrow", *spec.dependencies)):
+        raise ConnectorError("driver_unavailable")
+    options = {} if options is None else options
+    allowed = set(spec.options) | ({"compression"} if spec.codecs else set())
+    if type(options) is not dict or options.keys() - allowed:
+        raise ConnectorError("invalid_configuration")
+    for k, v in options.items():
+        if k == "compression":
+            valid = v in spec.codecs
+        elif k == "delimiter":
+            valid = v in (",", ";", "|", "\t")
+        elif k == "spreadsheet_safe":
+            valid = type(v) is bool
+        elif k == "sheet":
+            valid = type(v) is str and 1 <= len(v) <= 31 and not re.search(r'[\x00-\x1f\\/*?:\[\]]', v)
+        else:
+            valid = type(v) is int and 1 <= v <= (256 if k.endswith("column") else 10001)
+        if not valid:
+            raise ConnectorError("invalid_configuration")
+    if (options.get("min_column", 1) > options.get("max_column", 256)
+            or options.get("header_row", 1) > options.get("max_row", 10001)):
+        raise ConnectorError("invalid_configuration")
+    return dict(options)
+
+
+def _limit(ok):
+    if not ok:
+        raise ConnectorError("resource_limit")
+
+
+def _schema(schema, fmt=None):
     import pyarrow as pa
+    def fields(group, depth):
+        _limit(depth <= 12 and 1 <= len(group) <= 256)
+        names = [f.name for f in group]
+        if len(set(names)) != len(names) or any(not n or len(n) > 256 or "\x00" in n for n in names):
+            raise ConnectorError("schema_drift")
+        for field in group:
+            t = field.type
+            if fmt == "parquet" and depth == 0 and t in (pa.uuid(), pa.json_()):
+                continue
+            if fmt == "parquet" and depth == 0 and pa.types.is_map(t):
+                if not pa.types.is_string(t.key_type) or t.keys_sorted:
+                    raise ConnectorError("unsupported_operation")
+                fields([t.item_field], depth + 1)
+            elif pa.types.is_struct(t):
+                fields(t, depth + 1)
+            elif pa.types.is_list(t):
+                fields([t.value_field], depth + 1)
+            elif not any(fn(t) for fn in (pa.types.is_integer, pa.types.is_boolean, pa.types.is_string,
+                    pa.types.is_decimal, pa.types.is_binary, pa.types.is_fixed_size_binary, pa.types.is_floating,
+                    pa.types.is_date, pa.types.is_timestamp, pa.types.is_time)):
+                raise ConnectorError("unsupported_operation")
+    fields(schema, 0)
+    return schema
+
+
+def _validate_batch(batch, format):
+    import pyarrow as pa
+    _limit(batch.num_rows <= 10000 and batch.nbytes <= MAX_BATCH)
     batch.validate(full=True)
-    def schema_type(t):
-        if pa.types.is_timestamp(t) and t.unit=='ns' and format!='parquet':raise ConnectorError('unsupported_operation')
-        if pa.types.is_struct(t):
-            for f in t:schema_type(f.type)
-        if pa.types.is_list(t):schema_type(t.value_type)
-    for f in batch.schema:schema_type(f.type)
-    def check(value,field):
+
+    def check(value, field):
         if value is None:
-            if not field.nullable:raise ConnectorError('conversion_error')
-            return
-        if pa.types.is_struct(field.type):
-            for child in field.type:check(value[child.name],child)
+            if not field.nullable:
+                raise ConnectorError("conversion_error")
+        elif pa.types.is_map(field.type):
+            _limit(len(value) <= 4096)
+            if len({key for key, _ in value}) != len(value):
+                raise ConnectorError("conversion_error")
+            for _, item in value:
+                check(item, field.type.item_field)
+        elif pa.types.is_struct(field.type):
+            for child in field.type:
+                check(value[child.name], child)
         elif pa.types.is_list(field.type):
-            for child in value:check(child,field.type.value_field)
-    for row in batch.to_pylist():
-        for field in batch.schema:check(row[field.name],field)
+            _limit(len(value) <= 4096)
+            for child in value:
+                check(child, field.type.value_field)
+        elif isinstance(value, float) and not math.isfinite(value):
+            raise ConnectorError("conversion_error")
+
+    for i in range(batch.num_rows):
+        _limit(batch.slice(i, 1).nbytes <= MAX_RECORD)
+    for field, column in zip(batch.schema, batch.columns):
+        if not field.nullable and column.null_count:
+            raise ConnectorError("conversion_error")
+        if (pa.types.is_timestamp(field.type) or pa.types.is_time(field.type)) and field.type.unit == "ns":
+            if format not in ("parquet", "orc"):
+                raise ConnectorError("unsupported_operation")
+        elif field.type == pa.json_():
+            for raw in column.to_pylist():
+                if raw is not None:
+                    strict_json(raw.encode("utf8"))
+        elif pa.types.is_nested(field.type) or pa.types.is_floating(field.type):
+            for value in column.to_pylist():
+                check(value, field)
     return batch
 
 
 def _json_value(value):
-    if isinstance(value,(Decimal,UUID)):return str(value)
-    if isinstance(value,(datetime,date,time)):return value.isoformat()
-    if isinstance(value,bytes):raise ConnectorError('unsupported_operation')
-    if isinstance(value,list):return [_json_value(v) for v in value]
-    if isinstance(value,dict):return {k:_json_value(v) for k,v in value.items()}
-    if type(value) is int and not -(2**53)<value<2**53:return str(value)
+    if isinstance(value, (Decimal, UUID)):
+        return str(value)
+    if isinstance(value, (datetime, date, time)):
+        return value.isoformat()
+    if isinstance(value, bytes):
+        raise ConnectorError("unsupported_operation")
+    if isinstance(value, list):
+        return [_json_value(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _json_value(v) for k, v in value.items()}
+    if type(value) is int and not -(2**53) < value < 2**53:
+        return str(value)
     return value
 
 
-def write_batch(path,batch,format):
-    import pyarrow as pa
-    import pyarrow.parquet as pq
-    import pyarrow.csv as pc
-    import os
-    if Path(path).exists():raise ConnectorError('object_exists')
-    if batch.num_rows>10000 or batch.nbytes>8388608:raise ConnectorError('resource_limit')
-    _validate_batch(batch,format)
-    # Reserve with exclusive creation before writers reopen this private file.
-    descriptor=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(descriptor)
-    try:
-        if format=='parquet':pq.write_table(pa.Table.from_batches([batch]),path,compression='snappy',version='2.6')
-        elif format=='csv':
-            # Arrow CSV writer's empty null representation is ambiguous with empty
-            # strings for other consumers. Use explicit RFC4180 serialization.
-            with open(path,'w',encoding='utf-8',newline='') as output:
-                import csv
-                def cell(v):
-                    if v is None:return r'\N'
-                    if isinstance(v,bytes):raise ConnectorError('unsupported_operation')
-                    if isinstance(v,(dict,list)):raise ConnectorError('unsupported_operation')
-                    text=str(_json_value(v))
-                    if text==r'\N' or ',' in text or '"' in text or '\n' in text or '\r' in text or text=='':
-                        return '"'+text.replace('"','""')+'"'
-                    return text
-                output.write(','.join('"'+n.replace('"','""')+'"' for n in batch.schema.names)+'\n')
-                for row in batch.to_pylist():output.write(','.join(cell(row[n]) for n in batch.schema.names)+'\n')
-        elif format=='jsonl':
-            with open(path,'w',encoding='utf-8',newline='\n') as output:
-                for row in batch.to_pylist():output.write(json.dumps(_json_value(row),ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n')
-        else:raise ConnectorError('unsupported_operation')
-    except ConnectorError:raise
-    except Exception:raise ConnectorError('conversion_error') from None
+def strict_json(raw):
+    def pairs(items):
+        _limit(len(items) <= 256)
+        d = dict(items)
+        if len(d) != len(items):
+            raise ConnectorError("conversion_error")
+        return d
+
+    def decimal(value):
+        d = Decimal(value)
+        _limit(d.is_finite() and abs(d.as_tuple().exponent) <= 1024)
+        return d
+
+    def bound(value, depth):
+        _limit(depth <= 16)
+        if isinstance(value, (dict, list)):
+            _limit(len(value) <= (10000 if depth == 0 else 4096))
+            for v in value.values() if isinstance(value, dict) else value:
+                bound(v, depth + 1)
+    value = json.loads(raw.decode("utf8"), parse_float=decimal, parse_constant=decimal, object_pairs_hook=pairs)
+    bound(value, 0)
+    return value
 
 
-def _json_typed(value,type):
+def _typed(value, t):
     import pyarrow as pa
-    if value is None:return None
-    if pa.types.is_decimal(type):
-        if not isinstance(value,(str,int,Decimal)) or isinstance(value,bool):raise ValueError
-        return Decimal(value)
-    if pa.types.is_integer(type):
-        if isinstance(value,str):
-            if not value or value.strip()!=value or value.lstrip('-').isdigit() is False:raise ValueError
+    if value is None:
+        return None
+    if pa.types.is_decimal(t):
+        if type(value) not in (str, int, Decimal):
+            raise ValueError
+        result = Decimal(value)
+        if not result.is_finite() or abs(result.as_tuple().exponent) > 1024:
+            raise ValueError
+        return result
+    if pa.types.is_integer(t):
+        if type(value) is str and re.fullmatch(r"-?(0|[1-9][0-9]*)", value):
             return int(value)
-        if value.__class__ is not int:raise ValueError
-    if pa.types.is_timestamp(type):
-        if not isinstance(value,str):raise ValueError
-        if type.unit=='ns':raise ConnectorError('unsupported_operation')
-        import re
-        fraction=re.search(r'\.(\d+)',value)
-        precision={'s':0,'ms':3,'us':6}[type.unit]
-        if fraction and len(fraction[1].rstrip('0'))>precision:raise ConnectorError('conversion_error')
-        parsed=datetime.fromisoformat(value.replace('Z','+00:00'))
-        if bool(type.tz)!=(parsed.tzinfo is not None):raise ValueError
-        return parsed
-    if pa.types.is_date(type):return date.fromisoformat(value)
-    if pa.types.is_time(type):return time.fromisoformat(value)
-    if pa.types.is_list(type):return [_json_typed(v,type.value_type) for v in value]
-    if pa.types.is_struct(type):return {f.name:_json_typed(value[f.name],f.type) for f in type}
+        if type(value) is not int:
+            raise ValueError
+    elif pa.types.is_timestamp(t) or pa.types.is_time(t):
+        if t.unit == "ns":
+            raise ConnectorError("unsupported_operation")
+        if isinstance(value, str):
+            fraction = re.search(r"[.,](\d+)", value)
+            if fraction and len(fraction[1].rstrip("0")) > {"s": 0, "ms": 3, "us": 6}[t.unit]:
+                raise ValueError
+            value = (datetime if pa.types.is_timestamp(t) else time).fromisoformat(value)
+        if not isinstance(value, datetime if pa.types.is_timestamp(t) else time):
+            raise ValueError
+        if bool(getattr(t, "tz", None)) != (value.tzinfo is not None):
+            raise ValueError
+        if value.microsecond % {"s": 1000000, "ms": 1000, "us": 1}[t.unit]:
+            raise ValueError
+    elif pa.types.is_date(t):
+        if isinstance(value, str):
+            return date.fromisoformat(value)
+        if type(value) is not date:
+            raise ValueError
+    elif pa.types.is_list(t):
+        if type(value) is not list:
+            raise ValueError
+        return [_typed(v, t.value_type) for v in value]
+    elif pa.types.is_struct(t):
+        return _row(value, t)
+    elif pa.types.is_boolean(t):
+        if type(value) is not bool:
+            raise ValueError
+    elif pa.types.is_string(t):
+        if type(value) is not str:
+            raise ValueError
+    elif pa.types.is_floating(t):
+        if type(value) not in (int, Decimal, float):
+            raise ValueError
+        result = float(value)
+        if pa.types.is_float32(t):
+            # Validate before Arrow can silently narrow a double to binary32.
+            result = struct.unpack("!f", struct.pack("!f", result))[0]
+        if (not math.isfinite(result)
+                or (type(value) is int and result != value)
+                or (type(value) is Decimal and Decimal(str(result)) != value)
+                or (type(value) is float and result != value)):
+            raise ValueError
+        return result
+    else:
+        raise ConnectorError("unsupported_operation")
     return value
 
 
-def read_batches(path,format,schema,*,batch_rows=10000):
+def _row(row, schema):
+    if type(row) is not dict or set(row) != {f.name for f in schema}:
+        raise ConnectorError("schema_drift")
+    return {f.name: _typed(row[f.name], f.type) for f in schema}
+
+
+def _csv_cell(value, opts):
+    if value is None:
+        return r"\N"
+    if isinstance(value, (dict, list, bytes)):
+        raise ConnectorError("unsupported_operation")
+    text = str(_json_value(value))
+    if opts.get("spreadsheet_safe") and isinstance(value, str) and (
+            text.startswith(("\t", "\r", "\n")) or text.lstrip().startswith(("=", "+", "-", "@"))):
+        text = "'" + text
+    return '"' + text.replace('"', '""') + '"'
+
+
+def _write(output, batch, fmt, opts):
     import pyarrow as pa
-    import pyarrow.parquet as pq
-    import pyarrow.csv as pc
-    if not 1<=batch_rows<=10000 or Path(path).stat().st_size>268435456:raise ConnectorError('resource_limit')
+    compression = opts.get("compression")
+    if fmt == "parquet":
+        import pyarrow.parquet as pq
+        pq.write_table(pa.Table.from_batches([batch]), output, compression=compression or "snappy",
+                       version="2.6", row_group_size=2048)
+    elif fmt == "orc":
+        import pyarrow.orc as orc
+        orc.write_table(pa.Table.from_batches([batch]), output, compression=compression or "zstd",
+                        stripe_size=MiB, batch_size=1024)
+    elif fmt == "avro":
+        import fastavro
+        from .format_avro import native, inspect
+        fastavro.writer(output, native(batch.schema), batch.to_pylist(), validator=True, strict=True)
+        output.seek(0)
+        inspect(output, verify=True)
+    elif fmt == "xlsx":
+        from .format_xlsx import write
+        write(output, batch, opts)
+    else:
+        delimiter = opts.get("delimiter", ",")
+        if fmt == "csv":
+            output.write((delimiter.join(_csv_cell(n, opts) for n in batch.schema.names) + "\n").encode())
+        if fmt == "json":
+            output.write(b"[")
+        for i, row in enumerate(batch.to_pylist()):
+            if fmt == "csv":
+                line = delimiter.join(_csv_cell(row[n], opts) for n in batch.schema.names)
+            else:
+                line = json.dumps(_json_value(row), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            encoded = line.encode()
+            _limit(len(encoded) + 1 <= MAX_RECORD)
+            if i and fmt == "json":
+                output.write(b",")
+            output.write(encoded + (b"" if fmt == "json" else b"\n"))
+            _limit(output.tell() <= REGISTRY[fmt].max_bytes)
+        if fmt == "json":
+            output.write(b"]")
+
+
+def write_batch(path, batch, format, options=None):
+    """Write one complete part into protected staging, never overwrite or reopen."""
+    opts = validate_options(format, options)
     try:
-        if format=='parquet':
-            file=pq.ParquetFile(path)
-            if not file.schema_arrow.equals(schema,check_metadata=False):raise ConnectorError('schema_drift')
-            for batch in file.iter_batches(batch_size=batch_rows):yield _validate_batch(batch,format)
-        elif format=='csv':
-            options=pc.ConvertOptions(column_types={f.name:f.type for f in schema},
-                null_values=[r'\N'],strings_can_be_null=True,quoted_strings_can_be_null=False,
-                timestamp_parsers=[pc.ISO8601])
-            with pc.open_csv(path,read_options=pc.ReadOptions(block_size=1048576,encoding='utf8'),convert_options=options) as stream:
-                if stream.schema.names!=schema.names:raise ConnectorError('schema_drift')
-                for batch in stream:
-                    batch=pa.RecordBatch.from_arrays(batch.columns,schema=schema)
-                    for start in range(0,batch.num_rows,batch_rows):yield _validate_batch(batch.slice(start,batch_rows),format)
-        elif format=='jsonl':
-            with open(path,encoding='utf-8') as source:
-                rows=[]
-                while True:
-                    line=source.readline(262146)
-                    if not line:break
-                    if len(line.encode())>262144:raise ConnectorError('resource_limit')
-                    # Decimal is preserved from a raw JSON number, never via float.
-                    row=json.loads(line,parse_float=Decimal,parse_constant=lambda _:(_ for _ in ()).throw(ValueError()))
-                    if not isinstance(row,dict) or set(row)!=set(schema.names):raise ConnectorError('schema_drift')
-                    rows.append({f.name:_json_typed(row[f.name],f.type) for f in schema})
-                    if len(rows)>=batch_rows:yield _validate_batch(pa.RecordBatch.from_pylist(rows,schema=schema),format);rows=[]
-                if rows:yield _validate_batch(pa.RecordBatch.from_pylist(rows,schema=schema),format)
-        else:raise ConnectorError('unsupported_operation')
-    except ConnectorError:raise
-    except Exception:raise ConnectorError('conversion_error') from None
+        _schema(batch.schema, format)
+        _validate_batch(batch, format)
+        output = BytesIO()
+        _write(output, batch, format, opts)
+        data = output.getbuffer()
+        _limit(len(data) <= REGISTRY[format].max_bytes)
+        with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as dest:
+            dest.write(data)
+    except FileExistsError:
+        raise ConnectorError("object_exists") from None
+    except ConnectorError:
+        raise
+    except ImportError:
+        raise ConnectorError("driver_unavailable") from None
+    except Exception:
+        raise ConnectorError("conversion_error") from None
 
 
-def infer_schema(path,format,*,explicit_data_read=False,sample_bytes=65536):
-    """Explicit bounded sampling returns schema + warning, never sampled rows."""
-    import pyarrow as pa
-    import pyarrow.csv as pc
-    import pyarrow.json as pj
+def _parquet(source):
     import pyarrow.parquet as pq
-    if format=='parquet':return pq.read_schema(path),'structural_parquet_metadata'
-    if not explicit_data_read:raise ConnectorError('write_forbidden')
-    if not 1<=sample_bytes<=65536:raise ConnectorError('resource_limit')
-    with open(path,'rb') as stream:sample=stream.read(sample_bytes)
-    return infer_sample(sample,format,explicit_data_read=explicit_data_read)
+    file = pq.ParquetFile(source, thrift_string_size_limit=MiB, thrift_container_size_limit=65536,
+                          page_checksum_verification=True)
+    _limit(file.num_row_groups <= 4096 and file.metadata.num_rows <= 10000000)
+    total = 0
+    for i in range(file.num_row_groups):
+        group = file.metadata.row_group(i)
+        _limit(0 <= group.total_byte_size <= 64 * MiB)
+        total += group.total_byte_size
+        for j in range(group.num_columns):
+            if group.column(j).compression not in ("UNCOMPRESSED", "SNAPPY", "ZSTD"):
+                raise ConnectorError("unsupported_operation")
+    _limit(total <= 512 * MiB)
+    return file
 
 
-def infer_sample(sample,format,*,explicit_data_read=False):
+def _orc(source):
+    import pyarrow.orc as orc
+    from .format_orc import preflight, check_stripes
+    start, block = preflight(source)
+    file = orc.ORCFile(source)
+    _limit(file.nrows <= 100000 and file.nstripes <= 1024 and file.compression_size <= MiB)
+    check_stripes(source, file, start, block)
+    if file.compression not in ("UNCOMPRESSED", "SNAPPY", "ZSTD"):
+        raise ConnectorError("unsupported_operation")
+    return file
+
+
+def _json_rows(source, fmt):
+    if fmt == "jsonl":
+        while line := source.readline(MAX_RECORD + 1):
+            _limit(len(line) <= MAX_RECORD)
+            yield strict_json(line)
+    else:
+        rows = strict_json(source.read(REGISTRY["json"].max_bytes + 1))
+        if not isinstance(rows, list):
+            raise ConnectorError("conversion_error")
+        for row in rows:
+            _limit(len(json.dumps(row, default=str, ensure_ascii=False).encode()) <= MAX_RECORD)
+            yield row
+
+
+def _records(source, fmt, schema, opts):
+    if fmt == "avro":
+        from .format_avro import inspect
+        import fastavro
+        if inspect(source, verify=True) != schema:
+            raise ConnectorError("schema_drift")
+        yield from fastavro.reader(source)
+    elif fmt == "xlsx":
+        from .format_xlsx import rows
+        records = rows(source, opts)
+        try:
+            if next(records, None) != schema.names:
+                raise ConnectorError("schema_drift")
+            for values in records:
+                yield _row(dict(zip(schema.names, values, strict=True)), schema)
+        finally:
+            records.close()
+    else:
+        for row in _json_rows(source, fmt):
+            yield _row(row, schema)
+
+
+
+def _csv_grammar(source, delimiter, width):
+    """Arrow accepts unterminated quotes. Check complete records before conversion."""
+    sep = re.escape(delimiter.encode())
+    field = re.compile(rb'(?:"(?:[^"]++|"")*+"|[^"\r\n' + sep + rb']*+)(' + sep + rb'|\r?\n|\Z)')
+    rest = b""
+    while True:
+        chunk = source.read(MiB)
+        data = rest + chunk
+        start = pos = count = 0
+        while pos < len(data):
+            match = field.match(data, pos)
+            if not match:
+                if chunk:
+                    break  # A quoted record may span chunks.
+                raise ConnectorError("conversion_error")
+            count += 1
+            _limit(count <= 256)
+            pos = match.end()
+            ending = match[1]
+            if ending == delimiter.encode():
+                if pos < len(data) or chunk:
+                    continue
+                count += 1  # final empty field without a trailing newline
+            if not ending and chunk:
+                break
+            _limit(pos - start <= MAX_RECORD)
+            if count != width:
+                raise ConnectorError("schema_drift")
+            start, count = pos, 0
+        rest = data[start:]
+        _limit(len(rest) <= MAX_RECORD)
+        if not chunk:
+            if rest:
+                raise ConnectorError("conversion_error")
+            break
+    source.seek(0)
+
+
+def _raw_batches(source, fmt, schema, opts, count, columns):
     import pyarrow as pa
-    import pyarrow.csv as pc
-    import pyarrow.json as pj
-    if not explicit_data_read:raise ConnectorError('write_forbidden')
-    if type(sample) is not bytes or len(sample)>65536:raise ConnectorError('resource_limit')
-    # Drop a possibly incomplete final record. CSV with multiline quoted values
-    # can fail inference; caller supplies an explicit schema in that case.
-    sample=sample[:sample.rfind(b'\n')+1]
+    if fmt == "parquet":
+        file = _parquet(source)
+        if file.schema_arrow != schema:
+            raise ConnectorError("schema_drift")
+        yield from file.iter_batches(batch_size=count, columns=columns, use_threads=False)
+    elif fmt == "orc":
+        file = _orc(source)
+        if file.schema.names != schema.names:
+            raise ConnectorError("schema_drift")
+        for actual, expected in zip(file.schema, schema):
+            if actual.type != expected.type and not (
+                pa.types.is_timestamp(actual.type) and pa.types.is_timestamp(expected.type)
+                and actual.type.tz == expected.type.tz
+            ):
+                raise ConnectorError("schema_drift")
+        for i in range(file.nstripes):
+            stripe = file.read_stripe(i, columns=columns)
+            _limit(stripe.nbytes <= 32 * MiB)
+            projected = pa.schema([schema.field(name) for name in stripe.schema.names])
+            yield stripe.cast(projected, safe=True)
+    elif fmt == "csv":
+        import pyarrow.csv as pc
+        _csv_grammar(source, opts.get("delimiter", ","), len(schema))
+        opts_read = pc.ReadOptions(block_size=MiB, encoding="utf8", use_threads=False)
+        opts_parse = pc.ParseOptions(delimiter=opts.get("delimiter", ","), newlines_in_values=True,
+                                     ignore_empty_lines=False)
+        opts_convert = pc.ConvertOptions(column_types={f.name: f.type for f in schema},
+                                         null_values=[r"\N"], strings_can_be_null=True,
+                                         quoted_strings_can_be_null=False, timestamp_parsers=[pc.ISO8601])
+        with pc.open_csv(source, read_options=opts_read, parse_options=opts_parse,
+                         convert_options=opts_convert) as stream:
+            if stream.schema.names != schema.names:
+                raise ConnectorError("schema_drift")
+            for batch in stream:
+                yield pa.RecordBatch.from_arrays(batch.columns, schema=schema)
+    else:
+        rows = []
+        size = 0
+        for row in _records(source, fmt, schema, opts):
+            size += len(repr(row))
+            rows.append(row)
+            if len(rows) >= count or size >= MiB:
+                yield pa.RecordBatch.from_pylist(rows, schema=schema)
+                rows = []
+                size = 0
+        if rows:
+            yield pa.RecordBatch.from_pylist(rows, schema=schema)
+
+
+def read_batches(path, format, schema, *, batch_rows=10000, options=None, columns=None):
+    opts = validate_options(format, options)
+    _limit(type(batch_rows) is int and 1 <= batch_rows <= 10000)
+    deadline = monotonic() + 120
     try:
-        if format=='csv':schema=pc.read_csv(pa.BufferReader(sample)).schema
-        elif format=='jsonl':schema=pj.read_json(pa.BufferReader(sample)).schema
-        else:raise ConnectorError('unsupported_operation')
-        return schema,'sampled_schema_may_not_describe_entire_dataset'
-    except ConnectorError:raise
-    except Exception:raise ConnectorError('conversion_error') from None
+        _schema(schema, format)
+        if columns is not None:
+            if (format not in ("parquet", "orc") or not columns or len(set(columns)) != len(columns)
+                    or not set(columns) <= set(schema.names) or any("." in n for n in schema.names)):
+                raise ConnectorError("unsupported_operation")
+            columns = list(columns)
+        with open(path, "rb") as source:
+            _limit(os.fstat(source.fileno()).st_size <= REGISTRY[format].max_bytes)
+            total = 0
+            for batch in _raw_batches(source, format, schema, opts, batch_rows, columns):
+                if columns is not None:
+                    batch = batch.select(columns)
+                total += batch.nbytes
+                _limit(total <= 512 * MiB)
+                for start in range(0, batch.num_rows, batch_rows):
+                    if monotonic() > deadline:
+                        raise ConnectorError("timeout")
+                    yield _validate_batch(batch.slice(start, batch_rows), format)
+    except ConnectorError:
+        raise
+    except ImportError:
+        raise ConnectorError("driver_unavailable") from None
+    except Exception:
+        raise ConnectorError("conversion_error") from None
+
+
+def _infer_records(records, names=None):
+    import pyarrow as pa
+    from itertools import islice
+    rows = list(islice(records, 100))
+    if names is None:
+        if not rows or not isinstance(rows[0], dict):
+            raise ConnectorError("schema_drift")
+        names = list(rows[0])
+    if any(not isinstance(n, str) for n in names) or any(
+            not isinstance(row, dict) or set(row) != set(names) for row in rows):
+        raise ConnectorError("schema_drift")
+    fields = []
+    for name in names:
+        values = [r[name] for r in rows if r[name] is not None]
+        if len(set(map(type, values))) > 1:
+            raise ConnectorError("schema_drift")
+        dtype = pa.array(values).type if values else pa.string()
+        fields.append((name, dtype))
+    return _schema(pa.schema(fields))
+
+
+def infer_sample(sample, format, *, explicit_data_read=False, options=None):
+    """Sample schema only. A partial last record is discarded."""
+    if explicit_data_read is not True:
+        raise ConnectorError("write_forbidden")
+    _limit(type(sample) is bytes and len(sample) <= 65536)
+    opts = validate_options(format, options)
+    sample = sample[:sample.rfind(b"\n") + 1]
+    try:
+        import pyarrow as pa
+        if format == "csv":
+            import csv
+            from io import StringIO
+            # CSV samples cannot distinguish textual IDs from numbers.
+            names = next(csv.reader(StringIO(sample.decode("utf8")), delimiter=opts.get("delimiter", ","),
+                                    strict=True))
+            schema = _schema(pa.schema([(name, pa.string()) for name in names]))
+        elif format == "jsonl":
+            schema = _infer_records(_json_rows(BytesIO(sample), "jsonl"))
+        else:
+            raise ConnectorError("unsupported_operation")
+        return schema, SAMPLE_WARNING
+    except ConnectorError:
+        raise
+    except Exception:
+        raise ConnectorError("conversion_error") from None
+
+
+def infer_schema(path, format, *, explicit_data_read=False, sample_bytes=65536, options=None):
+    opts = validate_options(format, options)
+    if not REGISTRY[format].embedded and explicit_data_read is not True:
+        raise ConnectorError("write_forbidden")
+    _limit(type(sample_bytes) is int and 1 <= sample_bytes <= 65536)
+    try:
+        with open(path, "rb") as source:
+            size = os.fstat(source.fileno()).st_size
+            _limit(size <= REGISTRY[format].max_bytes)
+            if format == "parquet":
+                return _schema(_parquet(source).schema_arrow, format), "structural_parquet_metadata"
+            if format == "orc":
+                return _schema(_orc(source).schema), "structural_orc_metadata"
+            if format == "avro":
+                from .format_avro import inspect
+                return _schema(inspect(source)), "structural_avro_metadata"
+            if format == "json":
+                return _infer_records(_json_rows(source, format)), SAMPLE_WARNING
+            if format == "xlsx":
+                from .format_xlsx import rows
+                records = rows(source, opts)
+                try:
+                    names = next(records)
+                    return _infer_records((dict(zip(names, r, strict=True)) for r in records), names), SAMPLE_WARNING
+                finally:
+                    records.close()
+            sample = source.read(sample_bytes)
+            if size == len(sample) < 65536 and not sample.endswith(b"\n"):
+                sample += b"\n"
+            return infer_sample(sample, format, explicit_data_read=True, options=opts)
+    except ConnectorError:
+        raise
+    except ImportError:
+        raise ConnectorError("driver_unavailable") from None
+    except Exception:
+        raise ConnectorError("conversion_error") from None
+
+
+def discover_schema(path, format, options=None):
+    """Explicit sample action only. For origin and default-deny use infer_schema."""
+    return infer_schema(path, format, explicit_data_read=True, options=options)[0]
+
+
+def list_sheets(path):
+    from .format_xlsx import rows
+    try:
+        with open(path, "rb") as source:
+            _limit(os.fstat(source.fileno()).st_size <= REGISTRY["xlsx"].max_bytes)
+            records = rows(source, {}, sheets_only=True)
+            try:
+                return next(records)
+            finally:
+                records.close()
+    except ConnectorError:
+        raise
+    except Exception:
+        raise ConnectorError("conversion_error") from None

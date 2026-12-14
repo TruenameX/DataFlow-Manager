@@ -1,0 +1,144 @@
+{
+  "stand": "dc168a8f387f",
+  "run": "2993af0c39d5",
+  "results": {
+    "1": {
+      "status": "PASS",
+      "destination": "PostgreSQL ORDER BY id",
+      "rows": 3,
+      "exact": true
+    },
+    "2": {
+      "status": "PASS",
+      "destination": "DuckDB read_parquet",
+      "rows": 3,
+      "exact": true
+    },
+    "8": {
+      "status": "PASS",
+      "destination": "SFTP + json.loads",
+      "rows": 3,
+      "exact": true
+    },
+    "16": {
+      "status": "PASS",
+      "destination": "MinIO partitions + DuckDB",
+      "rows": 3,
+      "exact": true
+    },
+    "17": {
+      "status": "PASS",
+      "destination": "HDFS partitions + DuckDB",
+      "rows": 3,
+      "exact": true
+    },
+    "18": {
+      "status": "PASS",
+      "destination": "SFTP + DuckDB",
+      "rows": 3,
+      "exact": true
+    }
+  },
+  "service_db": "preview_220202bd46364230",
+  "executions": {
+    "1": {
+      "id": "e1fe90b8-a896-4791-9a5f-c25925f7e44c",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 1,
+        "rows_read": 3,
+        "bytes_read": 41,
+        "files_read": 1,
+        "rows_committed": 3,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "2": {
+      "id": "50a6002c-b4d7-4e94-9cd9-79e04885e88f",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 1,
+        "rows_read": 3,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "8": {
+      "id": "75d6262a-56d2-4776-b312-23162bb6b8cc",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 1,
+        "rows_read": 3,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "16": {
+      "id": "2547a891-400a-4c04-9854-6f1255e75dc4",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 2,
+        "rows_read": 6,
+        "bytes_read": 41,
+        "files_read": 1,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "partition": {
+      "id": "4c413b7f-665d-4521-a2ef-3c4f4a1b5643",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 1,
+        "rows_read": 3,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "17": {
+      "id": "722402f6-530c-469b-8798-0a8368c6472d",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 3,
+        "rows_read": 3,
+        "bytes_read": 2133,
+        "files_read": 3,
+        "rows_committed": 0,
+        "peak_batch_rows": 1,
+        "peak_batch_bytes": 13,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    },
+    "18": {
+      "id": "fad8a9ef-140f-4647-987c-0639a2ba3263",
+      "state": "SUCCEEDED",
+      "metrics": {
+        "batches": 1,
+        "rows_read": 3,
+        "bytes_read": 747,
+        "files_read": 1,
+        "rows_committed": 0,
+        "peak_batch_rows": 3,
+        "peak_batch_bytes": 33,
+        "rows_transferred": 3,
+        "rows_committed_unknown_targets": 0
+      }
+    }
+  }
+}

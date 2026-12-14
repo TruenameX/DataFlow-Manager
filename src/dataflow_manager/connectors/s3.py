@@ -78,6 +78,27 @@ class S3Connector:
             'etag':result['ETag'],'version_id':result.get('VersionId'),'content_type':result.get('ContentType'),
             'etag_semantics':'opaque_version_validator_not_content_md5'}
 
+    def versioning(self):
+        status=self._call('get_bucket_versioning').get('Status')
+        if status not in (None,'Enabled','Suspended'):raise ConnectorError('unsupported_operation')
+        return status or 'Unversioned'
+
+    def read_range(self,key,offset,count,*,expected):
+        if type(offset) is not int or type(count) is not int or not (offset>=0 and 0<count<=8388608):
+            raise ConnectorError('resource_limit')
+        head=self.metadata(key)
+        if expected!=head or offset+count>head['size']:raise ConnectorError('schema_drift')
+        version=head.get('version_id')
+        extra={'VersionId':version} if version not in (None,'null') else {}
+        response=self._call('get_object',Key=self._key(key),Range=f'bytes={offset}-{offset+count-1}',IfMatch=head['etag'],**extra)
+        body=response['Body']
+        try:
+            data=body.read(count+1)
+            if (len(data)!=count or response.get('ContentRange')!=f"bytes {offset}-{offset+count-1}/{head['size']}"):
+                raise ConnectorError('schema_drift')
+            return data
+        finally:body.close()
+
     def parquet_schema(self,key):
         """Fetch only the Parquet footer ranges, never sample data pages."""
         import struct
@@ -114,7 +135,7 @@ class S3Connector:
             with os.fdopen(descriptor,'wb') as output:output.write(raw)
         finally:body.close()
 
-    def download(self,key,path,*,max_bytes=268435456,expected=None):
+    def download(self,key,path,*,max_bytes=268435456,expected=None,cancel=None):
         self._key(key)
         head=self.metadata(key)
         if expected is not None:
@@ -131,6 +152,7 @@ class S3Connector:
                 import os
                 os.chmod(path,0o600)
                 while True:
+                    if cancel:cancel()
                     chunk=body.read(65536)
                     if not chunk:break
                     size+=len(chunk)
@@ -206,20 +228,27 @@ class S3Connector:
         self.uploads.remove((key,upload))
         if self.upload_journal:self.upload_journal(key,upload,'aborted')
 
-    def recover_uploads(self,keys):
-        """Explicit recovery, only exact keys from a durable run-owned journal."""
-        if not keys or len(keys)>1:raise ConnectorError('invalid_configuration')
+    def recover_uploads(self,keys,upload_id=None):
+        """Never abort a different uploader, even under the exact same key."""
+        if len(keys)!=1:raise ConnectorError('invalid_configuration')
+        key=self._key(keys[0])
+        owned={u for k,u in self.uploads if k==key}
+        if upload_id is None and len(owned)==1:upload_id=next(iter(owned))
+        args={'Prefix':key,'MaxUploads':100}
         aborted=0
-        for key in keys:
-            self._key(key);args={'Prefix':key,'MaxUploads':1000}
-            while True:
-                result=self._call('list_multipart_uploads',**args)
-                for upload in result.get('Uploads',[]):
-                    if upload['Key']!=key:continue
-                    self._call('abort_multipart_upload',Key=key,UploadId=upload['UploadId']);aborted+=1
-                if not result.get('IsTruncated'):break
-                args.update(KeyMarker=result['NextKeyMarker'],UploadIdMarker=result['NextUploadIdMarker'])
-        return {'aborted_uploads':aborted,'cleanup_confirmed':True}
+        for _ in range(8):
+            page=self._call('list_multipart_uploads',**args)
+            for item in page.get('Uploads',[]):
+                if item['Key']!=key:continue
+                if not upload_id:raise ConnectorError('cleanup_failed')
+                if item['UploadId']!=upload_id:continue
+                self._call('abort_multipart_upload',Key=key,UploadId=upload_id)
+                self.uploads.discard((key,upload_id))
+                aborted+=1
+            if not page.get('IsTruncated'):
+                return {'aborted_uploads':aborted,'cleanup_confirmed':True}
+            args.update(KeyMarker=page['NextKeyMarker'],UploadIdMarker=page['NextUploadIdMarker'])
+        raise ConnectorError('cleanup_failed')
 
     def publish(self,prefix,objects,path,operation: Operation):
         """Manifest contains only own confirmed objects, never credentials/row samples."""

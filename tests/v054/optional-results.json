@@ -1,0 +1,87 @@
+{
+  "base": {
+    "drivers": [],
+    "formats": [],
+    "paramiko": false,
+    "pyarrow": false
+  },
+  "local-fs": {
+    "drivers": [
+      "local_fs"
+    ],
+    "formats": [
+      "csv",
+      "jsonl",
+      "json",
+      "parquet",
+      "orc"
+    ],
+    "paramiko": false,
+    "pyarrow": true
+  },
+  "sftp": {
+    "drivers": [
+      "local_fs",
+      "sftp"
+    ],
+    "formats": [
+      "csv",
+      "jsonl",
+      "json",
+      "parquet",
+      "orc"
+    ],
+    "paramiko": true,
+    "pyarrow": true
+  },
+  "hdfs": {
+    "drivers": [
+      "hdfs",
+      "local_fs"
+    ],
+    "formats": [
+      "csv",
+      "jsonl",
+      "json",
+      "parquet",
+      "orc"
+    ],
+    "paramiko": false,
+    "pyarrow": true
+  },
+  "file-formats": {
+    "drivers": [
+      "local_fs"
+    ],
+    "formats": [
+      "csv",
+      "jsonl",
+      "json",
+      "parquet",
+      "orc",
+      "avro",
+      "xlsx"
+    ],
+    "paramiko": false,
+    "pyarrow": true
+  },
+  "storage": {
+    "drivers": [
+      "hdfs",
+      "local_fs",
+      "s3",
+      "sftp"
+    ],
+    "formats": [
+      "csv",
+      "jsonl",
+      "json",
+      "parquet",
+      "orc",
+      "avro",
+      "xlsx"
+    ],
+    "paramiko": true,
+    "pyarrow": true
+  }
+}

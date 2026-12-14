@@ -43,6 +43,12 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             from dataflow_manager.connectors.sdk import Capability,Operation
             descriptor=registry.get(binding['connector_id'])
             if descriptor.status!='available' or not descriptor.driver_available:raise ExecutionError('unsupported_profile')
+            if 'file_spec' in binding:
+                from dataflow_manager.connectors.formats import validate_options
+                from dataflow_manager.connectors.sdk import ConnectorError
+                try:validate_options(binding['format'],binding['file_spec']['options'])
+                except ConnectorError:raise ExecutionError('unsupported_profile') from None
+            if 'file_spec' in binding and (n['type']=='Source')==(binding['kind']=='files'):raise ExecutionError('unsupported_profile')
             if n['type']=='Source':
                 decision=descriptor.capability(Capability.BATCH_READ,Operation(dataset_kind=binding['kind'],format=binding.get('format'),engine=binding.get('native_engine'),storage_model=binding.get('storage_model')))
                 if not decision.supported:raise ExecutionError('unsupported_profile')
@@ -69,9 +75,9 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
             if b['connector_id']=='starrocks' and (cfg['mode']=='append' and b.get('storage_model')!='DUP_KEYS' or cfg['mode']=='upsert' and b.get('storage_model')!='PRIMARY_KEYS'):raise ExecutionError('unsupported_profile')
             if b['connector_id']=='starrocks' and cfg['mode']=='upsert' and set(cfg['update_columns'])!={c['id'] for c in b['columns'] if not c.get('generated') and not c.get('identity')}-set(cfg['conflict_keys']):raise ExecutionError('unsupported_profile')
         if b.get('format_version')==2:
-            if b['connector_id']=='clickhouse' and cfg['mode']!='append' or b['connector_id']=='s3' and cfg['mode']!='create':
+            if b['connector_id']=='clickhouse' and cfg['mode']!='append' or b['connector_id'] in ('s3','local_fs','sftp','hdfs') and cfg['mode']!='create':
                 raise ExecutionError('unsupported_profile')
-            target_values[-1]['publication_strategy']=('batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication' if b['connector_id']=='s3' else 'asynchronous_load' if b['connector_id']=='starrocks' else 'transactional_commit')
+            target_values[-1]['publication_strategy']=('batch_acknowledgement' if b['connector_id']=='clickhouse' else 'manifest_publication' if b['connector_id'] in ('s3','local_fs','sftp','hdfs') else 'asynchronous_load' if b['connector_id']=='starrocks' else 'transactional_commit')
         if cfg['mode']=='upsert':
             matches=sorted(k['name'] for k in b['unique_keys'] if k['validated'] and not k['deferrable'] and set(k['columns'])==set(cfg['conflict_keys']))
             if not matches:raise ExecutionError('unsupported_profile')
@@ -100,6 +106,11 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
                 if b.get('format_version')==2:
                     stages.append({'id':ident,'kind':'connector_extract','connector_id':b['connector_id'],'nodes':[ident],
                         'dependencies':[],'source_id':b['source_id'],'output_schema':deepcopy(attrs),'numeric_storage':'decimal','metrics_scope':'rows received'})
+                    if 'file_spec' in b:
+                        stages[-1]['file_plan']={'format':b['format'],'storage':b['connector_id'],
+                            'dataset_id':b['dataset_id'],'staging':'one_private_file','predicate_pushdown':False,
+                            'projection':b['format'] in ('parquet','orc') and all('.' not in c['name'] for c in b['columns']),
+                            'path_pruning':bool(b['file_spec']['partition_filters'])}
                     continue
                 sql='SELECT '+', '.join(quote_identifier(a['name'])+' AS '+quote_identifier(_alias(a['id'])) for a in attrs)+' FROM '+quote_identifier(b['schema'])+'.'+quote_identifier(b['name'])
                 stages.append({'id':ident,'kind':'postgres_extract','nodes':[ident],'dependencies':[],
@@ -114,7 +125,7 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
         'snapshot_scope':('per-connector read consistency; ClickHouse/S3 have no PG snapshot guarantee' if universal else 'repeatable-read per registered Source; no distributed snapshot'),
         'commit_scope':('per-connector transaction / batch acknowledgement / manifest publication; no global atomicity' if universal else 'one transaction per Target; independent outcomes; no distributed atomicity')}
 
-    if any(n['config'].get('binding',{}).get('connector_id') in {'oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'} for n in graph['nodes']):
+    if any(n['config'].get('binding',{}).get('connector_id') in {'local_fs','sftp','hdfs','oracle','mssql','mysql','mariadb','greenplum','teradata','vertica','starrocks'} for n in graph['nodes']):
         result['unicode_projection']=all(n['type'] in {'Source','Select','Mapping','Target'} and all(f.get('expression',{}).get('kind','attribute')=='attribute' for f in n['config'].get('fields',[])) for n in graph['nodes'])
     return result
 
