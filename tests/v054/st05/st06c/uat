@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../../../.."
+exec /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin "$PWD/.venv/bin/python" -ISB tests/v054/st05/st06c/session.py "$@"

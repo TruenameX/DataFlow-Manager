@@ -1,0 +1,242 @@
+[
+  {
+    "theme": "light",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 126.5,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.66,
+    "join": 151.80001831054688,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 126.5,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.458333,
+    "join": 105.4166259765625,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 157.7125244140625,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.66,
+    "join": 189.2550048828125,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 157.7125244140625,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.458333,
+    "join": 131.42709350585938,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 188.92498779296875,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.66,
+    "join": 226.70999145507812,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 188.92498779296875,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "light",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.458333,
+    "join": 157.4375,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 126.5,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.66,
+    "join": 151.80001831054688,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 126.5,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "16px",
+    "dpr": 2,
+    "zoom": 0.458333,
+    "join": 105.4166259765625,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 157.7125244140625,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.66,
+    "join": 189.2550048828125,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 157.7125244140625,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "20px",
+    "dpr": 2,
+    "zoom": 0.458333,
+    "join": 131.42709350585938,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 188.92498779296875,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.66,
+    "join": 226.70999145507812,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.55,
+    "join": 188.92498779296875,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  },
+  {
+    "theme": "dark",
+    "scale": "24px",
+    "dpr": 2,
+    "zoom": 0.458333,
+    "join": 157.4375,
+    "nodes": 14,
+    "edges": 14,
+    "issues": []
+  }
+]

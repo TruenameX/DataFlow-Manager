@@ -1,0 +1,26 @@
+{
+  "candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+  "status": "PASS",
+  "fault": {
+    "stand": "1f3a4777f364",
+    "service_db": "fault_be54f5232d614393",
+    "fixture": "54f8772e895a",
+    "denied_without_grant": true,
+    "denied_without_confirmation": true,
+    "cancelled_before_launch": true,
+    "changed_after_prepare": "rejected",
+    "interrupted_at": "first_part_checkpoint",
+    "run": "3f78517b-f8b7-430e-b4c8-438699646f24",
+    "outcome": "IN_DOUBT",
+    "local_reaped": true,
+    "after_restart": "admission blocked",
+    "confirmed_parts": 1,
+    "manifest": false,
+    "replay": false
+  },
+  "command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" tests/v054/fault_live.py 1f3a4777f364",
+  "environment": "macOS 15.7.3 x86_64, Python 3.12.6, pytest 9.1.1, DuckDB 2.0.1, PyArrow 26.0.1, psycopg 3.3.8",
+  "port": 51798,
+  "returncode": 0,
+  "scope": "One owned execution worker killed after durable first part. Restart is controller restart, not host reboot. No reconciliation or true ambiguous multipart tested."
+}

@@ -1,0 +1,73 @@
+{
+  "candidate": "8838e474ee5b18e5bfd6f37976f5deb40c37dee6022cca91004dd3148cb05bb6",
+  "status": "PASS",
+  "browser": {
+    "profile": "synthetic live HTTP",
+    "screenshots": [
+      "light-100-retina.png",
+      "light-125-retina.png",
+      "light-150-retina.png",
+      "dark-100-retina.png",
+      "dark-125-retina.png",
+      "dark-150-retina.png"
+    ],
+    "checks": [
+      "Dashboard, Source Management and DPR=2",
+      "Local FS create and check",
+      "real oversized CSV preview refused, safe resource_limit and no rows",
+      "CSV preview and offline snapshot",
+      "multiple files and workbook sheet",
+      "partition filter preview and target snapshot",
+      "invalid path denied by API",
+      "sftp create, check, listing, CSV preview, snapshot",
+      "hdfs create, check, listing, CSV preview, snapshot",
+      "s3 create, check, listing, CSV preview, snapshot",
+      "new pipeline by duplicate, configure file target and save version in Designer",
+      "explicit start, publication, target history"
+    ],
+    "run": "cc05cbf5-e409-4b1f-ab23-e4d81806391e",
+    "deviceScaleFactor": 2,
+    "browser": "159.0.8154.6"
+  },
+  "shots": {
+    "light-100-retina.png": "074ea3f07817df0346ce9c832514f82645f9b3668ff5d4b6084fd17e7ae32b30",
+    "light-125-retina.png": "bfffb5354273bb82b48a93df60d7c60778de4e7b65d9490fffc6f4552277b076",
+    "light-150-retina.png": "ce7aaa3374c5b536746f194c81b50e98afb6af06e6b7245aab88cd4c72689255",
+    "dark-100-retina.png": "d401510ac3d7077d23277b50d908f416ff258e0678edec79be9fe5f43ee1af91",
+    "dark-125-retina.png": "0a37f71d48451af410e5f3e0cab35595577cd08df4e0acafe287a6a1185556a6",
+    "dark-150-retina.png": "5d74ee1a2b238eb1f8f21f4a62464949eb5bbb5edd0649b56c2f74665a3efb24"
+  },
+  "installed_wheel": "e68ff59e39a673eadf15e5f3ac92dcd1c1f65c01abeddc3d7598a9e4e33a6282",
+  "command": ".venv/bin/python -IB \"$B/stand.py\" live 4d678680371f sftp hdfs s3 e2e",
+  "script": "4a1fd25afc790bdf606895003ae138dc14b8f50a07c07a664ee425be9e658d60",
+  "extra": "browser_additions.py, synthetic zz-limit.csv with 8 x 10000 characters, HTTP live resource_limit. DuckDB independent SELECT ORDER BY id exact. Check browser viewport 1536x960 DPR 2. No physical Retina or owner acceptance.",
+  "initial": {
+    "candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+    "report": {
+      "profile": "synthetic live HTTP",
+      "screenshots": [
+        "light-100-retina.png",
+        "light-125-retina.png",
+        "light-150-retina.png",
+        "dark-100-retina.png",
+        "dark-125-retina.png",
+        "dark-150-retina.png"
+      ],
+      "checks": [
+        "Local FS create and check",
+        "CSV preview and offline snapshot",
+        "multiple files and workbook sheet",
+        "partition filter preview and target snapshot",
+        "invalid path denied by API",
+        "sftp create, check, listing, CSV preview, snapshot",
+        "hdfs create, check, listing, CSV preview, snapshot",
+        "s3 create, check, listing, CSV preview, snapshot",
+        "new pipeline by duplicate, configure file target and save version in Designer",
+        "explicit start, publication, target history"
+      ],
+      "run": "b932e76a-b472-4082-87bf-fee19399d14b",
+      "deviceScaleFactor": 2,
+      "browser": "159.0.8154.6"
+    }
+  }
+}

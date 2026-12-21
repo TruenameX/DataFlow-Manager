@@ -70,3 +70,15 @@ tests/v052/.private/
 
 tests/v053/.private/
 tests/v054/.private/
+
+# v0.5.4: локальные записи процессов, каналов и сборки не экспортируются
+/tests/v054/st05/completion/operation-*/*
+!/tests/v054/st05/completion/operation-*/cleanup
+!/tests/v054/st05/completion/operation-*/relay_closed
+!/tests/v054/st05/completion/operation-*/workspace_removed
+!/tests/v054/st05/completion/operation-*/execution
+!/tests/v054/st05/completion/operation-*/independent
+/tests/v054/st05/st06c/build/
+/tests/v054/st05/fg04*/docs.*.diff
+/tests/v054/st05/fg04c/*.pre-admission.*
+/tests/v054/st05/TA06_DIAGNOSTICS_*.json

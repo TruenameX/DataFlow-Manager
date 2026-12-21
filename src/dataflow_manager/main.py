@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import asyncio
 import logging
 import os
 
@@ -9,6 +10,7 @@ from starlette.concurrency import run_in_threadpool
 
 from dataflow_manager.db.config import ConfigError, load_database_config
 from dataflow_manager.db.session import ClientUnsupportedError, EngineInitError, _create_intermediate_resources
+from dataflow_manager.security import owned_workspace
 from dataflow_manager.security.crypto import CryptoError, CryptoService, load_fernet_key
 from dataflow_manager.api.routes import ApiProblem, problem_response, router
 from dataflow_manager.api.access_log import acquire_access_filter, release_access_filter
@@ -52,6 +54,26 @@ def _initialize_check_policy(path):
         return None
 
 
+async def _recover_metadata(application):
+    try:
+        return await run_in_threadpool(owned_workspace.recover)
+    except Exception:
+        from dataflow_manager.connectors.api import ConnectorRunner
+        runner = application.state._dfm_connector_runner or ConnectorRunner()
+        runner.closing = True
+        application.state._dfm_connector_runner = runner
+        _diagnose('METADATA_CLEANUP_FAILED')
+        return False
+
+
+async def _retry_metadata_recovery(application):
+    # A worker may have survived its parent. Do not steal its inherited lease.
+    while True:
+        await asyncio.sleep(1)
+        if not await _recover_metadata(application):
+            return
+
+
 @asynccontextmanager
 async def lifespan(application: FastAPI):
     # None means unavailable, not a database readiness assertion.
@@ -66,8 +88,10 @@ async def lifespan(application: FastAPI):
     application.state._dfm_connector_runner = None
     application.state._dfm_execution = None
     resources = None
-    supervisor = None
+    supervisor = recovery = None
     try:
+        if await _recover_metadata(application):
+            recovery = asyncio.create_task(_retry_metadata_recovery(application))
         crypto_environment = dict(os.environ)
         try:
             key = load_fernet_key(crypto_environment)
@@ -114,6 +138,9 @@ async def lifespan(application: FastAPI):
             except Exception:_diagnose('EXECUTION_STARTUP_FAILED')
         yield
     finally:
+        if recovery is not None:
+            recovery.cancel()
+            await asyncio.gather(recovery, return_exceptions=True)
         try:
             if application.state._dfm_execution is not None:await application.state._dfm_execution.shutdown()
         except Exception:_diagnose('EXECUTION_SHUTDOWN_FAILED')

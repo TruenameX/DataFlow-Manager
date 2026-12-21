@@ -1,0 +1,142 @@
+{
+  "candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+  "initial": {
+    "run_id": "1b57f9fed6324db79de4de641096e8c6",
+    "revision": "0010_storage",
+    "status": "INCOMPLETE",
+    "protected_resources_touched": false,
+    "host_port": 51826,
+    "image": "postgres:18.6-bookworm",
+    "digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+    "network": "dfm_pg18_1b57f9fed6324db79de4de641096e8c6_net",
+    "volume": "dfm_pg18_1b57f9fed6324db79de4de641096e8c6_vol",
+    "container": "dfm_pg18_1b57f9fed6324db79de4de641096e8c6",
+    "posttest_log_audit": {
+      "status": "passed",
+      "passwords": 3,
+      "verifiers": 3,
+      "test_markers": 6
+    },
+    "pytest_returncode": 1,
+    "pytest_summary": [
+      "1 failed",
+      "21 passed"
+    ],
+    "stopped": true
+  },
+  "failed_node": "tests/integration/test_crud_network_silence.py::test_crud_never_admits_check_or_connects_to_saved_target",
+  "initial_resource_removal": {
+    "network": "d3874cd9debf56724f36b82fbfde56af9c0b3438d35d8300b1116a8d6f4c543f",
+    "container": "cf2b744ceeb19401cfe1803ece4b596666c3d4ee1c1982b5114453fba6d654ff",
+    "volume": "dfm_pg18_1b57f9fed6324db79de4de641096e8c6_vol"
+  },
+  "migration": {
+    "status": "PASS",
+    "baseline": "0009_analytical_connectors",
+    "revision": "0010_storage",
+    "server_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+    "stand": "1f3a4777f364",
+    "port": 51798,
+    "run": "fa251225cfb9",
+    "runtime": "v054 harness, synthetic PG and MinIO ETL on schema 0009",
+    "legacy_s3_dataset": "v0.5.3 release wheel, SHA-256 verified",
+    "unchanged_tables": {
+      "data_sources": 2,
+      "metadata_snapshots": 2,
+      "pipelines": 2,
+      "pipeline_versions": 2,
+      "execution_target_grants": 2,
+      "execution_runs": 2,
+      "execution_nodes": 4,
+      "execution_target_outcomes": 2,
+      "execution_events": 32
+    },
+    "credentials_decrypted_and_compared": true,
+    "post_migration_exact_pg_rows": true,
+    "post_migration_exact_minio_parquet_rows": true,
+    "legacy_binding_unchanged": true,
+    "minio": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+    "protected_resources_touched": false,
+    "disposable_minio_closed": true
+  },
+  "retry": {
+    "run_id": "fdf869dda43e421a97cba0f76d2abfba",
+    "revision": "0010_storage",
+    "status": "PASS",
+    "protected_resources_touched": false,
+    "host_port": 52039,
+    "image": "postgres:18.6-bookworm",
+    "digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+    "network": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba_net",
+    "volume": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba_vol",
+    "container": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba",
+    "posttest_log_audit": {
+      "status": "passed",
+      "passwords": 3,
+      "verifiers": 3,
+      "test_markers": 6
+    },
+    "pytest_returncode": 0,
+    "pytest_summary": [
+      "22 passed"
+    ],
+    "stopped": true
+  },
+  "retry_resource_removal": {
+    "network": "73d647ea34b9eb819e5d08312ba3bc41fee953926a44c011e751d4a9ec87d5d1",
+    "container": "83508aeb80736a02a49074a5f072f173148f60f627db887ad1a59a4189063e5f",
+    "volume": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba_vol"
+  },
+  "env": "macOS 15.7.3 x86_64, Python 3.12.6, pytest 9.1.1, DuckDB 2.0.1, PyArrow 26.0.1, psycopg 3.3.8",
+  "initial_command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" \"$ROOT/tests/v054/st05/ta06.py\"",
+  "retry_command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" \"$ROOT/tests/v054/st05/ta06.py\" retry",
+  "initial_migration_command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" stand.py migration 1f3a4777f364",
+  "migration_command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" tests/v054/migration.py 1f3a4777f364",
+  "diagnose": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" - <<'PY'\nimport os,sys,json\nfrom pathlib import Path\nw=Path.cwd()\nassert json.loads((w/'.owner').read_bytes())==[os.getuid(),w.stat().st_dev,w.stat().st_ino,'fa11ceb01bc8']\nsys.path.insert(0,str(w/'tests/v054'))\nfrom postgres import Stand\ntry:\n pg=Stand(\"1f3a4777f364\")\n assert pg.port==51798\n reg=json.loads((w/'registry.json').read_bytes())['items'][pg.state['container']]\n assert reg['role']=='pg-fault' and not reg['removed'] and reg['uid']==pg.state['run_id']\n with pg.connect(pg.database) as conn:\n  conn.execute('BEGIN READ ONLY')\n  print(conn.execute(\"SELECT r.state,r.error_code,r.cleanup_confirmed,r.worker_pid IS NULL,t.state,t.rows_committed,t.error_code,coalesce(jsonb_array_length(t.effects->'pending_uploads'),0) FROM execution_runs r JOIN execution_target_outcomes t ON r.id=t.run_id ORDER BY r.created_at\").fetchall())\n  conn.execute('ROLLBACK')\n print('worker root entries:',len(list((w/'tests/v054/.private/fa251225cfb9/worker').iterdir())))\nexcept Exception as e:\n print(type(e).__name__)\n sys.exit(1)\nPY",
+  "status": "PASS WITH WARNING",
+  "initial_result": "FAIL",
+  "initial_summary": "pytest lastfailed identified test_crud_network_silence.py. Required public CA fixture absent in disposable copy (line 35). Added only tracked public ca.pem verified against candidate SHA-256 136599fbb51a45a158f0ffb3687cb08a73a2eb09bea34629e9bf9d7bbb976ee6. No test or assertion changed. Initial stack unavailable.",
+  "initial_migration_result": "ImportError before DB setup: stand.py loaded tests/v05/live.py instead of tests/v054/live.py. Direct invocation succeeded.",
+  "integrity": "189 Python/INI files under src, migrations, tests/v054, tests/v05, tests/integration plus alembic.ini checked against manifest. MinIO and release wheel SHA-256 checked. Synthetic fixtures, loopback only.",
+  "integration_harness": "Unmodified tests/v054/legacy_integration.py runs python -m pytest -q tests/integration with original identity, logging and ledger gates. Docker adapter in ta06.py, initially fixed UUID. Both disposable sets stopped and removed. No historical evidence overwritten in repository.",
+  "migration_exit": 0,
+  "migration_stdout": [
+    "legacy_pg SUCCEEDED None",
+    "legacy_minio SUCCEEDED cleanup_failed",
+    "PASS schema 0009 -> 0010, exact PostgreSQL and MinIO, unchanged grants and histories"
+  ],
+  "observed_columns": [
+    "state",
+    "error_code",
+    "cleanup_confirmed",
+    "worker_pid_is_null",
+    "target_state",
+    "rows_committed",
+    "target_error_code",
+    "pending_upload_count"
+  ],
+  "observed_rows": [
+    [
+      "SUCCEEDED",
+      null,
+      true,
+      true,
+      "COMMITTED",
+      3,
+      null,
+      0
+    ],
+    [
+      "SUCCEEDED",
+      "cleanup_failed",
+      true,
+      true,
+      "PUBLISHED",
+      null,
+      null,
+      0
+    ]
+  ],
+  "remaining_worker_entries": 0,
+  "warning": "legacy_minio cleanup_failed despite confirmed publication and local cleanup. Trigger unknown for original run. Migration invariants passed, no claim of clean error classification."
+}

@@ -1,5 +1,4 @@
 """Create-only per-run parts. The final manifest is the publication acknowledgement."""
-import json
 from uuid import uuid4
 from .file_dataset import encoded,require,verify
 from .formats import write_batch
@@ -74,8 +73,10 @@ def publish(storage,binding,prefix,batches,attrs,control,effect,outcome,progress
             result=storage.publish(prefix,objects,local,operation)
             effect['cleanup_confirmed']=result.cleanup_confirmed
         else:
-            raw=json.dumps(dict(format_version=1,state='published',objects=objects),separators=(',',':')).encode()
-            require(len(raw)<=262144,'resource_limit')
+            from .worker import bounded_json
+            from .sdk import ConnectorError
+            try:raw=bounded_json(dict(format_version=1,state='published',objects=objects),262144)
+            except ValueError:raise ConnectorError('resource_limit') from None
             with local.open('xb') as f:f.write(raw)
             storage.put(prefix+'_manifest.json',local,cancel=control.check)
             effect['cleanup_confirmed']=True

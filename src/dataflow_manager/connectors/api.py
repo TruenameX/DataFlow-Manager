@@ -17,21 +17,23 @@ router=APIRouter(prefix='/api/v1',tags=['connectors'])
 class ConnectorRunner(MetadataRunner):
     worker_module='dataflow_manager.connectors.worker'
 
-    async def read_output(self,process):
+    rss_limit_mb = 512
+
+    async def read_output(self, process):
+        # A run has a dedicated monitor for the entire lifetime. Keep one-shot
+        # reads outside a run guarded as well.
+        if self.guards:
+            return await super().read_output(process)
         import asyncio
-        import subprocess
-        # Keep the existing worker deadline. Bound RSS even during native decoding.
+        from dataflow_manager.security.resource_limits import RssGuard
+        guard = RssGuard(self.rss_limit_mb)
         while True:
-            try:return await asyncio.wait_for(process.stdout.read(65536),timeout=.25)
+            try:
+                return await asyncio.wait_for(super().read_output(process), timeout=.25)
             except TimeoutError:
-                try:
-                    result=await asyncio.to_thread(subprocess.run,
-                        ['/bin/ps','-p',str(process.pid),'-o','rss='],capture_output=True,timeout=2)
-                    if not result.returncode and int(result.stdout.strip() or b'0')>512*1024:
-                        raise CollectionError('resource_limit')
-                    if result.returncode and process.returncode is None:raise CollectionError('worker_failed')
-                except (OSError,ValueError,subprocess.TimeoutExpired):
-                    raise CollectionError('worker_failed') from None
+                await guard.sample(process)
+                if guard.error:
+                    raise CollectionError(guard.error)
 
     additional_errors=ConnectorError.CODES
 

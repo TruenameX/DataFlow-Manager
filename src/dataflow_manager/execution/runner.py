@@ -1,6 +1,7 @@
 """One owned subprocess, bounded safe IPC, resource checks and confirmed cleanup."""
 import asyncio
 from dataflow_manager.connectors.storage import worker_environment
+from dataflow_manager.connectors.worker import bounded_json
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ from uuid import uuid4
 
 from .domain import Limits,ExecutionError,ERRORS
 from dataflow_manager.metadata.runner import finish
+from dataflow_manager.security.resource_limits import RssGuard
 
 
 def private_root(raw):
@@ -46,12 +48,17 @@ def usage(directory):
 class ExecutionRunner:
     def __init__(self,root):
         self.root=private_root(root);self.process=None;self.run_id=None;self.reason=None;self.cancel_at=None;self.cleanup_confirmed=True
+        self.sampled_peak_bytes=0
+        self.worker_peak_bytes=None
 
     async def command(self,value):
         process=self.process
         if process is not None and process.returncode is None and process.stdin is not None:
             try:
-                process.stdin.write(json.dumps(value).encode()+b'\n');await process.stdin.drain()
+                process.stdin.write(json.dumps(value).encode()+b'\n')
+                # Cancellation is sent once. A stalled reader must not hold
+                # the watchdog in drain() past the forced-stop grace period.
+                if value['command']!='cancel':await process.stdin.drain()
             except (OSError,ConnectionError):pass
 
     async def cancel(self,reason='cancelled'):
@@ -69,23 +76,31 @@ class ExecutionRunner:
         payload['worker_nonce']=nonce
         process=spawn=monitor=None;done=None;self.reason=None;self.cancel_at=None;self.run_id=run_id
         cleanup=False;booted=False
+        guard=RssGuard(limits.rss_mb)
+        self.sampled_peak_bytes=0
+        self.worker_peak_bytes=None
         async def watch():
-            import subprocess
             start=time.monotonic();budget=min(60,limits.deadline_seconds) if payload['mode']=='prepare' else limits.deadline_seconds
             while process.returncode is None:
                 await asyncio.sleep(.25)
+                if process.returncode is not None:return
                 if time.monotonic()-start>budget:await self.cancel('timeout')
+                if self.cancel_at is not None:
+                    if time.monotonic()-self.cancel_at>3:
+                        try:os.killpg(process.pid,signal.SIGKILL)
+                        except ProcessLookupError:pass
+                        return
+                    continue
+                await guard.sample(process)
+                self.sampled_peak_bytes=guard.sampled_peak_bytes
+                if guard.error is not None:
+                    await self.cancel('memory_limit' if guard.error=='resource_limit' else 'cleanup_failed')
+                    continue
                 try:
-                    result=await asyncio.to_thread(subprocess.run,['/bin/ps','-p',str(process.pid),'-o','rss='],capture_output=True,timeout=2)
-                    if result.returncode==0 and int(result.stdout.strip() or b'0')>limits.rss_mb*1024:await self.cancel('memory_limit')
-                    if await asyncio.to_thread(usage,directory)>limits.disk_mb*1024**2:await self.cancel('disk_limit')
+                    async with asyncio.timeout(2):
+                        if await asyncio.to_thread(usage,directory)>limits.disk_mb*1024**2:await self.cancel('disk_limit')
                 except Exception:
-                    # A failed watchdog probe (including ps TimeoutExpired)
-                    # must not silently disable all remaining resource checks.
                     await self.cancel('cleanup_failed')
-                if self.cancel_at is not None and time.monotonic()-self.cancel_at>3:
-                    try:os.killpg(process.pid,signal.SIGKILL)
-                    except ProcessLookupError:pass
         try:
             await callback({'type':'spawning','nonce':nonce})
             spawn=asyncio.create_task(asyncio.create_subprocess_exec(sys.executable,'-B','-m','dataflow_manager.execution.worker',
@@ -94,10 +109,13 @@ class ExecutionRunner:
                 env=worker_environment(),limit=65536))
             process=await asyncio.shield(spawn);self.process=process
             await callback({'type':'spawned','pid':process.pid,'nonce':nonce})
-            data=json.dumps(payload,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()+b'\n'
-            if len(data)>8*1024**2:raise ExecutionError('unsupported_profile')
-            process.stdin.write(data);await process.stdin.drain();del data
+            try:
+                data=await asyncio.to_thread(bounded_json,payload,8*1024**2-1,allow_nan=False)
+            except ValueError:
+                raise ExecutionError('unsupported_profile') from None
             monitor=asyncio.create_task(watch())
+            data+=b'\n'
+            process.stdin.write(data);await process.stdin.drain();del data
             allowed={'boot','stage','metrics','target','commit_intent','outcome','checkpoint','validated','done'}
             lines=0
             while True:
@@ -113,12 +131,20 @@ class ExecutionRunner:
                     booted=True
                 elif not booted:raise ExecutionError('worker_failed')
                 if kind=='done':
-                    if done is not None:raise ExecutionError('worker_failed')
+                    if done is not None or not isinstance(value.get('state'),str):raise ExecutionError('worker_failed')
+                    if 'peak_rss_bytes' in value:
+                        peak=value.pop('peak_rss_bytes')
+                        if type(peak) is not int or not 0<peak<2**63:raise ExecutionError('worker_failed')
+                        self.worker_peak_bytes=peak
                     done=value
                 else:
                     answer=await callback(value)
                     if kind=='commit_intent':await self.command({'command':'commit' if answer and self.reason is None else 'deny','node_id':value['node_id']})
-                    elif kind in ('outcome','checkpoint'):await self.command({'command':'ack' if answer else 'deny','node_id':value['node_id']})
+                    elif kind in ('outcome','checkpoint'):
+                        # Acknowledge already persisted effects even on a late
+                        # cancellation, but never authorize the next operation.
+                        ack=answer and (kind=='outcome' or self.reason is None)
+                        await self.command({'command':'ack' if ack else 'deny','node_id':value['node_id']})
             code=await process.wait()
             if code!=0 or done is None:
                 done={'type':'done','state':'FAILED','error_code':self.reason or 'worker_failed','metrics':{},'outcomes':[]}
@@ -139,6 +165,11 @@ class ExecutionRunner:
                     if process.returncode is None:
                         try:os.killpg(process.pid,signal.SIGKILL)
                         except ProcessLookupError:pass
+                    # Resume a paused pipe after a callback fails. Waiting
+                    # first can deadlock the asyncio subprocess transport.
+                    if isinstance(getattr(process, 'stdout', None), asyncio.StreamReader):
+                        while await process.stdout.read(65536):
+                            pass
                     await process.wait()
                     if process.stdin is not None:process.stdin.close()
                 try:
@@ -150,5 +181,7 @@ class ExecutionRunner:
             _,cancelled=await finish(asyncio.create_task(close_owned()))
             if cancelled:raise asyncio.CancelledError
         if done is None:raise ExecutionError('worker_failed')
+        if done['state']=='READY' and (not cleanup or self.reason is not None):
+            done={'type':'done','state':'FAILED','error_code':self.reason or 'cleanup_failed','metrics':{},'outcomes':[]}
         done['cleanup_confirmed']=cleanup
         return done

@@ -1,0 +1,23 @@
+{
+  "id": "24f1adba-a966-4684-af49-d8320d8484b1",
+  "state": "SUCCEEDED",
+  "cleanup": true,
+  "join": "SUCCEEDED",
+  "target": "COMMITTED",
+  "rows": 2,
+  "independent": {
+    "status": "PASS",
+    "rows": [
+      [
+        "x",
+        16,
+        4
+      ],
+      [
+        "y",
+        12,
+        2
+      ]
+    ]
+  }
+}

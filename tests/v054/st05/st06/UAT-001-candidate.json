@@ -1,0 +1,13 @@
+{
+  "base": "8838e474ee5b18e5bfd6f37976f5deb40c37dee6022cca91004dd3148cb05bb6",
+  "candidate": "ec09362fab5c954f389eb466cd3495a9ff0a785d7689fa9d0222c217bc8403bb",
+  "inputs": 1711,
+  "changed": {
+    "frontend/src/features/pipelines/Designer.tsx": "9618eab7a172d0b09c5b6629f9ee084ba9ec316a02e155bebf6d7ae120071d1b",
+    "frontend/src/styles/console.css": "65867e94f974acdc5ab8011076ea0c43d5a7e4f1b955ad1245b125404d35a606"
+  },
+  "tests": {
+    "frontend/scripts/node-geometry.mjs": "fc0f4ce467da6696b6acc4e66c130b006be01f56b1f441a06776b888d8f2107b",
+    "frontend/scripts/node-geometry.jsx": "4636bc84d284d5234f2f49102d20c071bd48393b838899bac441a154dad86c3c"
+  }
+}

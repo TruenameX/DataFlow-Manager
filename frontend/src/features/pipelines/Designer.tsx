@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -17,6 +18,7 @@ import {
   Position,
   ReactFlowProvider,
   useReactFlow,
+  useUpdateNodeInternals,
   type Node,
   type NodeProps,
   type NodeChangeset,
@@ -58,49 +60,70 @@ interface CanvasData extends Record<string, unknown> {
   errors: number;
   columns: Attribute[];
 }
-function CanvasNode({ data, selected }: NodeProps<Node<CanvasData>>) {
+const attributePlural = new Intl.PluralRules("ru");
+function hiddenAttributes(count: number) {
+  const form = attributePlural.select(count);
+  const noun =
+    form === "one" ? "атрибут" : form === "few" ? "атрибута" : "атрибутов";
+  return `+${count} ${noun}`;
+}
+
+export function CanvasNode({
+  id,
+  data,
+  selected,
+}: NodeProps<Node<CanvasData>>) {
+  const { inputs, outputs } = data.registry;
+  const title = data.node.label || data.node.type;
+  const updateNodeInternals = useUpdateNodeInternals();
+  // Handles can move even if the total height stays unchanged.
+  useLayoutEffect(() => {
+    updateNodeInternals(id);
+  }, [id, title, inputs, outputs, updateNodeInternals]);
   return (
     <div
       className={`pipeline-node ${selected ? "selected" : ""} ${data.errors ? "invalid" : ""}`}
     >
       <div className="pipeline-node-heading">
-        <strong>{data.node.label || data.node.type}</strong>
+        <strong>{title}</strong>
         <small>{data.node.type}</small>
       </div>
-      {data.registry.inputs.map((p, i) => (
-        <div
-          key={p}
-          className="pipeline-port-label"
-          style={{ top: `${3.5 + i * 1.6}rem` }}
-        >
-          <Handle
-            type="target"
-            position={Position.Left}
-            id={p}
-            style={{ top: "50%" }}
-          />
-          <span>{p}</span>
-        </div>
-      ))}
-      {data.registry.outputs.map((p, i) => (
-        <Handle
-          key={p}
-          type="source"
-          position={Position.Right}
-          id={p}
-          style={{ top: `${3.5 + i * 1.6}rem` }}
-        />
-      ))}
+      <div className="pipeline-node-ports">
+        {Array.from(
+          { length: Math.max(inputs.length, outputs.length) },
+          (_, i) => (
+            <div className="pipeline-port-label" key={i}>
+              {inputs[i] && (
+                <>
+                  <Handle
+                    type="target"
+                    position={Position.Left}
+                    id={inputs[i]}
+                  />
+                  <span>{inputs[i]}</span>
+                </>
+              )}
+              {outputs[i] && (
+                <Handle
+                  type="source"
+                  position={Position.Right}
+                  id={outputs[i]}
+                />
+              )}
+            </div>
+          ),
+        )}
+      </div>
       <div className="pipeline-node-columns">
         {data.columns.slice(0, 3).map((a) => (
           <div key={a.id}>
-            {a.name}
+            <span>{a.name}</span>
             <small>{a.data_type}</small>
           </div>
         ))}
         {!data.columns.length && <small>Настройте компонент</small>}
         {data.columns.length > 3 && (
-          <small>+{data.columns.length - 3} атрибутов</small>
+          <small>{hiddenAttributes(data.columns.length - 3)}</small>
         )}
       </div>
       {data.errors > 0 && (

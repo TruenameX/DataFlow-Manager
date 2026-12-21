@@ -1,0 +1,607 @@
+{
+  "candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+  "started": "2026-12-14T14:15:36.623158+00:00",
+  "command": ".venv/bin/python -IB tests/v054/st05/storage.py a35bac6d96e4 91c5b2fbca65",
+  "system": "macOS-15.7.3-x86_64-i386-64bit",
+  "python": "3.12.6",
+  "rows": [
+    [
+      1,
+      "Москва"
+    ],
+    [
+      2,
+      "002"
+    ],
+    [
+      3,
+      null
+    ]
+  ],
+  "batch_rows": 2,
+  "versions": {
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "fastavro": "1.14.0",
+    "openpyxl": "3.1.5",
+    "paramiko": "5.1.0",
+    "boto3": "1.44.19"
+  },
+  "scope": "Real adapter and file_dataset calls, synthetic grants. No service API, supervisor or DB.",
+  "script_sha256": "ddcc7f7dc859d02f3f4637408dadbd2d8ae941c7febdd0cd2e787202b82b4d33",
+  "storage": {
+    "local_fs": {
+      "prefix": "ta04-2d907a59f1384bb685cfb3953f1c2639/",
+      "formats": {
+        "csv": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 48,
+          "range_read": true,
+          "sha256": "2c7e10ba419bcff678c384597cceaeb6fee8f3ab3cb1a4af7faf45badc0c376a",
+          "direct_reader": "csv",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "text",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "jsonl": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 74,
+          "range_read": true,
+          "sha256": "ccf55495085b7adf1a86770f1e94dfa9386aecfdc32cce838613ecf287bea749",
+          "direct_reader": "json",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "json": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 75,
+          "range_read": true,
+          "sha256": "a7a23e303ce0c9b12820cb88881ce561cecb5a617f0fe9afd659efc1090100d0",
+          "direct_reader": "json",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "parquet": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 768,
+          "range_read": true,
+          "sha256": "23eac1040047722497148b2a4dc7108b0954874db07d064af13012a25c9c94cc",
+          "direct_reader": "duckdb",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "orc": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 406,
+          "range_read": true,
+          "sha256": "105b150f54f56f0bd0ca81caa68ce8182d5106564a039537fcac2eacded56694",
+          "direct_reader": "pyarrow.orc",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "avro": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 220,
+          "range_read": true,
+          "sha256": "d3cbf92778336092a7eafef4ef7e9c74f9979e41ade87db5848cfa24ae57fcf5",
+          "direct_reader": "fastavro",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "xlsx": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 4905,
+          "range_read": true,
+          "sha256": "d6e895a3519ae17a1e7515a0a4e0e8a6e78811387db023dc31609931d4e2dffe",
+          "direct_reader": "openpyxl",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "sheets": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        }
+      },
+      "check": "PASS",
+      "status": "PASS"
+    },
+    "s3": {
+      "prefix": "runs/ta04-1192cc893ca340c9b3bef0ee2432af89/",
+      "formats": {
+        "csv": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 48,
+          "range_read": true,
+          "sha256": "2c7e10ba419bcff678c384597cceaeb6fee8f3ab3cb1a4af7faf45badc0c376a",
+          "direct_reader": "csv",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "text",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "jsonl": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 74,
+          "range_read": true,
+          "sha256": "ccf55495085b7adf1a86770f1e94dfa9386aecfdc32cce838613ecf287bea749",
+          "direct_reader": "json",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "json": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 75,
+          "range_read": true,
+          "sha256": "a7a23e303ce0c9b12820cb88881ce561cecb5a617f0fe9afd659efc1090100d0",
+          "direct_reader": "json",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "parquet": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 768,
+          "range_read": true,
+          "sha256": "23eac1040047722497148b2a4dc7108b0954874db07d064af13012a25c9c94cc",
+          "direct_reader": "duckdb",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "legacy_footer": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "orc": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 406,
+          "range_read": true,
+          "sha256": "105b150f54f56f0bd0ca81caa68ce8182d5106564a039537fcac2eacded56694",
+          "direct_reader": "pyarrow.orc",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "avro": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 220,
+          "range_read": true,
+          "sha256": "92892e19723779ec1f8f2ab54c5ec86442e384a350dfb26c77319b70ee3a3b3b",
+          "direct_reader": "fastavro",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "xlsx": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 4905,
+          "range_read": true,
+          "sha256": "4daf9280339ab762a3f7321ba960d9974ad577197e33f9909d4c983861f07d11",
+          "direct_reader": "openpyxl",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "sheets": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        }
+      },
+      "id": "minio-zxgefzz0",
+      "versioning": "Enabled",
+      "sha256": "4759080aeef7385aaceaac1131c30aaeb99605921553967dc6d3ef4e16ac64f9",
+      "port": 51975,
+      "check": "PASS",
+      "removed": true,
+      "status": "PASS"
+    },
+    "sftp": {
+      "prefix": "ta04-5445eb7ebda04e9da15e23d2d015e882/",
+      "formats": {
+        "csv": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 48,
+          "range_read": true,
+          "sha256": "2c7e10ba419bcff678c384597cceaeb6fee8f3ab3cb1a4af7faf45badc0c376a",
+          "direct_reader": "csv",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "text",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "jsonl": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 74,
+          "range_read": true,
+          "sha256": "ccf55495085b7adf1a86770f1e94dfa9386aecfdc32cce838613ecf287bea749",
+          "direct_reader": "json",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "json": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 75,
+          "range_read": true,
+          "sha256": "a7a23e303ce0c9b12820cb88881ce561cecb5a617f0fe9afd659efc1090100d0",
+          "direct_reader": "json",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "parquet": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 768,
+          "range_read": true,
+          "sha256": "23eac1040047722497148b2a4dc7108b0954874db07d064af13012a25c9c94cc",
+          "direct_reader": "duckdb",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "orc": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 406,
+          "range_read": true,
+          "sha256": "105b150f54f56f0bd0ca81caa68ce8182d5106564a039537fcac2eacded56694",
+          "direct_reader": "pyarrow.orc",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "avro": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 220,
+          "range_read": true,
+          "sha256": "7f015fbb96ace58720f652ab13050df8cdc2cf8777a0ee412ce52b90f674bf5f",
+          "direct_reader": "fastavro",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "schema_origin": "embedded",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        },
+        "xlsx": {
+          "publication": "PUBLISHED",
+          "acknowledged_rows": 3,
+          "listing": true,
+          "size": 4904,
+          "range_read": true,
+          "sha256": "7231ad7b5d1416cf2dfd3378040ff22468bf00e9a8b6fbd66b1274bf919d9852",
+          "direct_reader": "openpyxl",
+          "schema_drift_rejected": true,
+          "resource_limit_rejected": true,
+          "manifest_verified": true,
+          "sheets": true,
+          "schema_origin": "sample",
+          "types": [
+            "bigint",
+            "text"
+          ],
+          "preview_exact": true,
+          "batch_sizes": [
+            2,
+            1
+          ],
+          "identity_preserved": true,
+          "exact_values": true,
+          "status": "PASS"
+        }
+      },
+      "id": "a35bac6d96e4",
+      "check": "PASS",
+      "status": "PASS"
+    },
+    "hdfs": {
+      "prefix": "ta04-6b742da2374f4ebab0a5d975cab8c732/",
+      "formats": {},
+      "id": "91c5b2fbca65",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "frames": [
+        "storage.py:247",
+        "contextlib.py:137",
+        "storage.py:106",
+        "storage.py:72"
+      ]
+    }
+  },
+  "finished": "2026-12-14T14:15:43.132874+00:00",
+  "passed": 21,
+  "failed": 0,
+  "not_run": 7
+}

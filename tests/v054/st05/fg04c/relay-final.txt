@@ -1,0 +1,10 @@
+test_binary_and_stop (__main__.Relay.test_binary_and_stop) ... ok
+test_no_publication (__main__.Relay.test_no_publication) ... ok
+test_peer_eof_releases_lease (__main__.Relay.test_peer_eof_releases_lease) ... ok
+test_recovery (__main__.Relay.test_recovery) ... ok
+test_spawn_rejected (__main__.Relay.test_spawn_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.341s
+
+OK

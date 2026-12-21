@@ -9,6 +9,7 @@ import psycopg
 
 from dataflow_manager.pipelines.compiler import _alias,quote_identifier
 from dataflow_manager.pipelines.types import parse_type
+from dataflow_manager.security.resource_limits import peak_rss_bytes
 from .domain import ExecutionError,Limits,terminal_outcome
 from .external import connect,begin,inspect,relation,driver_error
 from .planner import local_query,table
@@ -203,6 +204,9 @@ def execute(payload,control):
                 if duplicate:raise ExecutionError('duplicate_target_keys')
         control.send({'type':'validated'})
         for target in plan['targets']:
+            # A decoder spike can end between ps probes. Reject a known
+            # overrun before opening the next Target, preserving prior effects.
+            if peak_rss_bytes()>limits.rss_mb*1024**2:raise ExecutionError('memory_limit')
             control.check();node_id=target['node_id'];outcome=outcomes[node_id];connection=None
             if target['binding'].get('format_version')==2:
                 from dataflow_manager.connectors.runtime import load,inspect as inspect_dataset

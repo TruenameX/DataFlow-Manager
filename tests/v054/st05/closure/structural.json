@@ -1,0 +1,18 @@
+{
+  "candidate": "8838e474ee5b18e5bfd6f37976f5deb40c37dee6022cca91004dd3148cb05bb6",
+  "status": "PASS",
+  "controls": 3,
+  "checks": {
+    "38 limit 1": "aborted before stdin",
+    "38 limit 2": "aborted before stdin",
+    "38 limit 3": "aborted before stdin",
+    "08 zero compression block": "resource_limit",
+    "09 stripe beyond payload": "resource_limit",
+    "09 row mismatch": "resource_limit",
+    "14 cells 100001": "resource_limit",
+    "15 unterminated quoted record": "resource_limit",
+    "11 sync mismatch": "conversion_error",
+    "11 zero block count": "resource_limit"
+  },
+  "arrow": "26.0.1"
+}

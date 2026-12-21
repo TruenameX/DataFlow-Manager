@@ -1,0 +1,1190 @@
+{
+  "candidate": "8838e474ee5b18e5bfd6f37976f5deb40c37dee6022cca91004dd3148cb05bb6",
+  "command": ".venv/bin/python -IB tests/v054/st05/history.py",
+  "service": "4d678680371f",
+  "protocols": {
+    "live-sftp-hdfs-s3.json": {
+      "stand": "4d678680371f",
+      "run": "19ed5f72b790",
+      "results": {
+        "1": {
+          "status": "PASS",
+          "destination": "PostgreSQL ORDER BY id",
+          "rows": 3,
+          "exact": true
+        },
+        "2": {
+          "status": "PASS",
+          "destination": "DuckDB read_parquet",
+          "rows": 3,
+          "exact": true
+        },
+        "8": {
+          "status": "PASS",
+          "destination": "SFTP + json.loads",
+          "rows": 3,
+          "exact": true
+        },
+        "16": {
+          "status": "PASS",
+          "destination": "MinIO partitions + DuckDB",
+          "rows": 3,
+          "exact": true
+        },
+        "17": {
+          "status": "PASS",
+          "destination": "HDFS partitions + DuckDB",
+          "rows": 3,
+          "exact": true
+        },
+        "18": {
+          "status": "PASS",
+          "destination": "SFTP + DuckDB",
+          "rows": 3,
+          "exact": true
+        }
+      },
+      "service_db": "preview_6050d6f1cd3d4e14",
+      "executions": {
+        "1": {
+          "id": "a0fd0293-19c7-47a1-bfc8-76806d2ca1e2",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "bytes_read": 41,
+            "files_read": 1,
+            "rows_committed": 3,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "2": {
+          "id": "afe873c3-c7fb-453b-a66d-8b76402ad9a9",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "8": {
+          "id": "25f4c7d9-d29e-4af4-b77d-f9cd63ae2670",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "16": {
+          "id": "fc0d7446-9dbf-4199-af99-9602d8aa9d29",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 2,
+            "rows_read": 6,
+            "bytes_read": 41,
+            "files_read": 1,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "partition": {
+          "id": "a6e7d132-4ff4-4f1c-9a27-80ef94624e40",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "17": {
+          "id": "2463453f-5071-4722-9b75-4270687588dd",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 3,
+            "rows_read": 3,
+            "bytes_read": 2133,
+            "files_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 1,
+            "peak_batch_bytes": 13,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "18": {
+          "id": "cdb58af1-c849-49a2-8030-63da9c7edbc0",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "bytes_read": 747,
+            "files_read": 1,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        }
+      }
+    },
+    "gp-storage-results.json": {
+      "stand": "4d678680371f",
+      "run": "becd7ce56765",
+      "results": {
+        "9": {
+          "status": "PASS",
+          "destination": "Greenplum admin SELECT ORDER BY id",
+          "rows": 3,
+          "exact": true
+        },
+        "10": {
+          "status": "PASS",
+          "destination": "HDFS PyArrow ORCFile.read direct",
+          "rows": 3,
+          "exact": true
+        }
+      },
+      "hdfs": "94d6e82ecd15",
+      "greenplum": "de0ffbe8d1fe4f00a2e2d09c188e15f0",
+      "server": "7.1.0",
+      "executions": {
+        "9": {
+          "id": "d2c46a2b-dfc5-4866-b83f-725e205e8360",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "bytes_read": 747,
+            "files_read": 1,
+            "rows_committed": 3,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "10": {
+          "id": "f82bffb4-a671-46ab-b5a5-0a4e797cb170",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        }
+      },
+      "execution_ids": [
+        "d2c46a2b-dfc5-4866-b83f-725e205e8360",
+        "f82bffb4-a671-46ab-b5a5-0a4e797cb170"
+      ]
+    },
+    "oracle-storage-results.json": {
+      "stand": "4d678680371f",
+      "run": "5bfab890edef",
+      "results": {
+        "3": {
+          "status": "PASS",
+          "destination": "Oracle TCPS, direct ordered SELECT",
+          "rows": 3,
+          "exact": true
+        },
+        "11": {
+          "status": "PASS",
+          "destination": "HDFS, direct fastavro OCF reader",
+          "rows": 3,
+          "exact": true
+        }
+      },
+      "hdfs": "94d6e82ecd15",
+      "oracle": "63dac0ccd2554f5a8db9e7fc24b42be4",
+      "image": "container-registry.oracle.com/database/free@sha256:57ef89afd4d84f24515ddb74dd381edda7bdd85088d03008990ef686caecd998",
+      "server_version": "23.26.0.0.0",
+      "executions": {
+        "3": {
+          "id": "31d5adf2-1801-4321-a3d5-88236103fff6",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "bytes_read": 4876,
+            "files_read": 1,
+            "rows_committed": 3,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 12,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "11": {
+          "id": "da9a4d37-ae16-49d9-a7fc-60955c90f502",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 12,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        }
+      },
+      "execution_ids": [
+        "31d5adf2-1801-4321-a3d5-88236103fff6",
+        "da9a4d37-ae16-49d9-a7fc-60955c90f502"
+      ]
+    },
+    "vertica-storage-results.json": {
+      "stand": "4d678680371f",
+      "run": "714e48842c4e",
+      "results": {
+        "12": {
+          "status": "PASS",
+          "destination": "Vertica native SELECT ORDER BY id",
+          "rows": 3,
+          "exact": true
+        },
+        "13": {
+          "status": "PASS",
+          "destination": "MinIO fastavro.reader direct",
+          "rows": 3,
+          "exact": true
+        }
+      },
+      "hdfs": "94d6e82ecd15",
+      "vertica": "a50a647b22a64b77b99842922d47aebc",
+      "server": "25.4.0-0",
+      "minio": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+      "executions": {
+        "12": {
+          "id": "cf6c2505-f35d-4fc3-96cf-9a4e2196d7b4",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "bytes_read": 378,
+            "files_read": 1,
+            "rows_committed": 3,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "13": {
+          "id": "b0817082-6416-473c-baa4-7996ce058cdf",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        }
+      },
+      "execution_ids": [
+        "cf6c2505-f35d-4fc3-96cf-9a4e2196d7b4",
+        "b0817082-6416-473c-baa4-7996ce058cdf"
+      ]
+    },
+    "star-results.json": {
+      "stand": "4d678680371f",
+      "run": "32f1f24c8b95",
+      "results": {
+        "14": {
+          "status": "PASS",
+          "destination": "StarRocks independent SELECT ORDER BY id",
+          "rows": 3,
+          "exact": true
+        },
+        "15": {
+          "status": "PASS",
+          "destination": "StarRocks independent SELECT ORDER BY id",
+          "rows": 3,
+          "exact": true
+        }
+      },
+      "server": "4.0.18-bebaa45",
+      "starrocks": "2294de15be884e36afe35d4a7a5d464a",
+      "runs": {
+        "14": "b0ccef6b-259b-47e8-8230-7f1afcf6e40c",
+        "15": "972cc957-6d8a-47f2-9858-e9a9e7d32104"
+      },
+      "executions": {
+        "14": {
+          "id": "b0ccef6b-259b-47e8-8230-7f1afcf6e40c",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 1,
+            "rows_read": 3,
+            "bytes_read": 378,
+            "files_read": 1,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        },
+        "15": {
+          "id": "972cc957-6d8a-47f2-9858-e9a9e7d32104",
+          "state": "SUCCEEDED",
+          "metrics": {
+            "batches": 2,
+            "rows_read": 6,
+            "bytes_read": 1125,
+            "files_read": 2,
+            "rows_committed": 0,
+            "peak_batch_rows": 3,
+            "peak_batch_bytes": 33,
+            "rows_transferred": 3,
+            "rows_committed_unknown_targets": 0
+          }
+        }
+      }
+    },
+    "sql-storage-results.json": {
+      "5": {
+        "version": "25.8.33.6",
+        "image": "sha256:7eab9ba1be84f152e812ce8f92276154906c89fa3eb347805c110ed2354f8e9c",
+        "run_id": "88e95ca0c0a5",
+        "port": 55562,
+        "execution_id": "957fe4a0-bcdd-401d-9598-b4b7f0f80aa4",
+        "duration": 10.464,
+        "verification": "Native SELECT ORDER BY id outside ETL reader",
+        "rows": 3,
+        "exact": true,
+        "status": "PASS",
+        "sql_container_removed": true,
+        "sql": "clickhouse",
+        "pg": "4d678680371f",
+        "sftp": "a35bac6d96e4",
+        "folder": "302b5da77778"
+      },
+      "6": {
+        "version": "11.4.14-MariaDB-ubu2404",
+        "image": "sha256:5ffa632eb4ea1a5619f9a8d31afdc7e1c7a256f9d02fc23972bd8030a923956d",
+        "run_id": "a92af844183e",
+        "port": 55589,
+        "execution_id": "bd4eb940-b4b7-496b-9d45-5e71f7fce547",
+        "duration": 7.675,
+        "verification": "SFTP download and independent fastavro OCF reader",
+        "rows": 3,
+        "exact": true,
+        "status": "PASS",
+        "sql_container_removed": true,
+        "sql": "mariadb",
+        "pg": "4d678680371f",
+        "sftp": "a35bac6d96e4",
+        "folder": "302b5da77778"
+      },
+      "7": {
+        "version": "8.4.13",
+        "image": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+        "run_id": "9eb82458cd91",
+        "port": 55633,
+        "execution_id": "082c2e6b-2ef0-421d-a77a-41b818da5ea3",
+        "duration": 9.339,
+        "verification": "Native SELECT ORDER BY id outside ETL reader",
+        "rows": 3,
+        "exact": true,
+        "status": "PASS",
+        "sql_container_removed": true,
+        "sql": "mysql",
+        "pg": "4d678680371f",
+        "sftp": "a35bac6d96e4",
+        "folder": "302b5da77778"
+      }
+    },
+    "mssql-storage-results.json": {
+      "4": {
+        "version": "16.0.4335.5",
+        "image": "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+        "sql_run_id": "220ad2731385",
+        "port": 55876,
+        "execution_id": "60635c77-52ea-47f7-81ad-e32b6b4c2153",
+        "duration": 4.619,
+        "rows": 4,
+        "exact": true,
+        "verification": "Independent XML and ZIP, no formula nodes",
+        "pg": "4d678680371f",
+        "status": "PASS",
+        "sql_container_removed": true
+      }
+    }
+  },
+  "runs": {
+    "1": {
+      "scenario": "Local CSV → PostgreSQL 18.6",
+      "protocol": "live-sftp-hdfs-s3.json",
+      "id": "a0fd0293-19c7-47a1-bfc8-76806d2ca1e2",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 12,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "COMMITTED",
+          3,
+          3,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "2": {
+      "scenario": "PostgreSQL → Local Parquet",
+      "protocol": "live-sftp-hdfs-s3.json",
+      "id": "afe873c3-c7fb-453b-a66d-8b76402ad9a9",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 14,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "8": {
+      "scenario": "PostgreSQL → SFTP JSON",
+      "protocol": "live-sftp-hdfs-s3.json",
+      "id": "25f4c7d9-d29e-4af4-b77d-f9cd63ae2670",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 14,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "16": {
+      "scenario": "PostgreSQL + Local → Union → Aggregate → MinIO Parquet",
+      "protocol": "live-sftp-hdfs-s3.json",
+      "id": "fc0d7446-9dbf-4199-af99-9602d8aa9d29",
+      "version": 1,
+      "snapshots": 3,
+      "grants": 1,
+      "history_events": 32,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "17": {
+      "scenario": "MinIO Parquet → HDFS Parquet",
+      "protocol": "live-sftp-hdfs-s3.json",
+      "id": "2463453f-5071-4722-9b75-4270687588dd",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 18,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "18": {
+      "scenario": "HDFS Parquet → Transform → SFTP Parquet",
+      "protocol": "live-sftp-hdfs-s3.json",
+      "id": "cdb58af1-c849-49a2-8030-63da9c7edbc0",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 16,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "9": {
+      "scenario": "HDFS Parquet → Greenplum 7.1.0",
+      "protocol": "gp-storage-results.json",
+      "id": "d2c46a2b-dfc5-4866-b83f-725e205e8360",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 12,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "COMMITTED",
+          3,
+          3,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "10": {
+      "scenario": "Greenplum → HDFS ORC",
+      "protocol": "gp-storage-results.json",
+      "id": "f82bffb4-a671-46ab-b5a5-0a4e797cb170",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 12,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "3": {
+      "scenario": "Local XLSX → Oracle 23.26.0.0.0",
+      "protocol": "oracle-storage-results.json",
+      "id": "31d5adf2-1801-4321-a3d5-88236103fff6",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 12,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "COMMITTED",
+          3,
+          3,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "11": {
+      "scenario": "Oracle → HDFS Avro",
+      "protocol": "oracle-storage-results.json",
+      "id": "da9a4d37-ae16-49d9-a7fc-60955c90f502",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 14,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "12": {
+      "scenario": "HDFS ORC → Vertica 25.4.0-0",
+      "protocol": "vertica-storage-results.json",
+      "id": "cf6c2505-f35d-4fc3-96cf-9a4e2196d7b4",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 12,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "COMMITTED",
+          3,
+          3,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "13": {
+      "scenario": "Vertica → MinIO Avro",
+      "protocol": "vertica-storage-results.json",
+      "id": "b0817082-6416-473c-baa4-7996ce058cdf",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 22,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "14": {
+      "scenario": "MinIO ORC → StarRocks 4.0.18-bebaa45",
+      "protocol": "star-results.json",
+      "id": "b0ccef6b-259b-47e8-8230-7f1afcf6e40c",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 16,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "15": {
+      "scenario": "HDFS + MinIO → Join → StarRocks",
+      "protocol": "star-results.json",
+      "id": "972cc957-6d8a-47f2-9858-e9a9e7d32104",
+      "version": 1,
+      "snapshots": 3,
+      "grants": 1,
+      "history_events": 20,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "5": {
+      "scenario": "SFTP CSV → ClickHouse 25.8.33.6",
+      "protocol": "sql-storage-results.json",
+      "id": "957fe4a0-bcdd-401d-9598-b4b7f0f80aa4",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 14,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "ACKNOWLEDGED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "6": {
+      "scenario": "MariaDB 11.4.14 → SFTP Avro",
+      "protocol": "sql-storage-results.json",
+      "id": "bd4eb940-b4b7-496b-9d45-5e71f7fce547",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 14,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          3,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "7": {
+      "scenario": "SFTP JSONL → MySQL 8.4.13",
+      "protocol": "sql-storage-results.json",
+      "id": "082c2e6b-2ef0-421d-a77a-41b818da5ea3",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 12,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "COMMITTED",
+          3,
+          3,
+          null
+        ]
+      ],
+      "status": "PASS"
+    },
+    "4": {
+      "scenario": "SQL Server 16.0.4335.5 → Local XLSX",
+      "protocol": "mssql-storage-results.json",
+      "id": "60635c77-52ea-47f7-81ad-e32b6b4c2153",
+      "version": 1,
+      "snapshots": 2,
+      "grants": 1,
+      "history_events": 14,
+      "state": "SUCCEEDED",
+      "code": null,
+      "cleanup": true,
+      "started": true,
+      "finished": true,
+      "target": [
+        [
+          "PUBLISHED",
+          4,
+          null,
+          null
+        ]
+      ],
+      "status": "PASS"
+    }
+  },
+  "initial_attempts": {
+    "candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+    "flow7": "FAILED cleanup_failed before publication. Separate new fixture succeeded. Direct causal link to ps race not proven.",
+    "completed_before_fix": {
+      "gp-storage-results.json": {
+        "stand": "4d678680371f",
+        "run": "f307fa364325",
+        "results": {
+          "9": {
+            "status": "PASS",
+            "destination": "Greenplum admin SELECT ORDER BY id",
+            "rows": 3,
+            "exact": true
+          },
+          "10": {
+            "status": "PASS",
+            "destination": "HDFS PyArrow ORCFile.read direct",
+            "rows": 3,
+            "exact": true
+          }
+        },
+        "hdfs": "94d6e82ecd15",
+        "greenplum": "073311ff658642af9a441f56c20f0328",
+        "server": "7.1.0",
+        "executions": {
+          "9": {
+            "id": "a6c37908-00a6-4210-a969-0f0743abe3b4",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "bytes_read": 747,
+              "files_read": 1,
+              "rows_committed": 3,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "10": {
+            "id": "64a6d59f-88e2-4212-80b7-e8c70feb66f1",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          }
+        },
+        "execution_ids": [
+          "a6c37908-00a6-4210-a969-0f0743abe3b4",
+          "64a6d59f-88e2-4212-80b7-e8c70feb66f1"
+        ]
+      },
+      "sql-storage-results.json": {
+        "5": {
+          "version": "25.8.33.6",
+          "image": "sha256:7eab9ba1be84f152e812ce8f92276154906c89fa3eb347805c110ed2354f8e9c",
+          "run_id": "62a66f4203d8",
+          "port": 52049,
+          "execution_id": "3320be28-bd89-49eb-bc83-271fff4f1a6e",
+          "duration": 7.987,
+          "verification": "Native SELECT ORDER BY id outside ETL reader",
+          "rows": 3,
+          "exact": true,
+          "status": "PASS",
+          "sql_container_removed": true,
+          "sql": "clickhouse",
+          "pg": "4d678680371f",
+          "sftp": "a35bac6d96e4",
+          "folder": "dbc07ed1b9ff"
+        },
+        "6": {
+          "version": "11.4.14-MariaDB-ubu2404",
+          "image": "sha256:5ffa632eb4ea1a5619f9a8d31afdc7e1c7a256f9d02fc23972bd8030a923956d",
+          "run_id": "f2c7fd9ab753",
+          "port": 52099,
+          "execution_id": "8cbfde0a-bac1-4f15-8e18-44bbe0d3372f",
+          "duration": 7.238,
+          "verification": "SFTP download and independent fastavro OCF reader",
+          "rows": 3,
+          "exact": true,
+          "status": "PASS",
+          "sql_container_removed": true,
+          "sql": "mariadb",
+          "pg": "4d678680371f",
+          "sftp": "a35bac6d96e4",
+          "folder": "dbc07ed1b9ff"
+        },
+        "7": {
+          "version": "8.4.13",
+          "image": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+          "run_id": "04b258b1dc9b",
+          "port": 52479,
+          "execution_id": "a314a89c-bb6a-4462-9674-ef6dc829f544",
+          "duration": 6.892,
+          "verification": "Native SELECT ORDER BY id outside ETL reader",
+          "rows": 3,
+          "exact": true,
+          "status": "PASS",
+          "sql_container_removed": true,
+          "sql": "mysql",
+          "pg": "4d678680371f",
+          "sftp": "a35bac6d96e4",
+          "folder": "6aaa5e5cef61"
+        }
+      },
+      "oracle-storage-results.json": {
+        "stand": "4d678680371f",
+        "run": "1635b74f0d98",
+        "results": {
+          "3": {
+            "status": "PASS",
+            "destination": "Oracle TCPS, direct ordered SELECT",
+            "rows": 3,
+            "exact": true
+          },
+          "11": {
+            "status": "PASS",
+            "destination": "HDFS, direct fastavro OCF reader",
+            "rows": 3,
+            "exact": true
+          }
+        },
+        "hdfs": "94d6e82ecd15",
+        "oracle": "d82315c099e84fd2b34039067a9d7b28",
+        "image": "container-registry.oracle.com/database/free@sha256:57ef89afd4d84f24515ddb74dd381edda7bdd85088d03008990ef686caecd998",
+        "server_version": "23.26.0.0.0",
+        "executions": {
+          "3": {
+            "id": "96462fa3-4209-4eea-9355-2095aa2c3f19",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "bytes_read": 4876,
+              "files_read": 1,
+              "rows_committed": 3,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 12,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "11": {
+            "id": "f7555110-0651-43d2-aa58-24b31f02429a",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 12,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          }
+        },
+        "execution_ids": [
+          "96462fa3-4209-4eea-9355-2095aa2c3f19",
+          "f7555110-0651-43d2-aa58-24b31f02429a"
+        ]
+      },
+      "live-sftp-hdfs-s3.json": {
+        "stand": "4d678680371f",
+        "run": "4fca84acd931",
+        "results": {
+          "1": {
+            "status": "PASS",
+            "destination": "PostgreSQL ORDER BY id",
+            "rows": 3,
+            "exact": true
+          },
+          "2": {
+            "status": "PASS",
+            "destination": "DuckDB read_parquet",
+            "rows": 3,
+            "exact": true
+          },
+          "8": {
+            "status": "PASS",
+            "destination": "SFTP + json.loads",
+            "rows": 3,
+            "exact": true
+          },
+          "16": {
+            "status": "PASS",
+            "destination": "MinIO partitions + DuckDB",
+            "rows": 3,
+            "exact": true
+          },
+          "17": {
+            "status": "PASS",
+            "destination": "HDFS partitions + DuckDB",
+            "rows": 3,
+            "exact": true
+          },
+          "18": {
+            "status": "PASS",
+            "destination": "SFTP + DuckDB",
+            "rows": 3,
+            "exact": true
+          }
+        },
+        "service_db": "preview_f9d73d7e15eb4b87",
+        "executions": {
+          "1": {
+            "id": "131ab60c-03e2-4582-abef-8e2df3868eeb",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "bytes_read": 41,
+              "files_read": 1,
+              "rows_committed": 3,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "2": {
+            "id": "c148f2f1-b498-429c-8d7c-bb285a6084d4",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "8": {
+            "id": "169aa131-723e-499c-bcde-77c856ca72c4",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "16": {
+            "id": "f2cbfa56-05a8-450f-a4ed-178eeec54520",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 2,
+              "rows_read": 6,
+              "bytes_read": 41,
+              "files_read": 1,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "partition": {
+            "id": "5a7d207b-f2f3-41f0-b1d5-669a5db26ce1",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "17": {
+            "id": "ceedc218-1a67-4e88-876a-a065cc61ef4c",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 3,
+              "rows_read": 3,
+              "bytes_read": 2133,
+              "files_read": 3,
+              "rows_committed": 0,
+              "peak_batch_rows": 1,
+              "peak_batch_bytes": 13,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          },
+          "18": {
+            "id": "16891e23-80dd-4386-baac-b803a75b4ee7",
+            "state": "SUCCEEDED",
+            "metrics": {
+              "batches": 1,
+              "rows_read": 3,
+              "bytes_read": 747,
+              "files_read": 1,
+              "rows_committed": 0,
+              "peak_batch_rows": 3,
+              "peak_batch_bytes": 33,
+              "rows_transferred": 3,
+              "rows_committed_unknown_targets": 0
+            }
+          }
+        }
+      },
+      "mssql-storage-results.json": {
+        "4": {
+          "version": "16.0.4335.5",
+          "image": "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+          "sql_run_id": "602b86ccac53",
+          "port": 52515,
+          "execution_id": "43e33ec7-925c-41c3-b276-f8597c865265",
+          "duration": 4.098,
+          "rows": 4,
+          "exact": true,
+          "verification": "Independent XML and ZIP, no formula nodes",
+          "pg": "4d678680371f",
+          "status": "PASS",
+          "sql_container_removed": true
+        }
+      }
+    }
+  },
+  "scope": "Original independent destination checks, synthetic values and format-specific type handling. No exhaustive audit of external systems beyond owned targets."
+}

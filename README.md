@@ -1,5 +1,9 @@
 # DataFlow Manager · 0.5.4.dev0
 
+21.12.2026 · [ST06 ACCEPTED WITH LIMITATIONS](tests/v054/st05/st06/UAT_DECISION.md). Владелец принял технические результаты C без полной ручной UAT. UAT-001 исправлен, обязательный ручной повтор отменён. Физический Retina — NOT PERFORMED. AC31 PARTIAL, AC36 PASS в доверенном изолированном профиле. Стенды B и C остановлены, очистка подтверждена. Релиз не разрешён.
+
+[Контрольная точка C](tests/v054/st05/CHECKPOINT.md) · [Результаты проверки](tests/v054/st05/st06c/RETEST.md). Сборка остаётся development.
+
 Object & File Storage для DataOps Console. 13 проверенных профилей в документированных границах, Teradata закрыта. Локальный релиз v0.5.3 зафиксирован в ecc4892 с прежними ограничениями. Финальный тег 0.5.4 не создавался.
 
 [Установка и синтетический preview](docs/v0.5.4/RUNBOOK.md) · [Возможности](docs/v0.5.4/SPECIFICATION.md) · [Результаты](tests/v054/REPORT.md) · [Приёмка](tests/v054/ACCEPTANCE.md)

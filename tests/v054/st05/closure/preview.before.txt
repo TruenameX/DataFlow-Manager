@@ -1,0 +1,178 @@
+"""Local synthetic preview only. No old registries, no application credentials."""
+if not __debug__:
+    raise RuntimeError("Assertions required")
+import argparse
+import asyncio
+from contextlib import contextmanager
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+from uuid import uuid4
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+IMAGE = 'postgres@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5'
+HOST = '127.0.0.1'
+
+
+def docker(*args, data=None):
+    proc = subprocess.run(['docker', '--context', 'desktop-linux', *args],
+                          input=data, capture_output=True, timeout=60)
+    if proc.returncode:
+        raise RuntimeError('Docker ' + args[0])
+    return proc.stdout.decode().strip()
+
+
+def validate():
+    import dataflow_manager
+    assert Path(dataflow_manager.__file__).resolve().parent == ROOT/'src/dataflow_manager'
+    assert Path.cwd().resolve() == ROOT and sys.flags.isolated
+    subprocess.run([sys.executable, '-IB', str(HERE/'candidate.py')], check=True)
+    for key, expected in json.loads((HERE/'FINAL_REGRESSION.json').read_text())['build']['assets_sha256'].items():
+        assert hashlib.sha256((ROOT/'src/dataflow_manager/static'/key).read_bytes()).hexdigest() == expected
+    assert docker('context', 'inspect', 'desktop-linux', '--format', '{{.Endpoints.docker.Host}}').startswith('unix://')
+    return docker('image', 'inspect', '--format', '{{.Id}}', IMAGE)
+
+
+@contextmanager
+def database(base, image, pg):
+    session = uuid4().hex
+    label = 'dfm.preview=' + session
+    network = docker('network','create','--label',label,'dfm-preview-'+session)
+    cid = uid = None
+    print('preview',session,network,flush=True)
+
+    def owned():
+        info, = json.loads(docker('inspect',cid))
+        assert info['Id']==cid and info['Image']==image
+        assert info['Config']['Labels']['dfm.preview']==session
+        assert info['Config']['Labels']['dfm.v054']==uid
+        return info
+
+    def provision(*args):
+        nonlocal cid, uid
+        if args[0] in ('inspect','port'):
+            assert cid in args and owned()
+            return docker(*args)
+        assert args[0]=='run' and cid is None
+        uid=args[args.index('--label')+1].split('=')[1]
+        assert len(uid)==12 and uid.isalnum()
+        private=pg.BASE/uid
+        assert private.resolve().parent==pg.BASE
+        cid=docker('create','--pull=never','--label',label,'--label','dfm.v054='+uid,
+                   '--network',network,'--memory','512m','--cpus','2','--pids-limit','512',
+                   '-e','POSTGRES_PASSWORD_FILE=/password','--tmpfs','/var/lib/postgresql:rw,size=384m','--log-driver','none',
+                   '-p',HOST+'::5432','--entrypoint','bash',image,'-ec',args[-1])
+        print('container',cid,flush=True)
+        assert not owned()['HostConfig']['Binds']
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w') as tar:
+            for name in ('password','tls/server.pem','tls/server.key'):
+                tar.add(private/name,arcname=name,filter=lambda t:t.replace(uid=0,gid=0,uname='root',gname='root'))
+        docker('cp','-',cid+':/',data=stream.getvalue())
+        docker('start',cid)
+        return cid
+
+    pg.BASE=base/'private'
+    pg.docker=provision
+    try:
+        pg.create()
+        stand=pg.Stand(uid)
+        assert stand.port!=5432 and owned()['NetworkSettings']['Ports']['5432/tcp']==[
+            dict(HostIp=HOST,HostPort=str(stand.port))]
+        yield stand
+    finally:
+        if cid:
+            owned()
+            docker('rm','-f','-v',cid)
+        net,=json.loads(docker('network','inspect',network))
+        assert net['Id']==network and net['Labels']['dfm.preview']==session and not net['Containers']
+        docker('network','rm',network)
+        print('preview resources removed',flush=True)
+
+
+async def serve(stand, base, smoke):
+    from types import SimpleNamespace
+    from alembic import command
+    from alembic.config import Config
+    from cryptography.fernet import Fernet
+    import pyarrow as pa
+    from dataflow_manager.db.config import load_database_config
+    from dataflow_manager.db.session import _create_intermediate_resources
+    from dataflow_manager.connectors.formats import write_batch, REGISTRY
+    import browser_server
+    browser_server.PYTHON=Path(sys.executable)
+    assert stand.private.parent == base/'private' and stand.port != 5432
+    engine,_=_create_intermediate_resources(load_database_config(stand.env()))
+    try:
+        with engine.begin() as connection:
+            cfg=Config('alembic.ini')
+            cfg.attributes['connection']=connection
+            command.upgrade(cfg,'0010_storage')
+        h=SimpleNamespace(dir=base,root=base/'files',ca=stand.ca,ports=[stand.port],
+                          key=Fernet.generate_key().decode(),pg18=stand,profiles=[])
+        h.root.mkdir(mode=0o700)
+        st=h.root.stat()
+        os.environ['DATAFLOW_FILE_ROOTS']=json.dumps(dict(demo=dict(path=str(h.root),identity=[st.st_dev,st.st_ino])))
+        batch=pa.record_batch({'id':[1,2,3],'name':['alpha','002',None]})
+        for fmt in REGISTRY:
+            write_batch(h.root/('people.'+fmt),batch,fmt)
+        (h.root/'input.csv').write_text('id,name\n1,alpha\n2,beta\n3,gamma\n')
+        (h.root/'zz-limit.csv').write_bytes(b'id,name\n'+(b'1,'+b'a'*10000+b'\n')*8)
+        print('DEMO_ROOT',h.root,flush=True)
+        if smoke:
+            # The existing preview helper prints this only after an enabled
+            # capabilities response. Return through its normal server cleanup.
+            class Ready(Exception):
+                pass
+            def report(*args,**kwargs):
+                if args and args[0]=='Synthetic preview':
+                    print('PASS preview capabilities enabled',flush=True)
+                    raise Ready
+            browser_server.print=report
+            try:
+                await browser_server.serve(h,False,{})
+            except Ready:
+                return
+            raise RuntimeError('preview not ready')
+        await browser_server.serve(h,False,{})
+    finally:
+        engine.dispose()
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--smoke',action='store_true')
+    args=parser.parse_args()
+    os.umask(0o077)
+    sys.path.insert(0,str(HERE.parent))
+    image=validate()
+    import postgres, browser_server, remote_stand, tls
+    for module in (postgres,browser_server,remote_stand,tls):
+        folder=HERE.parent if module is not tls else HERE.parents[1]/'v05'
+        if Path(module.__file__).resolve()!=folder/(module.__name__+'.py'):
+            raise RuntimeError('Unexpected fixture module')
+    if 'live' in sys.modules or 'live_support' in sys.modules:
+        raise RuntimeError('Unexpected legacy harness')
+    with tempfile.TemporaryDirectory(prefix='dfm-preview-') as tmp:
+        base=Path(tmp).resolve()
+        assert base.stat().st_uid==os.getuid() and base.stat().st_mode & 0o077==0
+        with database(base,image,postgres) as stand:
+            asyncio.run(serve(stand,base,args.smoke))
+
+
+if __name__=='__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        pass
+    except Exception as exc:
+        import traceback
+        print(type(exc).__name__,[(Path(f.filename).name,f.lineno) for f in traceback.extract_tb(exc.__traceback__)])
+        sys.exit(1)

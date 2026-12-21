@@ -1,0 +1,75 @@
+{
+  "candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+  "runs": [
+    {
+      "primary": "unit.log",
+      "match": true,
+      "result": "685 PASS, 2 warnings"
+    },
+    {
+      "primary": "supervisor.log",
+      "match": true,
+      "result": "2 PASS, 14.94 s serial"
+    },
+    {
+      "primary": "frontend.log",
+      "match": true,
+      "result": "100 PASS / 11 files Vitest"
+    },
+    {
+      "primary": "full.log",
+      "match": true,
+      "result": "1581 PASS / 2 FAIL"
+    },
+    {
+      "primary": "full-final.log",
+      "match": true,
+      "result": "1583 PASS / 2 warnings, 85.45 s"
+    },
+    {
+      "primary": "target.log",
+      "match": true,
+      "result": "263 PASS / 2 FAIL"
+    },
+    {
+      "primary": "target-final.log",
+      "match": true,
+      "result": "265 PASS, 18.10 s"
+    },
+    {
+      "primary": "minio.json",
+      "match": true,
+      "result": "PASS standalone, no database"
+    },
+    {
+      "primary": "performance.json",
+      "match": true,
+      "result": "PASS standalone, no database"
+    },
+    {
+      "primary": "build.log",
+      "match": true,
+      "result": "PASS temporary tracked source copy plus new security modules and local frontend/node_modules"
+    },
+    {
+      "primary": "minio-final.json",
+      "match": true,
+      "result": "PASS standalone, no database"
+    },
+    {
+      "primary": "performance-final.json",
+      "match": true,
+      "result": "PASS standalone, no database"
+    },
+    {
+      "primary": "build-final.log",
+      "match": true,
+      "result": "PASS temporary tracked source copy plus new security modules and local frontend/node_modules"
+    },
+    {
+      "primary": "checked.json",
+      "match": true,
+      "result": "PASS private key headers, token patterns, prohibited names, synthetic canaries, no real secret comparison. Hashes exclude this JSON."
+    }
+  ]
+}

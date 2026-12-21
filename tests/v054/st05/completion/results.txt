@@ -1,0 +1,27 @@
+test_absent (__main__.Recovery.test_absent) ... ok
+test_duplicate (__main__.Recovery.test_duplicate) ... ok
+test_endpoint_replaced (__main__.Recovery.test_endpoint_replaced) ... ok
+test_foreign_id (__main__.Recovery.test_foreign_id) ... ok
+test_foreign_image (__main__.Recovery.test_foreign_image) ... ok
+test_foreign_network (__main__.Recovery.test_foreign_network) ... ok
+test_lost_container (__main__.Recovery.test_lost_container) ... ok
+test_lost_network (__main__.Recovery.test_lost_network) ... ok
+test_no_success_after_uncertain_delete (__main__.Recovery.test_no_success_after_uncertain_delete) ... ok
+test_running (__main__.Recovery.test_running) ... ok
+test_wrong_endpoint (__main__.Recovery.test_wrong_endpoint) ... ok
+test_api_death (__main__.Tree.test_api_death) ... ok
+test_cancel (__main__.Tree.test_cancel) ... ok
+test_foreign_module (__main__.Tree.test_foreign_module) ... ok
+test_isolated_all_roles (__main__.Tree.test_isolated_all_roles) ... ok
+test_late_spawn (__main__.Tree.test_late_spawn) ... ok
+test_launcher_death (__main__.Tree.test_launcher_death) ... ok
+test_modified_in_place (__main__.Tree.test_modified_in_place) ... ok
+test_normal (__main__.Tree.test_normal) ... ok
+test_registration_failure (__main__.Tree.test_registration_failure) ... ok
+test_tamper (__main__.Tree.test_tamper) ... ok
+test_timeout (__main__.Tree.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.195s
+
+OK

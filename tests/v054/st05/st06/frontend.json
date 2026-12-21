@@ -1,0 +1,79 @@
+{
+  "base": "http://127.0.0.1:56304",
+  "time": "2026-12-20T07:41:23.851Z",
+  "method": "GET",
+  "result": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 907,
+      "buttons": 30,
+      "errors": []
+    },
+    {
+      "path": "/sources",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 762,
+      "buttons": 43,
+      "errors": []
+    },
+    {
+      "path": "/metadata",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 638,
+      "buttons": 20,
+      "errors": []
+    },
+    {
+      "path": "/connectors",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 2506,
+      "buttons": 42,
+      "errors": []
+    },
+    {
+      "path": "/pipelines",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 760,
+      "buttons": 29,
+      "errors": []
+    },
+    {
+      "path": "/execution",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 1018,
+      "buttons": 22,
+      "errors": []
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 975,
+      "buttons": 30,
+      "errors": []
+    },
+    {
+      "path": "/pipelines/28d5bf6e-50c1-456a-a8ab-f2186f92e893",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 1062,
+      "buttons": 54,
+      "errors": []
+    },
+    {
+      "path": "/pipelines/8cc45622-7691-43dc-b8b3-555deb2c0f38",
+      "status": 200,
+      "title": "DataFlow Manager · DataOps Console",
+      "length": 1738,
+      "buttons": 54,
+      "errors": []
+    }
+  ]
+}

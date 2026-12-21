@@ -1,0 +1,13 @@
+{
+  "session": "0933493734444d7b8e135872498a4e8c",
+  "workspace_absent": true,
+  "network_id_matches": 0,
+  "network_label_matches": 0,
+  "container_id_matches": 0,
+  "container_label_matches": 0,
+  "relay_connections_remaining": 0,
+  "api_connections_remaining": 0,
+  "registered_processes_remaining": 0,
+  "registered_processes_checked": 23,
+  "status": "PASS"
+}

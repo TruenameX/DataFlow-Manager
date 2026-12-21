@@ -1,0 +1,12 @@
+test_create_to_listener (__main__.Provision.test_create_to_listener) ... preview aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+container cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+stand 4f6593e03ce8 55123
+ok
+test_unexpected_binding (__main__.Provision.test_unexpected_binding) ... preview aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+container cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.037s
+
+OK

@@ -2,11 +2,12 @@
 import asyncio
 from dataflow_manager.connectors.storage import worker_environment
 import json
-import os
 import signal
 import sys
 
 from dataflow_manager.metadata.catalog import MAX_BYTES
+from dataflow_manager.security import owned_workspace
+from dataflow_manager.security.resource_limits import RssGuard
 
 
 class CollectionError(Exception):
@@ -30,6 +31,7 @@ async def finish(task):
 
 
 class MetadataRunner:
+    rss_limit_mb = None
     worker_module = 'dataflow_manager.metadata.worker'
     def __init__(self, *, budget=60, limit=2, cleanup_timeout=2):
         if not 0 < cleanup_timeout < budget or not 1 <= limit <= 2:
@@ -41,6 +43,8 @@ class MetadataRunner:
         self.tasks = set()
         self.reapers = set()
         self.closing = False
+        self.guards = {}
+        self.last_sampled_peak_bytes = 0
 
     async def read_output(self,process):
         return await process.stdout.read(65536)
@@ -52,21 +56,43 @@ class MetadataRunner:
         task = asyncio.current_task()
         self.tasks.add(task)
         process = None
-        spawn = None
+        spawn = workspace = monitor = guard = None
         try:
             async with asyncio.timeout(self.budget-self.cleanup_timeout):
+                options = {}
+                env = worker_environment()
+                if (self.rss_limit_mb and payload.get('source', {}).get('connector_id')
+                        in ('local_fs', 'hdfs', 'sftp', 's3')
+                        and payload.get('operation') in ('metadata', 'preview', 'sheets')):
+                    try:
+                        await asyncio.to_thread(owned_workspace.recover)
+                        # Complete acquisition even when cancelled. Cleanup must
+                        # never lose the only reference to a newly locked lease.
+                        creation = asyncio.create_task(asyncio.to_thread(owned_workspace.Workspace))
+                        workspace, cancelled = await finish(creation)
+                        if cancelled:
+                            raise asyncio.CancelledError
+                        options = workspace.options(env)
+                    except Exception:
+                        self.closing = True
+                        raise CollectionError('cleanup_failed') from None
                 # Shield spawn so cancellation cannot orphan a just-created child.
                 spawn = asyncio.create_task(asyncio.create_subprocess_exec(
                     sys.executable, '-B', '-m', self.worker_module,
                     stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.DEVNULL, close_fds=True,
-                    env=worker_environment(), limit=65536,
+                    env=env, limit=65536, **options,
                 ))
                 process = await asyncio.shield(spawn)
-                data = json.dumps(payload, ensure_ascii=True).encode()
+                if self.rss_limit_mb:
+                    guard = self.guards[source_id] = RssGuard(self.rss_limit_mb)
+                    monitor = asyncio.create_task(guard.watch(process))
+                from dataflow_manager.connectors.worker import bounded_json
+                try:
+                    data = bounded_json(payload, 65536, separators=None)
+                except ValueError:
+                    raise CollectionError('result_limit') from None
                 del payload
-                if len(data)>65536:
-                    raise CollectionError('result_limit')
                 process.stdin.write(data)
                 await process.stdin.drain()
                 process.stdin.close()
@@ -82,6 +108,8 @@ class MetadataRunner:
                         raise CollectionError('result_limit')
                     chunks.append(chunk)
                 code = await process.wait()
+                if guard and guard.error:
+                    raise CollectionError(guard.error)
                 if code == -signal.SIGALRM:
                     raise CollectionError('timeout')
                 if code != 0:
@@ -102,7 +130,7 @@ class MetadataRunner:
         except (ValueError, OSError):
             raise CollectionError('worker_failed') from None
         finally:
-            async def cleanup():
+            async def reap():
                 child = process
                 if child is None and spawn is not None:
                     try:
@@ -117,7 +145,24 @@ class MetadataRunner:
                             child.kill()
                         except ProcessLookupError:
                             pass
+                    # A paused asyncio pipe can prevent wait() from resolving
+                    # after a kill. Discard buffered data without accumulating it.
+                    if isinstance(child.stdout, asyncio.StreamReader):
+                        while await child.stdout.read(65536):
+                            pass
                     await finish(asyncio.create_task(child.wait()))
+            async def cleanup():
+                if monitor is not None:
+                    monitor.cancel()
+                    await asyncio.gather(monitor, return_exceptions=True)
+                    self.last_sampled_peak_bytes = guard.sampled_peak_bytes
+                    self.guards.pop(source_id, None)
+                try:
+                    await reap()
+                    if workspace is not None:
+                        await asyncio.to_thread(workspace.close)
+                except Exception:
+                    raise CollectionError('cleanup_failed') from None
             cleanup_task = asyncio.create_task(cleanup())
             self.reapers.add(cleanup_task)
             def reaped(completed):

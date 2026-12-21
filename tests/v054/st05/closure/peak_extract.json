@@ -1,0 +1,38 @@
+{
+  "pulse.jsonl": {
+    "sha256": "8698d6846dc94a83c09ceb6fdfe30365890937706683c0363cd8dc1057f8675b",
+    "last": {
+      "case": "pulse",
+      "start": 5157.697773624,
+      "events": [
+        {
+          "t": 5157.76657238,
+          "ready": true,
+          "before": 14323712
+        },
+        {
+          "t": 5157.774713393,
+          "peak": 22568960
+        }
+      ],
+      "first_kib": 13836,
+      "first_t": 5157.770845052,
+      "second_kib": 13848,
+      "second_t": 5158.031282144,
+      "exits": [
+        0
+      ],
+      "end": 5158.038765085,
+      "parent_clean": true
+    }
+  },
+  "waitpeak.jsonl": {
+    "sha256": "34da791861169c5875626d8623533ea63e51fc3fd044925a2494189b805d030a",
+    "last": {
+      "case": "kill",
+      "child_peak": 19836928,
+      "parent_wait4": 19836928,
+      "exit": -9
+    }
+  }
+}

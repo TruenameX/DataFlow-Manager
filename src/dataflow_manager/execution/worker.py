@@ -7,6 +7,8 @@ import resource
 import signal
 import sys
 from uuid import UUID
+from dataflow_manager.connectors.worker import bounded_json
+from dataflow_manager.security.resource_limits import peak_rss_bytes
 
 
 def main():
@@ -22,9 +24,14 @@ def main():
     args=parser.parse_args()
     control=None
     def send(value):
-        data=json.dumps(value,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()+b'\n'
-        if len(data)>65536:raise ValueError
-        sys.stdout.buffer.write(data);sys.stdout.buffer.flush()
+        data=bounded_json(value,65535,allow_nan=False)
+        if value['type']=='done':
+            # Diagnostics must not displace a valid outcome at the IPC limit.
+            peak=peak_rss_bytes()
+            if peak:
+                try:data=bounded_json({**value,'peak_rss_bytes':peak},65535,allow_nan=False)
+                except ValueError:pass
+        sys.stdout.buffer.write(data+b'\n');sys.stdout.buffer.flush()
     try:
         for value in (args.run,args.nonce):
             parsed=UUID(value)
@@ -75,6 +82,8 @@ def main():
         if control is not None:
             try:control.close()
             except Exception:result={'state':'IN_DOUBT','error_code':'cleanup_failed','metrics':{},'outcomes':[]}
+    if result['state']=='READY' and peak_rss_bytes()>limits.rss_mb*1024**2:
+        result={'state':'FAILED','error_code':'memory_limit','metrics':{},'outcomes':[]}
     try:send({'type':'done',**result})
     except Exception:pass
 

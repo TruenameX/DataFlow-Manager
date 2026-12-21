@@ -1,0 +1,104 @@
+{
+  "id": "98b0cd0c-9d0e-4a1d-809b-6e91c893e040",
+  "edges": [
+    {
+      "id": "left_join_left",
+      "source": "left",
+      "target": "join",
+      "source_port": "out",
+      "target_port": "left"
+    },
+    {
+      "id": "right_join_right",
+      "source": "right",
+      "target": "join",
+      "source_port": "out",
+      "target_port": "right"
+    },
+    {
+      "id": "join_filter_in",
+      "source": "join",
+      "target": "filter",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "filter_select_in",
+      "source": "filter",
+      "target": "select",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "select_transform_in",
+      "source": "select",
+      "target": "transform",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "transform_cast_in",
+      "source": "transform",
+      "target": "cast",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "cast_constant_in",
+      "source": "cast",
+      "target": "constant",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "constant_union_left",
+      "source": "constant",
+      "target": "union",
+      "source_port": "out",
+      "target_port": "left"
+    },
+    {
+      "id": "constant_union_right",
+      "source": "constant",
+      "target": "union",
+      "source_port": "out",
+      "target_port": "right"
+    },
+    {
+      "id": "union_aggregate_in",
+      "source": "union",
+      "target": "aggregate",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "aggregate_sort_in",
+      "source": "aggregate",
+      "target": "sort",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "sort_distinct_in",
+      "source": "sort",
+      "target": "distinct",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "distinct_mapping_in",
+      "source": "distinct",
+      "target": "mapping",
+      "source_port": "out",
+      "target_port": "in"
+    },
+    {
+      "id": "mapping_target_in",
+      "source": "mapping",
+      "target": "target",
+      "source_port": "out",
+      "target_port": "in"
+    }
+  ],
+  "revision": 1
+}

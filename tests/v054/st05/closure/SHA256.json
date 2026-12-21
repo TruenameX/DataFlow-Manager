@@ -1,0 +1,20 @@
+{
+  "tests/v054/st05/closure/CLOSURE_REPORT.md": "ff8391bd9a1b831a40dd3b3043cb4a2e2f71ce6367aa6e38d3b30647fa6c2370",
+  "tests/v054/st05/closure/MEM_RECONCILIATION_FINAL.md": "7aedb1dc71c43ad2647c06cddb96a0ba2d5d5f7904834290c5137369c04b8cd7",
+  "tests/v054/st05/closure/SCOPE.md": "0b125884f0028ae8272adcb355559eb1a4bf7467fa0c3c6d6f353f2ac3787533",
+  "tests/v054/st05/closure/SECURITY_INCIDENT_REVIEW.md": "46bb69ea63c6bd0b231169492af29d4677e0c676e65847c60ec7de4ca1fda19b",
+  "tests/v054/st05/closure/UAT_ISOLATION_REVIEW.md": "a55911ad50091b5d603a3f09aae98bb8a0219fd42d3d02e666aab60c6b21ecf0",
+  "tests/v054/st05/closure/after.json": "8585fd82b8d65b1fd145c4b3c838a3f14cf69fe276a57f7cad4c0c2e80db37d7",
+  "tests/v054/st05/closure/before.json": "9dca831d80a5f019ef4d31f1595bfdf89014583b01a8bad1e4c7122f053bccf5",
+  "tests/v054/st05/closure/isolation.json": "15a40d9deab1c3036fa46fda93655b81b3821eb9f6c9e91487f4d5bf127c624f",
+  "tests/v054/st05/closure/peak_extract.json": "545161d047627b1d6853492a7b26946989db3d942c84e6280b3ce41a892a6522",
+  "tests/v054/st05/closure/preview.before.txt": "cb22d4c34cde89bfcb459e26720d936a24fd6781259bb5c49994c89ab1a39193",
+  "tests/v054/st05/closure/structural.json": "e9720e611f774b59312276f6db5f2102c80cdec032afcbb4de535aae344cbb9e",
+  "tests/v054/st05/closure/test_isolation.py": "b70ee9d10eab1edf91e9a43885fa7bd5b0c2cef7b4130b72e9b293b6ae098b7e",
+  "tests/v054/st05/closure/test_structural.py": "cba07b69381535f1f38526e2b5d86efbbfa9add39c92271ebb4a4beeeb956b2c",
+  "tests/v054/st05/closure/verify.py": "d525cc37da0e9e5763d34a2750f8a1bd001ab673518117946b662db0d3bd00e5",
+  "tests/v054/st05/preview.py": "11143c1350b5e2fa8e2230bbaa86e0dbec37a10f598b8d2808864aec5f397494",
+  "tests/v054/st05/CANDIDATE_MANIFEST.json": "69484f7e37b7a22a097ce41bde1327862e0dd85426063d27c2cd8cb6e80da991",
+  "tests/v054/st05/EVIDENCE_SHA256.json": "77440a2967b6a989f63eb78aaf5b60940f87a761d0ad4ddfa0362ff0fb6f337a",
+  "DFM_v0.5.4_ST05-C_Codex.md": "c864aff5cc11c87bf24ed1067c3516ed1a778730a7d06d0c056a34f748b0ea50"
+}

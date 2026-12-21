@@ -1,0 +1,1 @@
+{"status": "PASS", "reader": "DuckDB 2.0.1", "rows": [[1, "alpha"], [2, "beta"], [3, "gamma"]], "hashes": {"_manifest.json": "7d43a994099d1e1fdcf2e9d30367e465cae9aac8b120014b1ce224622e4ef3aa", "part-00000.parquet": "fd47fdb297ef685701b2a3f5fea97b0f35e1b9fe74f04a0109d690fe1552eb8d", "part-00001.parquet": "3e1c0b40069f8d59ba63a3cff65611b6a695ad2ae99496a618c28dd032e96a5d"}}

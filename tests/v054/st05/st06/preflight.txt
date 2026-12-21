@@ -1,0 +1,1 @@
+PASS: profile, isolated assets, seven file writers, 14 nodes / 13 component types, supervisor exit and cancellation

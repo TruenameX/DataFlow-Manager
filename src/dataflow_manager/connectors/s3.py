@@ -117,9 +117,13 @@ class S3Connector:
         tail=part(size-8,size-1)
         if tail[4:]!=b'PAR1':raise ConnectorError('conversion_error')
         length=struct.unpack('<I',tail[:4])[0]
-        if length>8388608 or length>size-12:raise ConnectorError('resource_limit')
+        if not 0<length<=min(8388608,size-12):raise ConnectorError('resource_limit')
         footer=part(size-8-length,size-9)
-        return pq.read_schema(pa.BufferReader(b'PAR1'+footer+tail)),metadata
+        # A footer cannot contain more string bytes or encoded elements than
+        # its own length. Keep the range-only legacy path and its 8 MiB cap.
+        with pa.BufferReader(b''.join((b'PAR1',footer,tail))) as reader:
+            file=pq.ParquetFile(reader,thrift_string_size_limit=length,thrift_container_size_limit=length)
+            return file.schema_arrow,metadata
 
     def sample(self,key,path=None):
         """Explicit capped data read; callers discard this owner-only sample."""
@@ -258,11 +262,12 @@ class S3Connector:
             raise ConnectorError('write_forbidden')
         manifest={'format_version':1,'state':'published','objects':objects,
             'visibility':'engine readers consume only this manifest; external listings may see earlier data objects'}
-        raw=json.dumps(manifest,separators=(',',':'),ensure_ascii=True).encode('utf-8')
-        if len(raw)>262144:raise ConnectorError('resource_limit')
-        with open(path,'x',encoding='utf-8') as output:
+        from .worker import bounded_json
+        try:raw=bounded_json(manifest,262144)
+        except ValueError:raise ConnectorError('resource_limit') from None
+        with open(path,'xb') as output:
             import os
-            os.chmod(path,0o600);output.write(raw.decode('utf-8'))
+            os.fchmod(output.fileno(),0o600);output.write(raw)
         result=self.put_new(prefix+'_manifest.json',Path(path),operation)
         return WriteEffect(PublicationStrategy.MANIFEST,created_objects=tuple(o['key'] for o in objects)+(result['key'],),
             published_objects=tuple(o['key'] for o in objects),cleanup_confirmed=not self.uploads)

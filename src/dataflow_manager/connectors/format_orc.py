@@ -15,6 +15,7 @@ def _limit(condition):
 
 
 def _fields(data):
+    data = memoryview(data)
     result = {}
     i = 0
 
@@ -35,9 +36,9 @@ def _fields(data):
             value = varint()
         elif key & 7 == 2:
             size = varint()
+            _limit(size <= len(data) - i)
             value = data[i:i + size]
             i += size
-            _limit(i <= len(data))
         else:
             raise ConnectorError("unsupported_operation")
         values = result.setdefault(key >> 3, [])
@@ -85,10 +86,15 @@ def preflight(source):
     chunk = _one(postscript, 3, 256 << 10)
     _limit(1 <= chunk <= MIB)
     block = chunk if codec else 0
-    tail = _one(postscript, 1) + _one(postscript, 5, 0)
+    footer = _one(postscript, 1)
+    metadata = _one(postscript, 5, 0)
+    tail = footer + metadata
     start = end - length - tail
-    _limit(3 <= start and 0 < tail <= 4 * MIB)
-    _budget(source, start, tail, block, 8 * MIB)
+    _limit(3 <= start and footer > 0 and tail <= 4 * MIB)
+    # Metadata and footer are independent compressed streams. A packet
+    # spanning the declared boundary is invalid even if the total fits.
+    used = _budget(source, start, metadata, block, 8 * MIB)
+    _budget(source, start + metadata, footer, block, 8 * MIB - used)
     source.seek(0)
     return start, block
 
@@ -104,12 +110,18 @@ def check_stripes(source, file, start, block):
     for entry in stripes:
         stripe = _fields(entry)
         offset = _one(stripe, 1)
-        length = sum(_one(stripe, i) for i in (2, 3, 4))
+        lengths = [_one(stripe, i) for i in (2, 3, 4)]
+        length = sum(lengths)
         n = _one(stripe, 5)
         _limit(previous <= offset and offset + length <= start)
         _limit(n * len(footer.get(4, [])) <= 2000000)
         rows += n
-        total += _budget(source, offset, length, block, 32 * MIB)
+        used = 0
+        section = offset
+        for size in lengths:  # index, data and stripe footer
+            used += _budget(source, section, size, block, 32 * MIB - used)
+            section += size
+        total += used
         _limit(total <= 128 * MIB)
         previous = offset + length
     _limit(rows == file.nrows)

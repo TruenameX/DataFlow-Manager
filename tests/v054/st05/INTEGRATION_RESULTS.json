@@ -1,0 +1,107 @@
+{
+  "candidate": "8838e474ee5b18e5bfd6f37976f5deb40c37dee6022cca91004dd3148cb05bb6",
+  "previous_candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+  "previous_results": "INTEGRATION_RESULTS_INITIAL.json",
+  "status": "PASS",
+  "env": "macOS 15.7.3 x86_64, Python 3.12.6, pytest 9.1.1, DuckDB 2.0.1, PyArrow 26.0.1, psycopg 3.3.8",
+  "migration": {
+    "status": "PASS",
+    "baseline": "0009_analytical_connectors",
+    "revision": "0010_storage",
+    "server_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+    "stand": "1f3a4777f364",
+    "port": 51798,
+    "run": "3b9e047135b0",
+    "runtime": "v054 harness, synthetic PG and MinIO ETL on schema 0009",
+    "legacy_s3_dataset": "v0.5.3 release wheel, SHA-256 verified",
+    "unchanged_tables": {
+      "data_sources": 2,
+      "metadata_snapshots": 2,
+      "pipelines": 2,
+      "pipeline_versions": 2,
+      "execution_target_grants": 2,
+      "execution_runs": 2,
+      "execution_nodes": 4,
+      "execution_target_outcomes": 2,
+      "execution_events": 32
+    },
+    "credentials_decrypted_and_compared": true,
+    "post_migration_exact_pg_rows": true,
+    "post_migration_exact_minio_parquet_rows": true,
+    "legacy_binding_unchanged": true,
+    "minio": "minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)",
+    "protected_resources_touched": false,
+    "disposable_minio_closed": true
+  },
+  "migration_exit": 0,
+  "migration_command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" - <<'PY'\nimport os,sys,asyncio,json,uuid,hashlib\nfrom pathlib import Path\nw=Path.cwd()\nassert json.loads((w/'.owner').read_bytes())==[os.getuid(),w.stat().st_dev,w.stat().st_ino,'fa11ceb01bc8']\nsys.path.insert(0,str(w/'tests/v054'))\nimport migration\ntry:\n st=migration.Stand(\"1f3a4777f364\")\n reg=json.loads((w/'registry.json').read_bytes())['items'][st.state['container']]\n assert reg['role']=='pg-fault' and not reg['removed'] and reg['uid']==st.state['run_id'] and st.port==51798\n st.database=\"final_\"+uuid.uuid4().hex[:16]\n with st.connect(\"postgres\") as c:\n  c.execute(\"CREATE DATABASE \"+st.database+\" OWNER app054\")\n migration.Stand=lambda uid:st\n asyncio.run(migration.main(st.state['run_id']))\n with st.connect(st.database) as c:\n  c.execute(\"BEGIN READ ONLY\")\n  rows=c.execute(\"SELECT r.state,r.error_code,r.cleanup_confirmed,r.worker_pid IS NULL,t.state,t.rows_committed,t.error_code,coalesce(jsonb_array_length(t.effects->'pending_uploads'),0) FROM execution_runs r JOIN execution_target_outcomes t ON r.id=t.run_id ORDER BY r.created_at\").fetchall()\n  c.execute(\"ROLLBACK\")\n print(json.dumps(dict(database=st.database,rows=rows)))\nexcept Exception as exc:\n import traceback\n print(type(exc).__name__,[(Path(x.filename).name,x.lineno) for x in traceback.extract_tb(exc.__traceback__)])\n sys.exit(1)\nPY",
+  "migration_stdout": [
+    "legacy_pg SUCCEEDED None",
+    "legacy_minio SUCCEEDED None",
+    "PASS schema 0009 -> 0010, exact PostgreSQL and MinIO, unchanged grants and histories"
+  ],
+  "database": "final_34b3e5ddb3604b2a",
+  "observed_columns": [
+    "state",
+    "error_code",
+    "cleanup_confirmed",
+    "worker_pid_is_null",
+    "target_state",
+    "rows_committed",
+    "target_error_code",
+    "pending_upload_count"
+  ],
+  "observed_rows": [
+    [
+      "SUCCEEDED",
+      null,
+      true,
+      true,
+      "COMMITTED",
+      3,
+      null,
+      0
+    ],
+    [
+      "SUCCEEDED",
+      null,
+      true,
+      true,
+      "PUBLISHED",
+      null,
+      null,
+      0
+    ]
+  ],
+  "integration": {
+    "run_id": "fdf869dda43e421a97cba0f76d2abfba",
+    "revision": "0010_storage",
+    "status": "PASS",
+    "protected_resources_touched": false,
+    "host_port": 52039,
+    "image": "postgres:18.6-bookworm",
+    "digest": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+    "network": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba_net",
+    "volume": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba_vol",
+    "container": "dfm_pg18_fdf869dda43e421a97cba0f76d2abfba",
+    "posttest_log_audit": {
+      "status": "passed",
+      "passwords": 3,
+      "verifiers": 3,
+      "test_markers": 6
+    },
+    "pytest_returncode": 0,
+    "pytest_summary": [
+      "22 passed"
+    ],
+    "stopped": true
+  },
+  "integration_execution_candidate": "fa11ceb01bc8540ab78e841123c3a609f11b28327a6eba39d797d2b3e923f1b9",
+  "integration_command": "ROOT=\"$PWD\"; cd /private/tmp/dfm-st05-fa11ceb01bc8 && env -i HOME=\"$HOME\" PATH=\"/usr/local/bin:/usr/bin:/bin\" TMPDIR=\"$TMPDIR\" PYTHONPATH=\"$PWD/src\" PYTHONDONTWRITEBYTECODE=1 \"$ROOT/.venv/bin/python\" \"$ROOT/tests/v054/st05/ta06.py\" retry",
+  "integration_rerun": "NOT RUN on second candidate. Reused the initial 22-pass integration run. All tests/integration inputs, CRUD/DB logic, and gate code unchanged. The sole changed file is src/dataflow_manager/security/resource_limits.py. Guard is only constructed in execution/runner.py:79, metadata/runner.py:88 and connectors/api.py:29. None of the 22 integration tests launch metadata collection, file operations or ETL. TestClient lifespan can import the module but these tests do not exercise changed RSS sampling. No runtime coverage claim.",
+  "integrity": "189 Python/INI files verified against second candidate in disposable copy. Compared full manifest to initial-manifest.json.",
+  "diagnostics": [
+    "TA06_DIAGNOSTICS_INITIAL.json",
+    "TA06_DIAGNOSTICS_FINAL.json"
+  ]
+}

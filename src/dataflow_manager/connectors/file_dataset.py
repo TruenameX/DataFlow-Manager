@@ -1,14 +1,15 @@
 """Fixed file sets. Directory discovery is bounded and repeated at admission and read."""
 from base64 import urlsafe_b64encode, urlsafe_b64decode
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from fnmatch import fnmatchcase
 from hashlib import sha256
-import json
+import os
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 from uuid import UUID, uuid4
 
+from dataflow_manager.security.owned_workspace import operation_path
 from .datasets import DatasetIdentity
 from .formats import REGISTRY, validate_options, discover_schema, read_batches, list_sheets
 from .metadata import fingerprint, arrow_columns, file_schema
@@ -97,13 +98,30 @@ def discover(storage,backend,prefix,pattern):
     return sorted(found)
 
 
+def _staging_directory():
+    path = operation_path()
+    return nullcontext(path) if path is not None else TemporaryDirectory()
+
+
 @contextmanager
 def staged(storage,backend,info,*,directory,cancel,limit=MAX_FILE):
-    path=Path(directory)/uuid4().hex
+    # The connector worker has exactly one staged file at a time.
+    path = Path(directory) / ('stage' if directory == operation_path() else uuid4().hex)
+    require(not os.path.lexists(path), 'cleanup_failed')
     try:
         storage.download(info.get('key',info.get('path')),path,max_bytes=limit,expected=info,cancel=cancel)
+    except FileExistsError:
+        # Exclusive open failed. Never unlink the other writer's file.
+        raise ConnectorError('cleanup_failed') from None
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+    identity = path.lstat()
+    try:
         yield path
-    finally:path.unlink(missing_ok=True)
+    finally:
+        require(os.path.samestat(identity, path.lstat()), 'cleanup_failed')
+        path.unlink()
 
 
 def describe(storage,backend,name,spec,fmt):
@@ -121,7 +139,7 @@ def describe(storage,backend,name,spec,fmt):
             records,_=storage.manifest(manifest,name)
             files=[item['key'] for item in records]
         else:
-            with TemporaryDirectory() as temp, staged(storage,backend,storage.stat(manifest),directory=temp,cancel=lambda:None,limit=262144) as path:
+            with _staging_directory() as temp, staged(storage,backend,storage.stat(manifest),directory=temp,cancel=lambda:None,limit=262144) as path:
                 from .formats import strict_json
                 value=strict_json(path.read_bytes())
                 require(value['state']=='published' and value['format_version']==1)
@@ -166,7 +184,7 @@ def file_object(source,storage,params,operation):
     origin='explicit'
     if not columns or operation!='metadata':
         require(selected and (operation!='metadata' or params.get('sample_data_read') is True))
-        with TemporaryDirectory() as temp, staged(storage,backend,selected[0],directory=temp,cancel=lambda:None,
+        with _staging_directory() as temp, staged(storage,backend,selected[0],directory=temp,cancel=lambda:None,
                 limit=8*1024**2 if operation!='metadata' else MAX_FILE) as path:
             if operation=='sheets':
                 require(fmt=='xlsx')
@@ -176,8 +194,19 @@ def file_object(source,storage,params,operation):
                 origin='embedded' if REGISTRY[fmt].embedded else 'sample'
             if operation=='preview':
                 batch=next(iter(read_batches(path,fmt,file_schema(columns),batch_rows=20,options=spec['options'])),None)
-                rows=[] if batch is None else [{k:None if v is None else str(v) for k,v in row.items()} for row in batch.slice(0,20).to_pylist()]
-                require(len(json.dumps(rows))<=65536,'resource_limit')
+                from .worker import bounded_json
+                rows = []
+                remaining = 65536 - 2  # JSON list brackets, default comma + space
+                for index in range(min(20, batch.num_rows if batch is not None else 0)):
+                    item = batch.slice(index, 1).to_pylist()[0]
+                    row = {k: None if v is None else str(v) for k, v in item.items()}
+                    if rows:
+                        remaining -= 2
+                    try:
+                        remaining -= len(bounded_json(row, remaining, separators=None))
+                    except ValueError:
+                        raise ConnectorError('resource_limit') from None
+                    rows.append(row)
                 return {'rows':rows}
     require(1<=len(columns)<=128 and len({c['name'] for c in columns})==len(columns))
     normalized=[dict(c,id='f_'+sha256(c['name'].encode()).hexdigest()[:24],ordinal=i+1,
@@ -225,5 +254,9 @@ def batches(storage,binding,control,limits,fields):
                 control.check()
                 expanded+=batch.nbytes
                 require(expanded<=MAX_TOTAL,'resource_limit')
-                yield batch.select(list(fields)).to_pylist()
+                # Avoid one full to_pydict alongside the complete list of rows.
+                # Preserve the original batch boundary for downstream publication.
+                projected_batch = batch.select(list(fields))
+                yield [row for start in range(0, batch.num_rows, 128)
+                       for row in projected_batch.slice(start, 128).to_pylist()]
     verify(storage,binding)

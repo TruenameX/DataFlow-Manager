@@ -7,6 +7,20 @@ import signal
 import sys
 
 
+def bounded_json(value, limit, *, separators=(',', ':'), ensure_ascii=True, **kwargs):
+    """Stop before growing the output past its byte budget, one JSON token at a time."""
+    raw = bytearray()
+    encoder = json.JSONEncoder(separators=separators, ensure_ascii=ensure_ascii, **kwargs)
+    for token in encoder.iterencode(value):
+        if len(token) > limit - len(raw):
+            raise ValueError('result_limit')
+        chunk = token.encode('utf-8')
+        if len(chunk) > limit - len(raw):
+            raise ValueError('result_limit')
+        raw.extend(chunk)
+    return raw
+
+
 def main():
     os.umask(0o077);logging.disable(logging.CRITICAL)
     resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_NOFILE,(128,128))
@@ -16,6 +30,10 @@ def main():
         raw=sys.stdin.buffer.read(65537)
         if len(raw)>65536:raise ValueError
         payload=json.loads(raw);source=payload['source']
+        if (source['connector_id'] in ('local_fs','hdfs','sftp','s3')
+                and payload['operation'] in ('metadata','preview','sheets')):
+            from dataflow_manager.security.owned_workspace import enter_worker
+            enter_worker()
         from .session import open_connector
         from .metadata import ch_object,s3_object,relational_object
         from .configuration import RELATIONAL_IDS,ANALYTICAL_IDS
@@ -54,8 +72,13 @@ def main():
     except Exception as error:
         from .sdk import ConnectorError
         output={'error':error.code if isinstance(error,ConnectorError) else 'internal_error'}
-    raw=json.dumps(output,separators=(',',':'),ensure_ascii=True).encode()
-    if len(raw)>8*1024**2:raw=b'{"error":"result_limit"}'
+    from dataflow_manager.security.resource_limits import peak_rss_bytes
+    try:
+        raw = bounded_json(output, 8 * 1024**2)
+    except ValueError:
+        raw = b'{"error":"result_limit"}'
+    if peak_rss_bytes() > 512 * 1024**2:
+        raw = b'{"error":"resource_limit"}'
     sys.stdout.buffer.write(raw);sys.stdout.buffer.flush()
 
 

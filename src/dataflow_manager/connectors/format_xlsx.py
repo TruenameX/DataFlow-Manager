@@ -96,11 +96,12 @@ def rows(source, opts, *, sheets_only=False):
 def write(output, batch, opts):
     import openpyxl
     from openpyxl.cell import Cell
+    from .formats import _python_rows
     if opts.keys() - {"sheet"}:
         raise ConnectorError("invalid_configuration")
     _limit((batch.num_rows + 1) * len(batch.schema) <= 100000)
     # Non-streaming mode deliberately avoids openpyxl's shared temporary files
-    # during row construction. The ZIP writer below serializes XML in memory.
+    # during row construction. Stream worksheet XML into the private ZIP.
     book = openpyxl.Workbook()
     sheet = book.active
     sheet.title = opts.get("sheet", "Data")
@@ -126,24 +127,22 @@ def write(output, batch, opts):
         sheet.append(cells)
 
     append(batch.schema.names)
-    for row in batch.to_pylist():
+    for row in _python_rows(batch):
         append([row[n] for n in batch.schema.names])
 
-    from io import BytesIO
     from openpyxl.writer.excel import ExcelWriter
     from openpyxl.worksheet._writer import WorksheetWriter
 
-    class MemoryWriter(ExcelWriter):
+    class StagedWriter(ExcelWriter):
         def write_worksheet(self, ws):
             ws._rels = type(ws._rels)()
-            stream = BytesIO()
-            writer = WorksheetWriter(ws, out=stream)
-            writer.write()
+            with self._archive.open(ws.path[1:], "w") as stream:
+                writer = WorksheetWriter(ws, out=stream)
+                writer.write()
             ws._rels = writer._rels
-            self._archive.writestr(ws.path[1:], stream.getvalue())
             self.manifest.append(ws)
 
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-        MemoryWriter(book, archive).write_data()
+        StagedWriter(book, archive).write_data()
     output.seek(0)
     _check_package(output)

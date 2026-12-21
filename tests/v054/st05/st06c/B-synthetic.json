@@ -1,0 +1,888 @@
+{
+  "files": "EMPTY",
+  "grants": 0,
+  "pipelines": [
+    {
+      "definition": {
+        "edges": [
+          {
+            "id": "left_join_left",
+            "source": "left",
+            "source_port": "out",
+            "target": "join",
+            "target_port": "left"
+          },
+          {
+            "id": "right_join_right",
+            "source": "right",
+            "source_port": "out",
+            "target": "join",
+            "target_port": "right"
+          },
+          {
+            "id": "join_filter_in",
+            "source": "join",
+            "source_port": "out",
+            "target": "filter",
+            "target_port": "in"
+          },
+          {
+            "id": "filter_select_in",
+            "source": "filter",
+            "source_port": "out",
+            "target": "select",
+            "target_port": "in"
+          },
+          {
+            "id": "select_transform_in",
+            "source": "select",
+            "source_port": "out",
+            "target": "transform",
+            "target_port": "in"
+          },
+          {
+            "id": "transform_cast_in",
+            "source": "transform",
+            "source_port": "out",
+            "target": "cast",
+            "target_port": "in"
+          },
+          {
+            "id": "cast_constant_in",
+            "source": "cast",
+            "source_port": "out",
+            "target": "constant",
+            "target_port": "in"
+          },
+          {
+            "id": "constant_union_left",
+            "source": "constant",
+            "source_port": "out",
+            "target": "union",
+            "target_port": "left"
+          },
+          {
+            "id": "constant_union_right",
+            "source": "constant",
+            "source_port": "out",
+            "target": "union",
+            "target_port": "right"
+          },
+          {
+            "id": "union_aggregate_in",
+            "source": "union",
+            "source_port": "out",
+            "target": "aggregate",
+            "target_port": "in"
+          },
+          {
+            "id": "aggregate_sort_in",
+            "source": "aggregate",
+            "source_port": "out",
+            "target": "sort",
+            "target_port": "in"
+          },
+          {
+            "id": "sort_distinct_in",
+            "source": "sort",
+            "source_port": "out",
+            "target": "distinct",
+            "target_port": "in"
+          },
+          {
+            "id": "distinct_mapping_in",
+            "source": "distinct",
+            "source_port": "out",
+            "target": "mapping",
+            "target_port": "in"
+          },
+          {
+            "id": "mapping_target_in",
+            "source": "mapping",
+            "source_port": "out",
+            "target": "target",
+            "target_port": "in"
+          }
+        ],
+        "format_version": 1,
+        "nodes": [
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "integer",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c1",
+                    "identity": "",
+                    "name": "id",
+                    "nullable": false
+                  },
+                  {
+                    "data_type": "integer",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c2",
+                    "identity": "",
+                    "name": "qty",
+                    "nullable": true
+                  }
+                ],
+                "constraints_fingerprint": "87667d650622f99cc804785d81ed8bf3619915ab0815472d3d9d1cb97cfe9c62",
+                "has_checks": false,
+                "kind": "table",
+                "name": "orders",
+                "object_index": 1,
+                "schema": "etl",
+                "snapshot_id": "3c736df9-372a-4557-865f-7d967f89dfa3",
+                "source_id": "ec62aacf-726f-48b0-a0c3-44d83be79258",
+                "source_revision": "2026-12-20T07:39:37.755876Z",
+                "unique_keys": [
+                  {
+                    "columns": [
+                      "c1"
+                    ],
+                    "deferrable": false,
+                    "name": "orders_pkey",
+                    "validated": true
+                  }
+                ]
+              },
+              "columns": [
+                "c1",
+                "c2"
+              ]
+            },
+            "id": "left",
+            "label": "Source",
+            "type": "Source"
+          },
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "integer",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c1",
+                    "identity": "",
+                    "name": "id",
+                    "nullable": false
+                  },
+                  {
+                    "data_type": "text",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c2",
+                    "identity": "",
+                    "name": "category",
+                    "nullable": false
+                  }
+                ],
+                "constraints_fingerprint": "faceb866961cbf0b1db60705f739770f0f6bb0d1b071f104fe4ba41a0a0e0adf",
+                "has_checks": false,
+                "kind": "table",
+                "name": "groups_demo",
+                "object_index": 0,
+                "schema": "etl",
+                "snapshot_id": "3c736df9-372a-4557-865f-7d967f89dfa3",
+                "source_id": "ec62aacf-726f-48b0-a0c3-44d83be79258",
+                "source_revision": "2026-12-20T07:39:37.755876Z",
+                "unique_keys": [
+                  {
+                    "columns": [
+                      "c1"
+                    ],
+                    "deferrable": false,
+                    "name": "groups_demo_pkey",
+                    "validated": true
+                  }
+                ]
+              },
+              "columns": [
+                "c1",
+                "c2"
+              ]
+            },
+            "id": "right",
+            "label": "Source",
+            "type": "Source"
+          },
+          {
+            "config": {
+              "condition": {
+                "kind": "binary",
+                "left": {
+                  "id": "left:c1",
+                  "input": "left",
+                  "kind": "attribute"
+                },
+                "op": "=",
+                "right": {
+                  "id": "right:c1",
+                  "input": "right",
+                  "kind": "attribute"
+                }
+              },
+              "join_type": "inner"
+            },
+            "id": "join",
+            "label": "Join",
+            "type": "Join"
+          },
+          {
+            "config": {
+              "condition": {
+                "kind": "binary",
+                "left": {
+                  "id": "join:left:4bcf56fea3ee40da7e51",
+                  "kind": "attribute"
+                },
+                "op": ">",
+                "right": {
+                  "data_type": "integer",
+                  "kind": "literal",
+                  "value": 0
+                }
+              }
+            },
+            "id": "filter",
+            "label": "Filter",
+            "type": "Filter"
+          },
+          {
+            "config": {
+              "fields": [
+                {
+                  "attribute": "join:left:4bcf56fea3ee40da7e51",
+                  "name": "qty"
+                },
+                {
+                  "attribute": "join:right:696280652a626c91d448",
+                  "name": "category"
+                }
+              ]
+            },
+            "id": "select",
+            "label": "Select",
+            "type": "Select"
+          },
+          {
+            "config": {
+              "fields": [
+                {
+                  "expression": {
+                    "kind": "binary",
+                    "left": {
+                      "id": "join:left:4bcf56fea3ee40da7e51",
+                      "kind": "attribute"
+                    },
+                    "op": "*",
+                    "right": {
+                      "data_type": "integer",
+                      "kind": "literal",
+                      "value": 2
+                    }
+                  },
+                  "id": "twice",
+                  "name": "twice"
+                }
+              ]
+            },
+            "id": "transform",
+            "label": "Transform",
+            "type": "Transform"
+          },
+          {
+            "config": {
+              "fields": [
+                {
+                  "attribute": "join:left:4bcf56fea3ee40da7e51",
+                  "name": "qty",
+                  "to": "bigint"
+                }
+              ]
+            },
+            "id": "cast",
+            "label": "Cast",
+            "type": "Cast"
+          },
+          {
+            "config": {
+              "fields": [
+                {
+                  "data_type": "text",
+                  "id": "tag",
+                  "name": "tag",
+                  "value": "ok"
+                }
+              ]
+            },
+            "id": "constant",
+            "label": "Constant",
+            "type": "Constant"
+          },
+          {
+            "config": {
+              "fields": [
+                {
+                  "id": "category",
+                  "left": "join:right:696280652a626c91d448",
+                  "name": "category",
+                  "right": "join:right:696280652a626c91d448"
+                },
+                {
+                  "id": "twice",
+                  "left": "transform:twice",
+                  "name": "twice",
+                  "right": "transform:twice"
+                },
+                {
+                  "id": "tag",
+                  "left": "constant:tag",
+                  "name": "tag",
+                  "right": "constant:tag"
+                }
+              ],
+              "mode": "all"
+            },
+            "id": "union",
+            "label": "Union",
+            "type": "Union"
+          },
+          {
+            "config": {
+              "aggregates": [
+                {
+                  "attribute": "union:twice",
+                  "function": "sum",
+                  "id": "total",
+                  "name": "total"
+                },
+                {
+                  "attribute": null,
+                  "function": "count",
+                  "id": "n",
+                  "name": "n"
+                }
+              ],
+              "group_by": [
+                "union:category"
+              ]
+            },
+            "id": "aggregate",
+            "label": "Aggregate",
+            "type": "Aggregate"
+          },
+          {
+            "config": {
+              "fields": [
+                {
+                  "attribute": "aggregate:total",
+                  "direction": "desc",
+                  "nulls": "last"
+                }
+              ]
+            },
+            "id": "sort",
+            "label": "Sort",
+            "type": "Sort"
+          },
+          {
+            "config": {},
+            "id": "distinct",
+            "label": "Distinct",
+            "type": "Distinct"
+          },
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "text",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c1",
+                    "identity": "",
+                    "name": "category",
+                    "nullable": false
+                  },
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c2",
+                    "identity": "",
+                    "name": "total",
+                    "nullable": true
+                  },
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c3",
+                    "identity": "",
+                    "name": "n",
+                    "nullable": true
+                  }
+                ],
+                "constraints_fingerprint": "fb2fa7db719a7f56470d70ff5d9094413e5d1383472477c10aac6588e60e9add",
+                "has_checks": false,
+                "kind": "table",
+                "name": "result",
+                "object_index": 0,
+                "schema": "etl",
+                "snapshot_id": "fb1ce6e2-85ae-4b9f-b400-c00b9ed45035",
+                "source_id": "205b94cc-4d97-4e7e-9bf2-d4f40c95426e",
+                "source_revision": "2026-12-20T07:39:39.237832Z",
+                "unique_keys": [
+                  {
+                    "columns": [
+                      "c1"
+                    ],
+                    "deferrable": false,
+                    "name": "result_pkey",
+                    "validated": true
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "expression": {
+                    "id": "union:category",
+                    "kind": "attribute"
+                  },
+                  "target": "c1"
+                },
+                {
+                  "expression": {
+                    "id": "aggregate:total",
+                    "kind": "attribute"
+                  },
+                  "target": "c2"
+                },
+                {
+                  "expression": {
+                    "id": "aggregate:n",
+                    "kind": "attribute"
+                  },
+                  "target": "c3"
+                }
+              ]
+            },
+            "id": "mapping",
+            "label": "Mapping",
+            "type": "Mapping"
+          },
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "text",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c1",
+                    "identity": "",
+                    "name": "category",
+                    "nullable": false
+                  },
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c2",
+                    "identity": "",
+                    "name": "total",
+                    "nullable": true
+                  },
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "c3",
+                    "identity": "",
+                    "name": "n",
+                    "nullable": true
+                  }
+                ],
+                "constraints_fingerprint": "fb2fa7db719a7f56470d70ff5d9094413e5d1383472477c10aac6588e60e9add",
+                "has_checks": false,
+                "kind": "table",
+                "name": "result",
+                "object_index": 0,
+                "schema": "etl",
+                "snapshot_id": "fb1ce6e2-85ae-4b9f-b400-c00b9ed45035",
+                "source_id": "205b94cc-4d97-4e7e-9bf2-d4f40c95426e",
+                "source_revision": "2026-12-20T07:39:39.237832Z",
+                "unique_keys": [
+                  {
+                    "columns": [
+                      "c1"
+                    ],
+                    "deferrable": false,
+                    "name": "result_pkey",
+                    "validated": true
+                  }
+                ]
+              },
+              "conflict_keys": [],
+              "mode": "append",
+              "update_columns": []
+            },
+            "id": "target",
+            "label": "Target",
+            "type": "Target"
+          }
+        ]
+      },
+      "id": "8cc45622-7691-43dc-b8b3-555deb2c0f38",
+      "latest_version": 1,
+      "layout": {
+        "grid": true,
+        "nodes": {
+          "aggregate": {
+            "x": 2280,
+            "y": 40
+          },
+          "cast": {
+            "x": 1425,
+            "y": 40
+          },
+          "constant": {
+            "x": 1710,
+            "y": 40
+          },
+          "distinct": {
+            "x": 2850,
+            "y": 40
+          },
+          "filter": {
+            "x": 570,
+            "y": 40
+          },
+          "join": {
+            "x": 285,
+            "y": 40
+          },
+          "left": {
+            "x": 0,
+            "y": 40
+          },
+          "mapping": {
+            "x": 3135,
+            "y": 40
+          },
+          "right": {
+            "x": 0,
+            "y": 265
+          },
+          "select": {
+            "x": 855,
+            "y": 40
+          },
+          "sort": {
+            "x": 2565,
+            "y": 40
+          },
+          "target": {
+            "x": 3420,
+            "y": 40
+          },
+          "transform": {
+            "x": 1140,
+            "y": 40
+          },
+          "union": {
+            "x": 1995,
+            "y": 40
+          }
+        },
+        "snap_to_grid": true,
+        "viewport": {
+          "x": 20,
+          "y": 60,
+          "zoom": 0.55
+        }
+      },
+      "name": "ST06 Orders",
+      "revision": 2
+    },
+    {
+      "definition": {
+        "edges": [
+          {
+            "id": "input_mapping_in",
+            "source": "input",
+            "source_port": "out",
+            "target": "mapping",
+            "target_port": "in"
+          },
+          {
+            "id": "mapping_target_in",
+            "source": "mapping",
+            "source_port": "out",
+            "target": "target",
+            "target_port": "in"
+          }
+        ],
+        "format_version": 1,
+        "nodes": [
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "f_a56145270ce6b3bebd1dd012",
+                    "identity": "",
+                    "name": "id",
+                    "native_type": "bigint",
+                    "nullable": false,
+                    "ordinal": 1
+                  },
+                  {
+                    "data_type": "text",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "f_82a3537ff0dbce7eec35d69e",
+                    "identity": "",
+                    "name": "name",
+                    "native_type": "text",
+                    "nullable": true,
+                    "ordinal": 2
+                  }
+                ],
+                "connector_id": "local_fs",
+                "dataset_id": "ds_9dcd15a8f146c2923b92d951dee8df07112b7b69fc0f8d8992da23ae6728dd6c",
+                "file_spec": {
+                  "files": [
+                    "input.csv"
+                  ],
+                  "manifest_key": null,
+                  "options": {},
+                  "partition_columns": [],
+                  "partition_filters": {},
+                  "pattern": null,
+                  "version": 1
+                },
+                "format": "csv",
+                "format_version": 2,
+                "has_checks": false,
+                "kind": "object",
+                "name": "input.csv",
+                "object_index": 0,
+                "path": [
+                  [
+                    "object",
+                    "input.csv"
+                  ],
+                  [
+                    "selection",
+                    "8c2a28c7148712572bcc557c1a2597ecdb51b3cb5331fdb0484169e70bdc7890"
+                  ]
+                ],
+                "snapshot_id": "9467dd26-d062-4cd9-8ee2-f9903df953b9",
+                "source_id": "be0356d6-baa0-4c98-9856-48213d8149f9",
+                "source_revision": "2026-12-20T07:39:36.447309Z",
+                "structure_digest": "684264263feac6001ad591abd151e1dbe6bfad7315ce16526caea1a3c91d298a",
+                "unique_keys": []
+              },
+              "columns": [
+                "f_a56145270ce6b3bebd1dd012",
+                "f_82a3537ff0dbce7eec35d69e"
+              ]
+            },
+            "id": "input",
+            "label": "Source",
+            "type": "Source"
+          },
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "f_a56145270ce6b3bebd1dd012",
+                    "identity": "",
+                    "name": "id",
+                    "native_type": "bigint",
+                    "nullable": false,
+                    "ordinal": 1
+                  },
+                  {
+                    "data_type": "text",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "f_82a3537ff0dbce7eec35d69e",
+                    "identity": "",
+                    "name": "name",
+                    "native_type": "text",
+                    "nullable": true,
+                    "ordinal": 2
+                  }
+                ],
+                "connector_id": "local_fs",
+                "dataset_id": "ds_b8802a27152096b3679cd6e7340b9b440fb94244ad276fe88269e025c1a5035b",
+                "file_spec": {
+                  "files": [],
+                  "manifest_key": null,
+                  "max_rows_per_file": 2,
+                  "options": {},
+                  "partition_columns": [],
+                  "partition_filters": {},
+                  "pattern": null,
+                  "version": 1
+                },
+                "format": "parquet",
+                "format_version": 2,
+                "has_checks": false,
+                "kind": "files",
+                "name": "uat",
+                "object_index": 0,
+                "path": [
+                  [
+                    "prefix",
+                    "uat/"
+                  ],
+                  [
+                    "selection",
+                    "835ebc9e64a23cf5e64519eac823f6c2dcaebcb8c558e76ca054e556502cb0e5"
+                  ]
+                ],
+                "snapshot_id": "d124f053-b3df-44c7-866b-4fdaf5051221",
+                "source_id": "be0356d6-baa0-4c98-9856-48213d8149f9",
+                "source_revision": "2026-12-20T07:39:36.447309Z",
+                "structure_digest": "4a7b4033204fad1ac171949db55e53dd67c2bcf95ce401f6e171b2c5d9fc8686",
+                "unique_keys": []
+              },
+              "fields": [
+                {
+                  "expression": {
+                    "id": "input:f_a56145270ce6b3bebd1dd012",
+                    "kind": "attribute"
+                  },
+                  "target": "f_a56145270ce6b3bebd1dd012"
+                },
+                {
+                  "expression": {
+                    "id": "input:f_82a3537ff0dbce7eec35d69e",
+                    "kind": "attribute"
+                  },
+                  "target": "f_82a3537ff0dbce7eec35d69e"
+                }
+              ]
+            },
+            "id": "mapping",
+            "label": "Mapping",
+            "type": "Mapping"
+          },
+          {
+            "config": {
+              "binding": {
+                "columns": [
+                  {
+                    "data_type": "bigint",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "f_a56145270ce6b3bebd1dd012",
+                    "identity": "",
+                    "name": "id",
+                    "native_type": "bigint",
+                    "nullable": false,
+                    "ordinal": 1
+                  },
+                  {
+                    "data_type": "text",
+                    "generated": "",
+                    "has_default": false,
+                    "id": "f_82a3537ff0dbce7eec35d69e",
+                    "identity": "",
+                    "name": "name",
+                    "native_type": "text",
+                    "nullable": true,
+                    "ordinal": 2
+                  }
+                ],
+                "connector_id": "local_fs",
+                "dataset_id": "ds_b8802a27152096b3679cd6e7340b9b440fb94244ad276fe88269e025c1a5035b",
+                "file_spec": {
+                  "files": [],
+                  "manifest_key": null,
+                  "max_rows_per_file": 2,
+                  "options": {},
+                  "partition_columns": [],
+                  "partition_filters": {},
+                  "pattern": null,
+                  "version": 1
+                },
+                "format": "parquet",
+                "format_version": 2,
+                "has_checks": false,
+                "kind": "files",
+                "name": "uat",
+                "object_index": 0,
+                "path": [
+                  [
+                    "prefix",
+                    "uat/"
+                  ],
+                  [
+                    "selection",
+                    "835ebc9e64a23cf5e64519eac823f6c2dcaebcb8c558e76ca054e556502cb0e5"
+                  ]
+                ],
+                "snapshot_id": "d124f053-b3df-44c7-866b-4fdaf5051221",
+                "source_id": "be0356d6-baa0-4c98-9856-48213d8149f9",
+                "source_revision": "2026-12-20T07:39:36.447309Z",
+                "structure_digest": "4a7b4033204fad1ac171949db55e53dd67c2bcf95ce401f6e171b2c5d9fc8686",
+                "unique_keys": []
+              },
+              "conflict_keys": [],
+              "mode": "create",
+              "update_columns": []
+            },
+            "id": "target",
+            "label": "Target",
+            "type": "Target"
+          }
+        ]
+      },
+      "id": "28d5bf6e-50c1-456a-a8ab-f2186f92e893",
+      "latest_version": 1,
+      "layout": {
+        "grid": true,
+        "nodes": {},
+        "snap_to_grid": true,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "name": "FG04 CSV to Parquet",
+      "revision": 2
+    }
+  ],
+  "runs": 0,
+  "session": "5da9f03ec34e47188a342555ade434f1",
+  "snapshots": {
+    "FG04 local": [
+      "d124f053-b3df-44c7-866b-4fdaf5051221",
+      "9467dd26-d062-4cd9-8ee2-f9903df953b9"
+    ],
+    "ST06 Input": [
+      "3c736df9-372a-4557-865f-7d967f89dfa3"
+    ],
+    "ST06 Output": [
+      "fb1ce6e2-85ae-4b9f-b400-c00b9ed45035"
+    ]
+  },
+  "sql": "EMPTY"
+}

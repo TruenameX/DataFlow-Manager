@@ -1,0 +1,284 @@
+{
+  "candidate": "8838e474ee5b18e5bfd6f37976f5deb40c37dee6022cca91004dd3148cb05bb6",
+  "session": "fa11ceb01bc8",
+  "docker": {
+    "items": {
+      "c0eeb990a7e360fc4cad07720a460343ea2dd1b98ba787935e7aa03f6f33bccd": {
+        "uid": "1f3a4777f364",
+        "role": "pg-fault",
+        "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+        "removed": true,
+        "port": 51798
+      },
+      "7547b6ec2205d5df28677ec3a6a961310358d113a350792951ef874a0ec9b016": {
+        "uid": "4d678680371f",
+        "role": "pg-main",
+        "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+        "removed": true,
+        "port": 51808
+      },
+      "91f213b677d08b2009d7958190164c9caf0e96819e32cbb4923b1664000dcd54": {
+        "uid": "a35bac6d96e4",
+        "role": "sftp",
+        "image": "sha256:c383f6d4103aad67d6569c5c9ce6fba6bd66ff56395b69646777b8a6e667162c",
+        "removed": true,
+        "port": 51813
+      },
+      "a87e4df3c10b424b889dc1c06a2505bb5fda25f447797f602f7e23538fd71306": {
+        "uid": "a68193f3136d",
+        "role": "hdfs",
+        "image": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+        "removed": true,
+        "port": 51814
+      },
+      "afde9cc6f9ad3d66383bc61fb20a764cc18c735670033536e202bbe0b91f750a": {
+        "uid": "a68193f3136d",
+        "role": "hdfs",
+        "image": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+        "removed": true
+      },
+      "344fc61b3eef37419d60c38e0d25bd2fc5392beea72488781d228fd4ee7c549e": {
+        "uid": "91c5b2fbca65",
+        "role": "hdfs",
+        "image": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+        "removed": true,
+        "port": 51902
+      },
+      "ba4d672ccd8414bdee4d77014c1505a53625d908e4a331eb0ac4f56348c1a510": {
+        "uid": "91c5b2fbca65",
+        "role": "hdfs",
+        "image": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+        "removed": true
+      },
+      "492edb106449fbdbe0ae5debadaafbc6996e867d5b711ce52ecdb8c383e6693a": {
+        "uid": "91c5b2fbca65",
+        "role": "gateway",
+        "image": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+        "removed": true
+      },
+      "560901fac1a81a90773571d75af46bb8201a37d668a636656b0ed07ec25a7b4a": {
+        "uid": "62a66f4203d8",
+        "role": "4d678680371f",
+        "image": "sha256:7eab9ba1be84f152e812ce8f92276154906c89fa3eb347805c110ed2354f8e9c",
+        "removed": true,
+        "port": 52049
+      },
+      "fa6c858e38ec38eb63720a37e351f8f54d1a40eab62ff243d39e9e8f678b7beb": {
+        "uid": "f2c7fd9ab753",
+        "role": "4d678680371f",
+        "image": "sha256:5ffa632eb4ea1a5619f9a8d31afdc7e1c7a256f9d02fc23972bd8030a923956d",
+        "removed": true,
+        "port": 52099
+      },
+      "6cc5c72d1b35ff4a886cebff8e79dd99025c90c6ba84003ffc4345ae825ca95a": {
+        "uid": "583f9d673a87",
+        "role": "4d678680371f",
+        "image": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+        "removed": true,
+        "port": 52151
+      },
+      "15ff9028dcef1c6f66098d59f138c5be7b43a0990b2bccedade82184f9e1fc17": {
+        "uid": "94d6e82ecd15",
+        "role": "hdfs",
+        "image": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+        "removed": true,
+        "port": 52196
+      },
+      "ae7880ea070d9ca75e61a9cde41368dded4e4d3aa34cca97fad3500adc5bf0d7": {
+        "uid": "94d6e82ecd15",
+        "role": "hdfs",
+        "image": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+        "removed": true
+      },
+      "f72b2a376bfd262c8fa089b401b3c34fb13a6da965672f44269b81bd84172794": {
+        "uid": "04b258b1dc9b",
+        "role": "4d678680371f",
+        "image": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+        "removed": true,
+        "port": 52479
+      },
+      "3fd75fec85903c80ec33184e96f267af0d29f40a217338cd8b056990147e7d42": {
+        "uid": "602b86ccac53",
+        "role": "4d678680371f",
+        "image": "sha256:99b1966006c4502b5646298f4950ad7f4793e91fa3f0d5d8b66f5a168cc27982",
+        "removed": true,
+        "port": 52515
+      },
+      "1a0c728dfd391899946292aa6ce35393901955da1df7c056d7c8f33254c67eff": {
+        "uid": "88e95ca0c0a5",
+        "role": "4d678680371f",
+        "image": "sha256:7eab9ba1be84f152e812ce8f92276154906c89fa3eb347805c110ed2354f8e9c",
+        "removed": true,
+        "port": 55562
+      },
+      "15627378e09a1ff0cafcb6225e4b8b4babd6ef59fcd52375795cd55dd21ebecc": {
+        "uid": "a92af844183e",
+        "role": "4d678680371f",
+        "image": "sha256:5ffa632eb4ea1a5619f9a8d31afdc7e1c7a256f9d02fc23972bd8030a923956d",
+        "removed": true,
+        "port": 55589
+      },
+      "9bd0fe1efa3395dc7bfba08447a09a656d8da64e0a313271366b3013b0196cdb": {
+        "uid": "9eb82458cd91",
+        "role": "4d678680371f",
+        "image": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+        "removed": true,
+        "port": 55633
+      },
+      "ac6df8771c4ca7a3ebb3e2395af193271adae336122b3cf3e85e6561949d3087": {
+        "uid": "220ad2731385",
+        "role": "4d678680371f",
+        "image": "sha256:99b1966006c4502b5646298f4950ad7f4793e91fa3f0d5d8b66f5a168cc27982",
+        "removed": true,
+        "port": 55876
+      }
+    },
+    "net": "ade8562a3ab97534ea35988982babb6e2fcabeab02735fb355d3c5d4bf83b32d",
+    "closed": true
+  },
+  "mpp": {
+    "oracle-owned.json": {
+      "run": "63dac0ccd2554f5a8db9e7fc24b42be4",
+      "network": "d9ea356cbc27372144a5e65790076536105bcefb8885cc94313a8a74d2168ea1",
+      "cid": "ac082e9e01c64d02e01b96c0a1bcca260ea216671dfe40577ab41413c63b6846",
+      "ports": [
+        55519
+      ],
+      "removed": true,
+      "network_removed": true
+    },
+    "vertica-owned.json": {
+      "run": "a50a647b22a64b77b99842922d47aebc",
+      "network": "94548aea7b546e4337b3639db9676d1c6b12fce7d1ffd0845b9849d170d55920",
+      "volume": "dfm_v054_vertica_a50a647b22a64b77b99842922d47aebc",
+      "cid": "080ba76f8df5da46a6c6aba43c966761e64ca067a10a424287d278ad2e06925a",
+      "ports": [
+        54963
+      ],
+      "removed": true,
+      "volume_removed": true,
+      "network_removed": true
+    },
+    "star-owned.json": {
+      "run": "2294de15be884e36afe35d4a7a5d464a",
+      "network": "f925ddff73645f453fac25d8d5072a435163b8509c3e49d85e7c07fadd1455f5",
+      "cid": "de0e07d928357aff5a32472eefc0d81dca3f5628126ba2c8693f67a0551cf198",
+      "ports": [
+        55053,
+        55052
+      ],
+      "removed": true,
+      "network_removed": true
+    },
+    "gp-owned.json": {
+      "run": "de0ffbe8d1fe4f00a2e2d09c188e15f0",
+      "network": "99deeb2cccb1c781ebac262a791e862e27d3c6b6c8cce43587c2a26079f75af8",
+      "cid": "554f1f941213543e5fedd647cf8cdfd06269b4cff2ee0246fcc25789aee6af48",
+      "ports": [
+        55752
+      ],
+      "removed": true,
+      "network_removed": true
+    },
+    "before/oracle-owned.json": {
+      "run": "d82315c099e84fd2b34039067a9d7b28",
+      "network": "9c8c6ac3831ba0a0f1b166957e523cb1a5059e553672683177fdc45b43927be6",
+      "cid": "0d0af1179c38b42b201bbd4c8233f2d628cb8a0c61227aa24098464d1b7a9415",
+      "ports": [
+        54426
+      ],
+      "removed": true,
+      "network_removed": true
+    },
+    "before/vertica-owned.json": {
+      "run": "ffafad374a4b4fccab89c82189a73811",
+      "network": "ad60258a220ff59ed28d64cb09ffe4c04a22de9684ecd4a03997afb008f18a88",
+      "volume": "dfm_v054_vertica_ffafad374a4b4fccab89c82189a73811",
+      "cid": "dc0804af7ec098807caff54baf73f35bb87cdad4f882d3883896b095b163bbe8",
+      "removed": true,
+      "volume_removed": true,
+      "network_removed": true
+    },
+    "before/gp-owned.json": {
+      "run": "073311ff658642af9a441f56c20f0328",
+      "network": "23176a353c9e411144522c7d1a557c708adb8fb63f56f146918446b610a77ec4",
+      "cid": "2f4ba61011c6d36337581914a5f628c368360019df54419dfd7407ff45d74c02",
+      "ports": [
+        54702
+      ],
+      "removed": true,
+      "network_removed": true
+    }
+  },
+  "images": {
+    "gp": {
+      "image": "woblerr/greenplum@sha256:48039697ee35216a7e3685072bf949379506da4b06a398c55ee2da97a9a8eae5",
+      "available": true,
+      "missing": false,
+      "id": "sha256:646be07f8bf6421ebd466fc1f7f2256de15dcc930c76d14b4f2d3da1b33e138e"
+    },
+    "oracle": {
+      "image": "container-registry.oracle.com/database/free@sha256:57ef89afd4d84f24515ddb74dd381edda7bdd85088d03008990ef686caecd998",
+      "available": true,
+      "missing": false,
+      "id": "sha256:3c986e106c3e8ae13457ccd8b6638417ddfae7bcf73f75a0d4291ae14bd46116"
+    },
+    "star": {
+      "image": "starrocks/allin1-ubuntu@sha256:f9a3195ac5dea99e7017e8bb8f51583783d7432f878df2018225e64e0ff697ba",
+      "available": true,
+      "missing": false,
+      "id": "sha256:b3cca5a9a0c61af6283a9c45f8df2ada5659ddb027aad3b326a499123bc0ef4c"
+    },
+    "vertica": {
+      "image": "opentext/vertica-k8s@sha256:dd1383aac8db63c9faaca3c0e524c31a143612e4fed6d5ed3708efd277225360",
+      "available": true,
+      "missing": false,
+      "id": "sha256:e7a9c797f2bed1a0d30d4d2855bf931444b1c622cae7fc290821440e80c8a940"
+    }
+  },
+  "handled_separately": [
+    "INTEGRATION_RESULTS_INITIAL.json",
+    "INTEGRATION_RESULTS.json",
+    "preview smoke"
+  ],
+  "temporary_harness": {
+    "stand.py": "b408f5c0f4dae9d6fa165b53e4beb17042e1f954113105449e3fc01faa361571",
+    "mpp.py": "0cdf0c012a55ffa28f442307fdb34929804c39075ace73b187ca2e3bc95eba3f",
+    "final-mpp.sh": "7194afb56c1fb1d458ae8d8c443dee2148a6bf5cc158ea39529987c88de535d1"
+  },
+  "preview": [
+    {
+      "attempt": "preview",
+      "ids": [
+        "preview f17e97961a654180b4574b13500ccefe f5b2d38dca356bc8e14c33650683ed18d138caa1d73ed5ed76b139c05cf2b834",
+        "container 6b3d7abe66fd5843ff928f8674edd38105a244b543aa7bd6fdf381950b6c6bc9",
+        "stand bb94fdbb847f 61431",
+        "preview resources removed"
+      ],
+      "smoke_enabled": false,
+      "cleanup": true
+    },
+    {
+      "attempt": "preview-next",
+      "ids": [
+        "preview ebb588f996464f80a75e119321b849ff a5dd17fe5d99aae4a1ad3a7df3a50fbe13daee10c21e526d92c645f829b439af",
+        "container 7eeff8a2f5f5d8d42904b50d2616cd43331f836c882acd20d239f7d9b7821dd4",
+        "stand 0e7c59cc60a1 61491",
+        "preview resources removed"
+      ],
+      "smoke_enabled": false,
+      "cleanup": true
+    },
+    {
+      "attempt": "preview-final",
+      "ids": [
+        "preview a069c996a6304195983d01b60cd4c5a8 9f1722bd358a452a161b5c42c92ee964ffa8c4de5ce4d44d02b5ee1bc5270744",
+        "container dfc1ce630735de04cb892df86a80482af2ab5ac518f27aa3e8010af48ba7ec26",
+        "stand 46889d6a43b5 61558",
+        "preview resources removed"
+      ],
+      "smoke_enabled": true,
+      "cleanup": true
+    }
+  ]
+}

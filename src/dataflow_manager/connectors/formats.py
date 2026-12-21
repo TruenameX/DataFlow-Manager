@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from decimal import Decimal
-from io import BytesIO
+from io import BufferedRandom, BytesIO, FileIO
 import json
 from importlib.util import find_spec
 import math
@@ -137,12 +137,15 @@ def _validate_batch(batch, format):
             if format not in ("parquet", "orc"):
                 raise ConnectorError("unsupported_operation")
         elif field.type == pa.json_():
-            for raw in column.to_pylist():
+            for scalar in column:
+                raw = scalar.as_py()
                 if raw is not None:
                     strict_json(raw.encode("utf8"))
         elif pa.types.is_nested(field.type) or pa.types.is_floating(field.type):
-            for value in column.to_pylist():
-                check(value, field)
+            for scalar in column:
+                if scalar.is_valid and (pa.types.is_list(field.type) or pa.types.is_map(field.type)):
+                    _limit(len(scalar) <= 4096)
+                check(scalar.as_py(), field)
     return batch
 
 
@@ -162,9 +165,33 @@ def _json_value(value):
     return value
 
 
-def strict_json(raw):
+_STRUCTURAL = re.compile(rb'\\.|["{}\[\],]')
+_EMPTY_LEAF = re.compile(rb'[ \t\r\n]*[\]}]')
+
+
+def _json_decoder(raw):
+    # Count members before the JSON parser builds a list of all values/pairs.
+    # Syntax and duplicate keys are still validated by the strict decoder.
+    remaining = []
+    quoted = False
+    for token in _STRUCTURAL.finditer(raw):
+        symbol = token[0]
+        if symbol == b'"':
+            quoted = not quoted
+        elif not quoted:
+            if symbol in (b'{', b'['):
+                _limit(len(remaining) <= 16)
+                if len(remaining) == 16:
+                    # The former post-parse depth check allowed an empty leaf.
+                    _limit(_EMPTY_LEAF.match(raw, token.end()))
+                remaining.append(256 if symbol == b'{' else 4096 if remaining else 10000)
+            elif symbol in (b'}', b']') and remaining:
+                remaining.pop()
+            elif symbol == b',' and remaining:
+                remaining[-1] -= 1
+                _limit(remaining[-1] > 0)
+
     def pairs(items):
-        _limit(len(items) <= 256)
         d = dict(items)
         if len(d) != len(items):
             raise ConnectorError("conversion_error")
@@ -175,15 +202,11 @@ def strict_json(raw):
         _limit(d.is_finite() and abs(d.as_tuple().exponent) <= 1024)
         return d
 
-    def bound(value, depth):
-        _limit(depth <= 16)
-        if isinstance(value, (dict, list)):
-            _limit(len(value) <= (10000 if depth == 0 else 4096))
-            for v in value.values() if isinstance(value, dict) else value:
-                bound(v, depth + 1)
-    value = json.loads(raw.decode("utf8"), parse_float=decimal, parse_constant=decimal, object_pairs_hook=pairs)
-    bound(value, 0)
-    return value
+    return json.JSONDecoder(parse_float=decimal, parse_constant=decimal, object_pairs_hook=pairs)
+
+
+def strict_json(raw):
+    return _json_decoder(raw).decode(raw.decode("utf8"))
 
 
 def _typed(value, t):
@@ -269,21 +292,65 @@ def _csv_cell(value, opts):
     return '"' + text.replace('"', '""') + '"'
 
 
+def _python_rows(batch):
+    """Keep Python copies of nested data local to the row being encoded."""
+    names = batch.schema.names
+    for row in zip(*batch.columns):
+        yield {name: scalar.as_py() for name, scalar in zip(names, row)}
+
+
+class _NativeSink:
+    """Keep write exceptions out of native finalizers (ORC can abort there).
+
+    Once the private file rejects a chunk, discard further callbacks while
+    the native writer unwinds, then fail before the part can be published.
+    """
+    closed = False
+
+    def __init__(self, output):
+        self.output = output
+        self.position = 0
+        self.failure = None
+
+    def writable(self):
+        return True
+
+    def tell(self):
+        return self.position
+
+    def write(self, data):
+        size = memoryview(data).nbytes
+        if self.failure is None:
+            try:
+                if self.output.write(data) != size:
+                    raise OSError
+            except Exception as error:
+                self.failure = error.code if isinstance(error, ConnectorError) else "conversion_error"
+        self.position += size
+        return size
+
+
 def _write(output, batch, fmt, opts):
     import pyarrow as pa
     compression = opts.get("compression")
     if fmt == "parquet":
         import pyarrow.parquet as pq
-        pq.write_table(pa.Table.from_batches([batch]), output, compression=compression or "snappy",
+        sink = _NativeSink(output)
+        pq.write_table(pa.Table.from_batches([batch]), sink, compression=compression or "snappy",
                        version="2.6", row_group_size=2048)
+        if sink.failure:
+            raise ConnectorError(sink.failure)
     elif fmt == "orc":
         import pyarrow.orc as orc
-        orc.write_table(pa.Table.from_batches([batch]), output, compression=compression or "zstd",
+        sink = _NativeSink(output)
+        orc.write_table(pa.Table.from_batches([batch]), sink, compression=compression or "zstd",
                         stripe_size=MiB, batch_size=1024)
+        if sink.failure:
+            raise ConnectorError(sink.failure)
     elif fmt == "avro":
         import fastavro
         from .format_avro import native, inspect
-        fastavro.writer(output, native(batch.schema), batch.to_pylist(), validator=True, strict=True)
+        fastavro.writer(output, native(batch.schema), _python_rows(batch), validator=True, strict=True)
         output.seek(0)
         inspect(output, verify=True)
     elif fmt == "xlsx":
@@ -295,13 +362,17 @@ def _write(output, batch, fmt, opts):
             output.write((delimiter.join(_csv_cell(n, opts) for n in batch.schema.names) + "\n").encode())
         if fmt == "json":
             output.write(b"[")
-        for i, row in enumerate(batch.to_pylist()):
+        for i, row in enumerate(_python_rows(batch)):
             if fmt == "csv":
                 line = delimiter.join(_csv_cell(row[n], opts) for n in batch.schema.names)
+                encoded = line.encode()
+                _limit(len(encoded) + 1 <= MAX_RECORD)
             else:
-                line = json.dumps(_json_value(row), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-            encoded = line.encode()
-            _limit(len(encoded) + 1 <= MAX_RECORD)
+                from .worker import bounded_json
+                try:
+                    encoded = bounded_json(_json_value(row), MAX_RECORD - 1, ensure_ascii=False, allow_nan=False)
+                except ValueError:
+                    raise ConnectorError("resource_limit") from None
             if i and fmt == "json":
                 output.write(b",")
             output.write(encoded + (b"" if fmt == "json" else b"\n"))
@@ -310,18 +381,35 @@ def _write(output, batch, fmt, opts):
             output.write(b"]")
 
 
+class _Part(BufferedRandom):
+    """Seekable private staging for native codecs, XLSX and Avro verification."""
+    def __init__(self, path, limit):
+        self.limit = limit
+        super().__init__(FileIO(path, "x+", opener=lambda name, flags: os.open(name, flags, 0o600)))
+
+    def write(self, data):
+        _limit(self.tell() + memoryview(data).nbytes <= self.limit)
+        return super().write(data)
+
+
 def write_batch(path, batch, format, options=None):
     """Write one complete part into protected staging, never overwrite or reopen."""
     opts = validate_options(format, options)
     try:
         _schema(batch.schema, format)
         _validate_batch(batch, format)
-        output = BytesIO()
-        _write(output, batch, format, opts)
-        data = output.getbuffer()
-        _limit(len(data) <= REGISTRY[format].max_bytes)
-        with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as dest:
-            dest.write(data)
+        # This is the worker's unpublished, exclusive path. An encoder failure
+        # cannot expose a partial part to the external storage adapter.
+        with _Part(path, REGISTRY[format].max_bytes) as output:
+            identity = os.fstat(output.fileno())
+            try:
+                _write(output, batch, format, opts)
+                output.flush()
+                _limit(os.fstat(output.fileno()).st_size <= output.limit)
+            except BaseException:
+                if os.path.samestat(identity, os.stat(path, follow_symlinks=False)):
+                    os.unlink(path)
+                raise
     except FileExistsError:
         raise ConnectorError("object_exists") from None
     except ConnectorError:
@@ -334,17 +422,34 @@ def write_batch(path, batch, format, options=None):
 
 def _parquet(source):
     import pyarrow.parquet as pq
+    size = source.seek(0, 2)
+    if size < 12:
+        raise ConnectorError("conversion_error")
+    source.seek(-8, 2)
+    length, magic = struct.unpack("<I4s", source.read(8))
+    _limit(0 < length <= size - 12)
+    source.seek(0)
+    if magic != b"PAR1" or source.read(4) != b"PAR1":
+        raise ConnectorError("conversion_error")
+    source.seek(0)
     file = pq.ParquetFile(source, thrift_string_size_limit=MiB, thrift_container_size_limit=65536,
                           page_checksum_verification=True)
     _limit(file.num_row_groups <= 4096 and file.metadata.num_rows <= 10000000)
-    total = 0
+    total = rows = 0
     for i in range(file.num_row_groups):
         group = file.metadata.row_group(i)
         _limit(0 <= group.total_byte_size <= 64 * MiB)
         total += group.total_byte_size
+        _limit(group.num_rows >= 0)
+        rows += group.num_rows
         for j in range(group.num_columns):
-            if group.column(j).compression not in ("UNCOMPRESSED", "SNAPPY", "ZSTD"):
+            chunk = group.column(j)
+            _limit(0 <= chunk.total_compressed_size <= size - length - 12)
+            _limit(0 <= chunk.total_uncompressed_size <= group.total_byte_size)
+            if chunk.compression not in ("UNCOMPRESSED", "SNAPPY", "ZSTD"):
                 raise ConnectorError("unsupported_operation")
+    if rows != file.metadata.num_rows:
+        raise ConnectorError("conversion_error")
     _limit(total <= 512 * MiB)
     return file
 
@@ -361,18 +466,46 @@ def _orc(source):
     return file
 
 
+def _array_items(decoder, text):
+    ws = json.decoder.WHITESPACE.match
+    pos = ws(text, 1).end()
+    if pos == len(text) - 1:
+        return
+    while True:
+        row, pos = decoder.raw_decode(text, pos)
+        yield row
+        pos = ws(text, pos).end()
+        if pos == len(text) - 1:
+            break
+        if text[pos:pos + 1] != ",":
+            raise ConnectorError("conversion_error")
+        pos = ws(text, pos + 1).end()
+
+
 def _json_rows(source, fmt):
     if fmt == "jsonl":
         while line := source.readline(MAX_RECORD + 1):
             _limit(len(line) <= MAX_RECORD)
             yield strict_json(line)
     else:
-        rows = strict_json(source.read(REGISTRY["json"].max_bytes + 1))
-        if not isinstance(rows, list):
+        raw = source.read(REGISTRY["json"].max_bytes + 1)
+        _limit(len(raw) <= REGISTRY["json"].max_bytes)
+        decoder = _json_decoder(raw)
+        text = raw.decode("utf8").strip(" \t\r\n")
+        del raw
+        if not text.startswith("[") or not text.endswith("]"):
             raise ConnectorError("conversion_error")
-        for row in rows:
-            _limit(len(json.dumps(row, default=str, ensure_ascii=False).encode()) <= MAX_RECORD)
-            yield row
+        # Keep the bounded document text, but materialize just one record at
+        # a time. JSONDecoder validates each value, including nested objects.
+        # A preview can stop after its first batch. Validate the entire JSON
+        # before exposing any row, even when the bad tail is outside the sample.
+        from .worker import bounded_json
+        for row in _array_items(decoder, text):
+            try:
+                bounded_json(row, MAX_RECORD, default=str, ensure_ascii=False, separators=None)
+            except ValueError:
+                raise ConnectorError("resource_limit") from None
+        yield from _array_items(decoder, text)
 
 
 def _records(source, fmt, schema, opts):
