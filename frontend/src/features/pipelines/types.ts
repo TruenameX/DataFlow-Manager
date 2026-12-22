@@ -36,6 +36,14 @@ export interface Binding {
   format?: string;
   dataset_id?: string;
   file_spec?: {
+    lakehouse_spec?: {
+      snapshot: string | null;
+      schema_id: number;
+      files: number;
+      bytes: number;
+      table_uuid: string;
+      plan_hash: string;
+    };
     hdfs_selection?: {
       snapshot_id: string;
       indices: number[];

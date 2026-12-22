@@ -1,0 +1,84 @@
+{
+  "profile": "Browser fixture, intercepted API, synthetic HDFS inventory",
+  "steps": [
+    "Storage Explorer",
+    "pagination",
+    "snapshot comparison",
+    "ADDED + MODIFIED",
+    "tree branch",
+    "file details",
+    "selection summary",
+    "derived snapshot",
+    "Designer link",
+    "create Pipeline with exact snapshot, partition indices and Source binding",
+    "render Source node"
+  ],
+  "results": [
+    {
+      "theme": "light",
+      "scale": "16px",
+      "dpr": 2,
+      "width": 1292,
+      "scrollWidth": 1292,
+      "overflow": [],
+      "overlap": [],
+      "selected": 10,
+      "sourceBinding": "PASS"
+    },
+    {
+      "theme": "light",
+      "scale": "20px",
+      "dpr": 2,
+      "width": 1255,
+      "scrollWidth": 1255,
+      "overflow": [],
+      "overlap": [],
+      "selected": 10,
+      "sourceBinding": "PASS"
+    },
+    {
+      "theme": "light",
+      "scale": "24px",
+      "dpr": 2,
+      "width": 1218,
+      "scrollWidth": 1218,
+      "overflow": [],
+      "overlap": [],
+      "selected": 10,
+      "sourceBinding": "PASS"
+    },
+    {
+      "theme": "dark",
+      "scale": "16px",
+      "dpr": 2,
+      "width": 1292,
+      "scrollWidth": 1292,
+      "overflow": [],
+      "overlap": [],
+      "selected": 10,
+      "sourceBinding": "PASS"
+    },
+    {
+      "theme": "dark",
+      "scale": "20px",
+      "dpr": 2,
+      "width": 1255,
+      "scrollWidth": 1255,
+      "overflow": [],
+      "overlap": [],
+      "selected": 10,
+      "sourceBinding": "PASS"
+    },
+    {
+      "theme": "dark",
+      "scale": "24px",
+      "dpr": 2,
+      "width": 1218,
+      "scrollWidth": 1218,
+      "overflow": [],
+      "overlap": [],
+      "selected": 10,
+      "sourceBinding": "PASS"
+    }
+  ]
+}

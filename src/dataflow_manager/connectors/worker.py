@@ -39,7 +39,13 @@ def main():
         from .configuration import RELATIONAL_IDS,ANALYTICAL_IDS
         with open_connector(source,payload) as connector:
             operation=payload['operation'];params=payload.get('parameters',{})
-            if operation=='check':connector.check();result={'status':'success'}
+            if source['connector_id']=='local_fs' and operation in ('metadata','preview') and '_iceberg' in params:
+                from dataflow_manager.security.owned_workspace import operation_path
+                from .iceberg import operation as lakehouse
+                os.chdir(operation_path())
+                os.environ['HOME']=str(operation_path())
+                result=lakehouse(source,connector,params['_iceberg'])
+            elif operation=='check':connector.check();result={'status':'success'}
             elif source['connector_id'] in ('local_fs','sftp','hdfs','s3') and operation in ('metadata','preview','sheets','discover') and (
                 source['connector_id']!='s3' or operation!='metadata' or params.get('files') or params.get('options')
                 or params.get('pattern') or params.get('max_rows_per_file') is not None or params.get('partition_columns') or params.get('format') not in ('csv','jsonl','parquet')):

@@ -94,10 +94,12 @@ export function PipelineCatalog() {
       if (!selection || !source) throw new Error();
       const b = await pipelineApi.binding(source, selection, 0);
       if (
-        b.connector_id !== "hdfs" ||
         b.snapshot_id !== selection ||
         b.source_id !== source ||
-        !b.file_spec?.hdfs_selection
+        !(
+          (b.connector_id === "hdfs" && b.file_spec?.hdfs_selection) ||
+          (b.connector_id === "local_fs" && b.file_spec?.lakehouse_spec)
+        )
       )
         throw new Error();
       return b;
@@ -485,9 +487,9 @@ export function PipelineCatalog() {
 
 function sourceDraft(binding: Binding) {
   const node: GraphNode = {
-    id: "hdfs_source",
+    id: binding.file_spec?.lakehouse_spec ? "iceberg_source" : "hdfs_source",
     type: "Source",
-    label: "HDFS",
+    label: binding.file_spec?.lakehouse_spec ? "Iceberg" : "HDFS",
     config: { binding, columns: binding.columns.map((c) => c.id) },
   };
   return {

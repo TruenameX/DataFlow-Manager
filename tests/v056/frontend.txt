@@ -1,0 +1,24 @@
+TypeScript PASS
+
+ RUN  v5.1.2 ./frontend
+
+
+ Test Files  13 passed (13)
+      Tests  107 passed (107)
+   Start at  10:14:03
+   Duration  7.42s (tests 53%, environment 25%, import 12%, setup 5%, transform 4%)
+
+light 100 PASS
+light 125 PASS
+light 150 PASS
+dark 100 PASS
+dark 125 PASS
+dark 150 PASS
+PASS 360 profiles, 13 node types, 14 edges
+
+Final run after adding the snapshot comparison regression (tests only)
+TypeScript tsc -b PASS
+Test Files  13 passed (13)
+Tests  108 passed (108)
+Start at  10:20:42
+Duration  7.19s (tests 55%, environment 26%, import 10%, setup 5%, transform 3%)

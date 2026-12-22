@@ -154,6 +154,14 @@ export interface Run {
 }
 export interface Stage {
   file_plan?: {
+    iceberg?: {
+      snapshot: string | null;
+      schema_id: number;
+      files: number;
+      bytes: number;
+      table_uuid: string;
+      plan_hash: string;
+    };
     selection?: {
       snapshot_id: string;
       parent_snapshot_id: string;

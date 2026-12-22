@@ -1,3 +1,4 @@
+import { Lakehouse } from "./Lakehouse";
 import { PartitionCatalog } from "./PartitionCatalog";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -245,7 +246,9 @@ export function StorageExplorer({
       }
     });
   }
-  const catalogAvailable = source.connector_id === "hdfs" && !writing;
+  const lake = source.connector_id === "local_fs";
+  const Catalog = lake ? Lakehouse : PartitionCatalog;
+  const catalogAvailable = (lake || source.connector_id === "hdfs") && !writing;
   const header = (
     <>
       {" "}
@@ -286,7 +289,7 @@ export function StorageExplorer({
             aria-pressed={showCatalog}
             onClick={() => setShowCatalog(true)}
           >
-            Каталог партиций
+            {lake ? "Lakehouse" : "Каталог партиций"}
           </button>
         </div>
       )}
@@ -299,7 +302,7 @@ export function StorageExplorer({
         aria-label="Storage Explorer"
       >
         {header}
-        <PartitionCatalog
+        <Catalog
           key={source.source_id + source.revision}
           source={source}
           onSaved={onSaved}

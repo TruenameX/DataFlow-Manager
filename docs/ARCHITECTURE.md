@@ -1,3 +1,9 @@
+# 22.12.2026 · DataFlow Manager v0.5.6 · Lakehouse
+
+[Адаптер Iceberg](v0.5.6/SPECIFICATION.md) использует локальный транспорт, изолированные worker и PyIceberg TableMetadataUtil. Контролируемый FileIO и Avro-проверка формируют закреплённый план. Существующее JSON-представление снимка хранит отдельный вариант file_spec.lakehouse_spec. Пакеты Parquet по Field ID поступают в прежний DuckDB. Контроль идентичности повторяется до записи. Схема БД неизменна.
+
+---
+
 # v0.5.5 · Выбор файлов HDFS
 
 Inventory в connectors/partition_catalog.py проверяет сохранённые свидетельства и сопоставляет логические ключи. ConnectionService публикует производный snapshot v2 под блокировкой ревизии. Source фиксирует binding и file_spec.hdfs_selection, план раскрывает сводку. Проверка полного исходного инвентаря исключает применение старых индексов к новому набору. Отбор перед открытием потока выполняет существующий File Dataset. [Подробности](v0.5.5/SPECIFICATION.md).

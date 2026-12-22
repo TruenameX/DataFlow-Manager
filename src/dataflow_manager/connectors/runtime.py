@@ -23,7 +23,10 @@ def inspect(source,binding,payload,*,target=False):
             obj=ch_object(source['id'],connector.metadata(binding['name']))
             if target and obj['native_metadata']['engine']!='MergeTree':raise ExecutionError('unsupported_profile')
         elif 'file_spec' in binding:
-            from .file_dataset import verify
+            if 'lakehouse_spec' in binding['file_spec']:
+                from .iceberg import verify
+            else:
+                from .file_dataset import verify
             verify(connector,binding,target)
             obj=binding
         else:
@@ -46,8 +49,13 @@ def read_batches(source,binding,attrs,payload,control,limits):
         elif binding['connector_id']=='clickhouse':
             batches=connector.read_batches(binding['name'],fields,batch_rows=limits.batch_rows)
         elif 'file_spec' in binding:
-            from .file_dataset import batches as file_batches
-            batches=file_batches(connector,binding,control,limits,fields)
+            if 'lakehouse_spec' in binding['file_spec']:
+                from .iceberg import verify, batches as lake_batches
+                io, schema, _ = verify(connector,binding)
+                batches=lake_batches(io,schema,control.check,limits.batch_rows,getattr(control,'file_stats',None))
+            else:
+                from .file_dataset import batches as file_batches
+                batches=file_batches(connector,binding,control,limits,fields)
         else:
             from .formats import read_batches as files
             path=dict(binding['path'])

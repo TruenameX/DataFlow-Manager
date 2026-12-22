@@ -88,3 +88,8 @@ tests/v054/.private/
 /tests/v055/.private/
 /tests/v055/integration-*/
 /tests/v055/integration/
+
+/.venv056/
+/tests/v056/operation-*/
+/tests/v056/integration/
+/tests/v056/hadoop/operation-*/

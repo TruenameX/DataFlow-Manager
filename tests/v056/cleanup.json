@@ -1,0 +1,18 @@
+{
+  "container dfm.preview=34a27ae2b15d4afab4bbb3795e14c853": 0,
+  "network dfm.preview=34a27ae2b15d4afab4bbb3795e14c853": 0,
+  "container dfm.preview=624dc9f4141e425989d06f754cc23e42": 0,
+  "network dfm.preview=624dc9f4141e425989d06f754cc23e42": 0,
+  "container dfm.preview=9ba14e9714734c4499e0b88573a52e86": 0,
+  "network dfm.preview=9ba14e9714734c4499e0b88573a52e86": 0,
+  "container dfm.preview=858c9e90b5324fcd9e6fb60631786c71": 0,
+  "network dfm.preview=858c9e90b5324fcd9e6fb60631786c71": 0,
+  "container dfm.preview=858c9e90b5324fcd9e6fb60631786c71-hdfs": 0,
+  "container dfm.preview=858c9e90b5324fcd9e6fb60631786c71-gateway": 0,
+  "container dfm.test.run=72e17b8c4b9f40078e0e60f94a57ca3d": 0,
+  "network dfm.test.run=72e17b8c4b9f40078e0e60f94a57ca3d": 0,
+  "volume dfm.test.run=72e17b8c4b9f40078e0e60f94a57ca3d": 0,
+  "container dfm.test.run=701441fb50bf435485b91cc13137ba31": 0,
+  "network dfm.test.run=701441fb50bf435485b91cc13137ba31": 0,
+  "volume dfm.test.run=701441fb50bf435485b91cc13137ba31": 0
+}

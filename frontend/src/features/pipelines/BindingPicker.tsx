@@ -299,6 +299,14 @@ export function BindingPicker({
 }
 
 export function SelectionSummary({ binding }: { binding: Binding }) {
+  const lake = binding.file_spec?.lakehouse_spec;
+  if (lake)
+    return (
+      <p className="muted" style={{ overflowWrap: "anywhere" }}>
+        Iceberg · {binding.name} · снимок {lake.snapshot ?? "пусто"} · схема{" "}
+        {lake.schema_id} · файлов {lake.files} · {lake.bytes} Б
+      </p>
+    );
   const selection = binding.file_spec?.hdfs_selection;
   if (!selection) return null;
   return (

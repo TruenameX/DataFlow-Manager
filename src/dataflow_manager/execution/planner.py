@@ -111,6 +111,10 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
                             'dataset_id':b['dataset_id'],'staging':'one_private_file','predicate_pushdown':False,
                             'projection':b['format'] in ('parquet','orc') and all('.' not in c['name'] for c in b['columns']),
                             'path_pruning':bool(b['file_spec']['partition_filters'])}
+                        if 'lakehouse_spec' in b['file_spec']:
+                            lake=b['file_spec']['lakehouse_spec']
+                            stages[-1]['file_plan'].update(staging='local_stream',projection=False,
+                                iceberg={k:lake[k] for k in ('table_uuid','snapshot','schema_id','plan_hash','files','bytes')})
                         if 'hdfs_selection' in b['file_spec']:
                             selection = b['file_spec']['hdfs_selection']
                             stages[-1]['file_plan'].update(path_pruning=True, selection={

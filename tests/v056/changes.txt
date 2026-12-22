@@ -1,0 +1,67 @@
+ M .gitignore
+ M AGENTS.md
+ M CHANGELOG.md
+ M NEXT_CHAT_PROMPT.md
+ M PROJECT_HANDOFF.md
+ M README.md
+ M RELEASE_NOTES.md
+ M docs/ARCHITECTURE.md
+ M docs/BACKLOG.md
+ M docs/PRD.md
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/app/App.tsx
+ M frontend/src/features/Settings.tsx
+ M frontend/src/features/connectors/StorageExplorer.tsx
+ M frontend/src/features/execution/Workspace.tsx
+ M frontend/src/features/execution/api.ts
+ M frontend/src/features/pipelines/BindingPicker.tsx
+ M frontend/src/features/pipelines/Management.tsx
+ M frontend/src/features/pipelines/types.ts
+ M pyproject.toml
+ M scripts/verify_release.py
+ M src/dataflow_manager/connectors/api.py
+ M src/dataflow_manager/connectors/file_dataset.py
+ M src/dataflow_manager/connectors/local_fs.py
+ M src/dataflow_manager/connectors/runtime.py
+ M src/dataflow_manager/connectors/service.py
+ M src/dataflow_manager/connectors/worker.py
+ M src/dataflow_manager/execution/planner.py
+ M src/dataflow_manager/execution/runtime.py
+ M src/dataflow_manager/execution/worker.py
+ M src/dataflow_manager/main.py
+ M uv.lock
+?? docs/v0.5.6/PROPOSAL.md
+?? docs/v0.5.6/RUNBOOK.md
+?? docs/v0.5.6/SPECIFICATION.md
+?? frontend/scripts/lake-browser.mjs
+?? frontend/src/features/connectors/Lakehouse.tsx
+?? frontend/src/features/connectors/lakehouse.css
+?? frontend/tests/lakehouse.test.tsx
+?? src/dataflow_manager/connectors/iceberg.py
+?? src/dataflow_manager/connectors/iceberg_io.py
+?? tests/v056/ACCEPTANCE.md
+?? tests/v056/REPORT.md
+?? tests/v056/REVIEW.md
+?? tests/v056/browser.json
+?? tests/v056/build.json
+?? tests/v056/changes.txt
+?? tests/v056/cleanup.json
+?? tests/v056/dependencies.json
+?? tests/v056/fixture.py
+?? tests/v056/frontend.txt
+?? tests/v056/hadoop/recheck.py
+?? tests/v056/hadoop/results.json
+?? tests/v056/integration-results.json
+?? tests/v056/integration.py
+?? tests/v056/integrity.json
+?? tests/v056/integrity.py
+?? tests/v056/live-results.json
+?? tests/v056/live.py
+?? tests/v056/regression.json
+?? tests/v056/regression.py
+?? tests/v056/report.py
+?? tests/v056/scenarios.py
+?? tests/v056/test_lake.py
+?? tests/v056/wheel-base.json
+?? tests/v056/wheel-extra.json

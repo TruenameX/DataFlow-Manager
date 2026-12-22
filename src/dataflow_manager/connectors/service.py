@@ -197,3 +197,30 @@ class ConnectionService(SourceService):
             if token is not None:row.password_encrypted=token
             repo._run(lambda s:s.flush());return public(row)
         return self._run(update,write=True)
+
+    def lake_catalog(self, identifier):
+        """One bounded summary per table, with explicit registrations only."""
+        from importlib.util import find_spec
+        source = self.get_connection(identifier)
+        if source['connector_id'] != 'local_fs' or not source['read_enabled']:
+            raise ServiceError('operation_unavailable')
+        def read(repo):
+            rows = repo._run(lambda s: list(s.scalars(select(MetadataSnapshot).where(
+                MetadataSnapshot.source_id == identifier, MetadataSnapshot.native_system_version == 'Iceberg v2'
+            ).order_by(MetadataSnapshot.collected_at, MetadataSnapshot.id).limit(20))))
+            tables = {}
+            for row in rows:
+                obj = row.payload['objects'][0]
+                view = obj['native_metadata']['iceberg']
+                if view['action'] != 'register':
+                    continue
+                pin = view['pin']
+                key = pin['table_uuid']
+                at = timestamp(row.collected_at)
+                tables[key] = dict(id=str(row.id), name=obj['name'], namespace=view['namespace'],
+                                   table_uuid=key, metadata=pin['metadata'], format_version=2, current=view['current'],
+                                   registered=tables.get(key,{}).get('registered',at), refreshed=at,
+                                   stale=timestamp(row.source_revision)!=source['revision'])
+            return list(tables.values())
+        return dict(source_id=str(identifier),driver=find_spec('pyiceberg') is not None,
+                    tables=self._run(read))

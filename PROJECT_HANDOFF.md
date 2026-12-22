@@ -1,3 +1,15 @@
+# 22.12.2026 · Закрытие v0.5.6
+
+v0.5.6 принята владельцем с ограничениями (ACCEPTED WITH LIMITATIONS). Manual UAT — NOT PERFORMED. [Решение и проверка кандидата](tests/v056/CLOSURE.md). Следующее направление — Distributed Execution. Детальный профиль требует решения владельца. Сведения ниже исторические.
+
+---
+
+# 22.12.2026 · DataFlow Manager v0.5.6 · Lakehouse
+
+База 96fe5dc после 7fdd6e8. Реализованы L01–L08 в пределах [спецификации](docs/v0.5.6/SPECIFICATION.md). Версии 0.5.6.dev0 и 0.5.6-dev.0, миграция 0010_storage. [Технический отчёт](tests/v056/REPORT.md) · [Критерии](tests/v056/ACCEPTANCE.md) · [Ревью](tests/v056/REVIEW.md). Ручная приёмка и выпуск не проводились.
+
+---
+
 # 22.12.2026 · Закрытие v0.5.5
 
 [Закрытие v0.5.5](tests/v055/CLOSURE.md) — ACCEPTED WITH LIMITATIONS, Manual UAT — NOT PERFORMED. Код 7fdd6e8, независимое APPROVE. Следующее направление Lakehouse, детальный состав требует решения владельца. Старые статусы ниже отражают историю.

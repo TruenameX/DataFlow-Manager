@@ -1,0 +1,565 @@
+{
+  "operation-34a27ae2b15d4afab4bbb3795e14c853": {
+    "cleanup": {
+      "registered_pids": 93,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "relay_closed": true,
+    "catalog": {
+      "utc": "2026-12-22T07:11:08.014Z",
+      "snapshots": 4,
+      "expected": {
+        "6115893722228880309": [
+          "00000-0-0d7787ff-423c-4dc3-961d-53aa4a9933f1.parquet"
+        ],
+        "935474617076443949": [
+          "00000-0-0d7787ff-423c-4dc3-961d-53aa4a9933f1.parquet",
+          "00000-0-7ff2a09e-da37-4918-baf5-abc01c0c3720.parquet"
+        ],
+        "6580719332543691409": [
+          "00000-0-eb87cc94-f797-4790-b30b-da85eae13ac9.parquet"
+        ]
+      },
+      "metadata_opens": 0
+    },
+    "evolution": {
+      "preview": true,
+      "field_id": true
+    },
+    "browser": [
+      {
+        "theme": "light",
+        "scale": 100,
+        "width": 1292,
+        "scroll": 1292,
+        "font": "16px",
+        "preview": "PASS"
+      },
+      {
+        "theme": "light",
+        "scale": 125,
+        "width": 1255,
+        "scroll": 1255,
+        "font": "20px",
+        "preview": "PASS"
+      },
+      {
+        "theme": "light",
+        "scale": 150,
+        "width": 1218,
+        "scroll": 1218,
+        "font": "24px",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 100,
+        "width": 1292,
+        "scroll": 1292,
+        "font": "16px",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 125,
+        "width": 1255,
+        "scroll": 1255,
+        "font": "20px",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 150,
+        "width": 1218,
+        "scroll": 1218,
+        "font": "24px",
+        "preview": "PASS"
+      }
+    ],
+    "denied_current": true,
+    "denied_publish": true,
+    "current": {
+      "run": "d3ec68f0-2a6f-41bf-a38b-9523fb04e117",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-eb87cc94-f797-4790-b30b-da85eae13ac9.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "current_target": [
+      [
+        4,
+        "four"
+      ]
+    ],
+    "historical": {
+      "run": "64690f7c-c646-43b5-89aa-b85233a8eb29",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-0d7787ff-423c-4dc3-961d-53aa4a9933f1.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "historical_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "repeat": {
+      "run": "e7a24610-7525-4b5c-aeb6-896f97570c1f",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-0d7787ff-423c-4dc3-961d-53aa4a9933f1.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "repeat_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "middle": {
+      "run": "451c7a50-f267-4238-bd9d-1db0fbc8195a",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-7ff2a09e-da37-4918-baf5-abc01c0c3720.parquet",
+        "00000-0-0d7787ff-423c-4dc3-961d-53aa4a9933f1.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "middle_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        3,
+        "three"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "publish": {
+      "run": "e4f2d68d-0ab8-4f09-b3fa-2704a0958198",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-0d7787ff-423c-4dc3-961d-53aa4a9933f1.parquet"
+      ],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "file_target": [
+      {
+        "id": 1,
+        "name": "one"
+      },
+      {
+        "id": 2,
+        "name": "two"
+      }
+    ],
+    "deletes_denied": true,
+    "drift_after_ready": true,
+    "drift": {
+      "run": "170d6c4f-7414-4709-870e-61624b29067d",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "missing": {
+      "run": "a159511a-eba4-49be-a955-de1f6defc186",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "negative_targets_unchanged": true,
+    "removed": true,
+    "changed_inputs": [
+      "src/dataflow_manager/connectors/iceberg_io.py",
+      "src/dataflow_manager/connectors/iceberg.py",
+      "src/dataflow_manager/static/index.html",
+      "src/dataflow_manager/static/assets/Designer-DwIte6nN.js",
+      "src/dataflow_manager/static/assets/index-DYISNGeI.js",
+      "src/dataflow_manager/static/assets/Graph-BcY3Bubj.js",
+      "src/dataflow_manager/static/assets/style-CJL4ITv2.js"
+    ],
+    "status": "EARLIER PASS"
+  },
+  "operation-624dc9f4141e425989d06f754cc23e42": {
+    "cleanup": {
+      "registered_pids": 91,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "relay_closed": true,
+    "catalog": {
+      "utc": "2026-12-22T07:14:52.027Z",
+      "snapshots": 4,
+      "expected": {
+        "6103624667227059584": [
+          "00000-0-2a505309-40b3-44e9-89f7-9330c5551bd8.parquet"
+        ],
+        "1220802044872144374": [
+          "00000-0-2a505309-40b3-44e9-89f7-9330c5551bd8.parquet",
+          "00000-0-e2f1b315-5230-405c-9be9-3d5bdf5fe9df.parquet"
+        ],
+        "1151688397246688593": [
+          "00000-0-d83a4aaa-e8b0-4a52-9691-fc56b5092c94.parquet"
+        ]
+      },
+      "metadata_opens": 0
+    },
+    "evolution": {
+      "preview": true,
+      "field_id": true
+    },
+    "browser": [
+      {
+        "theme": "light",
+        "scale": 100,
+        "width": 1292,
+        "scroll": 1292,
+        "font": "16px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "light",
+        "scale": 125,
+        "width": 1255,
+        "scroll": 1255,
+        "font": "20px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "light",
+        "scale": 150,
+        "width": 1218,
+        "scroll": 1218,
+        "font": "24px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 100,
+        "width": 1292,
+        "scroll": 1292,
+        "font": "16px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 125,
+        "width": 1255,
+        "scroll": 1255,
+        "font": "20px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 150,
+        "width": 1218,
+        "scroll": 1218,
+        "font": "24px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      }
+    ],
+    "denied_current": true,
+    "denied_publish": true,
+    "current": {
+      "pipeline": "d2a9725c-27f9-4057-ad8d-1e7bf8eccbfb",
+      "version": 1,
+      "filter": false,
+      "run": "104dff4c-5484-44f8-9d34-8e1dc2532f48",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-d83a4aaa-e8b0-4a52-9691-fc56b5092c94.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "current_target": [
+      [
+        4,
+        "four"
+      ]
+    ],
+    "historical": {
+      "pipeline": "c3fd3204-4c4e-4c4b-8fb9-e00064c08f96",
+      "version": 1,
+      "filter": false,
+      "run": "ac704a4f-3f4c-4555-9371-9744bed9f66a",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-2a505309-40b3-44e9-89f7-9330c5551bd8.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "historical_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "repeat": {
+      "pipeline": "c3fd3204-4c4e-4c4b-8fb9-e00064c08f96",
+      "version": 1,
+      "filter": false,
+      "run": "d3a89591-1a7d-4410-8472-cf7d8aaf7915",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-2a505309-40b3-44e9-89f7-9330c5551bd8.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "repeat_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "middle": {
+      "pipeline": "8f91e91a-26da-42ce-8de8-e2996a26edd1",
+      "version": 1,
+      "filter": true,
+      "run": "fce9b7e7-d36f-4599-8fff-dda4886ac371",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-e2f1b315-5230-405c-9be9-3d5bdf5fe9df.parquet",
+        "00000-0-2a505309-40b3-44e9-89f7-9330c5551bd8.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "middle_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        3,
+        "three"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "publish": {
+      "pipeline": "ba4e5895-0967-466a-8d49-208bc13b2577",
+      "version": 1,
+      "filter": false,
+      "run": "4cdf054f-d6e4-4e5c-b979-073c5d13514d",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-2a505309-40b3-44e9-89f7-9330c5551bd8.parquet"
+      ],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "file_target": [
+      {
+        "id": 1,
+        "name": "one"
+      },
+      {
+        "id": 2,
+        "name": "two"
+      }
+    ],
+    "deletes_denied": true,
+    "drift_after_ready": true,
+    "drift": {
+      "pipeline": "3086e522-d4d0-47c4-a596-3ec5e857d13a",
+      "version": 1,
+      "filter": false,
+      "run": "7d6a5dba-306d-4db4-9b4e-79fea8d8aa30",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "missing": {
+      "pipeline": "e1d61741-8c2b-462d-91e0-d6f3291e75c0",
+      "version": 1,
+      "filter": false,
+      "run": "385558a1-3804-4573-a1fe-92ac50f0de39",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "negative_targets_unchanged": true,
+    "removed": true,
+    "changed_inputs": [],
+    "status": "PASS"
+  },
+  "operation-9ba14e9714734c4499e0b88573a52e86": {
+    "cleanup": {
+      "registered_pids": 3,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "removed": true,
+    "changed_inputs": [
+      "src/dataflow_manager/connectors/iceberg_io.py",
+      "src/dataflow_manager/connectors/iceberg.py",
+      "src/dataflow_manager/static/index.html",
+      "src/dataflow_manager/static/assets/Designer-DwIte6nN.js",
+      "src/dataflow_manager/static/assets/index-DYISNGeI.js",
+      "src/dataflow_manager/static/assets/Graph-BcY3Bubj.js",
+      "src/dataflow_manager/static/assets/style-CJL4ITv2.js"
+    ],
+    "status": "INCOMPLETE"
+  }
+}

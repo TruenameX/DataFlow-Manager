@@ -202,6 +202,11 @@ def execute(payload,control):
                 keys=[ident(_alias(next(a['id'] for a in attrs if a['target_column_id']==k))) for k in target['conflict_keys']]
                 duplicate=db.execute('SELECT 1 FROM '+ident(canonical)+' GROUP BY '+','.join(keys)+' HAVING COUNT(*)>1 LIMIT 1').fetchone()
                 if duplicate:raise ExecutionError('duplicate_target_keys')
+        for node in definition['nodes']:
+            binding = node['config'].get('binding') or {}
+            if node['type']=='Source' and 'lakehouse_spec' in binding.get('file_spec',{}):
+                control.check()
+                inspect_dataset(payload['sources'][binding['source_id']],binding,payload)
         control.send({'type':'validated'})
         for target in plan['targets']:
             # A decoder spike can end between ps probes. Reject a known

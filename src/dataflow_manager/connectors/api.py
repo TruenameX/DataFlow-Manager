@@ -85,6 +85,9 @@ async def remote(request,identifier,operation,parameters=None):
         raise ApiProblem('operation_unavailable')
     source=await execute(request,'worker_snapshot',identifier)
     if not source['read_enabled']:raise ApiProblem('operation_unavailable')
+    if parameters and '_iceberg' in parameters:
+        if source['connector_id']!='local_fs':raise ApiProblem('operation_unavailable')
+        if parameters.get('revision',source['revision'])!=source['revision']:raise ApiProblem('metadata_conflict')
     if source['connector_id']=='postgresql':raise ApiProblem('validation_error',('request',))
     runner=getattr(state,'_dfm_connector_runner',None)
     if runner is None:state._dfm_connector_runner=runner=ConnectorRunner()
@@ -276,3 +279,48 @@ async def partition_selection(request: Request):
     body = await inputs(request, PartitionSelection)
     return await execute(request, 'partition_selection', snapshot_uuid(body.snapshot_id),
                          body.object_index, body.partition_ids)
+
+
+class LakeRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    action: str = Field(pattern=r'^(register|inspect|save|preview)$')
+    metadata: str | None = Field(default=None,min_length=1,max_length=1024)
+    name: str | None = Field(default=None,min_length=1,max_length=128)
+    namespace: str | None = Field(default=None,min_length=1,max_length=128)
+    registration: str | None = Field(default=None,max_length=36)
+    snapshot: str | None = Field(default=None,pattern=r'^[1-9][0-9]{0,18}$')
+    utc: str | None = Field(default=None,min_length=20,max_length=24)
+    plan_hash: str | None = Field(default=None,pattern=r'^[0-9a-f]{64}$')
+
+
+@router.get('/connections/{source_id}/lakehouse')
+async def lake_catalog(source_id:str,request:Request):
+    identifier,_=await _inputs(request,source_id=source_id)
+    return await execute(request,'lake_catalog',identifier)
+
+
+@router.post('/connections/{source_id}/lakehouse',openapi_extra=body_docs(LakeRequest))
+async def lakehouse(source_id:str,request:Request,response:Response):
+    response.headers['Cache-Control']='no-store'
+    identifier=snapshot_uuid(source_id)
+    body=await inputs(request,LakeRequest)
+    params=body.model_dump(exclude_none=True)
+    payload={'_iceberg':params}
+    invalid=ApiProblem('validation_error',('request',))
+    if body.action=='register':
+        if set(params)!={'action','metadata','name','namespace'}:raise invalid
+        if not all(s.strip() and s.isprintable() for s in (body.name,body.namespace)):raise invalid
+    else:
+        if not body.registration or body.snapshot and body.utc or {'name','namespace','metadata'} & params.keys():
+            raise invalid
+        if body.action in ('save','preview') and not body.plan_hash:raise invalid
+        saved=await execute(request,'snapshot',snapshot_uuid(body.registration))
+        if saved['source_id']!=str(identifier) or saved['payload'].get('connector_id')!='local_fs':raise invalid
+        obj=saved['payload']['objects'][0]
+        view=obj['native_metadata'].get('iceberg')
+        if not view or view['action']!='register':raise invalid
+        payload['revision']=saved['source_revision']
+        params.update(metadata=view['pin']['metadata'],registered_hash=view['pin']['metadata_hash'],
+                      name=obj['name'],namespace=view['namespace'])
+    op='metadata' if body.action in ('register','save') else 'preview'
+    return await remote(request,identifier,op,payload)

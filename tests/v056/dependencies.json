@@ -1,0 +1,88 @@
+{
+  "system": "15.7.3",
+  "arch": "x86_64",
+  "python": "3.12.6",
+  "installed": {
+    "pydantic": "2.14.1",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastavro": "1.14.0",
+    "sqlalchemy": "2.0.57",
+    "cryptography": "50.0.2",
+    "pyiceberg": "0.12.0"
+  },
+  "added_to_lock": {
+    "cachetools": {
+      "version": "8.0.5",
+      "license": "MIT",
+      "pypi": true
+    },
+    "charset-normalizer": {
+      "version": "3.5.3",
+      "license": "MIT",
+      "pypi": true
+    },
+    "fsspec": {
+      "version": "2026.9.0",
+      "license": "BSD-3-Clause",
+      "pypi": true
+    },
+    "markdown-it-py": {
+      "version": "4.4.0",
+      "license": "['License :: OSI Approved :: MIT License']",
+      "pypi": true
+    },
+    "mdurl": {
+      "version": "0.1.2",
+      "license": "['License :: OSI Approved :: MIT License']",
+      "pypi": true
+    },
+    "mmh3": {
+      "version": "5.3.2",
+      "license": "MIT License",
+      "pypi": true
+    },
+    "pyiceberg": {
+      "version": "0.12.0",
+      "license": "Apache-2.0",
+      "pypi": true
+    },
+    "pyparsing": {
+      "version": "3.3.4",
+      "license": "MIT",
+      "pypi": true
+    },
+    "pyroaring": {
+      "version": "1.2.0",
+      "license": "MIT",
+      "pypi": true
+    },
+    "requests": {
+      "version": "2.34.2",
+      "license": "Apache-2.0",
+      "pypi": true
+    },
+    "rich": {
+      "version": "15.0.0",
+      "license": "MIT",
+      "pypi": true
+    },
+    "strictyaml": {
+      "version": "1.7.3",
+      "license": "MIT",
+      "pypi": true
+    },
+    "tenacity": {
+      "version": "9.2.1",
+      "license": "Apache-2.0",
+      "pypi": true
+    },
+    "zstandard": {
+      "version": "0.26.0",
+      "license": "BSD-3-Clause",
+      "pypi": true
+    }
+  },
+  "uv_pip_check": "74 packages compatible",
+  "existing_lock_versions_changed": []
+}

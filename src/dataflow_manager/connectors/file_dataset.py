@@ -46,6 +46,12 @@ def partitions(path):
 
 
 def validate_spec(spec,fmt,backend):
+    if type(spec) is dict and 'lakehouse_spec' in spec:
+        from .iceberg import validate
+        require(backend=='local_fs' and fmt=='parquet' and
+                spec==dict(lakehouse_spec=spec['lakehouse_spec'],options={},partition_filters={}))
+        validate(spec['lakehouse_spec'])
+        return
     require(backend in STORES and type(spec) is dict and set(spec)-{'max_rows_per_file','hdfs_selection'}=={
         'version','files','options','partition_columns','partition_filters','pattern','manifest_key'})
     require(type(spec['version']) is int and spec['version']==1)

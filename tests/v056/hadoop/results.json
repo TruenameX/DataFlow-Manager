@@ -1,0 +1,224 @@
+{
+  "operation-858c9e90b5324fcd9e6fb60631786c71": {
+    "cleanup": {
+      "registered_pids": 120,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "relay_closed": true,
+    "denied_legacy": true,
+    "legacy": {
+      "run": "9a22d313-3437-4674-83e5-89c30f1b4d3e",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=01/data.parquet",
+        "src/year=2026/month=02/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "denied_publish": true,
+    "publish": {
+      "run": "87f983fe-2cee-4733-a3b5-02b24844c249",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "independent_hdfs": {
+      "manifest": "published",
+      "rows": [
+        [
+          1,
+          "one"
+        ],
+        [
+          2,
+          "two"
+        ]
+      ]
+    },
+    "compare": {
+      "UNCHANGED": 1,
+      "MODIFIED": 2,
+      "ADDED": 1
+    },
+    "added": {
+      "run": "bcfdf297-77e7-470f-8265-dedd6803d5fd",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "added_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ]
+    ],
+    "modified": {
+      "run": "73478f52-3ac7-4883-b4ca-fb2a125318ef",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "modified_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "combined": {
+      "run": "497e59c9-aef7-4fef-846a-7520c2a1edc2",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet",
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "combined_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "added_plan": {
+      "bytes": 696,
+      "files": 1,
+      "partitions": 1,
+      "snapshot_id": "3528bf51-d7a9-422f-88df-ba0ac10974ba",
+      "parent_snapshot_id": "5324a1f9-178d-4f1e-8f6f-94b0ff04e34c"
+    },
+    "modified_plan": {
+      "bytes": 1392,
+      "files": 2,
+      "partitions": 1,
+      "snapshot_id": "6ec6200d-1a6f-4cb3-bd09-43801fa4d62a",
+      "parent_snapshot_id": "5324a1f9-178d-4f1e-8f6f-94b0ff04e34c"
+    },
+    "combined_plan": {
+      "bytes": 2088,
+      "files": 3,
+      "partitions": 2,
+      "snapshot_id": "77851e51-e96b-4215-b63a-28a82c866b32",
+      "parent_snapshot_id": "5324a1f9-178d-4f1e-8f6f-94b0ff04e34c"
+    },
+    "explicit_catalog": {
+      "groups": 2,
+      "selected": 1,
+      "opens": 0
+    },
+    "bad_schema": {
+      "run": "866edb00-287e-418b-85dd-b87a778e6aef",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [
+        "bad/wrong.parquet"
+      ],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "drift_after_ready": true,
+    "drift": {
+      "run": "9faca756-380f-4702-b079-39e19a76aa30",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "negative_targets_unchanged": true,
+    "sources": "fa259dcfebe6f6b3798dbab8edaff030fa7b4b5622102367758d5d4dbb314652",
+    "changed_after_start": [],
+    "pg_network_removed": true,
+    "suite": "COMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 521,
+    "extended_suite": "PASS"
+  }
+}

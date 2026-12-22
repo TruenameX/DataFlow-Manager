@@ -1,0 +1,50 @@
+.lake,
+.lake fieldset,
+.lake article,
+.lake label {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.lake fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lake article,
+.lake details {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.lake form,
+.lake .actions {
+  display: flex;
+  align-items: end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+}
+.lake form label {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1 1 12rem;
+}
+.lake input,
+.lake select,
+.lake button {
+  max-width: 100%;
+  min-width: 0;
+}
+.lake button {
+  white-space: normal;
+  height: auto;
+  min-height: 2.4em;
+}
+.lake summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lake-scroll {
+  max-width: 100%;
+  overflow: auto;
+}

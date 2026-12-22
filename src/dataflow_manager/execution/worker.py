@@ -38,6 +38,7 @@ def main():
             if parsed.version!=4 or str(parsed)!=value:raise ValueError
         directory=Path.cwd()
         if directory.is_symlink() or directory.stat().st_mode&0o077:raise ValueError
+        os.environ['HOME']=str(directory)
         fd=os.open('owner.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
         with os.fdopen(fd,'w') as stream:json.dump({'pid':os.getpid(),'run_id':args.run,'nonce':args.nonce},stream)
         raw=sys.stdin.buffer.readline(8*1024**2+1)

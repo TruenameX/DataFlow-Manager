@@ -1,3 +1,20 @@
+# 22.12.2026 · Закрытие v0.5.6
+
+v0.5.6 ACCEPTED WITH LIMITATIONS. Manual UAT — NOT PERFORMED. [Закрытие](../tests/v056/CLOSURE.md). Отдельно от Distributed Execution сохраняются следующие задачи.
+
+- AC31 PARTIAL, краткие нативные пики, принудительный общий бюджет процессов, Peak Accounting после SIGKILL, открытые проверки MEM.
+- Teradata BLOCKED, ограничения отдельных коннекторов и непроверенные промышленные профили.
+- Iceberg только Local FS v2 Parquet read-only, без row-level deletes и S3/HDFS. Уточнить диагностику execution_failed и управление квотой Metadata Snapshots.
+- Подтвердить чистую установку macOS Intel с cryptography 50.0.2. Физически проверить Retina и истечение срока стендов при переходе Mac в сон.
+
+---
+
+# 22.12.2026 · DataFlow Manager v0.5.6 · Lakehouse
+
+L01–L08 реализованы в ограниченном [профиле чтения Iceberg](v0.5.6/SPECIFICATION.md). За рамками остаются row-level deletes, Iceberg Target, внешние каталоги, Delta и Hudi. Долг из [закрытия v0.5.5](../tests/v055/CLOSURE.md) сохраняется отдельным списком ниже.
+
+---
+
 # v0.5.5 · Hadoop Partition Management
 
 H01–H05 реализованы в [проверенном профиле](../tests/v055/ACCEPTANCE.md). Отдельный долг сохраняется вне объёма версии.

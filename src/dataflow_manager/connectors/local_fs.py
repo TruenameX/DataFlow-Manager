@@ -67,6 +67,7 @@ def _root(alias):
 class LocalStorage:
     def __init__(self,config):
         self.fd=_root(config.root)
+        self.root_path=json.loads(os.environ["DATAFLOW_FILE_ROOTS"])[config.root]["path"]
         self.device=os.fstat(self.fd).st_dev
 
     def check(self):
