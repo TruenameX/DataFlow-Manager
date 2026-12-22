@@ -826,6 +826,8 @@ function Detail({ id }: { id: string }) {
                             `≤${plan.data.limits.batch_rows} строк / ≤${plan.data.limits.batch_bytes} bytes`,
                           s.load_mechanism,
                           s.pushdown_profile,
+                          s.file_plan?.selection &&
+                            `HDFS · снимок ${s.file_plan.selection.snapshot_id.slice(0, 8)} · партиций ${s.file_plan.selection.partitions} · файлов ${s.file_plan.selection.files} · ${s.file_plan.selection.bytes.toLocaleString("ru-RU")} Б`,
                         ]
                           .filter(Boolean)
                           .join(" · ")}

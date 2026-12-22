@@ -1,10 +1,12 @@
 """Safe connector catalog and versioned connection boundary."""
+from typing import Annotated
 from fastapi import APIRouter,Request,Response
 from pydantic import BaseModel,ConfigDict,Field,field_validator
 from starlette.concurrency import run_in_threadpool
 from dataflow_manager.api.schemas import _name
 from dataflow_manager.api.routes import _inputs,ApiProblem
 from dataflow_manager.services.sources import ServiceError
+from dataflow_manager.pipelines.api import inputs, identifier as snapshot_uuid, body_docs
 from .registry import registry
 from .service import ConnectionService
 from .sdk import ConnectorError
@@ -245,3 +247,32 @@ async def preview(source_id:str,request:Request,response:Response):
     identifier,body=await _inputs(request,MetadataRequest,source_id)
     response.headers['Cache-Control']='no-store'
     return await remote(request,identifier,request.url.path.rsplit('/',1)[1],body.model_dump())
+
+
+class PartitionReference(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    snapshot_id: str
+    object_index: int = Field(default=0, ge=0, le=0)  # one HDFS Dataset per snapshot
+
+
+class PartitionQuery(PartitionReference):
+    compare_to: str | None = None
+
+
+class PartitionSelection(PartitionReference):
+    partition_ids: list[Annotated[str, Field(pattern=r'^[0-9a-f]{24}$')]] = Field(min_length=1, max_length=250)
+
+
+@router.post('/connector-snapshots/partitions', openapi_extra=body_docs(PartitionQuery))
+async def partitions(request: Request):
+    body = await inputs(request, PartitionQuery)
+    previous = snapshot_uuid(body.compare_to) if body.compare_to is not None else None
+    return await execute(request, 'partition_catalog', snapshot_uuid(body.snapshot_id),
+                         body.object_index, previous)
+
+
+@router.post('/connector-snapshots/partition-selection', openapi_extra=body_docs(PartitionSelection))
+async def partition_selection(request: Request):
+    body = await inputs(request, PartitionSelection)
+    return await execute(request, 'partition_selection', snapshot_uuid(body.snapshot_id),
+                         body.object_index, body.partition_ids)

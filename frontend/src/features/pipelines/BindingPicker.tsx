@@ -125,6 +125,7 @@ export function BindingPicker({
   return (
     <section className="binding-picker">
       <h3>{target ? "Целевая структура" : "Источник данных"}</h3>
+      {binding && !target && <SelectionSummary binding={binding} />}
       {binding && (
         <p className="badge neutral">
           {binding.path
@@ -294,5 +295,17 @@ export function BindingPicker({
         Только Metadata Repository. Подключение к внешней БД не выполняется.
       </small>
     </section>
+  );
+}
+
+export function SelectionSummary({ binding }: { binding: Binding }) {
+  const selection = binding.file_spec?.hdfs_selection;
+  if (!selection) return null;
+  return (
+    <p className="muted" style={{ overflowWrap: "anywhere" }}>
+      HDFS · {binding.name} · снимок {binding.snapshot_id.slice(0, 8)} ·
+      партиций {selection.partitions} · файлов {selection.indices.length} ·{" "}
+      {selection.bytes.toLocaleString("ru-RU")} Б
+    </p>
   );
 }

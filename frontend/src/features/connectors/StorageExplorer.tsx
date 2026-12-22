@@ -1,3 +1,4 @@
+import { PartitionCatalog } from "./PartitionCatalog";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FileText, Folder, FolderOpen, RefreshCw, X } from "lucide-react";
@@ -83,6 +84,7 @@ export function StorageExplorer({
   const format = formats.includes(preferredFormat)
     ? preferredFormat
     : (formats[0] ?? "");
+  const [showCatalog, setShowCatalog] = useState(false);
   const [writing, setWriting] = useState(!!target);
   const [sheets, setSheets] = useState<string[]>();
   const [preview, setPreview] = useState<Result["rows"]>();
@@ -243,11 +245,10 @@ export function StorageExplorer({
       }
     });
   }
-  return (
-    <section
-      className="storage-explorer connector-card"
-      aria-label="Storage Explorer"
-    >
+  const catalogAvailable = source.connector_id === "hdfs" && !writing;
+  const header = (
+    <>
+      {" "}
       <div className="storage-heading">
         <h3>
           <FolderOpen size="1.3em" />
@@ -260,6 +261,7 @@ export function StorageExplorer({
             disabled={busy}
             onChange={(e) => {
               setWriting(e.target.value === "target");
+              setShowCatalog(false);
               select([]);
             }}
           >
@@ -268,6 +270,48 @@ export function StorageExplorer({
           </select>
         )}
       </div>
+      {catalogAvailable && (
+        <div className="actions">
+          <button
+            type="button"
+            disabled={busy}
+            aria-pressed={!showCatalog}
+            onClick={() => setShowCatalog(false)}
+          >
+            Файлы
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            aria-pressed={showCatalog}
+            onClick={() => setShowCatalog(true)}
+          >
+            Каталог партиций
+          </button>
+        </div>
+      )}
+    </>
+  );
+  if (catalogAvailable && showCatalog)
+    return (
+      <section
+        className="storage-explorer connector-card"
+        aria-label="Storage Explorer"
+      >
+        {header}
+        <PartitionCatalog
+          key={source.source_id + source.revision}
+          source={source}
+          onSaved={onSaved}
+        />
+      </section>
+    );
+  return (
+    <section
+      className="storage-explorer connector-card"
+      aria-label="Storage Explorer"
+    >
+      {header}
       <fieldset disabled={busy}>
         {!writing && (
           <>

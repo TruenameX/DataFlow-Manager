@@ -1,6 +1,6 @@
 [project]
 name = "dataflow-manager"
-version = "0.5.4.dev0"
+version = "0.5.5.dev0"
 description = "Trusted local DataOps Console for PostgreSQL metadata, ETL design and bounded execution"
 readme = "README.md"
 authors = [

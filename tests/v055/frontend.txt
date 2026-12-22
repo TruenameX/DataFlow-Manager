@@ -1,0 +1,5 @@
+TypeScript --noEmit PASS
+ Test Files  12 passed (12)
+      Tests  103 passed (103)
+   Duration  8.27s (tests 52%, environment 26%, import 11%, setup 6%, transform 5%)
+PASS 360 profiles, 13 node types, 14 edges

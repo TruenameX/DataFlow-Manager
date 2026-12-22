@@ -82,3 +82,9 @@ tests/v054/.private/
 /tests/v054/st05/fg04*/docs.*.diff
 /tests/v054/st05/fg04c/*.pre-admission.*
 /tests/v054/st05/TA06_DIAGNOSTICS_*.json
+
+# v0.5.5: локальные журналы владения. Публичный протокол формируется отдельно.
+/tests/v055/stand/operation-*/
+/tests/v055/.private/
+/tests/v055/integration-*/
+/tests/v055/integration/

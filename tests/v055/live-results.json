@@ -1,0 +1,708 @@
+{
+  "operation-4b909f1c797e49a4a7df1ee3c61ce940": {
+    "cleanup": {
+      "status": "PASS",
+      "registered_pids": 4,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "sources": "3849ff82ec0f720c479dd1b427364f3e8bcd8dc873687322688b2b42d6b21161",
+    "changed_after_start": [
+      "src/dataflow_manager/connectors/service.py",
+      "src/dataflow_manager/connectors/file_dataset.py",
+      "src/dataflow_manager/connectors/api.py",
+      "src/dataflow_manager/execution/planner.py"
+    ],
+    "pg_network_removed": true,
+    "suite": "INCOMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 676,
+    "extended_suite": "NOT VERIFIED"
+  },
+  "operation-d5b1dabea82043f782e6a6e39d2cff53": {
+    "cleanup": {
+      "registered_pids": 22,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "sources": "0510206fcd0f2a03f1ca8797c50999e924aa9744194c52bb54d9f0743b6be389",
+    "changed_after_start": [
+      "src/dataflow_manager/connectors/partition_catalog.py",
+      "src/dataflow_manager/connectors/api.py"
+    ],
+    "pg_network_removed": true,
+    "suite": "INCOMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 676,
+    "extended_suite": "NOT VERIFIED"
+  },
+  "operation-11ccb875280543398d720612d1b9fdc9": {
+    "cleanup": {
+      "registered_pids": 4,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "sources": "0510206fcd0f2a03f1ca8797c50999e924aa9744194c52bb54d9f0743b6be389",
+    "changed_after_start": [
+      "src/dataflow_manager/connectors/partition_catalog.py",
+      "src/dataflow_manager/connectors/api.py"
+    ],
+    "pg_network_removed": true,
+    "suite": "INCOMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 685,
+    "extended_suite": "NOT VERIFIED"
+  },
+  "operation-9ec81b3ae31f4174aafbee39c2dcd005": {
+    "cleanup": {
+      "registered_pids": 117,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "relay_closed": true,
+    "denied_legacy": true,
+    "legacy": {
+      "run": "4aef7292-dee0-48f9-8a07-b97fc31a9c09",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=01/data.parquet",
+        "src/year=2026/month=02/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "denied_publish": true,
+    "publish": {
+      "run": "d62673c5-d805-48f3-b767-53bf1bfba980",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "independent_hdfs": {
+      "manifest": "published",
+      "rows": [
+        [
+          1,
+          "one"
+        ],
+        [
+          2,
+          "two"
+        ]
+      ]
+    },
+    "compare": {
+      "UNCHANGED": 1,
+      "MODIFIED": 2,
+      "ADDED": 1
+    },
+    "added": {
+      "run": "21af1aed-608c-4a85-82e9-28da8bd27e0e",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "added_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ]
+    ],
+    "modified": {
+      "run": "51c440f7-45ea-4045-bf62-241c07fb124e",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "modified_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "combined": {
+      "run": "58854fc3-1f73-4c1f-a611-9ba34891c0f4",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet",
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "combined_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "bad_schema": {
+      "run": "5409ce7b-bcfc-499e-a4e6-293adbec5ee4",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [
+        "bad/wrong.parquet"
+      ],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "drift_after_ready": true,
+    "drift": {
+      "run": "2b60edd8-5f2f-4aa9-8f91-dcd457c3c08a",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "negative_targets_unchanged": true,
+    "sources": "0510206fcd0f2a03f1ca8797c50999e924aa9744194c52bb54d9f0743b6be389",
+    "changed_after_start": [
+      "src/dataflow_manager/connectors/partition_catalog.py",
+      "src/dataflow_manager/connectors/api.py"
+    ],
+    "pg_network_removed": true,
+    "suite": "COMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 533,
+    "extended_suite": "NOT VERIFIED"
+  },
+  "operation-5271eba0c47048f7aed9f67687086985": {
+    "cleanup": {
+      "registered_pids": 118,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "denied_legacy": true,
+    "legacy": {
+      "run": "81ed3041-6bfa-474f-a090-145d2b97db94",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=01/data.parquet",
+        "src/year=2026/month=02/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "denied_publish": true,
+    "publish": {
+      "run": "e10282e7-c893-42f4-ade0-5ee92d93f59f",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "independent_hdfs": {
+      "manifest": "published",
+      "rows": [
+        [
+          1,
+          "one"
+        ],
+        [
+          2,
+          "two"
+        ]
+      ]
+    },
+    "compare": {
+      "UNCHANGED": 1,
+      "MODIFIED": 2,
+      "ADDED": 1
+    },
+    "added": {
+      "run": "fffb25b4-b4ed-4b74-b9a4-9084a9b893bc",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "added_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ]
+    ],
+    "modified": {
+      "run": "353d99df-ecf7-4836-a2dc-f6508ecb3b51",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "modified_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "combined": {
+      "run": "39c84e27-b100-4325-b1fe-49131a015d39",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet",
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "combined_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "added_plan": {
+      "bytes": 696,
+      "files": 1,
+      "partitions": 1,
+      "snapshot_id": "adc8c3f0-9623-4c87-b456-b8bedac4ad10",
+      "parent_snapshot_id": "8a8da94e-70c5-448e-b2fc-7384aeb14434"
+    },
+    "modified_plan": {
+      "bytes": 1392,
+      "files": 2,
+      "partitions": 1,
+      "snapshot_id": "229b9e4a-6a5e-4a85-b55b-a1ce0e79757f",
+      "parent_snapshot_id": "8a8da94e-70c5-448e-b2fc-7384aeb14434"
+    },
+    "combined_plan": {
+      "bytes": 2088,
+      "files": 3,
+      "partitions": 2,
+      "snapshot_id": "cce4a04c-5d3d-4d04-9310-ba4fbfaef461",
+      "parent_snapshot_id": "8a8da94e-70c5-448e-b2fc-7384aeb14434"
+    },
+    "bad_schema": {
+      "run": "b1ea08b4-6ea1-4bc3-b5a2-f90f9ff1b05c",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [
+        "bad/wrong.parquet"
+      ],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "drift_after_ready": true,
+    "drift": {
+      "run": "883322d8-657e-4897-90aa-37c7c50cf0f3",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "negative_targets_unchanged": true,
+    "sources": "eb4ce3c2c7de82696a65513e169e241c7720ee9788d0b0787281fb1fa1fffca9",
+    "changed_after_start": [],
+    "pg_network_removed": true,
+    "suite": "INCOMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 527,
+    "extended_suite": "NOT VERIFIED"
+  },
+  "operation-dc8b8b63b4df437b8a135c33d430c303": {
+    "cleanup": {
+      "registered_pids": 120,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "hdfs_removed": true,
+    "relay_closed": true,
+    "denied_legacy": true,
+    "legacy": {
+      "run": "411004ce-80b8-47b5-9d68-3c78b6d5f3c6",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=01/data.parquet",
+        "src/year=2026/month=02/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "denied_publish": true,
+    "publish": {
+      "run": "3e807d10-7005-4aa8-9f2f-a72191640b42",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "independent_hdfs": {
+      "manifest": "published",
+      "rows": [
+        [
+          1,
+          "one"
+        ],
+        [
+          2,
+          "two"
+        ]
+      ]
+    },
+    "compare": {
+      "UNCHANGED": 1,
+      "MODIFIED": 2,
+      "ADDED": 1
+    },
+    "added": {
+      "run": "ace017ec-0599-4a0a-9bab-35245f15af7d",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "added_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ]
+    ],
+    "modified": {
+      "run": "70ad4614-39ca-4949-8c65-9eab896ed623",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "modified_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "combined": {
+      "run": "a945b6b3-d94d-48af-9c92-b9234ac46760",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet",
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "combined_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "added_plan": {
+      "bytes": 696,
+      "files": 1,
+      "partitions": 1,
+      "snapshot_id": "aa305808-a381-4930-9cc1-a439c4b0d141",
+      "parent_snapshot_id": "0826beca-6a95-4760-94c1-522ccbfc2c4b"
+    },
+    "modified_plan": {
+      "bytes": 1392,
+      "files": 2,
+      "partitions": 1,
+      "snapshot_id": "18ad549a-2394-46b2-9176-40d14c556555",
+      "parent_snapshot_id": "0826beca-6a95-4760-94c1-522ccbfc2c4b"
+    },
+    "combined_plan": {
+      "bytes": 2088,
+      "files": 3,
+      "partitions": 2,
+      "snapshot_id": "c9144a64-2897-4269-942c-210da3bc85c5",
+      "parent_snapshot_id": "0826beca-6a95-4760-94c1-522ccbfc2c4b"
+    },
+    "explicit_catalog": {
+      "groups": 2,
+      "selected": 1,
+      "opens": 0
+    },
+    "bad_schema": {
+      "run": "244240b9-241b-462e-9e18-9c76ce2e49d2",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [
+        "bad/wrong.parquet"
+      ],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "drift_after_ready": true,
+    "drift": {
+      "run": "15728345-8333-4321-aff0-21597a4f2d85",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "negative_targets_unchanged": true,
+    "sources": "eb4ce3c2c7de82696a65513e169e241c7720ee9788d0b0787281fb1fa1fffca9",
+    "changed_after_start": [],
+    "pg_network_removed": true,
+    "suite": "COMPLETE",
+    "images": {
+      "hdfs": "sha256:ca4486fe2816a36072a59d6f1f649b0d00fc592db862a6dc8ff7eb4213b4d65c",
+      "gateway": "sha256:12ac3d9505bf9f341417bbd1483585202bc0b3d8bb83376b71c6e8362b8fcfe8",
+      "image": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+    },
+    "remaining_wall_seconds_at_cleanup": 527,
+    "extended_suite": "PASS"
+  }
+}

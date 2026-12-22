@@ -46,7 +46,7 @@ def partitions(path):
 
 
 def validate_spec(spec,fmt,backend):
-    require(backend in STORES and type(spec) is dict and set(spec)-{'max_rows_per_file'}=={
+    require(backend in STORES and type(spec) is dict and set(spec)-{'max_rows_per_file','hdfs_selection'}=={
         'version','files','options','partition_columns','partition_filters','pattern','manifest_key'})
     require(type(spec['version']) is int and spec['version']==1)
     require(type(spec['options']) is dict)
@@ -54,6 +54,18 @@ def validate_spec(spec,fmt,backend):
     files=spec['files']
     require(type(files) is list and len(files)<=MAX_FILES and len(set(files))==len(files))
     for key in files:parts(key)
+    if 'hdfs_selection' in spec:
+        selection = spec['hdfs_selection']
+        require(backend == 'hdfs' and 'max_rows_per_file' not in spec)
+        require(type(selection) is dict and set(selection) == {'snapshot_id','indices','partitions','bytes'})
+        from dataflow_manager.api.schemas import validate_source_id
+        validate_source_id(selection['snapshot_id'])
+        indices = selection['indices']
+        require(type(indices) is list and 0 < len(indices) <= MAX_FILES)
+        require(all(type(i) is int and 0 <= i < MAX_FILES for i in indices))
+        require(sorted(set(indices)) == indices)
+        require(type(selection['partitions']) is int and 1 <= selection['partitions'] <= len(indices))
+        require(type(selection['bytes']) is int and 0 <= selection['bytes'] <= MAX_TOTAL)
     if 'max_rows_per_file' in spec:
         limit=spec['max_rows_per_file']
         require(type(limit) is int and 1<=limit<=10000)
@@ -164,7 +176,13 @@ def describe(storage,backend,name,spec,fmt):
         values=partitions(key)
         require(set(spec['partition_columns'])<=values.keys())
         inventory.append(info)
+        if 'hdfs_selection' in spec and i not in spec['hdfs_selection']['indices']:
+            continue
         if all(values[k]==v for k,v in spec['partition_filters'].items()):selected.append(info)
+    if 'hdfs_selection' in spec:
+        subset = spec['hdfs_selection']
+        require(len(selected) == len(subset['indices']) and
+                sum(item['size'] for item in selected) == subset['bytes'], 'schema_drift')
     require(selected)
     return inventory,selected
 
@@ -225,7 +243,7 @@ def file_object(source,storage,params,operation):
     identity=DatasetIdentity(UUID(str(source['id'])),backend,tuple(map(tuple,path)),kind)
     return dict(connector_id=backend,dataset_id=identity.id,path=path,name=name.rstrip('/').split('/')[-1],
                 kind=kind,columns=normalized,unique_keys=[],has_checks=False,format=fmt,file_spec=spec,
-                native_metadata=dict(schema_origin=origin,objects=inventory,partitions=[partitions(i.get('key',i.get('path'))) for i in inventory],
+                native_metadata=dict(**({'inventory_complete':True} if backend=='hdfs' and inventory else {}),schema_origin=origin,objects=inventory,partitions=[partitions(i.get('key',i.get('path'))) for i in inventory],
                                      selected_files=len(selected),schema_fingerprint=fingerprint(normalized)),
                 structure_digest=fingerprint([fmt,normalized,spec,inventory]))
 

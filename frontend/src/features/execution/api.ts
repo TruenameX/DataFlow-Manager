@@ -153,6 +153,15 @@ export interface Run {
   }[];
 }
 export interface Stage {
+  file_plan?: {
+    selection?: {
+      snapshot_id: string;
+      parent_snapshot_id: string;
+      partitions: number;
+      files: number;
+      bytes: number;
+    };
+  };
   id: string;
   kind: string;
   nodes: string[];

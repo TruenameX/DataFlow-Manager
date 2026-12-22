@@ -35,6 +35,14 @@ export interface Binding {
   connector_id?: string;
   format?: string;
   dataset_id?: string;
+  file_spec?: {
+    hdfs_selection?: {
+      snapshot_id: string;
+      indices: number[];
+      partitions: number;
+      bytes: number;
+    };
+  };
   storage_model?: string;
   native_engine?: string;
   path?: string[][];

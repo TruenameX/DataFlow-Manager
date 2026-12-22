@@ -1,0 +1,108 @@
+.storage-explorer button[aria-pressed="true"],
+.part-tree {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.partitions {
+  container-type: inline-size;
+  margin-top: 1rem;
+}
+.partitions :is(button, bdi, fieldset, .part-grid > *, .part-row > *) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.partitions .actions {
+  align-items: center;
+  margin-block: 0.6rem;
+}
+.part-grid,
+.part-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.6rem;
+}
+.part-grid label {
+  display: grid;
+  gap: 0.45rem;
+}
+.partitions details {
+  margin-block: 0.4rem;
+}
+.partitions summary {
+  cursor: pointer;
+}
+.partitions :is(.part-tree, .part-summary) {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  margin-block: 0.75rem;
+}
+.part-folders,
+.part-summary ul {
+  max-height: 12rem;
+  overflow: auto;
+}
+.part-folders:not(:empty) {
+  padding: 0.25rem 0.25rem 0.7rem;
+}
+.part-folders button {
+  justify-content: start;
+  text-align: start;
+}
+.part-table {
+  border-block: 1px solid var(--border);
+}
+.part-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 0.5rem;
+  padding: 0.6rem;
+}
+.part-row + .part-row {
+  border-top: 1px solid var(--border);
+}
+.part-row:has(:checked) {
+  background: var(--accent-soft);
+}
+.partitions .part-row label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+.part-state {
+  display: inline-block;
+  margin: 0.35rem 0 0 0.2rem;
+  color: var(--muted);
+}
+.part-state:is([data-state="MODIFIED"], [data-state="ADDED"]) {
+  color: var(--accent);
+}
+.part-state[data-state="DELETED"] {
+  color: var(--danger);
+}
+.part-file {
+  font-size: var(--font-small);
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.part-file bdi {
+  display: block;
+}
+.part-file div {
+  color: var(--muted);
+}
+.part-summary {
+  background: var(--panel);
+}
+.part-summary a {
+  color: var(--accent);
+}
+@container (max-width:38rem) {
+  .part-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

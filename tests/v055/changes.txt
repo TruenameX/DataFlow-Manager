@@ -1,0 +1,57 @@
+ M .gitignore
+ M AGENTS.md
+ M CHANGELOG.md
+ M NEXT_CHAT_PROMPT.md
+ M PROJECT_HANDOFF.md
+ M README.md
+ M RELEASE_NOTES.md
+ M docs/ARCHITECTURE.md
+ M docs/BACKLOG.md
+ M docs/PRD.md
+ M docs/v0.5.5/PROPOSAL.md
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/app/App.tsx
+ M frontend/src/features/Settings.tsx
+ M frontend/src/features/connectors/Manager.tsx
+ M frontend/src/features/connectors/StorageExplorer.tsx
+ M frontend/src/features/execution/Workspace.tsx
+ M frontend/src/features/execution/api.ts
+ M frontend/src/features/pipelines/BindingPicker.tsx
+ M frontend/src/features/pipelines/Management.tsx
+ M frontend/src/features/pipelines/types.ts
+ M pyproject.toml
+ M scripts/verify_release.py
+ M src/dataflow_manager/connectors/api.py
+ M src/dataflow_manager/connectors/file_dataset.py
+ M src/dataflow_manager/connectors/service.py
+ M src/dataflow_manager/execution/planner.py
+ M src/dataflow_manager/main.py
+ M uv.lock
+?? docs/v0.5.5/RUNBOOK.md
+?? docs/v0.5.5/SPECIFICATION.md
+?? frontend/scripts/partition-browser.mjs
+?? frontend/src/features/connectors/PartitionCatalog.tsx
+?? frontend/src/features/connectors/partitions.css
+?? frontend/tests/partitions.test.tsx
+?? src/dataflow_manager/connectors/partition_catalog.py
+?? tests/v055/ACCEPTANCE.md
+?? tests/v055/REPORT.md
+?? tests/v055/REVIEW.md
+?? tests/v055/browser.json
+?? tests/v055/build.json
+?? tests/v055/changes.txt
+?? tests/v055/frontend.txt
+?? tests/v055/integration-results.json
+?? tests/v055/integration.py
+?? tests/v055/integrity.json
+?? tests/v055/integrity.py
+?? tests/v055/live-results.json
+?? tests/v055/live.py
+?? tests/v055/python.txt
+?? tests/v055/regression.json
+?? tests/v055/stand/.gitignore
+?? tests/v055/stand/README.md
+?? tests/v055/stand/report.py
+?? tests/v055/stand/scenarios.py
+?? tests/v055/test_partitions.py

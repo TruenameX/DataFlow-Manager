@@ -2,14 +2,19 @@ import { request } from "../../api/client";
 import type { Connection } from "../connectors/Manager";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { pipelineApi, downloadPipeline } from "./api";
 import { queryClient, useSources } from "../../api/queries";
 import { Dialog, ErrorBox } from "../../components/ui";
 import { useSession } from "../../stores/workspace";
 import { usePipelineUI } from "./store";
-import type { PipelineSummary, GraphNode } from "./types";
-import { BindingPicker } from "./BindingPicker";
+import {
+  emptyLayout,
+  type PipelineSummary,
+  type GraphNode,
+  type Binding,
+} from "./types";
+import { BindingPicker, SelectionSummary } from "./BindingPicker";
 export const refreshPipelines = () =>
   queryClient.invalidateQueries({ queryKey: ["pipelines"] });
 export function PipelineExplorer() {
@@ -72,7 +77,32 @@ export function PipelineCatalog() {
   const [search, setSearch] = useState("");
   const [state, setState] = useState("");
   const [sort, setSort] = useState("updated");
-  const [create, setCreate] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const selection = params.get("selection");
+  const source = params.get("source");
+  const fromCatalog = params.has("selection");
+  const [create, setCreate] = useState(fromCatalog);
+  function closeCreate() {
+    setCreate(false);
+    if (fromCatalog) setParams({}, { replace: true });
+  }
+  const seed = useQuery({
+    queryKey: ["partition-source", source, selection],
+    enabled: create && fromCatalog,
+    retry: false,
+    queryFn: async () => {
+      if (!selection || !source) throw new Error();
+      const b = await pipelineApi.binding(source, selection, 0);
+      if (
+        b.connector_id !== "hdfs" ||
+        b.snapshot_id !== selection ||
+        b.source_id !== source ||
+        !b.file_spec?.hdfs_selection
+      )
+        throw new Error();
+      return b;
+    },
+  });
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [remove, setRemove] = useState<PipelineSummary>();
@@ -239,7 +269,8 @@ export function PipelineCatalog() {
                                 (source) => source.id === sourceId,
                               )?.name ??
                                 connections.data?.find(
-                                  (connection) => connection.source_id === sourceId,
+                                  (connection) =>
+                                    connection.source_id === sourceId,
                                 )?.name ??
                                 `Недоступное подключение (${sourceId})`}
                             </div>
@@ -292,12 +323,25 @@ export function PipelineCatalog() {
         </div>
       )}
       {create && (
-        <Dialog title="Новый поток" onClose={() => setCreate(false)}>
+        <Dialog title="Новый поток" onClose={closeCreate}>
+          {fromCatalog &&
+            (seed.error ? (
+              <ErrorBox error={seed.error} />
+            ) : seed.data ? (
+              <SelectionSummary binding={seed.data} />
+            ) : (
+              <p>Проверка снимка…</p>
+            ))}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void run(async () => {
-                const p = await pipelineApi.create({ name, description });
+                if (fromCatalog && !seed.data) return;
+                const p = await pipelineApi.create({
+                  name,
+                  description,
+                  ...(fromCatalog && seed.data ? sourceDraft(seed.data) : {}),
+                });
                 setCreate(false);
                 navigate("/pipelines/" + p.id);
               });
@@ -321,10 +365,12 @@ export function PipelineCatalog() {
               />
             </label>
             <div className="actions">
-              <button type="button" onClick={() => setCreate(false)}>
+              <button type="button" onClick={closeCreate}>
                 Отмена
               </button>
-              <button disabled={busy}>Создать</button>
+              <button disabled={busy || (fromCatalog && !seed.data)}>
+                Создать
+              </button>
             </div>
           </form>
         </Dialog>
@@ -435,4 +481,17 @@ export function PipelineCatalog() {
       )}
     </div>
   );
+}
+
+function sourceDraft(binding: Binding) {
+  const node: GraphNode = {
+    id: "hdfs_source",
+    type: "Source",
+    label: "HDFS",
+    config: { binding, columns: binding.columns.map((c) => c.id) },
+  };
+  return {
+    definition: { format_version: 1 as const, nodes: [node], edges: [] },
+    layout: { ...emptyLayout(), nodes: { [node.id]: { x: 40, y: 40 } } },
+  };
 }

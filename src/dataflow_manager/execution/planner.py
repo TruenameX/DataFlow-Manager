@@ -111,6 +111,12 @@ def physical_plan(definition,logical=None,*,limits=None,strategy='auto'):
                             'dataset_id':b['dataset_id'],'staging':'one_private_file','predicate_pushdown':False,
                             'projection':b['format'] in ('parquet','orc') and all('.' not in c['name'] for c in b['columns']),
                             'path_pruning':bool(b['file_spec']['partition_filters'])}
+                        if 'hdfs_selection' in b['file_spec']:
+                            selection = b['file_spec']['hdfs_selection']
+                            stages[-1]['file_plan'].update(path_pruning=True, selection={
+                                'snapshot_id': b['snapshot_id'], 'parent_snapshot_id': selection['snapshot_id'],
+                                'partitions': selection['partitions'], 'files': len(selection['indices']),
+                                'bytes': selection['bytes']})
                     continue
                 sql='SELECT '+', '.join(quote_identifier(a['name'])+' AS '+quote_identifier(_alias(a['id'])) for a in attrs)+' FROM '+quote_identifier(b['schema'])+'.'+quote_identifier(b['name'])
                 stages.append({'id':ident,'kind':'postgres_extract','nodes':[ident],'dependencies':[],

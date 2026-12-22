@@ -1,3 +1,4 @@
+import { PartitionCatalog } from "./PartitionCatalog";
 import { StorageExplorer } from "./StorageExplorer";
 import { isStorage, storageReady } from "./storage";
 import { useState, useRef, useEffect, type FormEvent } from "react";
@@ -799,9 +800,26 @@ export function ConnectorManager() {
                 }}
               />
             ) : (
-              <p role="alert">
-                Активные операции недоступны. Откройте сохранённый снимок.
-              </p>
+              <>
+                <p role="alert">
+                  Активные операции недоступны. Откройте сохранённый снимок.
+                </p>
+                {source.connector_id === "hdfs" && (
+                  <div className="storage-explorer connector-card">
+                    <PartitionCatalog
+                      key={source.source_id + source.revision}
+                      source={source}
+                      onSaved={(id) => {
+                        setSnapshot(id);
+                        setObjectIndex(0);
+                        setOfflineSearch("");
+                        setComparison(undefined);
+                        setNotice("");
+                      }}
+                    />
+                  </div>
+                )}
+              </>
             ))}
           {legacyDiscovery &&
             live &&

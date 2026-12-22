@@ -69,6 +69,53 @@ class ConnectionService(SourceService):
         if value is None:raise ServiceError('snapshot_not_found')
         return value
 
+    def partition_inventory(self, identifier, index):
+        from .partition_catalog import Inventory
+
+        def read(session):
+            row = session.execute(select(MetadataSnapshot, DataSource.updated_at, DataSource.read_enabled)
+                                  .join(DataSource, MetadataSnapshot.source_id == DataSource.id)
+                                  .where(MetadataSnapshot.id == identifier, DataSource.connector_id == 'hdfs',
+                                         MetadataSnapshot.format_version == 2)).first()
+            if row is None:
+                return None
+            snap, revision, enabled = row
+            return dict(id=str(snap.id), source_id=str(snap.source_id), source_revision=timestamp(snap.source_revision),
+                        format_version=snap.format_version, collected_at=timestamp(snap.collected_at),
+                        stale=not enabled or revision != snap.source_revision, payload=snap.payload,
+                        completeness=snap.completeness, scope=snap.scope)
+        snapshot = self._run(lambda repo: repo._run(read))
+        if snapshot is None:
+            raise ServiceError('snapshot_not_found')
+        try:
+            if (snapshot['payload']['completeness'] != snapshot['completeness']
+                    or snapshot['payload']['scope'] != snapshot['scope']):
+                raise ValueError
+            return Inventory.load(snapshot, index)
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError, RecursionError):
+            raise ConnectorError('invalid_configuration') from None
+
+    def partition_catalog(self, identifier, index, previous):
+        from .partition_catalog import catalog
+        current = self.partition_inventory(identifier, index)
+        prior = self.partition_inventory(previous, index) if previous else None
+        return catalog(current, prior)
+
+    def partition_selection(self, identifier, index, ids):
+        from uuid import UUID
+        from .worker import bounded_json
+        inventory = self.partition_inventory(identifier, index)
+        snapshot = inventory.snapshot
+        if snapshot['stale']:
+            raise ServiceError('metadata_conflict')
+        payload = inventory.selection(ids)
+        try:
+            bounded_json(payload, 8 * 1024**2)
+        except ValueError:
+            raise ServiceError('payload_too_large') from None
+        value = self.publish_metadata(UUID(snapshot['source_id']), snapshot['source_revision'], payload)
+        return dict(id=value['id'], source_id=value['source_id'], object_index=0)
+
     def list_connections(self):
         return self._run(lambda repo: repo._run(lambda session:[public(s) for s in session.scalars(select(DataSource).order_by(DataSource.created_at,DataSource.id))]))
 
