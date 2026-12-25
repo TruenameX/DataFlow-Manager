@@ -1,0 +1,15 @@
+{
+  "arguments": [
+    "--import-mode=importlib",
+    "--import-mode=importlib",
+    "-q",
+    "--ignore=tests/integration",
+    "--tb=no",
+    "--disable-warnings"
+  ],
+  "returncode": 2,
+  "total": 0,
+  "skipped": 0,
+  "failures": [],
+  "cases": {}
+}

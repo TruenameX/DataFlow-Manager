@@ -1,0 +1,11 @@
+{
+  "system": "macOS Intel",
+  "sha256": "ce372979e87bf8789da11bc428e2ffc32e04c8b662452d8226dbe53fcc0a8c2e",
+  "offline": true,
+  "clean": false,
+  "java_on_path": false,
+  "prepared_dependencies": true,
+  "import_from_target": true,
+  "default": "local",
+  "cleanup": true
+}

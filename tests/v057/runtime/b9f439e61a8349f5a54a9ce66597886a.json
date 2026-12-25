@@ -1,0 +1,58 @@
+{
+  "operation": "b9f439e61a8349f5a54a9ce66597886a",
+  "until": 1798097230,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "6c704f0f2e3ccf58bd4017e74a3ed9e4e091967e8e81954e2f9aa2e3fff4b113",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9331700\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "6186dcb6fbe1892f19898442d1b0856044a5ee5605e98f4ef8dd386780054fe0",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "6b4d97ede1cca214c8d1e08817ccbf70d372354c58dcce4c8e0f400e90f430d7",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "migration": "0010_storage",
+  "workspace": [
+    16777221,
+    69496170
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "fp": "0f596d7113a55431721a4c00716a7de94eaf645c77b173fd04c16d2cbeefe81c",
+  "route": "postgres",
+  "pipeline": "e9e833bd-80d1-414a-86d9-f4ddc79e1c4c",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "b9f439e61a8349f5a54a9ce66597886a",
+  "persistent": true,
+  "volume": "dfm-inf-b9f439e61a8349f5a54a9ce66597886a-registry local b9f439e61a8349f5a54a9ce66597886a 2026-12-24T07:23:28Z",
+  "gw": {
+    "id": "589a3651e07ca4f1ae580422a7037cae21ef6b839dfc19242928ebfdb41cf1df",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "controller_state": "CANCELLED",
+  "actual": [],
+  "denial_verified": true,
+  "before_permission": "browser",
+  "browser": [
+    "export-refused",
+    "cancelled"
+  ],
+  "cleanup": true
+}

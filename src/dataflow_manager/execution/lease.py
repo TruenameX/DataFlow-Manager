@@ -29,7 +29,10 @@ class Lease:
         with self.lock:
             try:
                 if self.connection is None or self.connection.invalidated:raise ValueError
-                if self.connection.scalar(text('SELECT pg_backend_pid()'))!=self.pid:raise ValueError
+                if not self.connection.scalar(text('''SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_locks
+                    WHERE locktype='advisory' AND classid=:a AND objid=:b AND objsubid=2
+                    AND pid=pg_backend_pid() AND pid=:pid AND granted)'''),
+                    {'a':LOCK_CLASS,'b':LOCK_OBJECT,'pid':self.pid}):raise ValueError
             except Exception:raise ExecutionError('recovery_required') from None
 
     def release(self):
@@ -49,8 +52,12 @@ class Lease:
 def fence(repo,identifier,owner,pid):
     row=repo.get(identifier,lock=True)
     if row.owner_id!=owner:raise ExecutionError('recovery_required')
+    require_lease(repo,pid)
+    return row
+
+
+def require_lease(repo,pid):
     held=repo.db(lambda s:s.scalar(text('''SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_locks
         WHERE locktype='advisory' AND classid=:a AND objid=:b AND objsubid=2
         AND pid=:pid AND granted)'''),{'a':LOCK_CLASS,'b':LOCK_OBJECT,'pid':pid}))
     if not held:raise ExecutionError('recovery_required')
-    return row

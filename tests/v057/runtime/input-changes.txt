@@ -1,0 +1,108 @@
+ M .gitignore
+ M AGENTS.md
+ M CHANGELOG.md
+ M NEXT_CHAT_PROMPT.md
+ M PROJECT_HANDOFF.md
+ M README.md
+ M RELEASE_NOTES.md
+ M docs/ARCHITECTURE.md
+ M docs/BACKLOG.md
+ M docs/PRD.md
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/app/App.tsx
+ M frontend/src/features/Settings.tsx
+ M frontend/src/features/execution/Prepare.tsx
+ M frontend/src/features/execution/Workspace.tsx
+ M frontend/src/features/execution/api.ts
+ M pyproject.toml
+ M scripts/verify_release.py
+ M src/dataflow_manager/execution/api.py
+ M src/dataflow_manager/execution/control.py
+ M src/dataflow_manager/execution/controller.py
+ M src/dataflow_manager/execution/runner.py
+ M src/dataflow_manager/execution/runtime.py
+ M src/dataflow_manager/execution/worker.py
+ M src/dataflow_manager/main.py
+ M uv.lock
+?? docs/v0.5.7/PROPOSAL.md
+?? docs/v0.5.7/RUNBOOK.md
+?? docs/v0.5.7/SPECIFICATION.md
+?? frontend/scripts/backend-browser.mjs
+?? frontend/src/features/execution/Backends.tsx
+?? frontend/tests/backends.test.tsx
+?? gateway/Application.java
+?? gateway/Transform.java
+?? gateway/build.sh
+?? gateway/compiler.py
+?? gateway/lifecycle.py
+?? gateway/service.py
+?? gateway/spark-defaults.conf
+?? gateway/storage.py
+?? src/dataflow_manager/execution/backends.py
+?? src/dataflow_manager/execution/distributed.py
+?? src/dataflow_manager/execution/exchange.py
+?? src/dataflow_manager/execution/spark.py
+?? src/dataflow_manager/execution/transfer.py
+?? tests/v057/ACCEPTANCE.md
+?? tests/v057/REPORT.md
+?? tests/v057/REVIEW.md
+?? tests/v057/browser.json
+?? tests/v057/browser.py
+?? tests/v057/build.json
+?? tests/v057/changes.txt
+?? tests/v057/completion/frontend-first.txt
+?? tests/v057/completion/inputs.json
+?? tests/v057/completion/integration.json
+?? tests/v057/completion/regression-first.json
+?? tests/v057/cycle/285c550af08e42a698fafc7c59d81d2c.json
+?? tests/v057/cycle/624dd775022949518150d867d0733690.json
+?? tests/v057/cycle/7a86058bc1b1490b88e9c118706a90a4.json
+?? tests/v057/cycle/before-review.json
+?? tests/v057/cycle/browser.json
+?? tests/v057/cycle/browser_tls.py
+?? tests/v057/cycle/build.json
+?? tests/v057/cycle/during-supervisor-edit.json
+?? tests/v057/cycle/frontend.txt
+?? tests/v057/cycle/geometry.txt
+?? tests/v057/cycle/hadoop.txt
+?? tests/v057/cycle/inputs-final.json
+?? tests/v057/cycle/inputs.json
+?? tests/v057/cycle/install.json
+?? tests/v057/cycle/install.py
+?? tests/v057/cycle/integration-final.json
+?? tests/v057/cycle/integration.json
+?? tests/v057/cycle/integrity.json
+?? tests/v057/cycle/linux.py
+?? tests/v057/cycle/previous-ACCEPTANCE.md
+?? tests/v057/cycle/previous-REPORT.md
+?? tests/v057/cycle/previous-REVIEW.md
+?? tests/v057/cycle/previous-changes.txt
+?? tests/v057/cycle/previous-regression.json
+?? tests/v057/cycle/previous-targeted.txt
+?? tests/v057/cycle/timing.txt
+?? tests/v057/frontend.txt
+?? tests/v057/geometry.txt
+?? tests/v057/integration-first.json
+?? tests/v057/integration-inputs.json
+?? tests/v057/integration-results.json
+?? tests/v057/integration.py
+?? tests/v057/integrity.json
+?? tests/v057/integrity.py
+?? tests/v057/pre_completion/ACCEPTANCE.md
+?? tests/v057/pre_completion/REPORT.md
+?? tests/v057/pre_completion/REVIEW.md
+?? tests/v057/pre_completion/browser.json
+?? tests/v057/pre_completion/build.json
+?? tests/v057/pre_completion/changes.txt
+?? tests/v057/pre_completion/frontend.txt
+?? tests/v057/pre_completion/geometry.txt
+?? tests/v057/pre_completion/integrity.json
+?? tests/v057/pre_completion/regression.json
+?? tests/v057/pre_completion/targeted.txt
+?? tests/v057/regression.json
+?? tests/v057/regression.py
+?? tests/v057/targeted.txt
+?? tests/v057/test_completion.py
+?? tests/v057/test_cycle.py
+?? tests/v057/test_spark.py

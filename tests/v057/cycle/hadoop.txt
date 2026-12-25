@@ -1,0 +1,5 @@
+ ✓ tests/partitions.test.tsx > scopes branch selection, preserves lexical NULL, and saves only explicitly selected groups 1671ms
+ ✓ tests/partitions.test.tsx > distinguishes page and dataset, resets selection on comparison, filters added and modified only 442ms
+ ✓ tests/partitions.test.tsx > rejects stale snapshot selection while keeping its catalog visible 249ms
+      Tests  3 passed (3)
+   Duration  3.88s (tests 66%, environment 20%, import 8%, setup 5%, transform 2%)

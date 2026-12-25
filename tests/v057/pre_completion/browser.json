@@ -1,0 +1,30 @@
+{
+  "settings": [
+    {
+      "theme": "light",
+      "scale": 100
+    },
+    {
+      "theme": "light",
+      "scale": 125
+    },
+    {
+      "theme": "light",
+      "scale": 150
+    },
+    {
+      "theme": "dark",
+      "scale": 100
+    },
+    {
+      "theme": "dark",
+      "scale": 125
+    },
+    {
+      "theme": "dark",
+      "scale": 150
+    }
+  ],
+  "lifespan": false,
+  "cleanup": true
+}

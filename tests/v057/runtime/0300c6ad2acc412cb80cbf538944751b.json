@@ -1,0 +1,34 @@
+{
+  "operation": "0300c6ad2acc412cb80cbf538944751b",
+  "until": 1798115428,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "975d4d451a095d91bd13a11a5343b34dd2ebcee151a10a84c57b5addd25b1907",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9450832\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "70a99571e504a61e109f06f04ff40c8bc022d1227c391ce24cc77ef04d2c6959",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69533743
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "route": "postgres",
+  "fp": "7001224b1b6f2ee2972ff964c191506a6bf84475e5a435defce8516d23cc4a0b",
+  "persistent": true,
+  "images": {
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "volume": [
+    16777229,
+    29
+  ],
+  "workspace_exit": true,
+  "cleanup": true
+}

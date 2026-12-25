@@ -9,8 +9,9 @@ import time
 from uuid import UUID,uuid4
 
 from .domain import ExecutionError,State,TERMINAL,ERRORS,terminal_outcome,digest
-from .lease import Lease,fence
-from .planner import physical_plan,public_plan
+from .lease import Lease,fence,require_lease
+from .planner import public_plan
+from .backends import LocalBackend
 from .repository import ExecutionStore,run_read,now
 from .runner import ExecutionRunner,private_root,owned_worker
 from dataflow_manager.metadata.runner import finish
@@ -29,7 +30,8 @@ def metrics(values):
 
 
 class ExecutionController:
-    def __init__(self,engine,factory,*,root,key,policy,ca_file,service_guard):
+    def __init__(self,engine,factory,*,root,key,policy,ca_file,service_guard,engineering=None):
+        self.engineering=engineering
         self.store=ExecutionStore(factory);self.lease=Lease(engine);self.owner=uuid4()
         self.root=private_root(root);self.key=key;self.policy=policy;self.ca_file=ca_file;self.service_guard=service_guard
         self.lock=asyncio.Lock();self.wake=asyncio.Event();self.task=None;self.closing=False
@@ -55,7 +57,7 @@ class ExecutionController:
                 for record in await self.db('active'):
                     if record['owner_id']==str(self.owner) and record['state'] in ('PREPARING','QUEUED') and record['worker_pid'] is None:
                         def stop(repo):
-                            identifier=UUID(record['id']);repo.finish_nodes(identifier,cancelled=True)
+                            identifier=UUID(record['id']);fence(repo,identifier,self.owner,self.lease.pid);repo.finish_nodes(identifier,cancelled=True)
                             return repo.update(identifier,state='CANCELLED',cleanup_confirmed=True,finished_at=now())
                         await self.db(stop,write=True)
             finally:await asyncio.to_thread(self.lease.release)
@@ -70,31 +72,55 @@ class ExecutionController:
             raise ExecutionError('recovery_required')
         if len(active)>=5:raise ExecutionError('execution_busy')
 
-    async def prepare(self,pipeline_id,version,limits=None,strategy='auto'):
+    async def prepare(self,pipeline_id,version,limits=None,strategy='auto',cluster=None):
         async with self.lock:
             await self.admit()
             frozen=await self.db('version',pipeline_id,version)
-            plan=await asyncio.to_thread(physical_plan,frozen['definition'],frozen['logical_plan'],limits=limits,strategy=strategy)
+            remote=None
+            if cluster is not None:
+                from .distributed import policy,SparkBackend
+                backend=SparkBackend(cluster,policy(self.policy))
+                if self.engineering is not None and limits is None:
+                    limits=self.engineering.limits
+                remote=await asyncio.to_thread(backend.validate,frozen,limits)
+                strategy='local'
+            plan=await asyncio.to_thread(LocalBackend(self,strategy).validate,frozen,limits=limits)
             specification={'format_version':1,'pipeline_id':str(pipeline_id),'pipeline_version_id':frozen['id'],
                 'definition':frozen['definition'],'logical_plan':frozen['logical_plan'],'physical_plan':plan,
                 'workspace_root_digest':digest(str(self.root))}
+            if remote is not None:specification['distributed']=remote
             def create(repo):
+                require_lease(repo,self.lease.pid)
                 connections=repo.sources(frozen['definition'],lock=True);repo.check_grants(frozen['definition'],lock=True)
                 connections={sid:{k:v for k,v in values.items() if k in ('id','name','revision','host','port','database','connector_id','configuration')} for sid,values in connections.items()}
-                result=repo.create(frozen,{**specification,'connections':connections})
+                reserved={}
+                if remote is not None and self.engineering is not None:
+                    selected=UUID(self.engineering.key)
+                    self.permit(specification,selected)
+                    reserved['reserved_id']=selected
+                result=repo.create(frozen,{**specification,'connections':connections},**reserved)
                 return repo.update(UUID(result['id']),owner_id=self.owner)
             result=await self.db(create,write=True)
             self.wake.set();return result
 
-    async def launch(self,identifier,key,confirmed_targets,acknowledge_effects):
+    async def launch(self,identifier,key,confirmed_targets,acknowledge_effects,export=None):
         async with self.lock:
             await asyncio.to_thread(self.lease.check)
             existing=await self.db('by_key',key)
             if existing:
                 if existing['id']!=str(identifier):raise ExecutionError('execution_conflict')
+                auth=existing['readiness'].get('distributed')
+                if auth or export is not None:
+                    spec=await self.db('specification',identifier)
+                    expected=sorted(t['node_id'] for t in spec['physical_plan']['targets'])
+                    if (not auth or not auth.get('export_authorized') or not acknowledge_effects
+                            or sorted(confirmed_targets)!=expected or
+                            export!={k:auth[k] for k in ('cluster','operation','fingerprint','sources')}):
+                        raise ExecutionError('execution_conflict')
                 return existing
             await self.admit()
             def queue(repo):
+                require_lease(repo,self.lease.pid)
                 row=repo.get(identifier,lock=True)
                 spec=repo.specification(identifier);targets=spec['physical_plan']['targets']
                 if spec.get('workspace_root_digest')!=digest(str(self.root)):raise ExecutionError('execution_conflict')
@@ -103,6 +129,12 @@ class ExecutionController:
                 if row.state!='READY':raise ExecutionError('execution_conflict')
                 if time.time()-row.readiness.get('checked_at_unix',0)>300:raise ExecutionError('preparation_expired')
                 repo.sources(spec['definition'],lock=True);repo.check_grants(spec['definition'],lock=True)
+                if 'distributed' in spec:
+                    from .distributed import confirm,client_for
+                    client_for(spec['distributed'],self.policy)
+                    auth=confirm(spec['distributed'],identifier,export,self.permit(spec,identifier))
+                    repo.update(identifier,readiness={**row.readiness,'distributed':auth})
+                elif export is not None:raise ExecutionError('invalid_request')
                 repo.event(identifier,'START_REQUESTED')
                 return repo.update(identifier,state='QUEUED',idempotency_key=key,owner_id=self.owner)
             result=await self.db(queue,write=True)
@@ -111,6 +143,7 @@ class ExecutionController:
     async def cancel(self,identifier):
         async with self.lock:
             def request(repo):
+                require_lease(repo,self.lease.pid)
                 row=repo.get(identifier,lock=True)
                 if row.state in TERMINAL:return run_read(row)
                 if row.state in ('READY','QUEUED'):
@@ -121,11 +154,25 @@ class ExecutionController:
                 repo.event(identifier,'CANCEL_REQUESTED');return result
             result=await self.db(request,write=True)
             if self.current==identifier and self.runner is not None:await self.runner.cancel()
+            if result.get('readiness',{}).get('distributed',{}).get('intent') and result['state']=='CANCEL_REQUESTED':
+                from .distributed import client_for
+                spec=await self.db('specification',identifier)
+                try:
+                    remote=client_for(spec['distributed'],self.policy)
+                    await asyncio.to_thread(remote.cancel,identifier.hex)
+                except ExecutionError:
+                    self.blocked=True
             self.wake.set();return result
 
     async def plan(self,identifier):
         spec=await self.db('specification',identifier)
-        return public_plan(spec['physical_plan'])|{'connections':spec.get('connections',{})}
+        result=public_plan(spec['physical_plan'])|{'connections':spec.get('connections',{})}
+        if 'distributed' in spec:
+            remote=spec['distributed']
+            result.update(runtime='spark-4.3.0',strategy='spark',fingerprint=remote['fingerprint'])
+            for stage,step in zip(result['stages'],remote['plan']['steps'],strict=True):
+                if step['op']!='Source':stage['kind']='spark_'+step['op'].lower()
+        return result
 
     async def resolve(self,identifier,confirmation,outcomes,external_effects_verified):
         """Explicit operator attestation, never an inferred external rollback."""
@@ -136,6 +183,9 @@ class ExecutionController:
             if self.current==identifier:raise ExecutionError('execution_busy')
             if record is None or not (record['state'] in ('IN_DOUBT','RECOVERY_REQUIRED') or record['state'] in TERMINAL and not record['cleanup_confirmed']):raise ExecutionError('execution_conflict')
             spec=await self.db('specification',identifier)
+            if record.get('readiness',{}).get('distributed',{}).get('intent'):
+                if not await self.remote_clean(identifier,spec,record):
+                    raise ExecutionError('recovery_required')
             if not record['cleanup_confirmed'] and spec.get('workspace_root_digest')!=digest(str(self.root)):
                 raise ExecutionError('recovery_required')
             # Never remove data while a process may still own the directory.
@@ -158,6 +208,7 @@ class ExecutionController:
                 except ExecutionError:raise
                 except Exception:raise ExecutionError('cleanup_failed') from None
             def settle(repo):
+                require_lease(repo,self.lease.pid)
                 row=repo.get(identifier,lock=True)
                 known={t['node_id']:t for t in repo.targets(identifier)}
                 if any(t.get('effects',{}).get('pending_uploads') for t in known.values()):raise ExecutionError('recovery_required')
@@ -218,10 +269,18 @@ class ExecutionController:
             finally:self.current=None;self.runner=None
             if not self.blocked:self.wake.set()
 
+    def permit(self,spec,identifier):
+        if self.engineering is not None:
+            return self.engineering.permit(self,spec['distributed'],identifier)
+
     async def payload(self,identifier,mode,spec,readiness):
         sources=await self.db('sources',spec['definition'],secret=True)
         await self.db('check_grants',spec['definition'])
-        return {'run_id':str(identifier),'mode':mode,'sources':sources,'specification':spec,'readiness':readiness,
+        extra={}
+        if 'distributed' in spec and mode=='execute':
+            from .distributed import client_for
+            extra['spark_profile']=dict(client_for(spec['distributed'],self.policy).c,engineering=self.permit(spec,identifier))
+        return {**extra,'run_id':str(identifier),'mode':mode,'sources':sources,'specification':spec,'readiness':readiness,
             'fernet_key':self.key,'policy':self.policy,'ca_file':self.ca_file,'service_guard':self.service_guard}
 
     def callback(self,identifier,spec):
@@ -232,6 +291,17 @@ class ExecutionController:
                 if row.state=='CANCEL_REQUESTED' or self.closing:raise ExecutionError('cancelled')
                 repo.update(identifier,worker_nonce=UUID(event['nonce']),worker_pid=None,cleanup_confirmed=False)
             elif kind=='spawned':repo.update(identifier,worker_pid=counter(event['pid']))
+            elif kind=='distributed':
+                from .distributed import change
+                if 'distributed' not in spec or event['node_id']!=identifier.hex or row.state!='RUNNING' or self.closing:
+                    return False
+                repo.sources(spec['definition'],lock=True)
+                repo.check_grants(spec['definition'],lock=True)
+                if event['phase']!='OBSERVE':self.permit(spec,identifier)
+                prior=row.readiness['distributed']
+                if not prior.get('export_authorized'):return False
+                if event['phase']!='AUTHORIZE':
+                    repo.update(identifier,readiness={**row.readiness,'distributed':change(prior,event)})
             elif kind=='metrics':repo.update(identifier,metrics=metrics({k:v for k,v in event.items() if k!='type'}))
             elif kind=='stage':
                 stage=stages.get(event['stage_id'])
@@ -259,6 +329,8 @@ class ExecutionController:
                     repo.target_update(identifier,node,values);repo.event(identifier,'TARGET_'+values['state'],node)
                 elif kind=='commit_intent':
                     if row.state=='CANCEL_REQUESTED' or self.closing:return False
+                    if 'distributed' in spec:
+                        if not self.permit(spec,identifier) or not row.readiness['distributed'].get('claimed') or row.state!='RUNNING':return False
                     if prior['state']!='COMMITTING':raise ExecutionError('worker_failed')
                     try:
                         repo.sources(spec['definition'],lock=True);repo.check_grants(spec['definition'],lock=True)
@@ -280,7 +352,10 @@ class ExecutionController:
             return True
         async def receive(event):
             await asyncio.to_thread(self.lease.check)
-            return await self.db(lambda repo:persist(repo,event),write=True)
+            decision=await self.db(lambda repo:persist(repo,event),write=True)
+            if decision and event['type'] in ('distributed','checkpoint','commit_intent'):
+                await asyncio.to_thread(self.lease.check)
+            return decision
         return receive
 
     async def perform(self,identifier,initial):
@@ -314,24 +389,44 @@ class ExecutionController:
                         if value.get('structure_digest')!=binding['structure_digest']:raise ExecutionError('schema_drift')
                     else:counter(value['oid']);counter(value['server_version'])
                 current=await self.db('read',identifier)
+                if 'distributed' in spec:
+                    from .distributed import binding
+                    ready['distributed']=binding(spec['distributed'],identifier,self.permit(spec,identifier)) if initial=='PREPARING' else current['readiness']['distributed']
+                    if initial!='PREPARING' and current['readiness']['objects']!=ready['objects']:
+                        raise ExecutionError('source_changed')
+                def prepared_state(repo,**values):
+                    row=fence(repo,identifier,self.owner,self.lease.pid)
+                    if row.state=='CANCEL_REQUESTED':raise ExecutionError('cancelled')
+                    return repo.update(identifier,**values)
                 if current['state']=='CANCEL_REQUESTED':
                     result={'state':'CANCELLED','error_code':'cancelled','cleanup_confirmed':True,'metrics':{}}
                 elif initial=='PREPARING':
-                    await self.db('update',identifier,state='READY',readiness=ready,cleanup_confirmed=True,worker_pid=None,worker_nonce=None,write=True)
+                    await self.db(lambda repo:prepared_state(repo,state='READY',readiness=ready,cleanup_confirmed=True,worker_pid=None,worker_nonce=None),write=True)
                     return
                 else:
-                    await self.db('update',identifier,state='RUNNING',readiness=ready,write=True)
+                    await self.db(lambda repo:prepared_state(repo,state='RUNNING',readiness=ready),write=True)
                     payload=await self.payload(identifier,'execute',spec,ready)
                     result=await self.runner.run(payload,callback)
         except Exception as error:
             result={'state':'FAILED','error_code':error.code if isinstance(error,ExecutionError) else 'execution_failed',
                 'cleanup_confirmed':self.runner is None or self.runner.cleanup_confirmed,'metrics':{}}
+        remote_ok=False
+        if 'distributed' in spec:
+            current=await self.db('read',identifier)
+            if current['readiness'].get('distributed',{}).get('intent'):
+                remote_ok=await self.remote_clean(identifier,spec,current)
         def complete(repo):
             row=fence(repo,identifier,self.owner,self.lease.pid)
             outcomes=repo.targets(identifier)
+            if not remote_ok and 'distributed' in spec and row.readiness.get('distributed',{}).get('intent'):
+                result['cleanup_confirmed']=False
             code=row.error_code or result.get('error_code')
             if row.state=='CANCEL_REQUESTED' and code in ('execution_conflict',None):code='cancelled'
             state=terminal_outcome(outcomes,cancelled=code=='cancelled',error=result.get('state')!='SUCCEEDED')
+            if (not remote_ok and row.readiness.get('distributed',{}).get('intent')
+                    and state in ('FAILED','CANCELLED') and row.state!='COMMITTING'):
+                state='RECOVERY_REQUIRED'
+                code=code or 'recovery_required'
             if any(t.get('effects',{}).get('pending_uploads') for t in outcomes):
                 # Local reap is separate from remote multipart cleanup. Keep
                 # durable admission/restart barrier until verified abort.
@@ -353,13 +448,46 @@ class ExecutionController:
                 finished_at=now(),**cleared)
         await self.db(complete,write=True)
 
+    async def remote_clean(self,identifier,spec,record):
+        from .distributed import client_for
+        try:
+            await asyncio.to_thread(self.lease.check)
+            remote=client_for(spec['distributed'],self.policy)
+            observation=await asyncio.to_thread(remote.close_missing,identifier.hex,spec['distributed']['fingerprint'])
+            if (observation['state'] in ('REGISTERED','ACCEPTED','RUNNING','UNKNOWN')
+                    or observation['state']=='SUCCEEDED' and observation.get('cleanup')!='CONFIRMED'
+                    and not record['readiness']['distributed'].get('claimed')):
+                # A dead writer can leave a sealed result with no recipient. The
+                # registry serializes cancellation against the one delivery claim.
+                await asyncio.to_thread(self.lease.check)
+                try:await asyncio.to_thread(remote.cancel,identifier.hex)
+                except ExecutionError:
+                    if observation['state']!='SUCCEEDED':raise
+                observation=await asyncio.to_thread(remote.recover,identifier.hex,spec['distributed']['fingerprint'])
+            def persist(repo):
+                row=fence(repo,identifier,self.owner,self.lease.pid)
+                saved=row.readiness['distributed']
+                if observation.get('revision',-1)<saved.get('revision',0):return False
+                for field in ('application_id','job_id'):
+                    if saved.get(field) and saved[field]!=observation.get(field):return False
+                repo.update(identifier,readiness={**row.readiness,'distributed':{**saved,**observation}})
+                return observation.get('cleanup')=='CONFIRMED'
+            return await self.db(persist,write=True)
+        except Exception:
+            pass
+        return False
+
     async def recover(self):
         """Never retry old work. Unknown external effects require operator review."""
         for record in await self.db('active'):
             identifier=UUID(record['id'])
             spec=await self.db('specification',identifier)
             matching_root=spec.get('workspace_root_digest')==digest(str(self.root))
-            await self.db('update',identifier,owner_id=self.owner,write=True)
+            def adopt(repo):
+                repo.get(identifier,lock=True)
+                require_lease(repo,self.lease.pid)
+                repo.update(identifier,owner_id=self.owner)
+            await self.db(adopt,write=True)
             pid=record['worker_pid'];nonce=record['worker_nonce'];clean=False
             directory=self.root/nonce if nonce and matching_root else None
             if directory is not None and directory.is_dir() and not directory.is_symlink():
@@ -382,13 +510,16 @@ class ExecutionController:
             if clean and directory is not None and directory.exists():
                 try:await asyncio.to_thread(shutil.rmtree,directory)
                 except OSError:clean=False
+            if 'distributed' in spec and record['readiness'].get('distributed',{}).get('intent'):
+                clean=await self.remote_clean(identifier,spec,record) and clean
             outcomes=await self.db('targets',identifier)
             uncertain=any(t['state'] in ('LOADING','COMMITTING','IN_DOUBT') or t.get('effects',{}).get('pending_uploads') for t in outcomes)
             def save(repo):
+                fence(repo,identifier,self.owner,self.lease.pid)
                 for target in outcomes:
                     if target['state'] in ('LOADING','COMMITTING'):repo.target_update(identifier,target['node_id'],{'state':'IN_DOUBT','error_code':'recovery_required'})
                 row=repo.get(identifier)
-                if row.state in TERMINAL:
+                if row.state in TERMINAL or row.state=='RECOVERY_REQUIRED':
                     # Preserve known terminal outcomes while recovering cleanup.
                     repo.update(identifier,cleanup_confirmed=clean)
                 else:

@@ -1,0 +1,70 @@
+{
+  "operation": "83f39d2de49f476ab63e0d5b9058dd35",
+  "until": 1798116538,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "0d035d9029c41b487bff6a604e4d845cfa7366b96b07f710397f1c046dab9c3d",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9378948\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "50e383f10f2b1d7af8a38205bfef07e049dda400fd987bbc82151e33c3ba96b7",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69544303
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "9ad3e2518bb456736608bb44d8de96b61ad4fe27b9d9b6a23f84985d660e98a8",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "crash",
+  "transport_probe": false,
+  "interrupt_at_shuffle": true,
+  "migration": "0010_storage",
+  "fp": "b462c1e53d12b4c9ca6fa3b82b829ada730892fad67896a168a49e6657109d82",
+  "route": "postgres",
+  "pipeline": "ecdc9e42-1f38-43b7-a995-2b7ab5a2d29c",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "83f39d2de49f476ab63e0d5b9058dd35",
+  "persistent": true,
+  "gw": {
+    "id": "ef14123d4c67f49b553197bf205caffb4cbfd87b40dddf9ddda17d71985b63dd",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "volume": [
+    16777229,
+    34
+  ],
+  "history": [
+    "PREPARING",
+    "READY",
+    "VALIDATING",
+    "FAILED"
+  ],
+  "error": "connection_error",
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "controller_child": 66369,
+  "lease_pid": 132,
+  "child_owner": "e1f515ab99dc4e6fbd7606c51afb3c79",
+  "workspace_exit": true,
+  "cleanup": true
+}

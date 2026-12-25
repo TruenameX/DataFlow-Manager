@@ -1,0 +1,6 @@
+   × scopes branch selection, preserves lexical NULL, and saves only explicitly selected groups 5610ms
+ FAIL  tests/partitions.test.tsx > scopes branch selection, preserves lexical NULL, and saves only explicitly selected groups
+TestTimeoutError: Test timed out in 5000ms.
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 110 passed (111)
+   Duration  12.71s (tests 51%, environment 27%, import 13%, setup 6%, transform 3%)

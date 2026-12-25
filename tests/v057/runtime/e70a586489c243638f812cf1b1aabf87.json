@@ -1,0 +1,99 @@
+{
+  "operation": "e70a586489c243638f812cf1b1aabf87",
+  "until": 1798116772,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "408be2f360db240ad6e0fe28d609368b2ca5732ca0147d0306b6cf2f065d889a",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9387192\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "ce8b71a1bb40d4cfe1e967b1c557950924e885d6a83989ae4e2192637250f9bb",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69546021
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "a1dafc0444d44f4deabec8b4cc994b07855203e72b1907e395a6728343384fb2",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "crash",
+  "transport_probe": false,
+  "interrupt_at_shuffle": true,
+  "migration": "0010_storage",
+  "fp": "ea17a678a50cf0e27bbf1c5fcfed9c73a38774d58bef4b4aadf9f85707564b73",
+  "route": "postgres",
+  "pipeline": "09bb1c0e-e01d-4025-9386-4b93d526c8fd",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "e70a586489c243638f812cf1b1aabf87",
+  "persistent": true,
+  "gw": {
+    "id": "a3682cac831d1c637af5c8e3b189ebb91c86080311bc939d4a77450f70837229",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "volume": [
+    16777229,
+    34
+  ],
+  "history": [
+    "PREPARING",
+    "READY",
+    "VALIDATING",
+    "RUNNING"
+  ],
+  "error": null,
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "controller_child": 69062,
+  "lease_pid": 131,
+  "child_owner": "559b74eed6ac4153b1c7427b33642583",
+  "master": {
+    "id": "c5fc7e57b7ee0c37857da46f4973e7a562a103a8ae15f19af8dd63768ba9c0fc",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192"
+  },
+  "w2": {
+    "id": "a8169471ee38f57d0677b0d7e88bd8a2794b73d6531f63d9b95c58493a66567b",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "wrong_secret_denied": true,
+  "no_crypto_denied": false,
+  "service_tcp": {
+    "master/8080": "refused",
+    "w1/8081": "refused",
+    "master/6066": "refused"
+  },
+  "launch_intent": true,
+  "driver": {
+    "id": "70d3fc04cf878b541e1addf3357a7744a436207745a3b8b4f6aab879b045b952",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "driver_authorized": true,
+  "driver_started": true,
+  "shuffle_event": "TASK 0 0 0 1 0 78 0 0 10631",
+  "active_app": "app-20261224125007-0000",
+  "controller_exit": -9,
+  "workspace_exit": true,
+  "cleanup": true
+}

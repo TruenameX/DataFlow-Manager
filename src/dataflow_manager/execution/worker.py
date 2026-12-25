@@ -45,6 +45,8 @@ def main():
         if len(raw)>8*1024**2 or not raw.endswith(b'\n'):raise ValueError
         payload=json.loads(raw);del raw
         expected={'mode','sources','specification','readiness','fernet_key','policy','ca_file','service_guard','run_id','worker_nonce'}
+        if 'distributed' in payload['specification'] and payload['mode']=='execute':
+            expected.add('spark_profile')
         if set(payload)!=expected or payload['run_id']!=args.run or payload['worker_nonce']!=args.nonce or payload['mode'] not in ('prepare','execute'):raise ValueError
         from .domain import Limits,ExecutionError
         limits=Limits.parse(payload['specification']['physical_plan']['limits'])
@@ -75,6 +77,9 @@ def main():
             try:result={'state':'READY','readiness':probe(payload,control),'metrics':{},'outcomes':[]}
             except ExecutionError as error:result={'state':'CANCELLED' if error.code=='cancelled' else 'FAILED','error_code':error.code,'metrics':{},'outcomes':[]}
             except psycopg.Error as error:result={'state':'FAILED','error_code':driver_error(error),'metrics':{},'outcomes':[]}
+        elif 'distributed' in payload['specification']:
+            from .distributed import worker_exchange
+            result=execute(payload,control,exchange=worker_exchange(payload,control))
         else:result=execute(payload,control)
         del payload
     except Exception:

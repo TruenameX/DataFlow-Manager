@@ -18,7 +18,15 @@ class PrepareInput(StrictInput):
     strategy:Literal['auto','local','postgres']='auto'
 
 
+class ExportDecision(StrictInput):
+    operation:str=Field(pattern='^[0-9a-f]{32}$')
+    fingerprint:str=Field(pattern='^[0-9a-f]{64}$')
+    sources:list[str]=Field(min_length=1,max_length=2)
+    cluster:str=Field(pattern='^[a-z][a-z0-9_-]{0,47}$')
+
+
 class LaunchInput(StrictInput):
+    export:ExportDecision|None=None
     idempotency_key:str
     confirmed_targets:list[str]=Field(max_length=4)
     acknowledge_effects:bool
@@ -161,7 +169,7 @@ async def events(run_id:str,request:Request):
 @router.post('/runs/{run_id}/start',openapi_extra=body_docs(LaunchInput))
 async def launch(run_id:str,request:Request):
     body=await inputs(request,LaunchInput)
-    return await action(controller(request).launch,identifier(run_id),identifier(body.idempotency_key),body.confirmed_targets,body.acknowledge_effects)
+    return await action(controller(request).launch,identifier(run_id),identifier(body.idempotency_key),body.confirmed_targets,body.acknowledge_effects,**({"export":body.export.model_dump()} if body.export else {}))
 
 
 @router.post('/runs/{run_id}/cancel')
@@ -224,3 +232,66 @@ async def object_cleanup(run_id:str,request:Request):
         # This verifies multipart cleanup only; data publication/unknown rows
         # remain unresolved until the existing explicit operator attestation.
         return {'aborted_uploads':total,'cleanup_confirmed':True,'external_effects_resolution_required':True}
+
+
+class SparkProfileInput(StrictInput):
+    cluster:str=Field(pattern='^[a-z][a-z0-9_-]{0,47}$')
+
+
+class SparkPreviewInput(SparkProfileInput):
+    pipeline_id:str
+    version:int=Field(ge=1,le=2147483647)
+    limits:dict|None=None
+
+
+@router.get('/backends')
+async def backends(request:Request):
+    await inputs(request)
+    async def get():
+        from .spark import profiles,identity,OPS
+        from .backends import resource_block,DISTRIBUTED_PROFILE
+        isolated=getattr(getattr(request.app.state,'_dfm_execution',None),'engineering',None)
+        return dict(default='local',engineering=isolated.engine['cluster'] if isolated else None,profile=DISTRIBUTED_PROFILE,operations=OPS,blocked=resource_block(),
+                    clusters=[identity(k,v) for k,v in profiles().items()])
+    return await action(get)
+
+
+@router.post('/backends/check',openapi_extra=body_docs(SparkProfileInput))
+async def check_backend(request:Request):
+    body=await inputs(request,SparkProfileInput)
+    async def probe():
+        import asyncio
+        from .spark import SparkBackend
+        backend=SparkBackend(body.cluster,request.app.state._dfm_check_policy)
+        return await asyncio.to_thread(backend.capabilities)
+    return await action(probe)
+
+
+@router.post('/backends/preview',openapi_extra=body_docs(SparkPreviewInput))
+async def preview_backend(request:Request):
+    body=await inputs(request,SparkPreviewInput)
+    pipeline=identifier(body.pipeline_id)
+    async def preview():
+        import asyncio
+        from .spark import SparkBackend
+        from .backends import resource_block
+        backend=SparkBackend(body.cluster,request.app.state._dfm_check_policy)
+        frozen=await controller(request).db('version',pipeline,body.version)
+        from .backends import IncompatibleNode
+        try:
+            isolated=getattr(controller(request),'engineering',None)
+            limits=isolated.limits if isolated and body.limits is None else body.limits
+            summary=await asyncio.to_thread(backend.validate,frozen,limits)
+        except IncompatibleNode as error:
+            return dict(incompatible_node=error.node,blocked=error.code)
+        plan=summary.pop('plan')
+        return dict(**summary,identity=backend.identity(),operations=[s['op'] for s in plan['steps']],
+                    blocked=resource_block(plan['limits']),version=body.version)
+    return await action(preview)
+
+
+@router.post('/backends/preparations',status_code=202,openapi_extra=body_docs(SparkPreviewInput))
+async def prepare_spark(request:Request):
+    body=await inputs(request,SparkPreviewInput)
+    return await action(controller(request).prepare,identifier(body.pipeline_id),body.version,
+                        body.limits,'local',cluster=body.cluster)

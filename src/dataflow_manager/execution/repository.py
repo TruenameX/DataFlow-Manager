@@ -28,6 +28,9 @@ def run_read(row):
     value.update(id=str(row.id),pipeline_id=str(row.pipeline_id),pipeline_version_id=str(row.pipeline_version_id),
         specification_digest=row.specification_digest,metrics=deepcopy(row.metrics),readiness=deepcopy(row.readiness),
         created_at=stamp(row.created_at),started_at=stamp(row.started_at),finished_at=stamp(row.finished_at),updated_at=stamp(row.updated_at))
+    remote=value['readiness'].get('distributed')
+    if remote and remote.get('updated') is not None:
+        remote['freshness']='current' if 0<=now().timestamp()-remote['updated']<=15 else 'stale'
     return value
 
 
@@ -129,8 +132,8 @@ class ExecutionRepository:
         if row is not None:self.db(lambda s:s.delete(row))
         return True
 
-    def create(self,version,specification):
-        row=ExecutionRun(id=uuid4(),pipeline_id=UUID(version['pipeline_id']),pipeline_version_id=UUID(version['id']),
+    def create(self,version,specification,*,reserved_id=None):
+        row=ExecutionRun(id=reserved_id or uuid4(),pipeline_id=UUID(version['pipeline_id']),pipeline_version_id=UUID(version['id']),
             pipeline_name=version['name'],version_number=version['number'],specification=deepcopy(specification),
             specification_digest=digest(specification),state=State.PREPARING.value,readiness={},metrics={},cleanup_confirmed=False)
         self.db(lambda s:s.add(row));self.db(lambda s:s.flush());self.db(lambda s:s.refresh(row))

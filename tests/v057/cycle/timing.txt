@@ -1,0 +1,7 @@
+20.58s call     tests/unit/test_production_dns_connect_observation.py::test_production_policy_connects_observed_by_dyld
+3.29s call     tests/unit/test_ready_supervisor.py::test_stalled_target_deadline_closes_socket_and_reaps_worker
+1.34s call     tests/unit/test_supervisor_process_security.py::test_active_payload_stays_out_of_child_arguments_and_environment
+1.29s call     tests/unit/test_supervisor_process_security.py::test_active_worker_crash_does_not_leak_payload
+0.69s call     tests/unit/test_ready_supervisor.py::test_cancel_start_after_launcher_created_worker_reaps_group
+0.67s call     tests/unit/test_ready_supervisor.py::test_cancel_start_while_waiting_for_ready_cleans_slots
+6 passed in 28.21s

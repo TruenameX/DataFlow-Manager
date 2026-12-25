@@ -1,3 +1,4 @@
+import { RemoteMonitor } from "./Backends";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -276,7 +277,10 @@ export function ExecutionCatalog() {
                         {run.pipeline_name}
                         <small className="muted">
                           {" "}
-                          · v{run.version_number}
+                          · v{run.version_number} ·{" "}
+                          {run.readiness?.distributed?.cluster
+                            ? "Spark · " + run.readiness.distributed.cluster
+                            : "DuckDB / Local"}
                         </small>
                       </td>
                       <td>
@@ -500,7 +504,21 @@ function Detail({ id }: { id: string }) {
       }
     }
   }, [run.data?.state, id]);
+  const [consent, setConsent] = useState("");
+  const remote = run.data?.readiness?.distributed;
+  const token = remote?.fingerprint
+    ? remote.operation + remote.fingerprint
+    : undefined;
   async function operate() {
+    if (
+      confirm === "start" &&
+      remote &&
+      (remote.blocked ||
+        consent !== token ||
+        !remote.sources ||
+        !remote.fingerprint)
+    )
+      return;
     setBusy(true);
     setError(undefined);
     try {
@@ -510,6 +528,16 @@ function Detail({ id }: { id: string }) {
               id,
               key.current,
               plan.data!.targets.map((t) => t.node_id),
+              ...(remote
+                ? [
+                    {
+                      cluster: remote.cluster,
+                      operation: remote.operation,
+                      fingerprint: remote.fingerprint!,
+                      sources: remote.sources!,
+                    },
+                  ]
+                : []),
             )
           : await executionApi.cancel(id);
       client.setQueryData(["execution-run", id], result);
@@ -549,9 +577,12 @@ function Detail({ id }: { id: string }) {
             <button
               className="primary"
               disabled={!plan.data || busy}
-              onClick={() => setConfirm("start")}
+              onClick={() => {
+                setConsent("");
+                setConfirm("start");
+              }}
             >
-              Запустить ETL…
+              {remote ? "Условия экспорта…" : "Запустить ETL…"}
             </button>
           )}
           {![
@@ -576,6 +607,9 @@ function Detail({ id }: { id: string }) {
           {errorText(record.error_code)}{" "}
           <span className="mono small">{record.error_code}</span>
         </div>
+      )}
+      {record.readiness?.distributed && (
+        <RemoteMonitor job={record.readiness.distributed} />
       )}
       {["IN_DOUBT", "RECOVERY_REQUIRED"].includes(record.state) && (
         <p className="error-box">
@@ -932,6 +966,32 @@ function Detail({ id }: { id: string }) {
         >
           {confirm === "start" ? (
             <>
+              {remote && (
+                <section style={{ overflowWrap: "anywhere" }}>
+                  <p>
+                    Источник {remote.sources?.join(", ")} → {remote.cluster} ·
+                    объём неизвестен
+                  </p>
+                  <p>Отпечаток плана · {remote.fingerprint}</p>
+                  {remote.blocked && (
+                    <p role="alert">
+                      Экспорт и запуск заблокированы до приёмки стенда.
+                    </p>
+                  )}
+                  <label>
+                    <input
+                      type="checkbox"
+                      disabled={!!remote.blocked}
+                      checked={!!token && consent === token}
+                      onChange={(e) =>
+                        setConsent(e.target.checked ? (token ?? "") : "")
+                      }
+                    />
+                    Разрешаю передачу указанных данных в этот кластер для
+                    данного запуска
+                  </label>
+                </section>
+              )}
               <p>
                 Запустить неизменяемую версию{" "}
                 <strong>{record.version_number}</strong> pipeline{" "}
@@ -997,7 +1057,12 @@ function Detail({ id }: { id: string }) {
           <div className="form-actions">
             <button
               className={confirm === "start" ? "primary" : "danger"}
-              disabled={busy}
+              disabled={
+                busy ||
+                (confirm === "start" &&
+                  !!remote &&
+                  (!!remote.blocked || !token || consent !== token))
+              }
               onClick={() => void operate()}
             >
               {busy

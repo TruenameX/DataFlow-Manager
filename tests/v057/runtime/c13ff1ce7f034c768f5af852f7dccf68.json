@@ -1,0 +1,12 @@
+{
+  "operation": "c13ff1ce7f034c768f5af852f7dccf68",
+  "until": 1798116228,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "607de49086f0eddb15fd14c4133469d197afd014fd0f6e54aeec711a0fda18bd",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "ui": "7: ldc_w         #541                // String SPARK_LOCAL_IP\n      52: invokevirtual #572                // Method org/apache/spark/ui/JettyUtils$.startJettyServer:(Ljava/lang/String;ILorg/apache/spark/SSLOptions;Lorg/apache/spark/SparkConf;Ljava/lang/String;I)Lorg/apache/spark/ui/ServerInfo;\n  public void bind();\n      57: ldc_w         #541                // String SPARK_LOCAL_IP\n      13: ldc_w         #829                // String 0.0.0.0\n  public static final java.lang.String $anonfun$bind$1(org.apache.spark.ui.WebUI);\n  public static final void $anonfun$bind$2(org.apache.spark.ui.WebUI, org.apache.spark.ui.ServerInfo, org.sparkproject.jetty.ee10.servlet.ServletContextHandler);\n  public static final java.lang.String $anonfun$bind$3();\n      13: ldc_w         #829                // String 0.0.0.0\n  public static final org.apache.spark.internal.MessageWithContext $anonfun$bind$4(org.apache.spark.ui.WebUI, java.lang.String);\n  public static final org.apache.spark.internal.MessageWithContext $anonfun$bind$5(org.apache.spark.ui.WebUI);\n      14: ldc_w         #896                // String Failed to bind\n     103: ldc_w         #936                // String SPARK_PUBLIC_DNS\n  public static final java.lang.Object $anonfun$bind$2$adapted(org.apache.spark.ui.WebUI, org.apache.spark.ui.ServerInfo, org.sparkproject.jetty.ee10.servlet.ServletContextHandler);\n       3: invokestatic  #973                // Method $anonfun$bind$2:(Lorg/apache/spark/ui/WebUI;Lorg/apache/spark/ui/ServerInfo;Lorg/sparkproject/jetty/ee10/servlet/ServletContextHandler;)V",
+  "cleanup": true
+}

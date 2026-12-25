@@ -1,0 +1,692 @@
+{
+  "operations": [
+    {
+      "operation": "02cbc22ad5414458942f901f80016c16",
+      "resources_remaining": 0,
+      "app": "app-20261224063305-0000",
+      "rows": {
+        "0/0/0": 13,
+        "0/0/1": 18,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "0": 447,
+        "1": 514
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "0300c6ad2acc412cb80cbf538944751b",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "0c025b12d9334b6dab24e868151b0e95",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "0ce8ac473926493c830f37ad70ff5c22",
+      "resources_remaining": 0,
+      "disk_kib": 50836,
+      "negative": "lease-result",
+      "rows_checked": 0,
+      "app": "app-20261224124350-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "1": 500,
+        "0": 461
+      }
+    },
+    {
+      "operation": "0d6fe49ae18a46a5bbaca85c559b62fb",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "0e0766ca218c4563bcab49e8a2f7fa0e",
+      "resources_remaining": 0,
+      "app": "app-20261224070850-0000",
+      "rows": {
+        "0/0/0": 17,
+        "0/0/1": 14,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "1": 478,
+        "0": 483
+      }
+    },
+    {
+      "operation": "149af8bd772e4bb7b13011aacac7c93e",
+      "resources_remaining": 0,
+      "replacement": true,
+      "app": "app-20261224070243-0000",
+      "rows": {
+        "0/0/0": 17,
+        "0/0/1": 14,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "1": 461,
+        "0": 500
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "1f9a5ab60f874fc8a67a32125856f5a7",
+      "resources_remaining": 0,
+      "fault": "jvm",
+      "rows_checked": 0
+    },
+    {
+      "operation": "24ee68a434a44ac88fdd2b2382875084",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "2efd3ac61f2a40579fbe3c8120ff5df2",
+      "resources_remaining": 0,
+      "denied": "drift",
+      "rows_checked": 0
+    },
+    {
+      "operation": "38a09412b1c84d99988998bc914e01e4",
+      "resources_remaining": 0,
+      "negative": "timeout",
+      "rows_checked": 0
+    },
+    {
+      "operation": "3a851dc8b88844648ade91eafce16e6c",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "3c9b347858dd44219866330b261a0279",
+      "resources_remaining": 0,
+      "controller": "SUCCEEDED",
+      "rows_checked": 8,
+      "remote_cleanup": "PENDING",
+      "app": "app-20261224065100-0000",
+      "rows": {
+        "0/0/0": 17,
+        "0/0/1": 14,
+        "1/0/0": 16,
+        "1/0/1": 15
+      },
+      "bytes": {
+        "1": 443,
+        "0": 518
+      }
+    },
+    {
+      "operation": "403425057906468b83e7a3785ab19242",
+      "resources_remaining": 0,
+      "fault": "timeout",
+      "rows_checked": 0
+    },
+    {
+      "operation": "42f8b7dad74f4809ae2c48a1f887565f",
+      "resources_remaining": 0,
+      "replacement": true,
+      "app": "app-20261224122845-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 16,
+        "1/0/1": 15
+      },
+      "bytes": {
+        "0": 452,
+        "1": 509
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "44f568fb53fe4b1f9939af22bcd994d0",
+      "resources_remaining": 0,
+      "negative": "ui-cancel",
+      "rows_checked": 0
+    },
+    {
+      "operation": "4db42b9b59d44b929db1eb398116f600",
+      "resources_remaining": 0,
+      "disk_kib": 58780,
+      "controller": "IN_DOUBT",
+      "rows_checked": 8,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224125210-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "1": 518,
+        "0": 443
+      }
+    },
+    {
+      "operation": "5ba5aca7ca49453e80fda1b5dda8c9ed",
+      "resources_remaining": 0,
+      "app": "app-20261223131404-0000",
+      "rows": {
+        "0/0/0": 16,
+        "0/0/1": 15,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "0": 478,
+        "1": 483
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "5d1649c3d18246739f8e810c5dd8373c",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "609849fda2604c34b74dd77842f9e46b",
+      "resources_remaining": 0,
+      "controller": "SUCCEEDED",
+      "rows_checked": 2,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224070040-0000",
+      "rows": {
+        "0/0/0": 18,
+        "0/0/1": 22
+      },
+      "bytes": {
+        "0": 186,
+        "1": 238
+      }
+    },
+    {
+      "operation": "636db10d3a794cc2b95e06683d6ed225",
+      "resources_remaining": 0,
+      "app": "app-20261223130743-0000",
+      "rows": {
+        "0/0/0": 15,
+        "0/0/1": 16,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "0": 270,
+        "1": 288
+      },
+      "target": "COMMITTED",
+      "route": "parquet",
+      "rows_checked": 8
+    },
+    {
+      "operation": "66e6bacb8b0543b2921eeb0286ba4762",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "6994fa00475e4af6ae929cd641f37b38",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "6b1c0a09b76c421f968b547f4c4a65f4",
+      "resources_remaining": 0,
+      "disk_kib": 55860,
+      "controller": "SUCCEEDED",
+      "rows_checked": 32,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224124629-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 18
+      },
+      "bytes": {
+        "0": 252,
+        "1": 244
+      }
+    },
+    {
+      "operation": "6c77760fe2b449e29ac8ad067a153800",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "71c50f94f6ea4554a37f7bb1919ee063",
+      "resources_remaining": 0,
+      "controller": "IN_DOUBT",
+      "rows_checked": 8,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224065902-0000",
+      "rows": {
+        "0/0/0": 16,
+        "0/0/1": 15,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "0": 505,
+        "1": 456
+      }
+    },
+    {
+      "operation": "737b9e5665bb41d4b48905b7765086a7",
+      "resources_remaining": 0,
+      "disk_kib": 50664,
+      "negative": "bad-result",
+      "rows_checked": 0,
+      "app": "app-20261224125356-0000",
+      "rows": {
+        "0/0/0": 12,
+        "0/0/1": 19,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "0": 390,
+        "1": 571
+      }
+    },
+    {
+      "operation": "7594c9d468df49c1a948d7b205973531",
+      "resources_remaining": 0,
+      "fault": "executor",
+      "rows_checked": 0
+    },
+    {
+      "operation": "7c1fc37ada294b31b3fa4450d3cea5d4",
+      "resources_remaining": 0,
+      "disk_kib": 50940,
+      "controller": "SUCCEEDED",
+      "rows_checked": 9,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224123246-0000",
+      "rows": {
+        "0/0/0": 28,
+        "0/0/1": 28,
+        "1/0/0": 28,
+        "1/0/1": 28
+      },
+      "bytes": {
+        "1": 728,
+        "0": 728
+      }
+    },
+    {
+      "operation": "7d76d4758d44417ea10e659661f120c5",
+      "resources_remaining": 0,
+      "negative": "lease",
+      "rows_checked": 0
+    },
+    {
+      "operation": "7defcfa5012e4e70aa4b661e447e8c01",
+      "resources_remaining": 0,
+      "negative": "offline",
+      "rows_checked": 0
+    },
+    {
+      "operation": "81129008a31f4088aaa14ed5070d188e",
+      "resources_remaining": 0,
+      "fault": "driver",
+      "rows_checked": 0
+    },
+    {
+      "operation": "83f39d2de49f476ab63e0d5b9058dd35",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "8631a63d42e743a58dc6d2b6d395d210",
+      "resources_remaining": 0,
+      "denied": "revoke",
+      "rows_checked": 0,
+      "app": "app-20261224071053-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 16,
+        "1/0/1": 15
+      },
+      "bytes": {
+        "1": 509,
+        "0": 452
+      }
+    },
+    {
+      "operation": "86cf5a69513e469ab95e5a600bedf68d",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "89b99c4c41d84024b284f6a6944ec5d4",
+      "resources_remaining": 0,
+      "controller": "SUCCEEDED",
+      "rows_checked": 8,
+      "remote_cleanup": "CONFIRMED",
+      "browser_history": 6,
+      "app": "app-20261224070537-0000",
+      "rows": {
+        "0/0/0": 16,
+        "0/0/1": 15,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "0": 478,
+        "1": 483
+      }
+    },
+    {
+      "operation": "8ba807f2b75840e9978fe5ad4cd99176",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "8fad69bac4e04b49a1685139ad5f2ef9",
+      "resources_remaining": 0,
+      "denied": "cancel",
+      "rows_checked": 0,
+      "app": "app-20261224071450-0000",
+      "rows": {
+        "0/0/0": 17,
+        "0/0/1": 14,
+        "1/0/0": 16,
+        "1/0/1": 15
+      },
+      "bytes": {
+        "0": 518,
+        "1": 443
+      }
+    },
+    {
+      "operation": "920be31d12144f49be7d11acef601d85",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "922dc52e942541cb977cee96b536229f",
+      "resources_remaining": 0,
+      "disk_kib": 50680,
+      "negative": "result",
+      "rows_checked": 0,
+      "app": "app-20261224123702-0000",
+      "rows": {
+        "0/0/0": 18,
+        "0/0/1": 13,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "0": 549,
+        "1": 412
+      }
+    },
+    {
+      "operation": "a102eb437a9a444d8c5f9e0327793654",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "a26477e1ac1a4bc6be4f2a406b238f8c",
+      "resources_remaining": 0,
+      "negative": "crash",
+      "rows_checked": 0
+    },
+    {
+      "operation": "a43c554adf714ee3842a8758e2046344",
+      "resources_remaining": 0,
+      "local": true
+    },
+    {
+      "operation": "a4f9f3303c97418da5da5bf04e5d82d8",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "b3bab315fb784afd808214acef81cc0e",
+      "resources_remaining": 0,
+      "app": "app-20261223131638-0000",
+      "rows": {
+        "0/0/0": 10,
+        "0/0/1": 21,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "1": 615,
+        "0": 346
+      },
+      "target": "IN_DOUBT",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "b6f63b2644ac41fe9d6e7b541a143cb6",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "b9f439e61a8349f5a54a9ce66597886a",
+      "resources_remaining": 0,
+      "denied": "browser",
+      "rows_checked": 0
+    },
+    {
+      "operation": "bc595730c41b45e7a7cd6b1e3d2de98d",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "c04eefaba0924ba39cbb1399961fe52e",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "c07272d2e0c948aab668d8e6f01f83e5",
+      "resources_remaining": 0,
+      "app": "app-20261223125744-0000",
+      "rows": {
+        "0/0/0": 19,
+        "0/0/1": 13
+      },
+      "bytes": {
+        "0": 171,
+        "1": 117
+      }
+    },
+    {
+      "operation": "c13ff1ce7f034c768f5af852f7dccf68",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "c89df0e834ec4db78894d58362b46910",
+      "resources_remaining": 0,
+      "disk_kib": 59000,
+      "controller": "SUCCEEDED",
+      "rows_checked": 0,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224124804-0000",
+      "rows": {
+        "0/0/0": 20,
+        "0/0/1": 20
+      },
+      "bytes": {
+        "1": 192,
+        "0": 184
+      }
+    },
+    {
+      "operation": "ccb02b3bd453468398b2a4e6c9b06b3c",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "d263ff420ebf4dbfa92a4b701dec8f03",
+      "resources_remaining": 0,
+      "controller": "SUCCEEDED",
+      "rows_checked": 8,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224065417-0000",
+      "rows": {
+        "0/0/0": 15,
+        "0/0/1": 16,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "0": 456,
+        "1": 505
+      }
+    },
+    {
+      "operation": "d37705ecf916437481851ff0ceceee94",
+      "resources_remaining": 0,
+      "controller": "SUCCEEDED",
+      "rows_checked": 8,
+      "remote_cleanup": "CONFIRMED",
+      "browser_history": 6,
+      "app": "app-20261224065622-0000",
+      "rows": {
+        "0/0/0": 16,
+        "0/0/1": 15,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "1": 456,
+        "0": 505
+      }
+    },
+    {
+      "operation": "d532059df70c4576880fb0a80b1e5927",
+      "resources_remaining": 0,
+      "app": "app-20261223130626-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "0": 500,
+        "1": 461
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "d7a0e5f776ae49abba7be4a453248aa0",
+      "resources_remaining": 0,
+      "fault": "cancel",
+      "rows_checked": 0
+    },
+    {
+      "operation": "d871971c97b941d0a6549646b3570f7e",
+      "resources_remaining": 0,
+      "replacement": true,
+      "fault": "active",
+      "rows_checked": 0
+    },
+    {
+      "operation": "de2a11e7be914204827051f7117b04cd",
+      "resources_remaining": 0,
+      "negative": "lease",
+      "rows_checked": 0
+    },
+    {
+      "operation": "e0b81c4964954686aeadd35469a3b08e",
+      "resources_remaining": 0,
+      "app": "app-20261224064828-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "0": 434,
+        "1": 527
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "e42f5f5ea6cc4b3690266bd995a4747f",
+      "resources_remaining": 0,
+      "fault": "driver",
+      "rows_checked": 0
+    },
+    {
+      "operation": "e70a586489c243638f812cf1b1aabf87",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "ef7a935c24dc47308d9e9ae0541a020f",
+      "resources_remaining": 0,
+      "app": "app-20261223131523-0000",
+      "rows": {
+        "0/0/0": 19,
+        "0/0/1": 12,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "1": 252,
+        "0": 306
+      },
+      "target": "COMMITTED",
+      "route": "parquet",
+      "rows_checked": 8
+    },
+    {
+      "operation": "f1c250ea24d04b4cb3f29900a9d65f69",
+      "resources_remaining": 0,
+      "fault": "executor",
+      "rows_checked": 0
+    },
+    {
+      "operation": "faa0590a94b249e7b6808aabb9e4a360",
+      "resources_remaining": 0,
+      "controller": "IN_DOUBT",
+      "rows_checked": 8,
+      "remote_cleanup": "CONFIRMED",
+      "app": "app-20261224072504-0000",
+      "rows": {
+        "0/0/0": 18,
+        "0/0/1": 13,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "1": 412,
+        "0": 549
+      }
+    }
+  ],
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "inputs": {
+    "tests/v057/runtime/durable.py": "93ca857900665a33deceec894d0ce454ee2f82ca38efe999c3fff97dc585337e",
+    "tests/v057/runtime/run.py": "f39b668c0eb90b5a1104f552f2c672c9368fe4177f4000272eb3242821eb3377",
+    "tests/v057/runtime/reap_test.py": "9fecdb953bbf91c1ebb7c42936dd6aca6a5dfa5b79d6f694e851513c25bfa3ff",
+    "tests/v057/runtime/pressure.py": "93c945345ceaf6cab289c17d75184788e995f073374b652c477ea775e5e509b3",
+    "tests/v057/runtime/check.py": "7c0eef1272316e3b87a79eb0d4988df06e6667d7f9e088fb62061733315e17a9",
+    "tests/v057/runtime/stand.py": "c6a31d429a0f7f8c1c48bdc44a241182e7a2950f395a549c9c83c26fb5fca21a",
+    "tests/v057/runtime/quota.py": "de1ed6d74b48afdf5aa5242aadc1ddc2c0aa870d3e88e2fa5edba90a83588370",
+    "tests/v057/runtime/isolated.py": "dd1c57c8ba07076bf3e6d416d9335d02785f00905fab638d7877d27a5aff64bf",
+    "tests/v057/runtime/controller_live.py": "5c0344e9c08f33c07fa038baf36118e103d902e59b6ae3974e61a69d9da16949",
+    "tests/v057/runtime/agent.py": "e2c0c6f2f4f2534a5f64d34144c9013d5c1fed963df38a14386aea09c803a68d",
+    "tests/v057/runtime/crash_owner.py": "d5b9cd1fbbab198d8888726f27c9fc7b4668cd0ccd8876e97081985fb3e54bf6",
+    "tests/v057/runtime/live.py": "821c7f60037b58d1546f27b5352b250f7d16a59a07da843c9a754a2b697a03d6",
+    "tests/v057/runtime/proof.py": "2c9368e515014885fda4a86d442884cac8a662778d3da3a4c7e9244baf21ae9e",
+    "tests/v057/runtime/input_file.py": "8bed6fe4dd59319720571b4d817fdc918fd7dd53064d3acc0aac032bf1e32923",
+    "tests/v057/runtime/ui_config.py": "f330342983dd34d7c36f7aee877838f59665a129ecf6cb66f1a3fa87fb62e418",
+    "tests/v057/runtime/parquet_flow.py": "239cd583206997f4d27c487ffe7879fd57cc5cc3196e7cd3d29c1ac259dbfde4",
+    "tests/v057/runtime/deny.mjs": "8ef56d45f8d4979aecd4d780dda41468f9af865965e991b6e446eee6d01ee673",
+    "tests/v057/runtime/cancel.mjs": "f9e3237315e988cc0f2a0fc346b7d066d38a8a21538905353ae2c34ef64b2262",
+    "tests/v057/test_isolation.py": "eeb7c8aef0450bfda25edeaa398b9bbd762971a6060c7ac5047ee6bea9b81b48",
+    "tests/v057/test_final.py": "00f0b3f23adde8ad04786b4790f14bc78f023b52058318446aa2c3d0532fa598",
+    "tests/v057/cycle/linux.py": "1074bbd5add5c8e72dedbd59984531a6123dee457d67cee4db305389359a2a29"
+  }
+}

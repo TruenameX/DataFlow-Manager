@@ -1,0 +1,217 @@
+{
+  "operation": "7aade7f8ee1c4086bca23a2399ef002c",
+  "code": 0,
+  "evidence": {
+    "cleanup": {
+      "registered_pids": 119,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "negative_targets_unchanged": true,
+    "drift_after_ready": true,
+    "independent_hdfs": {
+      "manifest": "published",
+      "rows": [
+        [
+          1,
+          "one"
+        ],
+        [
+          2,
+          "two"
+        ]
+      ]
+    },
+    "compare": {
+      "UNCHANGED": 1,
+      "MODIFIED": 2,
+      "ADDED": 1
+    },
+    "explicit_catalog": {
+      "groups": 2,
+      "selected": 1,
+      "opens": 0
+    },
+    "legacy": {
+      "run": "0f66922f-a358-4d1e-b19b-7c40ced82a7e",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=01/data.parquet",
+        "src/year=2026/month=02/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "publish": {
+      "run": "32f3faa8-a6bb-41bb-98aa-e16ba079a570",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "added": {
+      "run": "8f8b6d36-893e-4ff3-9bc7-0a7e1d59cebf",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "modified": {
+      "run": "6188845b-53b5-4bd9-96ca-213cb284562f",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "combined": {
+      "run": "46b35e42-1ab1-402b-9fc3-d8db02f2a09e",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "src/year=2026/month=02/data.parquet",
+        "src/year=2026/month=02/extra.parquet",
+        "src/year=2026/month=03/data.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "bad_schema": {
+      "run": "87f0ae16-6385-4545-b9ee-9b6c0f921da1",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [
+        "bad/wrong.parquet"
+      ],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "drift": {
+      "run": "68bb4d22-0237-4427-a3bb-c16bb2450f5e",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "relay_closed": true,
+    "denied_publish": true,
+    "hdfs_removed": true,
+    "denied_legacy": true,
+    "added_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ]
+    ],
+    "modified_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "combined_target": [
+      [
+        1,
+        "row1"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        2,
+        "row2"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        3,
+        "row3"
+      ],
+      [
+        4,
+        "row4"
+      ],
+      [
+        4,
+        "row4"
+      ]
+    ],
+    "added_plan": {
+      "bytes": 696,
+      "files": 1,
+      "partitions": 1,
+      "snapshot_id": "beda28aa-35e3-4f8b-b4eb-8482cb37633f",
+      "parent_snapshot_id": "7668a36d-e08f-4093-bbf4-dbc55b175176"
+    },
+    "modified_plan": {
+      "bytes": 1392,
+      "files": 2,
+      "partitions": 1,
+      "snapshot_id": "96a5300a-952f-47b8-9a77-b0132d4d3a12",
+      "parent_snapshot_id": "7668a36d-e08f-4093-bbf4-dbc55b175176"
+    },
+    "combined_plan": {
+      "bytes": 2088,
+      "files": 3,
+      "partitions": 2,
+      "snapshot_id": "916438c4-2bc8-42c5-8ccd-bccbd44b3c21",
+      "parent_snapshot_id": "7668a36d-e08f-4093-bbf4-dbc55b175176"
+    }
+  },
+  "validated": true,
+  "pins_verified": 260
+}

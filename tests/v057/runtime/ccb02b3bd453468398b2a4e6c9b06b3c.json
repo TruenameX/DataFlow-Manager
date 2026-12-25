@@ -1,0 +1,69 @@
+{
+  "operation": "ccb02b3bd453468398b2a4e6c9b06b3c",
+  "until": 1798096212,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "00c487bcc06d9025dab8c69ea7264bbc09170c259ea100b0bfc5697540f42ea6",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9295752\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "45b487b87f998d18ff720d65aa55be33680af6ea937691b86b97e0d566e8287a",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "4d28fc7976b9613dbddf545005811fbde9bc12d65ed2388003e4e36e9a15eed6",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "migration": "0010_storage",
+  "workspace": [
+    16777221,
+    69466413
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "fp": "4d059ff67ed98549e7bd34895b3e0fd01dae50d8754d6e4af255e4fbbf7e2e30",
+  "route": "postgres",
+  "pipeline": "1f31ab34-e8a0-4c96-a657-2351979d6ed1",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "ccb02b3bd453468398b2a4e6c9b06b3c",
+  "persistent": true,
+  "volume": "dfm-inf-ccb02b3bd453468398b2a4e6c9b06b3c-registry local ccb02b3bd453468398b2a4e6c9b06b3c 2026-12-24T07:06:29Z",
+  "gw": {
+    "id": "327c6a5ce83c9b1d76e6797c3157d42756324373ec13a7fc9462157439d8da03",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "history": [
+    "PREPARING",
+    "READY",
+    "QUEUED",
+    "VALIDATING",
+    "RUNNING"
+  ],
+  "error": null,
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "replay_conflict": true,
+  "master": {
+    "id": "8abe8b95d9a847fe7ee71cf1d53f15304dabf6ed7fd27b8645d64e95e16655ce",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192"
+  },
+  "diagnostic": "",
+  "cleanup": true
+}

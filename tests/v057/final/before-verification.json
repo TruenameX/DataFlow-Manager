@@ -1,0 +1,191 @@
+{
+  "operations": [
+    {
+      "operation": "02cbc22ad5414458942f901f80016c16",
+      "resources_remaining": 0,
+      "app": "app-20261224063305-0000",
+      "rows": {
+        "0/0/0": 13,
+        "0/0/1": 18,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "0": 447,
+        "1": 514
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "24ee68a434a44ac88fdd2b2382875084",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "403425057906468b83e7a3785ab19242",
+      "resources_remaining": 0,
+      "fault": "timeout",
+      "rows_checked": 0
+    },
+    {
+      "operation": "5ba5aca7ca49453e80fda1b5dda8c9ed",
+      "resources_remaining": 0,
+      "app": "app-20261223131404-0000",
+      "rows": {
+        "0/0/0": 16,
+        "0/0/1": 15,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "0": 478,
+        "1": 483
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "5d1649c3d18246739f8e810c5dd8373c",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "636db10d3a794cc2b95e06683d6ed225",
+      "resources_remaining": 0,
+      "app": "app-20261223130743-0000",
+      "rows": {
+        "0/0/0": 15,
+        "0/0/1": 16,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "0": 270,
+        "1": 288
+      },
+      "target": "COMMITTED",
+      "route": "parquet",
+      "rows_checked": 8
+    },
+    {
+      "operation": "6994fa00475e4af6ae929cd641f37b38",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "6c77760fe2b449e29ac8ad067a153800",
+      "resources_remaining": 0
+    },
+    {
+      "operation": "7594c9d468df49c1a948d7b205973531",
+      "resources_remaining": 0,
+      "fault": "executor",
+      "rows_checked": 0
+    },
+    {
+      "operation": "81129008a31f4088aaa14ed5070d188e",
+      "resources_remaining": 0,
+      "fault": "driver",
+      "rows_checked": 0
+    },
+    {
+      "operation": "b3bab315fb784afd808214acef81cc0e",
+      "resources_remaining": 0,
+      "app": "app-20261223131638-0000",
+      "rows": {
+        "0/0/0": 10,
+        "0/0/1": 21,
+        "1/0/0": 14,
+        "1/0/1": 17
+      },
+      "bytes": {
+        "1": 615,
+        "0": 346
+      },
+      "target": "IN_DOUBT",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "c07272d2e0c948aab668d8e6f01f83e5",
+      "resources_remaining": 0,
+      "app": "app-20261223125744-0000",
+      "rows": {
+        "0/0/0": 19,
+        "0/0/1": 13
+      },
+      "bytes": {
+        "0": 171,
+        "1": 117
+      }
+    },
+    {
+      "operation": "d532059df70c4576880fb0a80b1e5927",
+      "resources_remaining": 0,
+      "app": "app-20261223130626-0000",
+      "rows": {
+        "0/0/0": 14,
+        "0/0/1": 17,
+        "1/0/0": 17,
+        "1/0/1": 14
+      },
+      "bytes": {
+        "0": 500,
+        "1": 461
+      },
+      "target": "COMMITTED",
+      "route": "postgres",
+      "rows_checked": 8
+    },
+    {
+      "operation": "d7a0e5f776ae49abba7be4a453248aa0",
+      "resources_remaining": 0,
+      "fault": "cancel",
+      "rows_checked": 0
+    },
+    {
+      "operation": "e42f5f5ea6cc4b3690266bd995a4747f",
+      "resources_remaining": 0,
+      "fault": "driver",
+      "rows_checked": 0
+    },
+    {
+      "operation": "ef7a935c24dc47308d9e9ae0541a020f",
+      "resources_remaining": 0,
+      "app": "app-20261223131523-0000",
+      "rows": {
+        "0/0/0": 19,
+        "0/0/1": 12,
+        "1/0/0": 15,
+        "1/0/1": 16
+      },
+      "bytes": {
+        "1": 252,
+        "0": 306
+      },
+      "target": "COMMITTED",
+      "route": "parquet",
+      "rows_checked": 8
+    },
+    {
+      "operation": "f1c250ea24d04b4cb3f29900a9d65f69",
+      "resources_remaining": 0,
+      "fault": "executor",
+      "rows_checked": 0
+    }
+  ],
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "inputs": {
+    "tests/v057/runtime/run.py": "f39b668c0eb90b5a1104f552f2c672c9368fe4177f4000272eb3242821eb3377",
+    "tests/v057/runtime/reap_test.py": "e6ce4bfa588922755d7f82cc0020a7980c7b2b96bb781e7ba27b84a103eba7f2",
+    "tests/v057/runtime/check.py": "05aaf2e10cc1b974d272071876e47b9703bb13d70fa486b662c7d44d564e8634",
+    "tests/v057/runtime/stand.py": "069fdf1edf11a2b443c624564297b25f70ba34f2e13683dfe4d44397a683ad9a",
+    "tests/v057/runtime/isolated.py": "e9d594493771373e0ec1e30d43f2da93f9f6cf735aefa65e8e9e1d0e456a1863",
+    "tests/v057/runtime/agent.py": "3fb06d43b4262adaa23c410446d49a19bd69a7dbe652394ad749f5438b89d86d",
+    "tests/v057/runtime/live.py": "9d662e88e396c5d38ecbdfabf15b786e299dc2f592e73aec8985b516ccbb5e0b",
+    "tests/v057/runtime/proof.py": "2c9368e515014885fda4a86d442884cac8a662778d3da3a4c7e9244baf21ae9e",
+    "tests/v057/runtime/input_file.py": "8bed6fe4dd59319720571b4d817fdc918fd7dd53064d3acc0aac032bf1e32923",
+    "tests/v057/test_isolation.py": "eeb7c8aef0450bfda25edeaa398b9bbd762971a6060c7ac5047ee6bea9b81b48",
+    "tests/v057/cycle/linux.py": "1074bbd5add5c8e72dedbd59984531a6123dee457d67cee4db305389359a2a29"
+  }
+}

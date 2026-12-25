@@ -1,0 +1,85 @@
+{
+  "operation": "a4f9f3303c97418da5da5bf04e5d82d8",
+  "until": 1798115657,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "63afe1d06725e94aa01cd36da44a233926fbe5add4d1ec36db30c19fd6c1a385",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9395820\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "735144aed68a69399049375da3c17b930b0b66107332e1e9c065ab22314dc97b",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69541394
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "4ece3eafa6f84b31bec173da0d1bd14fe65bf34c179385e8be40a638539b6ed2",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "spill_test": true,
+  "migration": "0010_storage",
+  "fp": "c8595429f357200c2bbc30e90292c206fe06a4a626c2f2e2bdd0db17e6f9cc8a",
+  "route": "postgres",
+  "pipeline": "16553799-40d9-4334-9ced-9c8d316b6c8a",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "a4f9f3303c97418da5da5bf04e5d82d8",
+  "persistent": true,
+  "gw": {
+    "id": "03662f4f9994a5f46b29ed7cd0a406d5a4634124fb727ad2a281348839db2354",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "volume": [
+    16777229,
+    34
+  ],
+  "history": [
+    "PREPARING",
+    "READY",
+    "VALIDATING",
+    "RUNNING",
+    "FAILED"
+  ],
+  "error": "unsupported_profile",
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "concurrent_confirm": true,
+  "replay_conflict": true,
+  "actual": [],
+  "controller_state": "FAILED",
+  "remote": {
+    "scope": "isolated_engineering",
+    "state": "INTENT",
+    "blocked": null,
+    "cleanup": "NOT_STARTED",
+    "cluster": "demo",
+    "sources": [
+      "84361467-263a-43b5-929c-38bcf9298901",
+      "84361467-263a-43b5-929c-38bcf9298901"
+    ],
+    "operation": "a4f9f3303c97418da5da5bf04e5d82d8",
+    "fingerprint": "c8595429f357200c2bbc30e90292c206fe06a4a626c2f2e2bdd0db17e6f9cc8a",
+    "authorized_at": 1798115439,
+    "export_authorized": true
+  },
+  "workspace_exit": true,
+  "cleanup": true
+}

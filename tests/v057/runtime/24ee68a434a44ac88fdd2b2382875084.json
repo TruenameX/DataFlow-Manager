@@ -1,0 +1,67 @@
+{
+  "operation": "24ee68a434a44ac88fdd2b2382875084",
+  "until": 1798031248,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "d45a5580ee5dc0c4f6ca23ce4dde10981dc9aa1a7a0bedaca74f16b4932b9eda",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9367068\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "6cb51414acd3a73e8c5e23fcf5207df87e3919c293f0e18331b2ba95ca51666f",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "fp": "b3e8ab7d741eb2102ef3c73a0c07817244f80a77818244f5b8b6afe5be9992d9",
+  "images": {
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68",
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+  },
+  "gw": {
+    "id": "f763169c04bc2d9455060e3a3863cf611f9dc7f773253e613e22621182703e3c",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "pg": {
+    "id": "467b461bd3db9cbdfa27ff728238a296307e6d4acbbb53887050774d920c84df",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "mtls": true,
+  "prepared": true,
+  "export": {
+    "cluster": "demo",
+    "sources": [
+      "11111111-1111-4111-8111-111111111111",
+      "11111111-1111-4111-8111-111111111111"
+    ],
+    "fingerprint": "b3e8ab7d741eb2102ef3c73a0c07817244f80a77818244f5b8b6afe5be9992d9",
+    "operation": "24ee68a434a44ac88fdd2b2382875084"
+  },
+  "phase": "SUBMIT_INTENT",
+  "INTENT": "b3e8ab7d741eb2102ef3c73a0c07817244f80a77818244f5b8b6afe5be9992d9",
+  "SUBMIT_INTENT": "9aa85e16c7c3d2a1c0ce0556a4c973751f72f310dfec1998575057b3d195c421",
+  "master": {
+    "id": "f7449e42032203c54e689ff6b424c9df914034c3d094b943701024c1d8a09554",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192"
+  },
+  "w2": {
+    "id": "c5134319a135c74a30834933c0be5f86d4f47b4d5cd10a29bee43427346c38cb",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "wrong_secret_denied": true,
+  "launch_intent": true,
+  "driver": {
+    "id": "25bf245dfdbce3666906701e74a3c6a9daa6d5f5a0fc241fabc169d9fed53374",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "driver_started": true,
+  "diagnostic": "libzstd\nNoClassDefFoundError\nUnsatisfiedLinkError",
+  "result": "FAILED",
+  "error": "execution_failed",
+  "actual": [],
+  "cleanup": true
+}

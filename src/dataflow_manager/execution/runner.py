@@ -81,10 +81,11 @@ class ExecutionRunner:
         self.worker_peak_bytes=None
         async def watch():
             start=time.monotonic();budget=min(60,limits.deadline_seconds) if payload['mode']=='prepare' else limits.deadline_seconds
+            wall_end=time.time()+budget
             while process.returncode is None:
                 await asyncio.sleep(.25)
                 if process.returncode is not None:return
-                if time.monotonic()-start>budget:await self.cancel('timeout')
+                if time.monotonic()-start>=budget or time.time()>=wall_end:await self.cancel('timeout')
                 if self.cancel_at is not None:
                     if time.monotonic()-self.cancel_at>3:
                         try:os.killpg(process.pid,signal.SIGKILL)
@@ -106,17 +107,19 @@ class ExecutionRunner:
             spawn=asyncio.create_task(asyncio.create_subprocess_exec(sys.executable,'-B','-m','dataflow_manager.execution.worker',
                 '--run',run_id,'--nonce',nonce,stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.DEVNULL,close_fds=True,start_new_session=True,cwd=directory,
-                env=worker_environment(),limit=65536))
+                env={**worker_environment(),**({'TMPDIR':str(directory)} if 'distributed' in payload['specification'] else {})},limit=65536))
             process=await asyncio.shield(spawn);self.process=process
             await callback({'type':'spawned','pid':process.pid,'nonce':nonce})
             try:
                 data=await asyncio.to_thread(bounded_json,payload,8*1024**2-1,allow_nan=False)
             except ValueError:
                 raise ExecutionError('unsupported_profile') from None
+            wall_deadline=time.time()+limits.deadline_seconds
+            mono_deadline=time.monotonic()+limits.deadline_seconds
             monitor=asyncio.create_task(watch())
             data+=b'\n'
             process.stdin.write(data);await process.stdin.drain();del data
-            allowed={'boot','stage','metrics','target','commit_intent','outcome','checkpoint','validated','done'}
+            allowed={'boot','stage','metrics','target','commit_intent','outcome','checkpoint','validated','distributed','done'}
             lines=0
             while True:
                 raw=await process.stdout.readline()
@@ -139,8 +142,11 @@ class ExecutionRunner:
                     done=value
                 else:
                     answer=await callback(value)
+                    if kind in ('commit_intent','checkpoint','distributed') and (
+                            time.time()>=wall_deadline or time.monotonic()>=mono_deadline):
+                        await self.cancel('timeout')
                     if kind=='commit_intent':await self.command({'command':'commit' if answer and self.reason is None else 'deny','node_id':value['node_id']})
-                    elif kind in ('outcome','checkpoint'):
+                    elif kind in ('outcome','checkpoint','distributed'):
                         # Acknowledge already persisted effects even on a late
                         # cancellation, but never authorize the next operation.
                         ack=answer and (kind=='outcome' or self.reason is None)

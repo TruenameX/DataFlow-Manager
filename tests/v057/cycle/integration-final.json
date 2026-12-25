@@ -1,0 +1,19 @@
+{
+  "audit": {
+    "passwords": 3,
+    "status": "passed",
+    "test_markers": 6,
+    "verifiers": 3
+  },
+  "cleanup": "PASS",
+  "monotonic_elapsed": 47.39,
+  "registered_pids": 14,
+  "remaining": 0,
+  "run_id": "6fffa1492dab437ab9a1d7dbf2fb8abd",
+  "status": "PASS",
+  "stopped": true,
+  "tests": [
+    "22 passed"
+  ],
+  "wall_elapsed": 47.39
+}

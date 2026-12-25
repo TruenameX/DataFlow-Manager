@@ -32,6 +32,8 @@ def test_native_transaction_attestation_reconciles_effects(connector,state,count
             'effects':{'strategy':'transactional_commit','acknowledged_rows':0,'unknown':True,'partial':False,
                 'created_objects':[],'published_objects':[],'cleanup_confirmed':None,'pending_uploads':[]}}]
         class Repository:
+            def db(self,query):
+                return query(SimpleNamespace(scalar=lambda sql,params:params["pid"]==10001))
             def get(self,*_,**__):return row
             def targets(self,*_):return deepcopy(values)
             def target_update(self,_id,node,updated):
@@ -41,7 +43,7 @@ def test_native_transaction_attestation_reconciles_effects(connector,state,count
                 for k,v in updated.items():setattr(row,k,v)
                 return {'state':row.state}
         repository=Repository();owner=object.__new__(ExecutionController)
-        owner.lock=asyncio.Lock();owner.lease=SimpleNamespace(check=lambda:None);owner.current=None
+        owner.lock=asyncio.Lock();owner.lease=SimpleNamespace(check=lambda:None,pid=10001);owner.current=None
         owner.root=Path('/tmp');owner.wake=asyncio.Event();owner.blocked=True
         spec={'physical_plan':{'targets':[{'node_id':'target','binding':{'connector_id':connector}}]}}
         async def db(method,*_,**__):

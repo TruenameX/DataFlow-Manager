@@ -1,0 +1,286 @@
+{
+  "operation": "6262da9b00c8467d9ff2b7521c4df3ef",
+  "code": 0,
+  "evidence": {
+    "cleanup": {
+      "registered_pids": 91,
+      "remaining": 0
+    },
+    "workspace_removed": true,
+    "negative_targets_unchanged": true,
+    "drift_after_ready": true,
+    "catalog": {
+      "utc": "2026-12-24T07:15:48.268Z",
+      "snapshots": 4,
+      "expected": {
+        "8314905541414902112": [
+          "00000-0-16c420f3-536f-43fb-a929-dc2432a9dd81.parquet"
+        ],
+        "5324947850413588088": [
+          "00000-0-16c420f3-536f-43fb-a929-dc2432a9dd81.parquet",
+          "00000-0-7bc7cfab-167e-465a-b914-d6f6178f6df6.parquet"
+        ],
+        "7051694583606626284": [
+          "00000-0-c59513b9-41ca-422c-a908-8bbb646204c9.parquet"
+        ]
+      },
+      "metadata_opens": 0
+    },
+    "evolution": {
+      "preview": true,
+      "field_id": true
+    },
+    "browser": [
+      {
+        "theme": "light",
+        "scale": 100,
+        "width": 1292,
+        "scroll": 1292,
+        "font": "16px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "light",
+        "scale": 125,
+        "width": 1255,
+        "scroll": 1255,
+        "font": "20px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "light",
+        "scale": 150,
+        "width": 1218,
+        "scroll": 1218,
+        "font": "24px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 100,
+        "width": 1292,
+        "scroll": 1292,
+        "font": "16px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 125,
+        "width": 1255,
+        "scroll": 1255,
+        "font": "20px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      },
+      {
+        "theme": "dark",
+        "scale": 150,
+        "width": 1218,
+        "scroll": 1218,
+        "font": "24px",
+        "overlaps": 0,
+        "keyboard": "PASS",
+        "preview": "PASS"
+      }
+    ],
+    "current": {
+      "pipeline": "4d7fa12d-0cd6-4dad-93c7-aefc154b99b1",
+      "version": 1,
+      "filter": false,
+      "run": "0e6539b1-1524-43a4-b3a1-5925a4c1f973",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-c59513b9-41ca-422c-a908-8bbb646204c9.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "historical": {
+      "pipeline": "290a0b2c-09b1-440d-9458-547e367d6969",
+      "version": 1,
+      "filter": false,
+      "run": "1248acbc-4429-4637-9f2e-5ac7d1c25acc",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-16c420f3-536f-43fb-a929-dc2432a9dd81.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "repeat": {
+      "pipeline": "290a0b2c-09b1-440d-9458-547e367d6969",
+      "version": 1,
+      "filter": false,
+      "run": "3373ae7b-def7-46be-93f4-646988755b01",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-16c420f3-536f-43fb-a929-dc2432a9dd81.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "middle": {
+      "pipeline": "7ee7b1da-59fc-4669-b52b-9b62164095ca",
+      "version": 1,
+      "filter": true,
+      "run": "d235bdc3-01fc-4cce-ab54-509cc89a953c",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-7bc7cfab-167e-465a-b914-d6f6178f6df6.parquet",
+        "00000-0-16c420f3-536f-43fb-a929-dc2432a9dd81.parquet"
+      ],
+      "targets": [
+        "COMMITTED"
+      ]
+    },
+    "file_target": [
+      {
+        "id": 1,
+        "name": "one"
+      },
+      {
+        "id": 2,
+        "name": "two"
+      }
+    ],
+    "deletes_denied": true,
+    "denied_current": true,
+    "publish": {
+      "pipeline": "f736b130-946f-45db-b8a3-497995019246",
+      "version": 1,
+      "filter": false,
+      "run": "def4addb-544d-429d-9799-1ede6ba53573",
+      "state": "SUCCEEDED",
+      "error": null,
+      "cleanup": true,
+      "reads": [
+        "00000-0-16c420f3-536f-43fb-a929-dc2432a9dd81.parquet"
+      ],
+      "targets": [
+        "PUBLISHED"
+      ]
+    },
+    "drift": {
+      "pipeline": "c81f3b84-9e3e-4cb6-91e7-304516f69e94",
+      "version": 1,
+      "filter": false,
+      "run": "cb1b9412-6093-4df2-a5bc-822899c5d1d1",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "missing": {
+      "pipeline": "aeb56b5a-b897-4923-be58-eb44e353764b",
+      "version": 1,
+      "filter": false,
+      "run": "679a4f30-6109-433f-8ef9-b02c072f52f0",
+      "state": "FAILED",
+      "error": "execution_failed",
+      "cleanup": true,
+      "reads": [],
+      "targets": [
+        "NOT_STARTED"
+      ]
+    },
+    "relay_closed": true,
+    "denied_publish": true,
+    "current_target": [
+      [
+        4,
+        "four"
+      ]
+    ],
+    "historical_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "repeat_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ],
+    "middle_target": [
+      [
+        1,
+        "one"
+      ],
+      [
+        1,
+        "one"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        2,
+        "two"
+      ],
+      [
+        3,
+        "three"
+      ],
+      [
+        4,
+        "four"
+      ]
+    ]
+  },
+  "validated": true,
+  "pins_verified": 267
+}

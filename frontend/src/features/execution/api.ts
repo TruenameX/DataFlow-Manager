@@ -141,7 +141,11 @@ export interface Run {
   cleanup_confirmed: boolean;
   specification_digest: string;
   metrics: Record<string, number>;
-  readiness: { ready?: boolean; checked_at_unix?: number };
+  readiness: {
+    distributed?: import("./Backends").RemoteObservation;
+    ready?: boolean;
+    checked_at_unix?: number;
+  };
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
@@ -289,11 +293,28 @@ export const executionApi = {
     executionRequest<Event[]>(`/runs/${id}/events?after=${after}&limit=100`),
   prepare: (pipeline_id: string, version: number) =>
     executionRequest<Run>("/preparations", "POST", { pipeline_id, version }),
-  launch: (id: string, key: string, targets: string[]) =>
+  prepareSpark: (pipeline_id: string, version: number, cluster: string) =>
+    executionRequest<Run>("/backends/preparations", "POST", {
+      pipeline_id,
+      version,
+      cluster,
+    }),
+  launch: (
+    id: string,
+    key: string,
+    targets: string[],
+    decision?: {
+      cluster: string;
+      operation: string;
+      fingerprint: string;
+      sources: string[];
+    },
+  ) =>
     executionRequest<Run>(`/runs/${id}/start`, "POST", {
       idempotency_key: key,
       confirmed_targets: targets,
       acknowledge_effects: true,
+      ...(decision ? { export: decision } : {}),
     }),
   cancel: (id: string) => executionRequest<Run>(`/runs/${id}/cancel`, "POST"),
   permissions: () => executionRequest<Permission[]>("/permissions"),

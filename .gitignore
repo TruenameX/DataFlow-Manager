@@ -93,3 +93,9 @@ tests/v054/.private/
 /tests/v056/operation-*/
 /tests/v056/integration/
 /tests/v056/hadoop/operation-*/
+/tests/v057/integration/
+/gateway/dfm-build/
+/tests/v057/cycle/dfm.jar
+/tests/v057/cycle/dfm-initial.jar
+/tests/v057/cycle/dfm-listener.jar
+/tests/v057/diagnostics-original/

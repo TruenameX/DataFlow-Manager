@@ -1,0 +1,200 @@
+{
+  "operation": "e0b81c4964954686aeadd35469a3b08e",
+  "until": 1798095088,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "8f456c2ada94c24219ccee4f9382e681c3c031ad3d71b74f42b008b3085025bd",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9250108\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "b8316159dcd85c64ea9393418648ed9d618b7620a1c2b8cd9c5c5eae4a919622",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "executor": "app-20261224064828-0000/1",
+    "peak": 415584256
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "route": "postgres",
+  "fp": "77ed127ccd60ec6b434a1ae71a783f25b5e6fa2219423ac2dd413d5f6666f03e",
+  "persistent": true,
+  "images": {
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68",
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+  },
+  "volume": "dfm-inf-e0b81c4964954686aeadd35469a3b08e-registry local e0b81c4964954686aeadd35469a3b08e 2026-12-24T06:47:40Z",
+  "gw": {
+    "id": "7d26f9bf14a5f8d03abde057af1e22534f7fcd9bbf5b1880a6566cda459af9ce",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "pg": {
+    "id": "aad2e32674d2c785e2a65bf984b1c5a35263e56ecf50ee6ddcd68d5f55452a72",
+    "cgroup": "805306368\n100000 100000\n96",
+    "peak": 81920000
+  },
+  "mtls": true,
+  "prepared": true,
+  "export": {
+    "cluster": "demo",
+    "sources": [
+      "11111111-1111-4111-8111-111111111111",
+      "11111111-1111-4111-8111-111111111111"
+    ],
+    "fingerprint": "77ed127ccd60ec6b434a1ae71a783f25b5e6fa2219423ac2dd413d5f6666f03e",
+    "operation": "e0b81c4964954686aeadd35469a3b08e"
+  },
+  "phase": "DELIVERY_CLAIMED",
+  "INTENT": "77ed127ccd60ec6b434a1ae71a783f25b5e6fa2219423ac2dd413d5f6666f03e",
+  "SUBMIT_INTENT": "9556a7c862804875bd939ac86166b6c26a63a6469e5386a449440d2d6fd73d0f",
+  "master": {
+    "id": "05949d4cdcbcb24268f84d25d88e5162a42b32b47fbcd63937815d4b32b71ca6",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192",
+    "peak": 176037888
+  },
+  "w2": {
+    "id": "30e0b620a68e72a66cf26c84fd32d67648dd3469d34fdac8bd8d294ccf0407cf",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "executor": "app-20261224064828-0000/0",
+    "peak": 407027712
+  },
+  "wrong_secret_denied": true,
+  "launch_intent": true,
+  "driver": {
+    "id": "62f05728a1286878f13e441e0584b2a734f5ecf965e0ef23f30c56eaa414c6f3",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "peak": 366833664
+  },
+  "driver_started": true,
+  "events": "APP app-20261224064828-0000 0\nJOB 0 5013\nTASK 0 0 1 1 0 150 0 0 8089\nTASK 0 0 2 1 0 82 0 0 8140\nTASK 0 0 0 0 0 78 0 0 8199\nTASK 0 0 3 1 0 150 0 0 8236\nTASK 0 0 4 0 0 78 0 0 8302\nTASK 0 0 5 1 0 150 0 0 8327\nTASK 0 0 6 0 0 82 0 0 8391\nTASK 0 0 7 1 0 150 0 0 8418\nTASK 0 0 9 1 0 150 0 0 8444\nTASK 0 0 8 0 0 78 0 0 8480\nTASK 0 0 11 0 0 150 0 0 8509\nTASK 0 0 10 1 0 82 0 0 8534\nTASK 0 0 12 0 0 78 0 0 8594\nTASK 0 0 13 1 0 150 0 0 8617\nTASK 0 0 14 0 0 82 0 0 8621\nTASK 0 0 15 1 0 75 0 0 8639\nTASK 1 0 16 0 0 78 0 0 8807\nTASK 1 0 17 1 0 150 0 0 8826\nTASK 1 0 19 1 0 150 0 0 8848\nTASK 1 0 18 0 0 82 0 0 8900\nTASK 1 0 20 1 0 78 0 0 8922\nTASK 1 0 22 1 0 82 0 0 8940\nTASK 1 0 21 0 0 150 0 0 8983\nTASK 1 0 24 0 0 78 0 0 9001\nTASK 1 0 23 1 0 150 0 0 9021\nTASK 1 0 26 1 0 82 0 0 9039\nTASK 1 0 25 0 0 150 0 0 9083\nTASK 1 0 28 0 0 78 0 0 9102\nTASK 1 0 27 1 0 150 0 0 9116\nTASK 1 0 30 1 0 82 0 0 9135\nTASK 1 0 29 0 0 150 0 0 9189\nTASK 1 0 31 1 0 75 0 0 9212\nTASK 2 0 32 1 600 0 0 0 10343\nTASK 2 0 33 0 1256 0 0 0 10393\nTASK 2 0 35 0 0 0 0 0 10487\nTASK 2 0 34 1 1674 0 0 0 10519",
+  "reads": "0 0 0 0 1 0 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 10 1 1 10 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n0 0 1 1 1 1 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d\n0 0 11 0 1 11 2 44 d1b01150bcca0c543a2ef54a6cea2fa4260d357533e1fde84d977db051d14cec\n0 0 12 0 1 12 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 13 1 1 13 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d\n0 0 14 0 1 14 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n0 0 15 1 1 15 1 22 1af7bdcfc0e4bcbf3f85ed89ec79630f1b573660793beeaab7ae92a1a5988d61\n1 0 16 0 0 0 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 17 1 0 1 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n1 0 18 0 0 2 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 19 1 0 3 2 18 1f7ac1ed4119e72ef4d5f17d2594007ce072786d88e26c7841ef20b1d5738d24\n1 0 20 1 0 4 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 21 0 0 5 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n0 0 2 1 1 2 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n1 0 22 1 0 6 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 23 1 0 7 2 18 1f7ac1ed4119e72ef4d5f17d2594007ce072786d88e26c7841ef20b1d5738d24\n1 0 24 0 0 8 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 25 0 0 9 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n1 0 26 1 0 10 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 27 1 0 11 2 18 1f7ac1ed4119e72ef4d5f17d2594007ce072786d88e26c7841ef20b1d5738d24\n1 0 28 0 0 12 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 29 0 0 13 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n1 0 30 1 0 14 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 31 1 0 15 1 9 a3fc8e31ce48ceceb7f13ace0c8d34d09a3289c72b3aa991b37c1e547d90dce1\n0 0 3 1 1 3 2 44 d1b01150bcca0c543a2ef54a6cea2fa4260d357533e1fde84d977db051d14cec\n0 0 4 0 1 4 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 5 1 1 5 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d\n0 0 6 0 1 6 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n0 0 7 1 1 7 2 44 d1b01150bcca0c543a2ef54a6cea2fa4260d357533e1fde84d977db051d14cec\n0 0 8 0 1 8 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 9 1 1 9 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d",
+  "stopped": true,
+  "stats": {
+    "operation": "e0b81c4964954686aeadd35469a3b08e",
+    "state": "SUCCEEDED",
+    "observed_at": 1798094927,
+    "delivery_cancelled": false,
+    "updated": 1798094926,
+    "revision": 17,
+    "freshness": "current",
+    "cleanup": "PENDING",
+    "application_id": "app-20261224064828-0000",
+    "job_id": "dfm-e0b81c4964954686aeadd35469a3b08e",
+    "spark_job_id": "0",
+    "stage_id": "2",
+    "executor_id": "1",
+    "task_id": "34",
+    "stages": "3",
+    "tasks": "36",
+    "executors": "2",
+    "input_rows": "62",
+    "output_rows": "8",
+    "input_bytes": "961",
+    "output_bytes": "136",
+    "shuffle_read": "3530",
+    "shuffle_write": "3530",
+    "spill": "0",
+    "elapsed_ms": "10519"
+  },
+  "distribution": {
+    "app": "app-20261224064828-0000",
+    "rows": {
+      "0/0/0": 14,
+      "0/0/1": 17,
+      "1/0/0": 14,
+      "1/0/1": 17
+    },
+    "bytes": {
+      "0": 434,
+      "1": 527
+    }
+  },
+  "VERIFIED": "2ba45c681b93a08dceefce8bd6635d834d42e28b31236b6be2ab3cbddb2f1caa",
+  "DELIVERY_CLAIMED": "2ba45c681b93a08dceefce8bd6635d834d42e28b31236b6be2ab3cbddb2f1caa",
+  "writer": "COMMITTED",
+  "commit_intent": true,
+  "parquet_opened": [],
+  "worker_metrics": {
+    "rows_read": 62,
+    "rows_transferred": 8,
+    "rows_committed": 8,
+    "batches": 32,
+    "peak_batch_rows": 2,
+    "peak_batch_bytes": 34
+  },
+  "result": "SUCCEEDED",
+  "error": null,
+  "pg_scans": 2,
+  "pg_input_rows": 62,
+  "actual": [
+    [
+      0,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      9
+    ]
+  ],
+  "independent_target": true,
+  "claim_http": 409,
+  "second_claim_rejected": true,
+  "previous_gateway": "dde8c8bb4d81e9a52124b4a673003d694f05a308d5eeac48c0e10b5e1f313f66",
+  "restored": {
+    "operation": "e0b81c4964954686aeadd35469a3b08e",
+    "state": "SUCCEEDED",
+    "observed_at": 1798094931,
+    "delivery_cancelled": false,
+    "updated": 1798094926,
+    "revision": 17,
+    "freshness": "current",
+    "cleanup": "PENDING",
+    "application_id": "app-20261224064828-0000",
+    "job_id": "dfm-e0b81c4964954686aeadd35469a3b08e",
+    "spark_job_id": "0",
+    "stage_id": "2",
+    "executor_id": "1",
+    "task_id": "34",
+    "stages": "3",
+    "tasks": "36",
+    "executors": "2",
+    "input_rows": "62",
+    "output_rows": "8",
+    "input_bytes": "961",
+    "output_bytes": "136",
+    "shuffle_read": "3530",
+    "shuffle_write": "3530",
+    "spill": "0",
+    "elapsed_ms": "10519"
+  },
+  "reclaim_after_replacement": 409,
+  "target_after_replacement": true,
+  "cleanup": true
+}

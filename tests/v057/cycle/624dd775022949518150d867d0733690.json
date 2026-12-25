@@ -1,0 +1,15 @@
+{
+  "image_id": "sha256:a4164f9eadf476a2d6951ef93e1e0eb3bdeb88af7e6a9fe50f022ba600a90001",
+  "operation": "624dd775022949518150d867d0733690",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "deadline": 1798009434.8951838,
+  "files": {
+    "Application.java": "2efd5796550db61fb397f730a2a284a08f7e04e66a3c815eda53b4677323f9e3",
+    "Transform.java": "6ddf9059f6fea12c36a52e5df989e599ac43aab9eb4d1dfa2b0ff76eef441890",
+    "build.sh": "ad3bb8dca337227dbcf63aa4edaa4d8f1098c1de22e421f78190052d3c951b87"
+  },
+  "jar": "98d07bbeb4b69bcc1f89c5876d887435158ebf4844406bda05292991c2d180fc",
+  "build": "Filesystem      Size  Used Avail Use% Mounted on\ntmpfs           128M     0  128M   0% /tmp\noverlay         205G   41G  154G  21% /\n1073741824\n200000 100000\n17.0.21.1\nb00f43655f7b31b6e7a103d3476a805747ef30fa33402a07be254e0220a4ba18\ndfm-build/dependencies: OK\n98d07bbeb4b69bcc1f89c5876d887435158ebf4844406bda05292991c2d180fc  dfm-build/a/dfm.jar\n",
+  "reproducible": true,
+  "cleanup": true
+}

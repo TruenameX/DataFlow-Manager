@@ -1,0 +1,80 @@
+{
+  "operation": "2efd3ac61f2a40579fbe3c8120ff5df2",
+  "until": 1798096049,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "974c7c74c312cdbcbee259955fcd20429691ba703236d9b5ae9d4615daca92f2",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9311984\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "c509b831101699ac37a321e933ac321f6fb6baff99e4d0419a3e2cc1c3bcfede",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "79d2e8e2f0db6af2257e79f0144293505b8e81c97e6df9555576cd42d114f6c1",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "migration": "0010_storage",
+  "workspace": [
+    16777221,
+    69464168
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "fp": "e339900296520969122dad063defe13feb36982c712da192e5624a26c7497646",
+  "route": "file",
+  "pipeline": "9c4fc219-92c1-4926-a01c-c4cb19b4893a",
+  "steps": [
+    "Source",
+    "Select",
+    "Filter",
+    "Cast",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "2efd3ac61f2a40579fbe3c8120ff5df2",
+  "persistent": true,
+  "volume": "dfm-inf-2efd3ac61f2a40579fbe3c8120ff5df2-registry local 2efd3ac61f2a40579fbe3c8120ff5df2 2026-12-24T07:03:47Z",
+  "gw": {
+    "id": "5e28e2a251a1844043840f390a109b3f573c4074e68b606c4524a68bdf06daad",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "history": [
+    "PREPARING",
+    "READY",
+    "QUEUED",
+    "VALIDATING",
+    "FAILED"
+  ],
+  "error": "execution_failed",
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "replay_conflict": true,
+  "actual": [],
+  "controller_state": "FAILED",
+  "remote": {
+    "scope": "isolated_engineering",
+    "state": "INTENT",
+    "blocked": null,
+    "cleanup": "NOT_STARTED",
+    "cluster": "demo",
+    "sources": [
+      "434fa68a-8ff5-4bf0-97db-1a0786bec79b"
+    ],
+    "operation": "2efd3ac61f2a40579fbe3c8120ff5df2",
+    "fingerprint": "e339900296520969122dad063defe13feb36982c712da192e5624a26c7497646",
+    "authorized_at": 1798095837,
+    "export_authorized": true
+  },
+  "drift_verified": true,
+  "cleanup": true
+}

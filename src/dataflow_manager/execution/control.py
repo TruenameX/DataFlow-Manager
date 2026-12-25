@@ -63,8 +63,8 @@ class Control:
             if shutil.disk_usage(self.directory).free<16*1024**2:raise ExecutionError('disk_limit')
         except OSError:raise ExecutionError('disk_limit') from None
 
-    def permission(self,kind,node_id):
-        self.send({'type':kind,'node_id':node_id})
+    def permission(self,kind,node_id,**details):
+        self.send({'type':kind,'node_id':node_id,**details})
         end=min(self.deadline,time.monotonic()+30)
         while time.monotonic()<end:
             if kind=='commit_intent':self.check()

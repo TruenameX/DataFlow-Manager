@@ -1,0 +1,91 @@
+{
+  "operation": "bc595730c41b45e7a7cd6b1e3d2de98d",
+  "until": 1798116525,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "1bdb0cf162957228d8bf5af8dbf63e5ba433bf28e6be9f33ef9cda13e1f2354d",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9365684\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "a0b07498c24d8b8034d64b13ea605cd617041ab70850950576a9ca9196f1a37f",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69544255
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+  },
+  "pg": {
+    "id": "79c022c332a1195e74bafbff5b7ca1bdc801b170d1d4f0a8b86998189b66ebf8",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "compat",
+  "transport_probe": false,
+  "interrupt_at_shuffle": false,
+  "migration": "0010_storage",
+  "fp": "7154aff24b1949450d9a8deb2257c60f8ec5d1d13b399f22f749a3383ce64c0b",
+  "route": "postgres",
+  "pipeline": "6bb5f739-77a0-4717-b6d9-569b3d53c177",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "bc595730c41b45e7a7cd6b1e3d2de98d",
+  "history": [
+    "PREPARING",
+    "READY",
+    "QUEUED",
+    "VALIDATING",
+    "RUNNING",
+    "FAILED"
+  ],
+  "error": "worker_failed",
+  "step": "target",
+  "event_state": "NOT_STARTED",
+  "event_error": "ExecutionError",
+  "where": [
+    [
+      "controller.py",
+      355
+    ],
+    [
+      "controller.py",
+      41
+    ],
+    [
+      "threads.py",
+      25
+    ],
+    [
+      "thread.py",
+      58
+    ],
+    [
+      "repository.py",
+      234
+    ]
+  ],
+  "local_actual": [],
+  "local_metrics": {
+    "batches": 1,
+    "rows_read": 4,
+    "rows_committed": 0,
+    "peak_batch_rows": 2,
+    "peak_batch_bytes": 32,
+    "rows_transferred": 0,
+    "rows_committed_unknown_targets": 0
+  },
+  "workspace_exit": true,
+  "cleanup": true
+}

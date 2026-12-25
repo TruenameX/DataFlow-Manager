@@ -1,0 +1,28 @@
+✓ 2318 modules transformed.
+dist/index.html                     0.42 kB │ gzip:   0.30 kB
+dist/assets/style-bSyOAvy0.css     15.99 kB │ gzip:   2.70 kB
+dist/assets/index-DClBHftI.css     43.63 kB │ gzip:   8.72 kB
+dist/assets/Graph-DuD15fDe.js       2.09 kB │ gzip:   1.12 kB
+dist/assets/Designer-CDWNqpXu.js   42.95 kB │ gzip:  12.70 kB
+dist/assets/style-CEnmXCA3.js     246.55 kB │ gzip:  84.63 kB
+dist/assets/index-qYkub9Iu.js     607.17 kB │ gzip: 181.64 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use no memo" in "node_modules/react-compiler-runtime/dist/index.js" may not be preserved when bundling.
+✓ built in 650ms
+Console assets packaged into src/dataflow_manager/static
+✓ 2318 modules transformed.
+dist/index.html                     0.42 kB │ gzip:   0.30 kB
+dist/assets/style-bSyOAvy0.css     15.99 kB │ gzip:   2.70 kB
+dist/assets/index-DClBHftI.css     43.63 kB │ gzip:   8.72 kB
+dist/assets/Graph-DuD15fDe.js       2.09 kB │ gzip:   1.12 kB
+dist/assets/Designer-CDWNqpXu.js   42.95 kB │ gzip:  12.70 kB
+dist/assets/style-CEnmXCA3.js     246.55 kB │ gzip:  84.63 kB
+dist/assets/index-qYkub9Iu.js     607.17 kB │ gzip: 181.64 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use no memo" in "node_modules/react-compiler-runtime/dist/index.js" may not be preserved when bundling.
+✓ built in 461ms
+Console assets packaged into src/dataflow_manager/static
+Successfully built dist/dataflow_manager-0.5.7.dev0.tar.gz
+Successfully built dist/dataflow_manager-0.5.7.dev0-py3-none-any.whl
+PASS installed wheel SPA/health/API routing
+PASS reproducible assets / wheel contents / installed wheel HTTP smoke

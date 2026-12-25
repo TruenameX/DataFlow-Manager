@@ -1,3 +1,4 @@
+import { BackendChoice } from "./Backends";
 import { isStorage, storageReady, type Profile } from "../connectors/storage";
 import { request } from "../../api/client";
 import type { Connection } from "../connectors/Manager";
@@ -39,6 +40,7 @@ function Preparation({
   const navigate = useNavigate();
   const client = useQueryClient();
   const sources = useSources();
+  const [cluster, setCluster] = useState("");
   const [selected, setSelected] = useState<number>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
@@ -171,6 +173,12 @@ function Preparation({
             Подготовка проверяет структуру и права. Она не читает
             пользовательские записи и не запускает загрузку.
           </p>
+          <BackendChoice
+            cluster={cluster}
+            select={setCluster}
+            pipeline={pipelineId}
+            version={version}
+          />
           {versions.isError ? (
             <ErrorBox error={versions.error} />
           ) : versions.isPending ? (
@@ -280,10 +288,13 @@ function Preparation({
                       setBusy(true);
                       setError(undefined);
                       try {
-                        const run = await executionApi.prepare(
-                          pipelineId,
-                          version!,
-                        );
+                        const run = cluster
+                          ? await executionApi.prepareSpark(
+                              pipelineId,
+                              version!,
+                              cluster,
+                            )
+                          : await executionApi.prepare(pipelineId, version!);
                         useSession
                           .getState()
                           .log("info", "Запрошена подготовка ETL · " + run.id);
@@ -299,7 +310,11 @@ function Preparation({
                     })()
                   }
                 >
-                  {busy ? "Подготовка…" : "Проверить готовность"}
+                  {busy
+                    ? "Подготовка…"
+                    : cluster
+                      ? "Подготовить без экспорта"
+                      : "Проверить готовность"}
                 </button>
                 <button disabled={busy} onClick={close}>
                   Закрыть

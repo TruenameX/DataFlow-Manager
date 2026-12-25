@@ -1,0 +1,15 @@
+> dataflow-console@0.5.7-dev.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 ./frontend
+
+
+ Test Files  14 passed (14)
+      Tests  111 passed (111)
+   Start at  15:36:49
+   Duration  31.17s (tests 54%, environment 27%, import 11%, setup 7%, transform 1%)
+
+Environment  jsdom was created 14 times · 7.71s total, 27% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

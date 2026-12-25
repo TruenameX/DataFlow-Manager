@@ -1,0 +1,141 @@
+{
+  "operation": "81129008a31f4088aaa14ed5070d188e",
+  "until": 1798094022,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "d74e0e67df3d741c8085645a47084e964d0f7b98835fb25888823fc0798f785c",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9465484\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "40602ce5b296a48b8140e81b09e90fd4aec6bb561bb30827d5ce741ebd2b52db",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "fault": "driver",
+  "route": "postgres",
+  "fp": "1dd379d95b545bfd6b081791ce92cd4f2036f53d7a90633f355703feee94d161",
+  "images": {
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68",
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+  },
+  "gw": {
+    "id": "12ba5e7bf2f74e90b61f22fa602dd389d7a341fc5228c09b8cc665154ca9320d",
+    "cgroup": "268435456\n100000 100000\n96",
+    "peak": 29630464
+  },
+  "pg": {
+    "id": "24d699c079417b04c72a39287eeb4552ea21d77fd350ed64e54d6c3485e11414",
+    "cgroup": "805306368\n100000 100000\n96",
+    "peak": 82092032
+  },
+  "mtls": true,
+  "prepared": true,
+  "export": {
+    "cluster": "demo",
+    "sources": [
+      "11111111-1111-4111-8111-111111111111",
+      "11111111-1111-4111-8111-111111111111"
+    ],
+    "fingerprint": "1dd379d95b545bfd6b081791ce92cd4f2036f53d7a90633f355703feee94d161",
+    "operation": "81129008a31f4088aaa14ed5070d188e"
+  },
+  "phase": "SUBMIT_INTENT",
+  "INTENT": "1dd379d95b545bfd6b081791ce92cd4f2036f53d7a90633f355703feee94d161",
+  "SUBMIT_INTENT": "a9f6a69568b89f91fc8b2994ae49a5e5aeb4116c3c9ab8b818707f46185af9e1",
+  "master": {
+    "id": "fd29b8cf2ff1de32779c2d2194e5a4306923e35c701037d8daf865e1f01feb46",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192"
+  },
+  "w2": {
+    "id": "4ac1cb50b625eba86398b9d3dcc6b355e0c26289591be30345bb9a9fa7799492",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "wrong_secret_denied": true,
+  "launch_intent": true,
+  "driver": {
+    "id": "7a8e5f500426f577c2bce753ac9b17804915e1af58bfff2810a15a5775c1bc57",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192"
+  },
+  "driver_started": true,
+  "before_fault": {
+    "operation": "81129008a31f4088aaa14ed5070d188e",
+    "state": "RUNNING",
+    "observed_at": 1798093858,
+    "delivery_cancelled": false,
+    "updated": 1798093858,
+    "revision": 4,
+    "freshness": "current",
+    "cleanup": "PENDING",
+    "application_id": "app-20261224063045-0000",
+    "job_id": "dfm-81129008a31f4088aaa14ed5070d188e",
+    "spark_job_id": "0",
+    "stage_id": null,
+    "executor_id": null,
+    "task_id": null,
+    "stages": null,
+    "tasks": null,
+    "executors": null,
+    "input_rows": "62",
+    "output_rows": null,
+    "input_bytes": "961",
+    "output_bytes": null,
+    "shuffle_read": null,
+    "shuffle_write": null,
+    "spill": null,
+    "elapsed_ms": "6399"
+  },
+  "killed": "7a8e5f500426f577c2bce753ac9b17804915e1af58bfff2810a15a5775c1bc57",
+  "detected_loss": [
+    "driver"
+  ],
+  "stopped": true,
+  "after_fault": {
+    "operation": "81129008a31f4088aaa14ed5070d188e",
+    "state": "FAILED",
+    "observed_at": 1798093861,
+    "delivery_cancelled": false,
+    "updated": 1798093860,
+    "revision": 5,
+    "freshness": "current",
+    "cleanup": "PENDING",
+    "application_id": "app-20261224063045-0000",
+    "job_id": "dfm-81129008a31f4088aaa14ed5070d188e",
+    "spark_job_id": "0",
+    "stage_id": null,
+    "executor_id": null,
+    "task_id": null,
+    "stages": null,
+    "tasks": null,
+    "executors": null,
+    "input_rows": "62",
+    "output_rows": null,
+    "input_bytes": "961",
+    "output_bytes": null,
+    "shuffle_read": null,
+    "shuffle_write": null,
+    "spill": null,
+    "elapsed_ms": "6399"
+  },
+  "parquet_opened": [],
+  "worker_metrics": {
+    "rows_read": 62,
+    "rows_transferred": 0,
+    "rows_committed": 0,
+    "batches": 32,
+    "peak_batch_rows": 2,
+    "peak_batch_bytes": 34
+  },
+  "result": "FAILED",
+  "error": "execution_failed",
+  "pg_scans": 2,
+  "pg_input_rows": 62,
+  "actual": [],
+  "no_target_effect": true,
+  "cleanup": true
+}

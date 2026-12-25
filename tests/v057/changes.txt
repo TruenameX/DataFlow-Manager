@@ -1,0 +1,200 @@
+ M .gitignore
+ M AGENTS.md
+ M CHANGELOG.md
+ M NEXT_CHAT_PROMPT.md
+ M PROJECT_HANDOFF.md
+ M README.md
+ M RELEASE_NOTES.md
+ M docs/ARCHITECTURE.md
+ M docs/BACKLOG.md
+ M docs/PRD.md
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/app/App.tsx
+ M frontend/src/features/Settings.tsx
+ M frontend/src/features/execution/Prepare.tsx
+ M frontend/src/features/execution/Workspace.tsx
+ M frontend/src/features/execution/api.ts
+ M pyproject.toml
+ M scripts/verify_release.py
+ M src/dataflow_manager/execution/api.py
+ M src/dataflow_manager/execution/control.py
+ M src/dataflow_manager/execution/controller.py
+ M src/dataflow_manager/execution/repository.py
+ M src/dataflow_manager/execution/runner.py
+ M src/dataflow_manager/execution/runtime.py
+ M src/dataflow_manager/execution/worker.py
+ M src/dataflow_manager/main.py
+ M uv.lock
+?? docs/v0.5.7/PROPOSAL.md
+?? docs/v0.5.7/RUNBOOK.md
+?? docs/v0.5.7/SPECIFICATION.md
+?? frontend/scripts/backend-browser.mjs
+?? frontend/scripts/stand-spark.mjs
+?? frontend/src/features/execution/Backends.tsx
+?? frontend/tests/backends.test.tsx
+?? gateway/Application.java
+?? gateway/Transform.java
+?? gateway/build.sh
+?? gateway/compiler.py
+?? gateway/lifecycle.py
+?? gateway/service.py
+?? gateway/spark-defaults.conf
+?? gateway/storage.py
+?? src/dataflow_manager/execution/backends.py
+?? src/dataflow_manager/execution/distributed.py
+?? src/dataflow_manager/execution/exchange.py
+?? src/dataflow_manager/execution/spark.py
+?? src/dataflow_manager/execution/transfer.py
+?? tests/v057/ACCEPTANCE.md
+?? tests/v057/REPORT.md
+?? tests/v057/REVIEW.md
+?? tests/v057/browser.json
+?? tests/v057/browser.py
+?? tests/v057/build.json
+?? tests/v057/changes.txt
+?? tests/v057/completion/frontend-first.txt
+?? tests/v057/completion/inputs.json
+?? tests/v057/completion/integration.json
+?? tests/v057/completion/regression-first.json
+?? tests/v057/cycle/285c550af08e42a698fafc7c59d81d2c.json
+?? tests/v057/cycle/624dd775022949518150d867d0733690.json
+?? tests/v057/cycle/7a86058bc1b1490b88e9c118706a90a4.json
+?? tests/v057/cycle/before-review.json
+?? tests/v057/cycle/browser.json
+?? tests/v057/cycle/browser_tls.py
+?? tests/v057/cycle/build.json
+?? tests/v057/cycle/during-supervisor-edit.json
+?? tests/v057/cycle/frontend.txt
+?? tests/v057/cycle/geometry.txt
+?? tests/v057/cycle/hadoop.txt
+?? tests/v057/cycle/inputs-final.json
+?? tests/v057/cycle/inputs.json
+?? tests/v057/cycle/install.json
+?? tests/v057/cycle/install.py
+?? tests/v057/cycle/integration-final.json
+?? tests/v057/cycle/integration.json
+?? tests/v057/cycle/integrity.json
+?? tests/v057/cycle/linux.py
+?? tests/v057/cycle/previous-ACCEPTANCE.md
+?? tests/v057/cycle/previous-REPORT.md
+?? tests/v057/cycle/previous-REVIEW.md
+?? tests/v057/cycle/previous-changes.txt
+?? tests/v057/cycle/previous-regression.json
+?? tests/v057/cycle/previous-targeted.txt
+?? tests/v057/cycle/timing.txt
+?? tests/v057/final/before-ACCEPTANCE.md
+?? tests/v057/final/before-REPORT.md
+?? tests/v057/final/before-REVIEW.md
+?? tests/v057/final/before-build.json
+?? tests/v057/final/before-frontend.txt
+?? tests/v057/final/before-geometry.txt
+?? tests/v057/final/before-install.json
+?? tests/v057/final/before-integrity.json
+?? tests/v057/final/before-regression.json
+?? tests/v057/final/before-verification.json
+?? tests/v057/final/build-output.txt
+?? tests/v057/final/collection.json
+?? tests/v057/final/collection.txt
+?? tests/v057/final/compatibility.py
+?? tests/v057/final/contracts-before-preview-fix.txt
+?? tests/v057/final/contracts.txt
+?? tests/v057/final/frontend.txt
+?? tests/v057/final/geometry.txt
+?? tests/v057/final/integration.json
+?? tests/v057/final/python-concurrent.txt
+?? tests/v057/final/python.txt
+?? tests/v057/final/regression-concurrent.json
+?? tests/v057/final/v055.json
+?? tests/v057/final/v056.json
+?? tests/v057/final/validate_live.py
+?? tests/v057/frontend.txt
+?? tests/v057/geometry.txt
+?? tests/v057/integration-first.json
+?? tests/v057/integration-inputs.json
+?? tests/v057/integration-results.json
+?? tests/v057/integration.py
+?? tests/v057/integrity.json
+?? tests/v057/integrity.py
+?? tests/v057/pre_completion/ACCEPTANCE.md
+?? tests/v057/pre_completion/REPORT.md
+?? tests/v057/pre_completion/REVIEW.md
+?? tests/v057/pre_completion/browser.json
+?? tests/v057/pre_completion/build.json
+?? tests/v057/pre_completion/changes.txt
+?? tests/v057/pre_completion/frontend.txt
+?? tests/v057/pre_completion/geometry.txt
+?? tests/v057/pre_completion/integrity.json
+?? tests/v057/pre_completion/regression.json
+?? tests/v057/pre_completion/targeted.txt
+?? tests/v057/regression.json
+?? tests/v057/regression.py
+?? tests/v057/runtime/.gitignore
+?? tests/v057/runtime/02cbc22ad5414458942f901f80016c16.json
+?? tests/v057/runtime/0e0766ca218c4563bcab49e8a2f7fa0e.json
+?? tests/v057/runtime/149af8bd772e4bb7b13011aacac7c93e.json
+?? tests/v057/runtime/1f9a5ab60f874fc8a67a32125856f5a7.json
+?? tests/v057/runtime/24ee68a434a44ac88fdd2b2382875084.json
+?? tests/v057/runtime/2efd3ac61f2a40579fbe3c8120ff5df2.json
+?? tests/v057/runtime/3c9b347858dd44219866330b261a0279.json
+?? tests/v057/runtime/403425057906468b83e7a3785ab19242.json
+?? tests/v057/runtime/5ba5aca7ca49453e80fda1b5dda8c9ed.json
+?? tests/v057/runtime/5d1649c3d18246739f8e810c5dd8373c.json
+?? tests/v057/runtime/609849fda2604c34b74dd77842f9e46b.json
+?? tests/v057/runtime/636db10d3a794cc2b95e06683d6ed225.json
+?? tests/v057/runtime/6994fa00475e4af6ae929cd641f37b38.json
+?? tests/v057/runtime/6c77760fe2b449e29ac8ad067a153800.json
+?? tests/v057/runtime/71c50f94f6ea4554a37f7bb1919ee063.json
+?? tests/v057/runtime/7594c9d468df49c1a948d7b205973531.json
+?? tests/v057/runtime/81129008a31f4088aaa14ed5070d188e.json
+?? tests/v057/runtime/8631a63d42e743a58dc6d2b6d395d210.json
+?? tests/v057/runtime/89b99c4c41d84024b284f6a6944ec5d4.json
+?? tests/v057/runtime/8ba807f2b75840e9978fe5ad4cd99176.json
+?? tests/v057/runtime/8fad69bac4e04b49a1685139ad5f2ef9.json
+?? tests/v057/runtime/a102eb437a9a444d8c5f9e0327793654.json
+?? tests/v057/runtime/agent.py
+?? tests/v057/runtime/b3bab315fb784afd808214acef81cc0e.json
+?? tests/v057/runtime/b9f439e61a8349f5a54a9ce66597886a.json
+?? tests/v057/runtime/c07272d2e0c948aab668d8e6f01f83e5.json
+?? tests/v057/runtime/ccb02b3bd453468398b2a4e6c9b06b3c.json
+?? tests/v057/runtime/check.py
+?? tests/v057/runtime/contracts-initial.txt
+?? tests/v057/runtime/contracts.txt
+?? tests/v057/runtime/controller_live.py
+?? tests/v057/runtime/d263ff420ebf4dbfa92a4b701dec8f03.json
+?? tests/v057/runtime/d37705ecf916437481851ff0ceceee94.json
+?? tests/v057/runtime/d532059df70c4576880fb0a80b1e5927.json
+?? tests/v057/runtime/d7a0e5f776ae49abba7be4a453248aa0.json
+?? tests/v057/runtime/d871971c97b941d0a6549646b3570f7e.json
+?? tests/v057/runtime/deny.mjs
+?? tests/v057/runtime/e0b81c4964954686aeadd35469a3b08e.json
+?? tests/v057/runtime/e42f5f5ea6cc4b3690266bd995a4747f.json
+?? tests/v057/runtime/ef7a935c24dc47308d9e9ae0541a020f.json
+?? tests/v057/runtime/f1c250ea24d04b4cb3f29900a9d65f69.json
+?? tests/v057/runtime/faa0590a94b249e7b6808aabb9e4a360.json
+?? tests/v057/runtime/input-ACCEPTANCE.md
+?? tests/v057/runtime/input-REPORT.md
+?? tests/v057/runtime/input-REVIEW.md
+?? tests/v057/runtime/input-browser.json
+?? tests/v057/runtime/input-build.json
+?? tests/v057/runtime/input-changes.txt
+?? tests/v057/runtime/input-manifest.json
+?? tests/v057/runtime/input_file.py
+?? tests/v057/runtime/isolated.py
+?? tests/v057/runtime/live.py
+?? tests/v057/runtime/parquet_flow.py
+?? tests/v057/runtime/prior-build.json
+?? tests/v057/runtime/prior-install.json
+?? tests/v057/runtime/prior-manifest.json
+?? tests/v057/runtime/proof.py
+?? tests/v057/runtime/quota.py
+?? tests/v057/runtime/reap_test.py
+?? tests/v057/runtime/run.py
+?? tests/v057/runtime/stand.py
+?? tests/v057/runtime/verification.json
+?? tests/v057/targeted.txt
+?? tests/v057/test_completion.py
+?? tests/v057/test_cycle.py
+?? tests/v057/test_final.py
+?? tests/v057/test_isolation.py
+?? tests/v057/test_spark.py

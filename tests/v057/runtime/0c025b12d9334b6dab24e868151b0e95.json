@@ -1,0 +1,65 @@
+{
+  "operation": "0c025b12d9334b6dab24e868151b0e95",
+  "until": 1798116280,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "cfe73fabb9c48d5087bba0665e5cfea167e9224d2d00baec55c31146cc9876cf",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9431184\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "6afe9f644b43c6f2c497f585ebd2b6e6bf7c0b9606a36c402fbe7f58ce53b4f7",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69543902
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "faed912031f31943a4d0aa4b1e401a031d9b4a9691c9bb25b02fd67b3ac013d5",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "crash",
+  "transport_probe": false,
+  "interrupt_at_shuffle": true,
+  "migration": "0010_storage",
+  "fp": "b77be7817b24e06de148d01d4e9669bb368824337a32025e1aeb4a3e8d1510c3",
+  "route": "postgres",
+  "pipeline": "e5b33fb7-9933-47bc-a83d-970ea51b90cc",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "0c025b12d9334b6dab24e868151b0e95",
+  "persistent": true,
+  "gw": {
+    "id": "4c279a5595c1df3e630a2abb70d9989e5790185d5442414d2fe6ac3b319a3e90",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "volume": [
+    16777229,
+    34
+  ],
+  "history": [
+    "PREPARING",
+    "READY"
+  ],
+  "error": null,
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "workspace_exit": true,
+  "cleanup": true
+}

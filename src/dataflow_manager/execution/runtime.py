@@ -88,7 +88,7 @@ def probe(payload,control):
     return {'ready':True,'objects':objects,'checked_at_unix':int(time.time()),'record_values_returned':False}
 
 
-def execute(payload,control):
+def execute(payload,control,*,exchange=None):
     spec=payload['specification'];plan=spec['physical_plan'];definition=spec['definition'];limits=Limits.parse(plan['limits'])
     outcomes={t['node_id']:{'node_id':t['node_id'],'state':'NOT_STARTED','rows_transferred':0,'rows_committed':None} for t in plan['targets']}
     db=None
@@ -98,6 +98,11 @@ def execute(payload,control):
     def stage_event(stage,state,rows=None):
         control.send({'type':'stage','stage_id':stage['id'],'state':state,'rows':rows,'grouped':len(stage['nodes'])>1})
     try:
+        remote=spec.get('distributed')
+        if remote is not None or exchange is not None:
+            if not remote or exchange is None:
+                raise ExecutionError('resource_limit')
+            exchange.preflight(spec,payload['run_id'])
         db=connection_store(control.directory,limits);control.duck=db
         # All SQL read stages of a registered connection share one Source TX.
         for source_id in plan['source_ids']:
@@ -166,8 +171,10 @@ def execute(payload,control):
                     stage_rows[stage['id']]=count;stage_event(stage,'SUCCEEDED',count)
                 connection.execute('ROLLBACK')
             finally:connection.close()
+        if exchange is not None:
+            exchange.transform(db,control,spec,limits)
         for stage in plan['stages']:
-            if stage['kind']!='duckdb':continue
+            if exchange is not None or stage['kind']!='duckdb':continue
             control.check();stage_event(stage,'RUNNING')
             query,params=local_query(definition,plan,stage['id'])
             result=db.execute('CREATE TABLE '+ident(table(stage['id']))+' AS '+query,params).fetchone()
@@ -207,6 +214,9 @@ def execute(payload,control):
             if node['type']=='Source' and 'lakehouse_spec' in binding.get('file_spec',{}):
                 control.check()
                 inspect_dataset(payload['sources'][binding['source_id']],binding,payload)
+        if exchange is not None:
+            control.check()
+            exchange.claim()
         control.send({'type':'validated'})
         for target in plan['targets']:
             # A decoder spike can end between ps probes. Reject a known
@@ -276,7 +286,9 @@ def execute(payload,control):
                 control.send({'type':'target',**outcome})
                 control.permission('outcome',node_id);control.committing=False
             except BaseException as error:
-                if outcome['state'] not in ('COMMITTED','IN_DOUBT','ROLLED_BACK'):
+                # A connection or preflight failure precedes LOADING. Preserve
+                # NOT_STARTED and the original error without a fake transition.
+                if outcome['state'] in ('LOADING','COMMITTING'):
                     if connection is not None:
                         try:connection.execute('ROLLBACK');outcome['state']='ROLLED_BACK'
                         except Exception:outcome.update(state='IN_DOUBT',error_code='rollback_unknown')

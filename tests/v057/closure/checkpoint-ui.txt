@@ -1,0 +1,11 @@
+> dataflow-console@0.5.7-dev.0 test
+> vitest run tests/backends.test.tsx tests/execution.test.tsx
+
+
+ RUN  v5.1.2 ./frontend
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  09:43:29
+   Duration  2.31s (environment 46%, tests 32%, setup 12%, import 8%, transform 2%)

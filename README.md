@@ -1,3 +1,21 @@
+# 25.12.2026 · v0.5.7 · Локальная контрольная точка принята
+
+[Решение владельца](tests/v057/CLOSURE.md) завершает локальную стабилизацию. 11 PASS, 7 PARTIAL, AC06 BLOCKED. Программная реализация и локальная проверка Spark PARTIAL. DuckDB по умолчанию. Production Spark заблокирован через infrastructure_acceptance_pending. Ручная UAT не проводилась. Релиза нет.
+
+---
+
+# 24.12.2026 · v0.5.7 · PARTIAL
+
+FIN01–FIN07 · Проверен изолированный маршрут ExecutionController с сервисной БД, явным экспортом, Spark Standalone, PostgreSQL Target и историей в браузере. Проверены Parquet, сверка с DuckDB, сохранение права выдачи при замене Gateway и восстановление IN_DOUBT. Обычная установка использует DuckDB. Внешний Submit и релиз закрыты. Остаются общая физическая квота, доказательства защиты внутренних соединений, восстановление активного задания и AC06. [Результаты](tests/v057/REPORT.md) и [порядок запуска](docs/v0.5.7/RUNBOOK.md).
+
+---
+
+# 23.12.2026 · v0.5.7 · PARTIAL
+
+INF01–INF04 · На одном Mac в Docker Desktop выполнены инженерные PostgreSQL и Parquet → Spark → PostgreSQL через runtime.execute, INNER JOIN и COUNT. Два Worker одного физического хоста не закрывают AC06. По умолчанию используется локальный движок. Production Submit закрыт. [Инструкция](docs/v0.5.7/RUNBOOK.md).
+
+---
+
 # 22.12.2026 · DataFlow Manager v0.5.6 · Lakehouse
 
 DataFlow Manager 0.5.6.dev0 позволяет выбирать снимки локальной таблицы Iceberg v2, получать Preview и использовать таблицу в Pipeline. Нужен опциональный extra lakehouse. Поддерживается чтение ограниченного профиля Parquet. [Инструкция](docs/v0.5.6/RUNBOOK.md) · [Ограничения](docs/v0.5.6/SPECIFICATION.md).

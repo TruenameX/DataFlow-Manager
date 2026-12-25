@@ -24,6 +24,8 @@ class MemoryRun:
         self.row=SimpleNamespace(state=state,metrics={})
         self.values=deepcopy(targets or [])
 
+    def db(self,query):
+        return query(SimpleNamespace(scalar=lambda sql,params:params["pid"]==10001))
     def get(self,*_,**__):return self.row
     def targets(self,*_):return deepcopy(self.values)
     def target_update(self,_run,node,values):
@@ -37,7 +39,7 @@ class MemoryRun:
 
 def owner_for(rid,repo,spec):
     owner=object.__new__(ExecutionController)
-    owner.owner=uuid4();owner.lock=asyncio.Lock();owner.lease=SimpleNamespace(check=lambda:None)
+    owner.owner=uuid4();owner.lock=asyncio.Lock();owner.lease=SimpleNamespace(check=lambda:None,pid=10001)
     owner.current=None;owner.root=Path('/tmp');owner.wake=asyncio.Event();owner.blocked=True
     async def db(method,*_,**__):
         if callable(method):return method(repo)

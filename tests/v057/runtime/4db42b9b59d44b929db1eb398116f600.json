@@ -1,0 +1,395 @@
+{
+  "operation": "4db42b9b59d44b929db1eb398116f600",
+  "until": 1798116890,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "ab9349c93ace06ae065abe51498952477314c3d8ed5e6d7a2863c2b6463e4bcb",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9378184\n134217728\n100000 100000\n192\n160656504\njavac 17.0.21.1",
+  "w1": {
+    "id": "1fed7d674b1e04df73133b800fb783ca53648cecea9a936c4a53fef33da971e2",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "executor": "app-20261224125210-0000/1",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END",
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$676",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$677",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END",
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$430",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$432",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END"
+    ],
+    "peak": 421928960
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69546916
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "8eca803a48c75651c9532ce32167c685a09ec1756ae79153e19f0e029c9bf922",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "commit",
+  "transport_probe": false,
+  "interrupt_at_shuffle": false,
+  "migration": "0010_storage",
+  "fp": "badeffcc1aeaf0ae84b8f4d4786177f07b719a5aa3e8bf901d8c72689daf0e07",
+  "route": "postgres",
+  "pipeline": "ae4ab420-eb88-4a1d-9602-52310e530c4e",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "4db42b9b59d44b929db1eb398116f600",
+  "persistent": true,
+  "gw": {
+    "id": "df18a632b085644fc94c5c3a147a3c608242e83012d69b96eb7ede3b4e3f4627",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "volume": [
+    16777229,
+    34
+  ],
+  "history": [
+    "PREPARING",
+    "READY",
+    "VALIDATING",
+    "RUNNING",
+    "COMMITTING",
+    "IN_DOUBT"
+  ],
+  "error": "commit_unknown",
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "concurrent_confirm": true,
+  "replay_conflict": true,
+  "master": {
+    "id": "0a613bd315678caf479bb6247ca336c98a1d4ff500c34e5c863fd729d016317d",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$654",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$655",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END"
+    ],
+    "peak": 182288384
+  },
+  "w2": {
+    "id": "68e0f9adfbce043b46ae8def693d97d7f07542ea1c5a3acf4d98afd28d09648a",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "executor": "app-20261224125210-0000/0",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$430",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$432",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$676",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$677",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END"
+    ],
+    "peak": 408039424
+  },
+  "wrong_secret_denied": true,
+  "no_crypto_denied": false,
+  "service_tcp": {
+    "master/8080": "refused",
+    "w1/8081": "refused",
+    "master/6066": "refused"
+  },
+  "launch_intent": true,
+  "driver": {
+    "id": "94e4652f113ab7dfeca97a8e10af1bcf679d7f01fac6bdb3b0208491fccd4741",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$851",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$853",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END"
+    ],
+    "peak": 375705600
+  },
+  "driver_authorized": true,
+  "driver_started": true,
+  "no_ports_published": true,
+  "rest_ui_rejected": true,
+  "disk_sample": {
+    "kib": {
+      "master/tmp": [
+        98304,
+        1072
+      ],
+      "master/dev/shm": [
+        1024,
+        0
+      ],
+      "w1/tmp": [
+        98304,
+        3504
+      ],
+      "w1/dev/shm": [
+        1024,
+        0
+      ],
+      "w2/tmp": [
+        98304,
+        2588
+      ],
+      "w2/dev/shm": [
+        1024,
+        0
+      ],
+      "driver/tmp": [
+        98304,
+        2916
+      ],
+      "driver/dev/shm": [
+        1024,
+        0
+      ],
+      "gw/tmp": [
+        49152,
+        236
+      ],
+      "gw/dev/shm": [
+        8192,
+        0
+      ],
+      "gw/run/dfm-job": [
+        32768,
+        148
+      ],
+      "pg/tmp": [
+        49152,
+        24
+      ],
+      "pg/dev/shm": [
+        8192,
+        1036
+      ],
+      "pg/var/lib/postgresql": [
+        262144,
+        42468
+      ],
+      "dfm+registry": [
+        196608,
+        4788
+      ]
+    },
+    "capacity_kib": 1003520,
+    "used_kib": 58780,
+    "seconds": 0.7713353633880615,
+    "registry_bytes": 110592
+  },
+  "events": "APP app-20261224125210-0000 0\nJOB 0 7201\nTASK 0 0 0 1 0 78 0 0 10684\nTASK 0 0 2 1 0 82 0 0 10830\nTASK 0 0 1 0 0 150 0 0 10874\nTASK 0 0 3 1 0 150 0 0 10959\nTASK 0 0 4 0 0 78 0 0 11009\nTASK 0 0 5 1 0 150 0 0 11031\nTASK 0 0 6 0 0 82 0 0 11058\nTASK 0 0 7 1 0 150 0 0 11063\nTASK 0 0 8 0 0 78 0 0 11139\nTASK 0 0 9 1 0 150 0 0 11151\nTASK 0 0 10 0 0 82 0 0 11225\nTASK 0 0 11 1 0 150 0 0 11244\nTASK 0 0 12 0 0 78 0 0 11321\nTASK 0 0 13 1 0 150 0 0 11330\nTASK 0 0 15 1 0 75 0 0 11365\nTASK 0 0 14 0 0 82 0 0 11415\nTASK 1 0 17 0 0 150 0 0 11539\nTASK 1 0 16 1 0 78 0 0 11543\nTASK 1 0 18 0 0 82 0 0 11626\nTASK 1 0 19 1 0 150 0 0 11626\nTASK 1 0 21 1 0 150 0 0 11651\nTASK 1 0 20 0 0 78 0 0 11720\nTASK 1 0 22 1 0 82 0 0 11736\nTASK 1 0 24 1 0 78 0 0 11763\nTASK 1 0 23 0 0 150 0 0 11810\nTASK 1 0 26 0 0 82 0 0 11831\nTASK 1 0 25 1 0 150 0 0 11842\nTASK 1 0 28 1 0 78 0 0 11864\nTASK 1 0 27 0 0 150 0 0 11913\nTASK 1 0 30 0 0 82 0 0 11938\nTASK 1 0 29 1 0 150 0 0 11950\nTASK 1 0 31 0 0 75 0 0 12019\nTASK 2 0 32 1 600 0 0 0 13280\nTASK 2 0 33 0 1256 0 0 0 13436\nTASK 2 0 34 1 1674 0 0 0 13458\nTASK 2 0 35 0 0 0 0 0 13530",
+  "reads": "0 0 0 1 1 0 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 10 0 1 10 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n0 0 1 0 1 1 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d\n0 0 11 1 1 11 2 44 d1b01150bcca0c543a2ef54a6cea2fa4260d357533e1fde84d977db051d14cec\n0 0 12 0 1 12 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 13 1 1 13 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d\n0 0 14 0 1 14 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n0 0 15 1 1 15 1 22 1af7bdcfc0e4bcbf3f85ed89ec79630f1b573660793beeaab7ae92a1a5988d61\n1 0 16 1 0 0 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 17 0 0 1 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n1 0 18 0 0 2 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 19 1 0 3 2 18 1f7ac1ed4119e72ef4d5f17d2594007ce072786d88e26c7841ef20b1d5738d24\n1 0 20 0 0 4 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 21 1 0 5 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n0 0 2 1 1 2 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n1 0 22 1 0 6 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 23 0 0 7 2 18 1f7ac1ed4119e72ef4d5f17d2594007ce072786d88e26c7841ef20b1d5738d24\n1 0 24 1 0 8 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 25 1 0 9 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n1 0 26 0 0 10 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 27 0 0 11 2 18 1f7ac1ed4119e72ef4d5f17d2594007ce072786d88e26c7841ef20b1d5738d24\n1 0 28 1 0 12 2 18 6ffbacf3707722f4db228a84f5dc78cf882f758dc76262c060ec117d065fc105\n1 0 29 1 0 13 2 18 1532e5c8e53d4591e0022fd09d88fd308f1a2172c3b6d1f18d6d76d80bae426a\n1 0 30 0 0 14 2 18 ecae3806b57d12e9f72ae8e13fde2fcb91fc36969df5351f336c150624c6fc9f\n1 0 31 0 0 15 1 9 a3fc8e31ce48ceceb7f13ace0c8d34d09a3289c72b3aa991b37c1e547d90dce1\n0 0 3 1 1 3 2 44 d1b01150bcca0c543a2ef54a6cea2fa4260d357533e1fde84d977db051d14cec\n0 0 4 0 1 4 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 5 1 1 5 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d\n0 0 6 0 1 6 2 44 b3712e284ef14a82a07bb08eb8c2e1a27f626ed85ec7a159fedfd579e677aa66\n0 0 7 1 1 7 2 44 d1b01150bcca0c543a2ef54a6cea2fa4260d357533e1fde84d977db051d14cec\n0 0 8 0 1 8 2 44 2549869c4033259954be0a1e425aca10e6dd58d9da57aa39c7b58df4bcd21593\n0 0 9 1 1 9 2 44 2c8114cec9f586078f976f550e05f279b31f850f6534ef3d7f63cbfa48676a3d",
+  "stopped": true,
+  "stats": {
+    "operation": "4db42b9b59d44b929db1eb398116f600",
+    "state": "SUCCEEDED",
+    "observed_at": 1798116754,
+    "delivery_cancelled": false,
+    "updated": 1798116753,
+    "revision": 19,
+    "freshness": "current",
+    "cleanup": "PENDING",
+    "application_id": "app-20261224125210-0000",
+    "job_id": "dfm-4db42b9b59d44b929db1eb398116f600",
+    "spark_job_id": "0",
+    "stage_id": "2",
+    "executor_id": "0",
+    "task_id": "35",
+    "stages": "3",
+    "tasks": "36",
+    "executors": "2",
+    "input_rows": "62",
+    "output_rows": "8",
+    "input_bytes": "961",
+    "output_bytes": "136",
+    "shuffle_read": "3530",
+    "shuffle_write": "3530",
+    "spill": "0",
+    "elapsed_ms": "13530"
+  },
+  "distribution": {
+    "app": "app-20261224125210-0000",
+    "rows": {
+      "0/0/0": 14,
+      "0/0/1": 17,
+      "1/0/0": 15,
+      "1/0/1": 16
+    },
+    "bytes": {
+      "1": 518,
+      "0": 443
+    }
+  },
+  "actual": [
+    [
+      0,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      9
+    ]
+  ],
+  "controller_state": "IN_DOUBT",
+  "remote": {
+    "scope": "isolated_engineering",
+    "spill": "0",
+    "state": "SUCCEEDED",
+    "tasks": "36",
+    "intent": "badeffcc1aeaf0ae84b8f4d4786177f07b719a5aa3e8bf901d8c72689daf0e07",
+    "job_id": "dfm-4db42b9b59d44b929db1eb398116f600",
+    "stages": "3",
+    "blocked": null,
+    "claimed": "8228d2e538b584689ec5fbe023089d2bfd622f6aecda876a7d3cc822e21c1cac",
+    "cleanup": "CONFIRMED",
+    "cluster": "demo",
+    "sources": [
+      "48a1bbaf-a91d-4963-a8c9-45939184e34c",
+      "48a1bbaf-a91d-4963-a8c9-45939184e34c"
+    ],
+    "task_id": "35",
+    "updated": 1798116753,
+    "delivery": "DELIVERY_CLAIMED",
+    "revision": 20,
+    "stage_id": "2",
+    "verified": "8228d2e538b584689ec5fbe023089d2bfd622f6aecda876a7d3cc822e21c1cac",
+    "executors": "2",
+    "freshness": "current",
+    "operation": "4db42b9b59d44b929db1eb398116f600",
+    "elapsed_ms": "13530",
+    "input_rows": "62",
+    "submission": "9833b9111bdc6932c33895c3248efdc6e7e09bfd2ce6ba26bce1d2989237f1dd",
+    "executor_id": "0",
+    "fingerprint": "badeffcc1aeaf0ae84b8f4d4786177f07b719a5aa3e8bf901d8c72689daf0e07",
+    "input_bytes": "961",
+    "observed_at": 1798116757,
+    "output_rows": "8",
+    "output_bytes": "136",
+    "shuffle_read": "3530",
+    "spark_job_id": "0",
+    "authorized_at": 1798116672,
+    "shuffle_write": "3530",
+    "application_id": "app-20261224125210-0000",
+    "export_authorized": true,
+    "delivery_cancelled": false
+  },
+  "after_restart": "IN_DOUBT",
+  "admission_blocked": true,
+  "reconciled": "SUCCEEDED",
+  "no_replay": true,
+  "workspace_exit": true,
+  "cleanup": true
+}

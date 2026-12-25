@@ -1,0 +1,12 @@
+{
+  "audit": null,
+  "cleanup": "PASS",
+  "monotonic_elapsed": 14.3,
+  "registered_pids": 1,
+  "remaining": 0,
+  "run_id": "042b7f49b96c43519dfa12974b4a953e",
+  "status": "INCOMPLETE",
+  "stopped": true,
+  "tests": [],
+  "wall_elapsed": 14.3
+}

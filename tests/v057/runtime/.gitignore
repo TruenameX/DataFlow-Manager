@@ -1,0 +1,6 @@
+.lock
+tmp*/
+*.next
+*.stop
+
+tmp-*.dmg

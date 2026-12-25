@@ -1,0 +1,241 @@
+{
+  "operation": "a43c554adf714ee3842a8758e2046344",
+  "until": 1798116754,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "00e0ecb66f3e95d7f0aeba5c3ad486ae17a4d38b264022105d70fe4b79fa8ebb",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9250772\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "dd4eddf3c509a5d9838fe770a8dd8f76f085bee74e848d99c80fdf29451f7c9f",
+    "limits": "1073741824 1000000000 192 true false 0"
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69545938
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac"
+  },
+  "pg": {
+    "id": "954d78419d1b5fd5ebb852fb4425f3e30956a6e7b702629e4e1da2133fcf60de",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "compat",
+  "transport_probe": false,
+  "interrupt_at_shuffle": false,
+  "migration": "0010_storage",
+  "fp": "0173ff126e39de9abaf0d6769450b924f96e40b3b34e8bdf4fa5816777e04634",
+  "route": "postgres",
+  "pipeline": "4c4791f7-ce13-4e20-9ad0-e530e1394c5f",
+  "steps": [
+    "Source",
+    "Source",
+    "Join",
+    "Aggregate",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "a43c554adf714ee3842a8758e2046344",
+  "history": [
+    "PREPARING",
+    "READY",
+    "QUEUED",
+    "VALIDATING",
+    "RUNNING",
+    "COMMITTING",
+    "SUCCEEDED",
+    "PREPARING",
+    "READY",
+    "QUEUED",
+    "VALIDATING",
+    "RUNNING",
+    "SUCCEEDED"
+  ],
+  "error": null,
+  "step": "outcome",
+  "event_state": null,
+  "local_actual": [
+    [
+      0,
+      16
+    ],
+    [
+      0,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      9
+    ]
+  ],
+  "local_metrics": {
+    "batches": 4,
+    "rows_read": 8,
+    "rows_committed": 8,
+    "peak_batch_rows": 2,
+    "peak_batch_bytes": 32,
+    "rows_transferred": 8,
+    "rows_committed_unknown_targets": 0
+  },
+  "auto": [
+    [
+      0,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      9
+    ]
+  ],
+  "postgres": [
+    [
+      0,
+      16
+    ],
+    [
+      0,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      9
+    ]
+  ],
+  "legacy_compatible": true,
+  "workspace_exit": true,
+  "cleanup": true
+}

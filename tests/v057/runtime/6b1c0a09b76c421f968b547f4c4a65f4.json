@@ -1,0 +1,712 @@
+{
+  "operation": "6b1c0a09b76c421f968b547f4c4a65f4",
+  "until": 1798116557,
+  "jar": "9c540645c47425ec9f43c9397e1d0374bc199f66d341d5b04b3e13b6d3f32765",
+  "image": "docker.io/library/spark@sha256:a521c1db19f0a0ff083ffd4be83c8448d56f3c2c4040eb947153e96cb243fd3c",
+  "probe": {
+    "id": "8f7c10c75e976644038e8c6fc6a06f348df1c0d7d4438ccf100568050261247b",
+    "limits": "134217728 1000000000 192 true false 0"
+  },
+  "probe_result": "9380588\n134217728\n100000 100000\n192\n160656512\njavac 17.0.21.1",
+  "w1": {
+    "id": "c093534bed3ceedad31bae27145a34b51f590fd3f6718bf94f07b82c66e9b129",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "executor": "app-20261224124629-0000/1",
+    "crypto_classes": [
+      "END"
+    ],
+    "peak": 403542016
+  },
+  "disk": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs       32768     0     32768       0% /run/dfm-job\ntmpfs          tmpfs       98304     0     98304       0% /tmp\ndd: error writing 'test': No space left on device",
+  "workspace": [
+    16777221,
+    69544356
+  ],
+  "local_enospc": true,
+  "local_bytes": 201285632,
+  "images": {
+    "pg": "sha256:107127087bab983e534546e8c30085e2ae04e4d805da656d1aee9340e5957fac",
+    "gw": "sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68"
+  },
+  "pg": {
+    "id": "0111fd04710795e1c92baf9cd5133d39b6d93dad4ed843e17e2f3a98fdafb30c",
+    "cgroup": "805306368\n100000 100000\n96"
+  },
+  "scenario": "unicode",
+  "transport_probe": false,
+  "interrupt_at_shuffle": false,
+  "migration": "0010_storage",
+  "fp": "4e29a8e3f79ce703811e1980b0ce75f411c2b5447680e68422c635fcc57941d5",
+  "route": "file",
+  "pipeline": "7b321228-f17d-442b-8b39-4b4fb62dc7b6",
+  "steps": [
+    "Source",
+    "Mapping"
+  ],
+  "no_grant": "target_forbidden",
+  "run": "6b1c0a09b76c421f968b547f4c4a65f4",
+  "persistent": true,
+  "gw": {
+    "id": "a07e29bc392829945c4576104f2508364bfc5b485baddba1b5edf35635ddfc6e",
+    "cgroup": "268435456\n100000 100000\n96"
+  },
+  "volume": [
+    16777229,
+    36
+  ],
+  "history": [
+    "PREPARING",
+    "READY",
+    "VALIDATING",
+    "RUNNING",
+    "SUCCEEDED",
+    "PREPARING",
+    "READY",
+    "QUEUED",
+    "VALIDATING",
+    "RUNNING",
+    "SUCCEEDED"
+  ],
+  "error": null,
+  "missing_denied": true,
+  "cluster_denied": true,
+  "plan_denied": true,
+  "concurrent_confirm": true,
+  "replay_conflict": true,
+  "master": {
+    "id": "1d4a4f804597d3465e747b9d4dcf280b5603ca8037b31b552a37c938e0dcf5d4",
+    "limits": "536870912 1000000000 192 true false 0",
+    "cgroup": "536870912\n100000 100000\n192",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$654",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$655",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END"
+    ],
+    "peak": 178307072
+  },
+  "w2": {
+    "id": "7c489c253a172091fe5a0e4560bf5b3d206cd34d6b327e908dce768e91684d87",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "executor": "app-20261224124629-0000/0",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$430",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$432",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$676",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$677",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END"
+    ],
+    "peak": 387334144
+  },
+  "wrong_secret_denied": true,
+  "no_crypto_denied": false,
+  "service_tcp": {
+    "master/8080": "refused",
+    "w1/8081": "refused",
+    "master/6066": "refused"
+  },
+  "launch_intent": true,
+  "driver": {
+    "id": "afa373a7b96136aeb601b6b9bf6ef6fbd3c3ef5fac6e7fdb8ef54dcf70a55c0a",
+    "limits": "1073741824 1000000000 192 true false 0",
+    "cgroup": "1073741824\n100000 100000\n192",
+    "crypto_classes": [
+      "org.apache.spark.network.crypto.AuthClientBootstrap",
+      "org.apache.spark.network.crypto.AuthEngine",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$851",
+      "org.apache.spark.network.crypto.AuthEngine$$Lambda$853",
+      "org.apache.spark.network.crypto.AuthMessage",
+      "org.apache.spark.network.crypto.AuthRpcHandler",
+      "org.apache.spark.network.crypto.AuthServerBootstrap",
+      "org.apache.spark.network.crypto.GcmTransportCipher",
+      "org.apache.spark.network.crypto.GcmTransportCipher$DecryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$EncryptionHandler",
+      "org.apache.spark.network.crypto.GcmTransportCipher$GcmEncryptedMessage",
+      "org.apache.spark.network.crypto.TransportCipher",
+      "END",
+      "END"
+    ],
+    "peak": 345108480
+  },
+  "driver_authorized": true,
+  "driver_started": true,
+  "no_ports_published": true,
+  "rest_ui_rejected": true,
+  "disk_sample": {
+    "kib": {
+      "master/tmp": [
+        98304,
+        1072
+      ],
+      "master/dev/shm": [
+        1024,
+        0
+      ],
+      "w1/tmp": [
+        98304,
+        680
+      ],
+      "w1/dev/shm": [
+        1024,
+        0
+      ],
+      "w2/tmp": [
+        98304,
+        2568
+      ],
+      "w2/dev/shm": [
+        1024,
+        0
+      ],
+      "driver/tmp": [
+        98304,
+        2732
+      ],
+      "driver/dev/shm": [
+        1024,
+        0
+      ],
+      "gw/tmp": [
+        49152,
+        228
+      ],
+      "gw/dev/shm": [
+        8192,
+        0
+      ],
+      "gw/run/dfm-job": [
+        32768,
+        84
+      ],
+      "pg/tmp": [
+        49152,
+        24
+      ],
+      "pg/dev/shm": [
+        8192,
+        1036
+      ],
+      "pg/var/lib/postgresql": [
+        262144,
+        42656
+      ],
+      "dfm+registry": [
+        196608,
+        4780
+      ]
+    },
+    "capacity_kib": 1003520,
+    "used_kib": 55860,
+    "seconds": 0.7182278633117676,
+    "registry_bytes": 102400
+  },
+  "events": "APP app-20261224124629-0000 0\nJOB 0 4669\nTASK 0 0 1 1 0 0 0 0 8718\nTASK 0 0 0 0 0 0 0 0 8792\nTASK 0 0 2 1 0 0 0 0 8799\nTASK 0 0 4 1 0 0 0 0 8969\nTASK 0 0 3 0 0 0 0 0 8974\nTASK 0 0 5 1 0 0 0 0 9081\nTASK 0 0 6 0 0 0 0 0 9091\nTASK 0 0 7 1 0 0 0 0 9177\nTASK 0 0 8 0 0 0 0 0 9191\nTASK 0 0 9 1 0 0 0 0 9265\nTASK 0 0 10 0 0 0 0 0 9291\nTASK 0 0 11 1 0 0 0 0 9302\nTASK 0 0 12 0 0 0 0 0 9385\nTASK 0 0 13 1 0 0 0 0 9397\nTASK 0 0 14 0 0 0 0 0 9480\nTASK 0 0 15 1 0 0 0 0 9490",
+  "reads": "0 0 0 0 0 0 2 38 f3c7aa2019129ddfb8f94bd639b4af5e5035ef03782ec2e226eafaa5ed8f2830\n0 0 10 0 0 10 2 38 86ec395fc4d54961189164eeb200c8cef9a7e86ab0a8f5c814d0ea5d85947752\n0 0 1 1 0 1 2 24 71aac7e19afdcf01283d29540a93ac5567c1ae30162beff78238f00d1093e2be\n0 0 11 1 0 11 2 24 7d26de1d6d2c3ce9e816ede80eb34db91effa72e121d9f84d5db59096f1a73c5\n0 0 12 0 0 12 2 38 0429e4b8ef55b54e007af6361268022a986a3b2eddf7761cc0b921e8a9b18c39\n0 0 13 1 0 13 2 24 2ba883b42cd2a7ce9ebb5ca678224b557f20976b70080db8f3a9f273d797ea54\n0 0 14 0 0 14 2 38 3c0a6eba16bdb6a9b1f6066ccde1d35d072d555dab0eeec6d46a038033e74232\n0 0 15 1 0 15 2 24 960dbe17380cbe163bcad6d2a6bae5c505784ab2878465933bcf9a84b9a4372c\n0 0 2 1 0 2 2 38 c530dec1162b99c53f21fb198eb03c3a9dca3c4f79239560a738ff4328df9443\n0 0 3 0 0 3 2 24 ea7f83293f90f34668b2e5e677260e537b8b7b378752ba71b73e3080ab7f4b02\n0 0 4 1 0 4 2 38 1498a52dc09d278b9deb859e57f40da10710f783557d8817d994c7aa078105d4\n0 0 5 1 0 5 2 24 d09145144d8d6c2fd5545b09bbe31bf89c0b95a6bb2145af2b6a0bb7fe33a6b2\n0 0 6 0 0 6 2 38 3834f18a91bd902bde7b97eaa1d879a39d51e235109697b851c51a0c3e5169ee\n0 0 7 1 0 7 2 24 d335b169e7dc1cde1d732a6436b2f4c1251312b2226acb7093ee560796611092\n0 0 8 0 0 8 2 38 08cfe1f5cc2a48546856a8a6230bfe57495c0ec8f732cbe2f9c50edb67ec8870\n0 0 9 1 0 9 2 24 cdc9e4bba91c864046facc472e7dd1283051302ecf3f086155b2c683d7f67293",
+  "stopped": true,
+  "stats": {
+    "operation": "6b1c0a09b76c421f968b547f4c4a65f4",
+    "state": "SUCCEEDED",
+    "observed_at": 1798116409,
+    "delivery_cancelled": false,
+    "updated": 1798116408,
+    "revision": 11,
+    "freshness": "current",
+    "cleanup": "PENDING",
+    "application_id": "app-20261224124629-0000",
+    "job_id": "dfm-6b1c0a09b76c421f968b547f4c4a65f4",
+    "spark_job_id": "0",
+    "stage_id": "0",
+    "executor_id": "1",
+    "task_id": "15",
+    "stages": "1",
+    "tasks": "16",
+    "executors": "2",
+    "input_rows": "32",
+    "output_rows": "32",
+    "input_bytes": "496",
+    "output_bytes": "496",
+    "shuffle_read": "0",
+    "shuffle_write": "0",
+    "spill": "0",
+    "elapsed_ms": "9490"
+  },
+  "distribution": {
+    "app": "app-20261224124629-0000",
+    "rows": {
+      "0/0/0": 14,
+      "0/0/1": 18
+    },
+    "bytes": {
+      "0": 252,
+      "1": 244
+    }
+  },
+  "actual": [
+    [
+      0,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      1,
+      "e\u0301"
+    ],
+    [
+      2,
+      "\u00e9"
+    ],
+    [
+      3,
+      null
+    ],
+    [
+      4,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      5,
+      "e\u0301"
+    ],
+    [
+      6,
+      "\u00e9"
+    ],
+    [
+      7,
+      null
+    ],
+    [
+      8,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      9,
+      "e\u0301"
+    ],
+    [
+      10,
+      "\u00e9"
+    ],
+    [
+      11,
+      null
+    ],
+    [
+      12,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      13,
+      "e\u0301"
+    ],
+    [
+      14,
+      "\u00e9"
+    ],
+    [
+      15,
+      null
+    ],
+    [
+      16,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      17,
+      "e\u0301"
+    ],
+    [
+      18,
+      "\u00e9"
+    ],
+    [
+      19,
+      null
+    ],
+    [
+      20,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      21,
+      "e\u0301"
+    ],
+    [
+      22,
+      "\u00e9"
+    ],
+    [
+      23,
+      null
+    ],
+    [
+      24,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      25,
+      "e\u0301"
+    ],
+    [
+      26,
+      "\u00e9"
+    ],
+    [
+      27,
+      null
+    ],
+    [
+      28,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      29,
+      "e\u0301"
+    ],
+    [
+      30,
+      "\u00e9"
+    ],
+    [
+      31,
+      null
+    ]
+  ],
+  "controller_state": "SUCCEEDED",
+  "remote": {
+    "scope": "isolated_engineering",
+    "spill": "0",
+    "state": "SUCCEEDED",
+    "tasks": "16",
+    "intent": "4e29a8e3f79ce703811e1980b0ce75f411c2b5447680e68422c635fcc57941d5",
+    "job_id": "dfm-6b1c0a09b76c421f968b547f4c4a65f4",
+    "stages": "1",
+    "blocked": null,
+    "claimed": "8d885b230b808c47207757c62970811e3a2def6c20152ff1300f33d5da5fcef9",
+    "cleanup": "CONFIRMED",
+    "cluster": "demo",
+    "sources": [
+      "f417e330-6008-42ad-bb45-a68f2594bbdc"
+    ],
+    "task_id": "15",
+    "updated": 1798116408,
+    "delivery": "DELIVERY_CLAIMED",
+    "revision": 12,
+    "stage_id": "0",
+    "verified": "8d885b230b808c47207757c62970811e3a2def6c20152ff1300f33d5da5fcef9",
+    "executors": "2",
+    "freshness": "current",
+    "operation": "6b1c0a09b76c421f968b547f4c4a65f4",
+    "elapsed_ms": "9490",
+    "input_rows": "32",
+    "submission": "c3de7a25fcae10f882ff5656489d0e21514216021d23b6f73705a6e5ca652663",
+    "executor_id": "1",
+    "fingerprint": "4e29a8e3f79ce703811e1980b0ce75f411c2b5447680e68422c635fcc57941d5",
+    "input_bytes": "496",
+    "observed_at": 1798116412,
+    "output_rows": "32",
+    "output_bytes": "496",
+    "shuffle_read": "0",
+    "spark_job_id": "0",
+    "authorized_at": 1798116338,
+    "shuffle_write": "0",
+    "application_id": "app-20261224124629-0000",
+    "export_authorized": true,
+    "delivery_cancelled": false
+  },
+  "controller_target": true,
+  "duckdb": "SUCCEEDED",
+  "after_local": [
+    [
+      0,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      0,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      1,
+      "e\u0301"
+    ],
+    [
+      1,
+      "e\u0301"
+    ],
+    [
+      2,
+      "\u00e9"
+    ],
+    [
+      2,
+      "\u00e9"
+    ],
+    [
+      3,
+      null
+    ],
+    [
+      3,
+      null
+    ],
+    [
+      4,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      4,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      5,
+      "e\u0301"
+    ],
+    [
+      5,
+      "e\u0301"
+    ],
+    [
+      6,
+      "\u00e9"
+    ],
+    [
+      6,
+      "\u00e9"
+    ],
+    [
+      7,
+      null
+    ],
+    [
+      7,
+      null
+    ],
+    [
+      8,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      8,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      9,
+      "e\u0301"
+    ],
+    [
+      9,
+      "e\u0301"
+    ],
+    [
+      10,
+      "\u00e9"
+    ],
+    [
+      10,
+      "\u00e9"
+    ],
+    [
+      11,
+      null
+    ],
+    [
+      11,
+      null
+    ],
+    [
+      12,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      12,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      13,
+      "e\u0301"
+    ],
+    [
+      13,
+      "e\u0301"
+    ],
+    [
+      14,
+      "\u00e9"
+    ],
+    [
+      14,
+      "\u00e9"
+    ],
+    [
+      15,
+      null
+    ],
+    [
+      15,
+      null
+    ],
+    [
+      16,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      16,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      17,
+      "e\u0301"
+    ],
+    [
+      17,
+      "e\u0301"
+    ],
+    [
+      18,
+      "\u00e9"
+    ],
+    [
+      18,
+      "\u00e9"
+    ],
+    [
+      19,
+      null
+    ],
+    [
+      19,
+      null
+    ],
+    [
+      20,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      20,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      21,
+      "e\u0301"
+    ],
+    [
+      21,
+      "e\u0301"
+    ],
+    [
+      22,
+      "\u00e9"
+    ],
+    [
+      22,
+      "\u00e9"
+    ],
+    [
+      23,
+      null
+    ],
+    [
+      23,
+      null
+    ],
+    [
+      24,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      24,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      25,
+      "e\u0301"
+    ],
+    [
+      25,
+      "e\u0301"
+    ],
+    [
+      26,
+      "\u00e9"
+    ],
+    [
+      26,
+      "\u00e9"
+    ],
+    [
+      27,
+      null
+    ],
+    [
+      27,
+      null
+    ],
+    [
+      28,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      28,
+      "\u0401\u96ea\ud83c\udf0d"
+    ],
+    [
+      29,
+      "e\u0301"
+    ],
+    [
+      29,
+      "e\u0301"
+    ],
+    [
+      30,
+      "\u00e9"
+    ],
+    [
+      30,
+      "\u00e9"
+    ],
+    [
+      31,
+      null
+    ],
+    [
+      31,
+      null
+    ]
+  ],
+  "workspace_exit": true,
+  "cleanup": true
+}

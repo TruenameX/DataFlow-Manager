@@ -1,3 +1,4 @@
+import { Backends } from "./execution/Backends";
 import {
   scales,
   type InterfaceScale,
@@ -112,11 +113,11 @@ export function Settings() {
         />
         Показывать результаты
       </label>
+      <Backends />
       <h2>О приложении</h2>
-      <p>DataFlow Manager 0.5.6-dev.0 · DataOps Console</p>
+      <p>DataFlow Manager 0.5.7-dev.0 · DataOps Console</p>
       <p className="muted">
-        Доверенный локальный профиль. Исполнение ETL и сетевое развёртывание в
-        эту версию не входят.
+        Доверенный локальный профиль. ETL работает локально.
       </p>
     </section>
   );
